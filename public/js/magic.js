@@ -756,7 +756,7 @@ $(document).on('click','#subnetScanSubmit', function() {
     showSpinner();
     $('#subnetScanResult').slideUp('fast');
     var subnetId = $(this).attr('data-subnetId');
-    var csrf     = $(this).attr('data-csrf-cookie');
+    var csrf     = $(this).attr('data-csrf_cookie');
     var type     = $('select[name=type]').find(":selected").val();
     if($('input[name=debug]').is(':checked'))   { var debug = 1; }
     else                                        { var debug = 0; }
@@ -1742,11 +1742,12 @@ $(document).on("click", "a.fw_autogen", function() {
     var dnsName = $(this).attr('data-dnsname');
     var action = $(this).attr('data-action');
     var operation = 'autogen';
+    var csrf_cookie = $(this).attr('data-csrf_cookie');
 
     showSpinner();
 
     // send information to ajax.php to generate a new address object
-    $.post('app/admin/firewall-zones/ajax.php', {subnetId:subnetId, IPId:IPId, dnsName:dnsName, action:action, operation:operation}).fail(function(jqxhr, textStatus, errorThrown) { showError(jqxhr.statusText + "<br>Status: " + textStatus + "<br>Error: "+errorThrown); });
+    $.post('app/admin/firewall-zones/ajax.php', {subnetId:subnetId, IPId:IPId, dnsName:dnsName, action:action, operation:operation, csrf_cookie:csrf_cookie}).fail(function(jqxhr, textStatus, errorThrown) { showError(jqxhr.statusText + "<br>Status: " + textStatus + "<br>Error: "+errorThrown); });
 
     // hide the spinner and reload the window on success
     setTimeout(function (){hideSpinner();window.location.reload();}, 500);
@@ -2188,7 +2189,7 @@ $(document).on("click", "#test-snmp", function() {
 });
 //snmp route query popup
 $(document).on("click", "#snmp-routing", function() {
-    open_popup ("700", "app/subnets/scan/subnet-scan-execute.php", {type:'snmp-route', csrf_cookie:$(this).attr('data-csrf-cookie')}, true);
+    open_popup ("700", "app/subnets/scan/subnet-scan-execute.php", {type:'snmp-route', csrf_cookie:$(this).attr('data-csrf_cookie')}, true);
     return false;
 });
 
@@ -2232,7 +2233,7 @@ $(document).on("click", ".select-snmp-subnet", function() {
 });
 //snmp route query popup - section search
 $(document).on("click", "#snmp-routing-section", function() {
-    open_popup ("masks", "app/subnets/scan/subnet-scan-execute.php", {type:'snmp-route-all', sectionId:$(this).attr('data-sectionId'), subnetId:$(this).attr('data-subnetId'), csrf_cookie:$(this).attr('data-csrf-cookie'), ajax_loaded:'true'});
+    open_popup ("masks", "app/subnets/scan/subnet-scan-execute.php", {type:'snmp-route-all', sectionId:$(this).attr('data-sectionId'), subnetId:$(this).attr('data-subnetId'), csrf_cookie:$(this).attr('data-csrf_cookie'), ajax_loaded:'true'});
     return false;
 });
 //remove all results for device
@@ -2388,7 +2389,7 @@ $(document).on("click", "a.addNatObjectFromSearch", function() {
     var id = $(this).attr('data-id');
     var reload = $(this).attr('data-reload');
     showSpinner();
-    $.post("app/admin/nat/item-add-submit.php", {id:$(this).attr('data-id'), type:$(this).attr('data-type'), object_type:$(this).attr('data-object-type'), object_id:$(this).attr('data-object-id')}, function(data) {
+    $.post("app/admin/nat/item-add-submit.php", {id:$(this).attr('data-id'), type:$(this).attr('data-type'), object_type:$(this).attr('data-object-type'), object_id:$(this).attr('data-object-id'), csrf_cookie:$(this).attr('data-csrf')}, function(data) {
         $('#nat_search_results_commit').html(data);
         if(data.search("alert-danger")==-1 && data.search("error")==-1) {
             if(reload == "true") {

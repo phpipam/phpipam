@@ -25,6 +25,9 @@ if ($POST->action == 'edit') {
     $User->check_module_permissions('fwzones', User::ACCESS_RWA, true, true);
 }
 
+// csrf cookie for the form
+$csrf_cookie = $User->Crypto->csrf_session_token();
+
 // validate $POST->id values
 if (! preg_match('/^[0-9]+$/i', (string) $POST->id)) {
     $Result->show('danger', _('Invalid ID. Do not manipulate the POST values!'), true);
@@ -64,6 +67,7 @@ if (! isset($mapping) || ! is_object($mapping)) {
 <div class="pContent">
     <!-- form -->
     <form id="mappingEdit">
+    <input type="hidden" name="csrf_cookie" value="<?php print escape_input($csrf_cookie); ?>">
 
     <!-- table -->
     <table class="table table-noborder table-condensed">

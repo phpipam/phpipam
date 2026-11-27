@@ -12,6 +12,7 @@ $Database = new Database_PDO;
 $User = new User($Database);
 $Admin = new Admin($Database, false);
 $Tools = new Tools($Database);
+$Subnets = new Subnets($Database);
 $Result = new Result;
 
 // verify that user is logged in
@@ -42,6 +43,25 @@ $link = ! (bool) $readonly;
     // remove item from nat
     $s = db_json_decode($nat->src, true);
 $d = db_json_decode($nat->dst, true);
+
+// validate object type
+if (! in_array($POST->type, ['subnets', 'ipaddresses'])) {
+    $Result->die('danger', _('Invalid object type'), true);
+}
+
+// validate item id
+if (! preg_match('/^[0-9]+$/', (string) $POST->item_id)) {
+    $Result->die('danger', _('Invalid item ID'), true);
+}
+
+// check permission - only objects in sections the user has access to can be removed
+$item = $Tools->fetch_object($POST->type, 'id', $POST->item_id);
+if ($item !== false) {
+    $permission_subnet_id = $POST->type == 'subnets' ? $item->id : $item->subnetId;
+    if ($Subnets->check_permission($User->user, $permission_subnet_id) == User::ACCESS_NONE) {
+        $Result->die('danger', _('You do not have permissions to access this object'), true);
+    }
+}
 
 if (is_array($s) && isset($s[$POST->type])) {
     $s[$POST->type] = array_diff($s[$POST->type], [$POST->item_id]);

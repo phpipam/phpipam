@@ -8,7 +8,7 @@
 // validate session parameters
 $User->check_user_session();
 // perm check
-$User->check_module_permissions('devices', User::ACCESS_R, true, false);
+$User->check_module_permissions('fwzones', User::ACCESS_R, true, false);
 
 // initialize classes
 $Zones = new FirewallZones($Database);
@@ -58,7 +58,7 @@ if ($firewallZones) {
                 }
 
                 // display subnet informations
-                if ($network->subnetId) {
+                if ($network->subnetId && empty($network->staleBinding)) {
                     // description fix
                     $subnetDescription = ! empty($network->subnetDescription) ? ' ('.$network->subnetDescription.')' : '';
 

@@ -120,7 +120,7 @@ $readonly = $POST->action == 'edit' || $POST->action == 'delete';
     <tr>
         <td><?php print _('Master Folder'); ?></td>
         <td>
-            <?php $Subnets->print_mastersubnet_dropdown_menu($POST->sectionId, @$folder_old_details['masterSubnetId'], true); ?>
+            <?php $Subnets->print_mastersubnet_dropdown_menu($POST->sectionId, @$folder_old_details['masterSubnetId'], true, $User->user); ?>
         </td>
         <td class="info2"><?php print _('Enter master folder if you want to nest it under existing folder, or select root to create root folder'); ?>!</td>
     </tr>

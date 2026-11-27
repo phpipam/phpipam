@@ -87,7 +87,7 @@ if (is_array($firewallZoneMappings)) {
                         print '<td rowspan="'.$counter.'">'.$mapping->interface.'</td>';
                     }
                     // display subnet informations
-                    if ($network->subnetId) {
+                    if ($network->subnetId && empty($network->staleBinding)) {
                         // description fix
                         $subnetDescription = ! empty($network->subnetDescription) ? ' ('.escape_input($network->subnetDescription).')' : '';
                         // subnet

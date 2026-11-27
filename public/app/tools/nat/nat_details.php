@@ -35,9 +35,9 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
 
 
     <?php
-        // translate json to array, links etc
-        $sources = $Tools->translate_nat_objects_for_display($n->src);
-    $destinations = $Tools->translate_nat_objects_for_display($n->dst);
+    // translate json to array, links etc - only objects the user has access to
+    $sources = $Tools->translate_nat_objects_for_display($n->src, false, false, false, false, $User->user);
+    $destinations = $Tools->translate_nat_objects_for_display($n->dst, false, false, false, false, $User->user);
 
     // no src/dst
     if ($sources === false) {

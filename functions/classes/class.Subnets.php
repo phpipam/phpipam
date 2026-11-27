@@ -526,11 +526,11 @@ class Subnets extends Common_functions
                 $s = db_json_decode($nat->src, true);
                 $d = db_json_decode($nat->dst, true);
 
-                if (is_array($s['subnets'])) {
+                if (is_array($s['subnets'] ?? null)) {
                     $s['subnets'] = array_diff($s['subnets'], [$obj_id]);
                 }
 
-                if (is_array($d['subnets'])) {
+                if (is_array($d['subnets'] ?? null)) {
                     $d['subnets'] = array_diff($d['subnets'], [$obj_id]);
                 }
 
@@ -3750,13 +3750,25 @@ class Subnets extends Common_functions
      * @param  mixed  $sectionId
      * @param  string  $current_master  (default: "0")
      * @param  bool  $isFolder  (default: false)
+     * @param  bool|object  $user  (default: false) - user to check permissions for, defaults to the current session user
      * @return void
      */
-    public function print_mastersubnet_dropdown_menu($sectionId, $current_master = 0, $isFolder = false)
+    public function print_mastersubnet_dropdown_menu($sectionId, $current_master = 0, $isFolder = false, $user = false)
     {
         // must be integer
         if (! is_numeric($sectionId)) {
             $this->Result->show('danger', _('Invalid ID'), true);
+        }
+
+        // user
+        $user = is_object($user) ? $user : $this->get_session_user();
+
+        // permissions - only sections the user has access to
+        $Sections = new Sections($this->Database);
+        if (! is_object($user)) {
+            $this->Result->die('danger', _('Invalid user'));
+        } elseif ($Sections->check_permission($user, $sectionId) == User::ACCESS_NONE) {
+            $this->Result->die('danger', _('You do not have permissions to access this section.').'<button class="btn btn-sm btn-default hidePopup2">'._('Cancel').'</button>');
         }
 
         $folders = [];
@@ -3775,9 +3787,8 @@ class Subnets extends Common_functions
         }
 
         // Generate HTML <options> dropdown menu
-        $User = new User($this->Database);
-        $foldersTree = new SubnetsTree($this, $User->user);
-        $subnetsTree = new SubnetsTree($this, $User->user);
+        $foldersTree = new SubnetsTree($this, $user);
+        $subnetsTree = new SubnetsTree($this, $user);
         $dropdown = new SubnetsMasterDropDown($this, $current_master);
 
         $dropdown->optgroup_open(_('Folders'));
