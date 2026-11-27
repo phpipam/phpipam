@@ -86,6 +86,7 @@ if (! is_writable(__DIR__.'/upload')) {
     <form id="csvimport" method="post" action="app/subnets/import-subnet/import-verify.php" enctype="multipart/form-data">
     <div id="drop">
         <input type="file" name="file" id="csvfile" style="display:none;">
+        <input type="hidden" name="csrf_cookie" value="<?php print $User->Crypto->csrf_session_token(); ?>">
 
         <?php print _('Select CSV file'); ?>: <a class="btn btn-sm btn-default"><?php print _('Browse'); ?></a>
     </div>

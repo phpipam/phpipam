@@ -46,7 +46,7 @@ if (! file_exists(__DIR__.'/../../../../css/images/logo/logo.png')) {
     } ?>
 
     <h4><?php print _('Current'); ?><?php if ($clear) {
-        print "<a class='btn btn-xs btn-danger logo-clear pull-right' style='text-shadow:none'><i class='fa fa-times'></i></a>";
+        print "<a class='btn btn-xs btn-danger logo-clear pull-right' style='text-shadow:none' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'><i class='fa fa-times'></i></a>";
     } ?></h4>
     <div class='logo-current'>
         <?php print $img; ?>
@@ -60,6 +60,7 @@ if (! file_exists(__DIR__.'/../../../../css/images/logo/logo.png')) {
     <form id="csvimport" method="post" action="app/admin/settings/logo/import-verify.php" enctype="multipart/form-data">
     <div id="drop">
         <input type="file" name="file" id="csvfile" style="display:none;">
+        <input type="hidden" name="csrf_cookie" value="<?php print $User->Crypto->csrf_session_token(); ?>">
 
         <?php print _('Select image'); ?>: <a class="btn btn-sm btn-default"><?php print _('Browse'); ?></a>
     </div>

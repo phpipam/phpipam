@@ -94,6 +94,8 @@ print '</div>';
 print "<input name='expfields' type='hidden' value='".implode('|', $expfields)."' style='display:none;'>";
 print "<input name='reqfields' type='hidden' value='".implode('|', $reqfields)."' style='display:none;'>";
 print "<input name='filetype' id='filetype' type='hidden' value='' style='display:none;'>";
+// pass csrf token to the preview step
+print "<input name='csrf' type='hidden' value='".$User->Crypto->csrf_session_token()."' style='display:none;'>";
 print "<table class='table table-striped table-condensed' id='fieldstable'><tbody>";
 print '<tr>'.$tpl_field_names.'</tr>';
 print '<tr>'.$tpl_field_types.'</tr>';

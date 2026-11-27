@@ -24,6 +24,7 @@ $User->is_admin();
     <table><tr><td align="left">
     <div id="drop">
         <input type="file" name="file" id="csvfile" style="display:none;">
+        <input type="hidden" name="csrf_cookie" value="<?php print $User->Crypto->csrf_session_token(); ?>">
         <input type="hidden" name="expfields" value="<?php print implode('|', $expfields); ?>" style="display:none;">
 
         <?php print _('Select file'); ?>: <a class="btn btn-sm btn-default"><i class="fa fa-folder-open"></i> <?php print _('Browse / Drag & Drop'); ?></a>

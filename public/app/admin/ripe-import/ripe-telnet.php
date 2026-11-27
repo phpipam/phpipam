@@ -19,6 +19,11 @@ $User->check_user_session();
 // admin check
 $User->is_admin();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger alert-absolute', _('Invalid CSRF cookie'));
+}
+
 // strip AS if provided, to get just the number
 if (substr((string) $POST->as, 0, 2) == 'AS' || substr((string) $POST->as, 0, 2) == 'as') {
     $POST->as = substr((string) $POST->as, 2);
@@ -48,6 +53,7 @@ if (count(@$subnet) == 0) {
 
     // form
     print '<form name="asImport" id="asImport" style="clear:both;">';
+    print '<input type="hidden" name="csrf_cookie" value="'.$User->Crypto->csrf_session_token().'">';
     // table
     print '<table class="asImport table table-striped table-condensed table-top table-auto">';
     // headers

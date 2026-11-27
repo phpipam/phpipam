@@ -10,11 +10,17 @@ require_once __DIR__.'/../../../../functions/functions.php';
 $Database = new Database_PDO;
 $User = new User($Database);
 $Admin = new Admin($Database);
+$Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
 // admin check
 $User->is_admin();
+
+// validate csrf token
+if ($User->Crypto->csrf_validate($GET->csrf) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'), true);
+}
 
 // Load subnets and recompute the master/nested relations
 include __DIR__.'/import-recompute-logic.php';

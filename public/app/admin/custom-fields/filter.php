@@ -57,6 +57,7 @@ $(".input-switch").bootstrapSwitch(switch_options);
     <table id="editCustomFields" class="table table-noborder table-condensed">
 
     <input type="hidden" name="table" value="<?php print escape_input($POST->table); ?>">
+    <input type="hidden" name="csrf_cookie" value="<?php print $User->Crypto->csrf_session_token(); ?>">
 
     <?php
     foreach ($custom as $k => $c) {

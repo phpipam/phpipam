@@ -368,7 +368,7 @@ if (! empty($subnet['customer_id'])) {
                 print $fwZone->firewallAddressObject;
             }
             if ($subnet_permission > 1) {
-                print '<a style="margin-left:10px;" href="" class="fw_autogen btn btn-default btn-xs" data-action="subnet" data-subnetid="'.$subnet['id'].'" data-csrf_cookie="'.escape_input($User->Crypto->csrf_session_token()).'" rel="tooltip" title="'._('Generate or regenerate the subnets firewall address object name.').'"><i class="fa fa-repeat"></i></a>';
+                print '<a style="margin-left:10px;" href="" class="fw_autogen btn btn-default btn-xs" data-action="subnet" data-subnetid="'.$subnet['id'].'" data-csrf_cookie="'.$User->Crypto->csrf_session_token().'" rel="tooltip" title="'._('Generate or regenerate the subnets firewall address object name.').'"><i class="fa fa-repeat"></i></a>';
             }
             print '	</td>';
             print '</tr>';
@@ -751,7 +751,7 @@ if (! $slaves) {
     if ($User->settings->enableFirewallZones == 1 && $subnet_permission > 1) {
         print "<div class='btn-group'>";
         print "<a class='subnet_to_zone btn btn-xs btn-default".(($fwZone == false) ? '' : ' disabled')."' href='' data-container='body' rel='tooltip' title='"._('Map subnet to firewall zone')."' data-subnetId='$subnet[id]' data-operation='subnet2zone'><i class='fa fa-fire'></i></a>";
-        print "<a class='fw_autogen btn btn-xs btn-default ".(($fwZone == false) ? 'disabled' : '')."'  href='' data-container='body' rel='tooltip' title='"._('Generate or regenerate firewall address objects for all ip addresses within this subnet.')."' data-csrf_cookie='".escape_input($User->Crypto->csrf_session_token())."' data-subnetid='".$subnet['id']."' data-action='net'>		<i class='fa fa-repeat'></i></a>";
+        print "<a class='fw_autogen btn btn-xs btn-default ".(($fwZone == false) ? 'disabled' : '')."'  href='' data-container='body' rel='tooltip' title='"._('Generate or regenerate firewall address objects for all ip addresses within this subnet.')."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$subnet['id']."' data-action='net'>		<i class='fa fa-repeat'></i></a>";
         print '</div>';
     }
 }

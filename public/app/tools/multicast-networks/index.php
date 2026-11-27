@@ -283,7 +283,7 @@ if ($subnets !== false) {
                     // write permitted
                     if ($permission > 1) {
                         print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' >															<i class='fa fa-gray fa-pencil'></i></a>";
-                        print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
+                        print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$address->subnetId."' data-id='".$address->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
                         print "<a class='search_ipaddress btn btn-xs btn-default         ";
                         if (is_blank($resolve['name'])) {
                             print 'disabled';
@@ -294,7 +294,7 @@ if ($subnets !== false) {
                         print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>																																		<i class='fa fa-gray fa-envelope-o'></i></a>";
                         if (in_array('firewallAddressObject', $selected_ip_fields)) {
                             if ($zone) {
-                                print "<a class='fw_autogen	   	  btn btn-default btn-xs          ' href='#' data-csrf_cookie='".escape_input($User->Crypto->csrf_session_token())."' data-subnetid='".$address->subnetId."' data-action='adr' data-ipid='".$address->id."' data-dnsname='".$address->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
+                                print "<a class='fw_autogen	   	  btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$address->subnetId."' data-action='adr' data-ipid='".$address->id."' data-dnsname='".$address->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
                             }
                         }
                         print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' id2='".$Subnets->transform_to_dotted($address->ip_addr)."'>		<i class='fa fa-gray fa-times'>  </i></a>";

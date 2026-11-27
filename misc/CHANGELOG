@@ -29,6 +29,8 @@
     + Firewall zones: networks in sections the user has no access to are neither listed nor bound;
     + Master subnet dropdown only offers sections the user has access to;
     + Firewall zones & NAT: missing CSRF checks;
+    + Add CSRF guards to admin/AJAX endpoints, escape imported values at render time;
+    + Require CSRF tokens on unguarded admin and AJAX endpoints;
 
 == 1.9.0
 

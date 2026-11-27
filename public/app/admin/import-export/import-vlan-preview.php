@@ -17,6 +17,11 @@ $User->check_user_session();
 // admin check
 $User->is_admin();
 
+// validate csrf token
+if ($User->Crypto->csrf_validate($GET->csrf) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'), true);
+}
+
 // load data from uploaded file
 include __DIR__.'/import-load-data.php';
 // check data and mark the entries to import/update
@@ -43,10 +48,10 @@ print '<b>'._('Summary: ').'</b>'.($counters['add'] > 0 ? $counters['add'] : 'no
 		')._('Scroll down for details.');
 
 print "<form id='selectImportFields'>";
-print "<input name='expfields' type='hidden' value='".implode('|', $expfields)."' style='display:none;'>";
-print "<input name='reqfields' type='hidden' value='".implode('|', $reqfields)."' style='display:none;'>";
+print "<input name='expfields' type='hidden' value='".escape_input(implode('|', $expfields))."' style='display:none;'>";
+print "<input name='reqfields' type='hidden' value='".escape_input(implode('|', $reqfields))."' style='display:none;'>";
 print $hiddenfields;
-print "<input name='filetype' id='filetype' type='hidden' value='".$filetype."' style='display:none;'>";
+print "<input name='filetype' id='filetype' type='hidden' value='".escape_input($filetype)."' style='display:none;'>";
 print '</form>';
 print "<table class='table table-condensed table-hover' id='previewtable'><tbody>";
 print "<tr class='active'>".$hrow.'<th>Action</th></tr>';

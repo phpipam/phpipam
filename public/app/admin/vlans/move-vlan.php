@@ -19,6 +19,9 @@ $User->check_user_session();
 // perm check popup
 $User->check_module_permissions('vlan', User::ACCESS_RW, true, true);
 
+// create csrf token
+$csrf = $User->Crypto->csrf_session_token();
+
 // fetch vlan details
 $vlan = $Admin->fetch_object('vlans', 'vlanid', $POST->vlanid);
 if ($vlan === false) {
@@ -47,6 +50,7 @@ $(document).ready(function(){
 <!-- content -->
 <div class="pContent">
     <form id="moveVLAN">
+    <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
 
     <table class="table table-noborder table-condensed">
     <!-- domain -->

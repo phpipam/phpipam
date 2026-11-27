@@ -23,6 +23,9 @@ $User->check_maintaneance_mode();
 // perm check
 $User->check_module_permissions('vrf', User::ACCESS_RWA, true, false);
 
+// validate csrf cookie
+$User->Crypto->csrf_validate($POST->csrf_cookie) === false ? $Result->die('danger', _('Invalid CSRF cookie')) : '';
+
 // check for number of input values
 $max = ini_get('max_input_vars');
 if (count($POST) >= ini_get('max_input_vars')) {
@@ -40,6 +43,7 @@ if ($required_fields !== false) {
 }
 
 // ok, lets get results form post array!
+$res = [];
 foreach ($POST as $key => $line) {
     // IP address
     if (substr((string) $key, 0, 2) == 'rd') {
@@ -81,7 +85,7 @@ if (count($res) > 0) {
 
         // insert vrfs
         if (! $Admin->object_modify('vrf', 'add', 'vrfId', $values)) {
-            $Result->show('danger', _('Failed to import entry').' '.$r['number'].' '.$r['name'], false);
+            $Result->warn('danger', _('Failed to import entry').' '.$r['name']);
             $errors++;
         }
     }

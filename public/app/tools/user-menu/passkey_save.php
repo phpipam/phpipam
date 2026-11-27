@@ -30,6 +30,14 @@ try {
     $json = file_get_contents('php://input');
     $data = json_decode((string) $json, true);
 
+    // validate csrf cookie
+    if (! is_array($data) || $User->Crypto->csrf_validate($data['csrf_cookie'] ?? null) === false) {
+        throw new Exception('Unauthorized');
+    }
+
+    // csrf token is not part of the webauthn response
+    unset($data['csrf_cookie']);
+
     $parser = new ArrayBufferResponseParser;
     $createResponse = $parser->parseCreateResponse($data);
 

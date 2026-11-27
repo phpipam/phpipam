@@ -18,6 +18,7 @@ $User->is_admin();
 
 <form name="ripeImport" id="ripeImport" style="margin-top:50px;clear:both;" class="form-inline">
     <div class="form-group">
+        <input type="hidden" name="csrf_cookie" value="<?php print $User->Crypto->csrf_session_token(); ?>">
         <input class="search form-control input-sm" placeholder="<?php print _('AS number'); ?>" name="as" type="text">
     </div>
     <div class="form-group">

@@ -667,7 +667,7 @@ $(document).on("click", ".ping_ipaddress", function() {
     // new ip?
     if ($(this).hasClass("ping_ipaddress_new")) { id = $("input[name=ip_addr]").val(); }
     //check
-    $.post('app/subnets/addresses/ping-address.php', {id:id, subnetId:subnetId}, function(data) {
+    $.post('app/subnets/addresses/ping-address.php', {id:id, subnetId:subnetId, csrf_cookie:$(this).attr('data-csrf_cookie')}, function(data) {
         $('#popupOverlay2 div.popup_w400').html(data);
         showPopup('popup_w400', false, true);
         hideSpinner();
@@ -1231,7 +1231,7 @@ $(document).on("click", '.show-masks', function() {
 
 // clear logo
 $(document).on("click", ".logo-clear", function() {
-     $.post('app/admin/settings/logo/logo-clear.php', "", function(data) {
+     $.post('app/admin/settings/logo/logo-clear.php', {csrf_cookie: $(this).attr('data-csrf_cookie')}, function(data) {
         $('div.logo-current').html(data).slideDown('fast');
         //reload after 1 second if all is ok!
         reload_window (data);
@@ -1507,7 +1507,7 @@ $(document).on("click", "#sectionOrderSubmit", function() {
     }).get().join(';');
 
     //post
-    $.post('app/admin/sections/edit-order-result.php', {position: lis}, function(data) {
+    $.post('app/admin/sections/edit-order-result.php', {position: lis, csrf_cookie: $(this).attr('data-csrf_cookie')}, function(data) {
         $('.sectionOrderResult').html(data).fadeIn('fast');
         //reload after 2 seconds if succeeded!
         reload_window (data);
@@ -1558,7 +1558,7 @@ $(document).on("click", ".refreshPTRsubnet", function() {
     open_popup("700", "app/admin/powerDNS/refresh-ptr-records.php", {subnetId:$(this).attr('data-subnetId')} ); return false;
 });
 $(document).on("click", ".refreshPTRsubnetSubmit", function() {
-    submit_popup_data (".refreshPTRsubnetResult", "app/admin/powerDNS/refresh-ptr-records-submit.php", {subnetId:$(this).attr('data-subnetId')} );  return false;
+    submit_popup_data (".refreshPTRsubnetResult", "app/admin/powerDNS/refresh-ptr-records-submit.php", {subnetId:$(this).attr('data-subnetId'), csrf_cookie:$(this).attr('data-csrf_cookie')} );  return false;
 });
 //edit record
 $(document).on("click", ".editRecord", function() {

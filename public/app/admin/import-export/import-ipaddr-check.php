@@ -67,7 +67,7 @@ foreach ($all_vrfs as $vrf) {
     // cast
     $vrf = (array) $vrf;
     $vrf_data[$vrf['name']] = $vrf;
-    $vrf_data[$vrf['rd']] = $vrf;   // add also RD as VRF name, will allow matches against both name and RD
+    $vrf_data[(string) $vrf['rd']] = $vrf;   // add also RD as VRF name, will allow matches against both name and RD
 
     $vrf_byid[$vrf['vrfId']] = $vrf['name'];
 }
@@ -420,9 +420,12 @@ foreach ($data as &$cdata) {
     $cdata['action'] = $action;
     $counters[$action]++;
 
-    $cdata['subnet'] = $cdata['subnet'].'/'.$cdata['mask'];
+    // display subnet with mask if the mask was provided
+    if (isset($cdata['mask'])) {
+        $cdata['subnet'] = $cdata['subnet'].'/'.$cdata['mask'];
+    }
 
-    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>";
+    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>";
     foreach ($expfields as $cfield) {
         $rows .= '<td>'.(isset($cdata[$cfield]) ? escape_input($cdata[$cfield]) : '').'</td>';
     }

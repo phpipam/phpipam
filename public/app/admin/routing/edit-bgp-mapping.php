@@ -138,7 +138,7 @@ $(document).ready(function() {
 
     $(document).on("click", ".add_bgp_mapping", function () {
         var curr_id = $(this).attr('data-curr_id');
-        $.post("app/admin/routing/edit-bgp-mapping-submit.php", {subnet_id:$(this).attr('data-subnetid'), bgp_id:$(this).attr('data-bgp_id'), direction:$('select.select-'+curr_id+' option:selected').val()}, function(data) {
+        $.post("app/admin/routing/edit-bgp-mapping-submit.php", {subnet_id:$(this).attr('data-subnetid'), bgp_id:$(this).attr('data-bgp_id'), direction:$('select.select-'+curr_id+' option:selected').val(), csrf_cookie:'<?php print $csrf; ?>'}, function(data) {
             $('td.result-'+curr_id).html(data);
 
             if(data.search("alert-danger")==-1 && data.search("error")==-1 && data.search("alert-warning")==-1 ) { setTimeout(function (){window.location.reload();}, 500); }
