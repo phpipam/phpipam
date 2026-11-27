@@ -210,12 +210,12 @@ if ($addresses !== []) {
             // ping
             $links[] = ['type' => 'divider'];
             $links[] = ['type' => 'header', 'text' => _('Status check')];
-            $links[] = ['type' => 'link', 'text' => _('Check availability'), 'href' => '', 'class' => 'ping_ipaddress', 'dataparams' => " data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."'", 'icon' => 'cogs'];
+            $links[] = ['type' => 'link', 'text' => _('Check availability'), 'href' => '', 'class' => 'ping_ipaddress', 'dataparams' => " data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'cogs'];
         }
         if ($User->get_module_permissions('customers') >= User::ACCESS_RW) {
             $links[] = ['type' => 'divider'];
             $links[] = ['type' => 'header', 'text' => _('Unlink')];
-            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='ipaddresses' data-id='{$addresses[$n]->id}'", 'icon' => 'unlink'];
+            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='ipaddresses' data-id='{$addresses[$n]->id}' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'unlink'];
         }
         // print links
         print $User->print_actions($User->user->compress_actions, $links);

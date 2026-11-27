@@ -22,9 +22,16 @@ $User->is_admin();
 // check maintaneance mode
 $User->check_maintaneance_mode();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // set table name
 $table = $POST->table;
 unset($POST->table);
+// remove csrf token, it is not a custom field
+unset($POST->csrf_cookie);
 
 // fetch custom fields
 $fields = $Tools->fetch_custom_fields($table);

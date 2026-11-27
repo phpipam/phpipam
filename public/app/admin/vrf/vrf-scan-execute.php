@@ -22,6 +22,9 @@ $User->check_user_session();
 // perm check
 $User->check_module_permissions('vrf', User::ACCESS_RWA, true, false);
 
+// validate csrf cookie
+$User->Crypto->csrf_validate($POST->csrf_cookie) === false ? $Result->die('danger', _('Invalid CSRF cookie')) : '';
+
 // fake error
 print "<div class='alert-danger hidden'></div>";
 
@@ -116,6 +119,7 @@ else {
 
     // form
     print "<form name='scan-snmp-vrf-form' class='scan-snmp-arp-form' id='scan-snmp-vrf-form'>";
+    print "<input type='hidden' name='csrf_cookie' value='".$User->Crypto->csrf_session_token()."'>";
     print "<table class='table table-striped table-top table-condensed'>";
 
     // titles

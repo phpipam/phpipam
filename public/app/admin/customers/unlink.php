@@ -21,6 +21,9 @@ $User->check_module_permissions('customers', User::ACCESS_RW, true, true);
 // check maintaneance mode
 $User->check_maintaneance_mode();
 
+// validate csrf cookie
+$User->Crypto->csrf_validate($POST->csrf_cookie) === false ? $Result->die('danger', _('Invalid CSRF cookie'), true) : '';
+
 // make sure correct object is applied
 if (! array_key_exists((string) $POST->object, $Tools->get_customer_object_types())) {
     $Result->die('danger', _('Invalid object'), true);

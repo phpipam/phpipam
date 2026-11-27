@@ -58,7 +58,8 @@ $(document).on("click", "input.upgrade", function() {
 	$(this).removeClass("upgrade");
 	$("div.loading").fadeIn("fast");
 	var version = $(this).attr("version");
-	$.post("app/upgrade/upgrade-execute.php", {version:version}, function(data) {
+	var csrf_cookie = $(this).attr("data-csrf_cookie");
+	$.post("app/upgrade/upgrade-execute.php", {version:version, csrf_cookie:csrf_cookie}, function(data) {
 		$("div#upgradeResult").html(data).slideDown("fast");
 		$("div.loading").fadeOut("fast");
 	});

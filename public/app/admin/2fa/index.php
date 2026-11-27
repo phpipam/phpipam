@@ -138,9 +138,9 @@ if (($User->settings->{'2fa_provider'} == 'none')) {
         $html[] = "		<td>$status</td>";
         $html[] = "		<td class='actions'>";
         $html[] = "		<div class='btn-group'>";
-        $html[] = "			<button class='btn btn-xs btn-default $btn1_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='activate'   data-id='$u->id' rel='tooltip' title='"._('Enable')."'><i class='fa fa-check'></i></button>";
-        $html[] = "			<button class='btn btn-xs btn-default $btn2_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='remove_secret' data-id='$u->id' rel='tooltip' title='"._('Reset secret')."'><i class='fa fa-minus'></i></button>";
-        $html[] = "			<button class='btn btn-xs btn-default $btn3_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='deactivate' data-id='$u->id' rel='tooltip' title='"._('Disable')."'><i class='fa fa-times'></i></button>";
+        $html[] = "			<button class='btn btn-xs btn-default $btn1_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='activate'   data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Enable')."'><i class='fa fa-check'></i></button>";
+        $html[] = "			<button class='btn btn-xs btn-default $btn2_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='remove_secret' data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Reset secret')."'><i class='fa fa-minus'></i></button>";
+        $html[] = "			<button class='btn btn-xs btn-default $btn3_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='deactivate' data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Disable')."'><i class='fa fa-times'></i></button>";
         $html[] = '		</div>';
         $html[] = '		</td>';
         $html[] = '	</tr>';

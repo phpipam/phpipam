@@ -17,6 +17,9 @@ $Result = new Result;
 // verify that user is logged in
 $User->check_user_session();
 
+// create csrf token
+$csrf = $User->Crypto->csrf_session_token();
+
 // scan disabled
 if ($User->settings->enableSNMP != '1') {
     $Result->die('danger', _('SNMP module disabled'), true);
@@ -43,6 +46,7 @@ if ($scan_devices === false) {
 
     <div style="padding: 20px;">
         <form name="select-devices" id="select-devices-vrf-scan">
+        <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
         <?php
         // loop
         foreach ($scan_devices as $d) {

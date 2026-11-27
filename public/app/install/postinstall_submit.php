@@ -16,8 +16,18 @@ if (Config::ValueOf('disable_installer')) {
 $Database = new Database_PDO;
 $Admin = new Admin($Database, false);
 $Install = new Install($Database);
-$User = new User($Database);
 $Result = new Result;
+$Crypto = new Crypto;
+
+// Manually start session as we do not have a logged-in user.
+session_start();
+
+// validate csrf cookie
+if ($Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
+$User = new User($Database);
 
 // only permit if Admin user has default pass !!!
 $admin = $Admin->fetch_object('users', 'username', 'Admin');

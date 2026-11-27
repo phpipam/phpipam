@@ -23,12 +23,18 @@ $User->is_demo();
 // check maintaneance mode
 $User->check_maintaneance_mode();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // id must be numeric
 if (! is_numeric($POST->gid)) {
     $Result->die('danger', _('Invalid ID'));
 }
 
 // parse result
+$users = [];
 foreach ($POST as $k => $p) {
     if (substr((string) $k, 0, 4) == 'user') {
         $users[substr((string) $k, 4)] = substr((string) $k, 4);

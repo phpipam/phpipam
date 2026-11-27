@@ -1820,7 +1820,7 @@ class Common_functions
         } elseif ($type == 'text') {
             // text
             if (! is_blank($value)) {
-                print "<i class='fa fa-gray fa-comment' rel='tooltip' data-container='body' data-html='true' title='".str_replace("\n", '<br>', escape_input($value))."'>";
+                print "<i class='fa fa-gray fa-comment' rel='tooltip' data-container='body' data-html='true' title='".str_replace("\n", '<br>', $value)."'>";
             } else {
                 print '';
             }

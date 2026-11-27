@@ -221,7 +221,7 @@ if (is_numeric($POST->stopIP) > 0) {
     print '-'.$Subnets->transform_address($POST->stopIP, 'dotted');
 } ?>" placeholder="<?php print _('IP address'); ?>">
             <span class="input-group-addon" style="border-left:none;">
-                <a class="ping_ipaddress ping_ipaddress_new" data-subnetid="<?php print $subnetId; ?>" data-id="" href="#" rel="tooltip" data-container="body" title="" data-original-title="<?php print _('Check availability'); ?>">
+                <a class="ping_ipaddress ping_ipaddress_new" data-subnetid="<?php print $subnetId; ?>" data-id="" data-csrf_cookie="<?php print $User->Crypto->csrf_session_token(); ?>" href="#" rel="tooltip" data-container="body" title="" data-original-title="<?php print _('Check availability'); ?>">
                     <i class="fa fa-gray fa-cogs"></i>
                 </a>
             </span>

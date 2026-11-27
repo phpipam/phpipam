@@ -162,6 +162,7 @@ const startRegister = async (e) => {
             attestationObject: Array.from(new Uint8Array(credential.response.attestationObject)),
             clientDataJSON: Array.from(new Uint8Array(credential.response.clientDataJSON)),
             transports: credential.response.getTransports(),
+            csrf_cookie: '<?php print $User->Crypto->csrf_session_token(); ?>',
         }
 
         // Send this to your endpoint - adjust to your needs.

@@ -21,6 +21,11 @@ $User->is_admin();
 // check if site is demo
 $User->is_demo(true);
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'), true);
+}
+
 // check id
 if (! is_numeric($POST->id)) {
     $Result->die('danger', _('Invalid id'), true);

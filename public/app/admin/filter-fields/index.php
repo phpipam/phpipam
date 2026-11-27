@@ -10,6 +10,9 @@ $User->check_user_session();
 // admin check
 $User->is_admin();
 
+// create csrf token
+$csrf = $User->Crypto->csrf_session_token();
+
 // get all fields in IP table
 foreach ($Tools->fetch_standard_fields('ipaddresses') as $s) {
     $standard_fields[$s] = $s;
@@ -43,6 +46,7 @@ unset(
 
 <div>
 <form id="filterIP" style="margin-top:50px;clear:both;">
+<input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
 <table class="filterIP table table-auto table-top" style='width:auto'>
 
     <tr>

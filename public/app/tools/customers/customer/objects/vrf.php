@@ -83,7 +83,7 @@ if (isset($objects['vrf'])) {
         if ($User->get_module_permissions('customers') >= User::ACCESS_RW) {
             $links[] = ['type' => 'divider'];
             $links[] = ['type' => 'header', 'text' => _('Unlink')];
-            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='vrf' data-id='$vrf->vrfId'", 'icon' => 'times'];
+            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='vrf' data-id='$vrf->vrfId' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'times'];
         }
         // print links
         print $User->print_actions($User->user->compress_actions, $links);

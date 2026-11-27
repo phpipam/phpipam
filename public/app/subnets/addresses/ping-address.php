@@ -21,6 +21,9 @@ $User->check_user_session();
 // check maintaneance mode
 $User->check_maintaneance_mode(true);
 
+// validate csrf cookie
+$User->Crypto->csrf_validate($POST->csrf_cookie) === false ? $Result->die('danger', _('Invalid CSRF cookie'), true, false, true) : '';
+
 // set tagChange
 $tagChange = false;
 
@@ -112,7 +115,7 @@ if (isset($Ping->rtt)) {
 <!-- footer -->
 <div class="pFooter">
     <div class="btn-group">
-        <a class='ping_ipaddress btn btn-sm btn-default' data-subnetId='<?php print escape_input($POST->subnetId); ?>' data-id='<?php print escape_input($POST->id); ?>' href='#'><i class='fa fa-gray fa-cogs'></i> <?php print _('Repeat'); ?></a>
+        <a class='ping_ipaddress btn btn-sm btn-default' data-subnetId='<?php print escape_input($POST->subnetId); ?>' data-id='<?php print escape_input($POST->id); ?>' data-csrf_cookie='<?php print $User->Crypto->csrf_session_token(); ?>' href='#'><i class='fa fa-gray fa-cogs'></i> <?php print _('Repeat'); ?></a>
         <button class="btn btn-sm btn-default hidePopup2"><?php print _('Close window'); ?></button>
     </div>
 </div>

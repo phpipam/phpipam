@@ -213,7 +213,8 @@ class Crypto
     }
 
     /**
-     * Read/set csrf
+     * Return HTML safe CSRF token.
+     * Returned value is safe to print without escape_input()
      *
      * @return string
      */

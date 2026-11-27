@@ -64,6 +64,9 @@ foreach ($expfields as $expfield) {
     $hiddenfields .= "<input name='importFields__".escape_input(str_replace(' ', '_', trim($expfield)))."' type='hidden' value='".escape_input($impfield)."' style='display:none;'>";
 }
 
+// pass csrf token to the actual import file
+$hiddenfields .= "<input name='csrf' type='hidden' value='".$User->Crypto->csrf_session_token()."' style='display:none;'>";
+
 $data = [];
 
 // read first row from CSV
@@ -83,7 +86,7 @@ if (strtolower((string) $filetype) == 'csv') {
     foreach ($cols as $val) {
         $col++;
         // map import columns to expected fields as per previous window
-        $fieldmap[$col] = escape_input(trim((string) $impfields[$val]));
+        $fieldmap[$col] = trim((string) ($impfields[$val] ?? ''));
         $hcol = $col;
     }
 
@@ -100,7 +103,7 @@ if (strtolower((string) $filetype) == 'csv') {
                 $Result->die('danger', _('Extra column found on line ').$row._(' in CSV file. CSV delimiter used in value field?'));
             } else {
                 // read each row into a dictionary with expected fields as keys
-                $record[$fieldmap[$col]] = escape_input(trim((string) $val));
+                $record[$fieldmap[$col]] = trim((string) $val);
             }
         }
 
@@ -119,7 +122,7 @@ elseif (strtolower((string) $filetype) == 'xls') {
 
     // map import columns to expected fields as per previous window
     for ($col = 1; $col <= $xls->colcount($sheet); $col++) {
-        $fieldmap[$col] = $impfields[escape_input($Tools->convert_encoding_to_UTF8($xls->val($row, $col, $sheet)))];
+        $fieldmap[$col] = $impfields[$Tools->convert_encoding_to_UTF8($xls->val($row, $col, $sheet))] ?? '';
         $hcol = $col;
     }
 
@@ -130,10 +133,21 @@ elseif (strtolower((string) $filetype) == 'xls') {
             if ($col > $hcol) {
                 $Result->die('danger', _('Extra column found on line ').$row._(' in XLS file. Please check input file.'));
             } else {
-                $record[$fieldmap[$col]] = escape_input(trim((string) $Tools->convert_encoding_to_UTF8($xls->val($row, $col, $sheet))));
+                $record[$fieldmap[$col]] = trim((string) $Tools->convert_encoding_to_UTF8($xls->val($row, $col, $sheet)));
             }
         }
 
         $data[] = $record;
     }
 }
+
+// expected fields not present in the import file are treated as empty
+foreach ($data as &$record) {
+    foreach ($expfields as $expfield) {
+        if (! isset($record[$expfield])) {
+            $record[$expfield] = '';
+        }
+    }
+}
+
+unset($record);

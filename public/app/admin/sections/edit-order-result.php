@@ -16,14 +16,27 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// admin check
+$User->is_admin();
 // check maintaneance mode
 $User->check_maintaneance_mode();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // create array of ordering
+$order = [];
 $otmp = explode(';', (string) $POST->position);
 foreach ($otmp as $ot) {
     $ptmp = explode(':', $ot);
-    $order[$ptmp[0]] = $ptmp[1];
+    // section id and new order must both be numeric
+    if (count($ptmp) != 2 || ! is_numeric($ptmp[0]) || ! is_numeric($ptmp[1])) {
+        $Result->die('danger', _('Invalid ID'));
+    }
+
+    $order[(int) $ptmp[0]] = (int) $ptmp[1];
 }
 
 // update

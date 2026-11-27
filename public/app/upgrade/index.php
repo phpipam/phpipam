@@ -150,8 +150,8 @@ elseif ($User->is_admin(false)) {
             $content .= "<div class='alert alert-warning' style='margin-bottom:5px;'><strong>"._('Warning').'!</strong> php.ini max_execution_time ('.$max_exec_time.') < 600<br>'._('Upgrade script may not complete. Please consider increasing max_execution_time before upgrading.').'</div>';
         }
         $content .= "<span class='text-muted'>"._('Clicking on upgrade button will automatically update database to newest version!').'</span>';
-        $content .= "<div class='text-right'><input type='button' class='upgrade btn btn-sm btn-default btn-success' style='margin-top:10px;' value='"._('Upgrade phpIPAM database')."'></div>";
-        $content .= "<div id='upgradeResult'></idv>";
+        $content .= "<div class='text-right'><input type='button' class='upgrade btn btn-sm btn-default btn-success' style='margin-top:10px;' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' value='"._('Upgrade phpIPAM database')."'></div>";
+        $content .= "<div id='upgradeResult'></div>";
         $content .= '</div>';
 
         // manual
@@ -206,7 +206,7 @@ else {
 <div id="prettyLinks" style="display:none"><?php print $User->settings->prettyLinks; ?></div>
 
 <!-- Page footer -->
-<div class="footer"><?php require __DIR__.'/../footer.php'; ?> ?></div>
+<div class="footer"><?php require __DIR__.'/../footer.php'; ?></div>
 
 <!-- export div -->
 <div class="exportDIV"></div>

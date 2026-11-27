@@ -18,6 +18,11 @@ $User->check_user_session();
 // admin user is required
 $User->is_admin(true);
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // set maintaneance mode
 $User->set_maintaneance_mode(true);
 
@@ -28,8 +33,6 @@ if ($Upgrade->upgrade_database() === true) {
 
     // check for possible errors
     if (count($errors = $Tools->verify_database()) > 0) {
-        $esize = (is_array($errors['tableError']) ? count($errors['tableError']) : 0) + (is_array($errors['tableError']) ? count($errors['fieldError']) : 0);
-
         print '<div class="alert alert-danger">'."\n";
 
         // print table errors
