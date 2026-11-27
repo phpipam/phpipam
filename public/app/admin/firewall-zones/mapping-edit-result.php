@@ -23,6 +23,11 @@ if ($POST->action == 'edit') {
     $User->check_module_permissions('fwzones', User::ACCESS_RWA, true, true);
 }
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // validate the action type
 if (! in_array($POST->action, ['add', 'delete', 'edit'])) {
     $Result->die('danger', _('Invalid action.'));

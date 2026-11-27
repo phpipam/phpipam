@@ -30,8 +30,8 @@ if (! is_numeric($POST->subnetId)) {
     $Result->die('danger', _('Invalid ID'));
 }
 
-// verify that user has write permissions for subnet
-if ($Subnets->check_permission($User->user, $POST->subnetId) < 3) {
+// verify that user has admin permissions for subnet
+if ($Subnets->check_permission($User->user, $POST->subnetId) < User::ACCESS_RWA) {
     $Result->die('danger', _('You do not have permissions to resize subnet').'!');
 }
 

@@ -26,7 +26,7 @@ if (! is_numeric($POST->subnetId)) {
 }
 
 // verify that user has write permissionss for subnet
-if ($Subnets->check_permission($User->user, $POST->subnetId) < 2) {
+if ($Subnets->check_permission($User->user, $POST->subnetId) < User::ACCESS_RW) {
     $Result->die('danger', _('You do not have permissions to modify hosts in this subnet').'!', true);
 }
 
@@ -137,7 +137,7 @@ $subnet->description = ! is_blank($subnet->description) ? '('.$subnet->descripti
 <div class="pFooter">
     <div class="btn-group">
         <button class="btn btn-sm btn-default hidePopups"><?php print _('Cancel'); ?></button>
-        <button class="btn btn-sm btn-default btn-success" id="subnetScanSubmit" data-subnetId='<?php print escape_input($POST->subnetId); ?>' data-csrf-cookie='<?php print $csrf; ?>'><i class="fa fa-gears"></i> <?php print _('Scan subnet'); ?></button>
+        <button class="btn btn-sm btn-default btn-success" id="subnetScanSubmit" data-subnetId='<?php print escape_input($POST->subnetId); ?>' data-csrf_cookie='<?php print $csrf; ?>'><i class="fa fa-gears"></i> <?php print _('Scan subnet'); ?></button>
     </div>
 
     <div class="subnetTruncateResult"></div>

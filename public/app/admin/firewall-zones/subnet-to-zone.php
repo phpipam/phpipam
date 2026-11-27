@@ -30,6 +30,9 @@ if (! preg_match('/^[0-9]+$/i', (string) $POST->subnetId)) {
     $Result->die('danger', _('Invalid subnet ID. Do not manipulate the POST values!'));
 }
 
+// csrf cookie for the form
+$csrf_cookie = $User->Crypto->csrf_session_token();
+
 $firewallZones = $Zones->get_zones();
 
 // no zones
@@ -45,6 +48,8 @@ if (! is_array($firewallZones)) {
 <!-- form -->
 <form id="subnet-to-zone-edit">
 <input type="hidden" name="subnetId" value="<?php print escape_input($POST->subnetId); ?>">
+<input type="hidden" name="action" value="add">
+<input type="hidden" name="csrf_cookie" value="<?php print escape_input($csrf_cookie); ?>">
 <!-- table -->
 <table class="table table-noborder table-condensed">
     <!-- zone -->

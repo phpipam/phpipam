@@ -24,6 +24,11 @@ if ($POST->action == 'edit') {
     $User->check_module_permissions('fwzones', User::ACCESS_RWA, true, true);
 }
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // fetch module settings
 $firewallZoneSettings = db_json_decode($User->settings->firewallZoneSettings, true);
 

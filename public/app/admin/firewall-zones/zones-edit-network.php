@@ -41,8 +41,20 @@ if ($POST->id && $POST->subnetId != '') {
     }
 }
 
-// fetch all sections
-$sections = $Sections->fetch_all_sections();
+// fetch all sections the user has access to
+
+$all_sections = $Sections->fetch_all_sections();
+$sections = [];
+if (is_array($all_sections)) {
+    foreach ($all_sections as $section) {
+        if ($Sections->check_permission($User->user, $section->id) > User::ACCESS_NONE) {
+            $sections[] = $section;
+        }
+    }
+}
+
+// csrf cookie for the form
+$csrf_cookie = $User->Crypto->csrf_session_token();
 
 ?>
 
@@ -73,8 +85,15 @@ if ($POST->action == 'delete') { ?>
             <td style="width:150px;">
                 <?php
                 $subnet = $Subnets->fetch_subnet('id', $POST->subnetId);
+    // check permission - only subnets the user has access to can be removed from a zone.
+    // Mappings to an already deleted subnet have no section to check and can still be removed.
+    if ($subnet !== false && $Subnets->check_permission($User->user, $subnet->id, $subnet) == User::ACCESS_NONE) {
+        $Result->die('danger', _('You do not have permissions to access this subnet.').'<button class="btn btn-sm btn-default hidePopup2">'._('Cancel').'</button>');
+    }
     // display network information with or without description
-    if ($subnet->description) {
+    if ($subnet === false) {
+        $network = _('Subnet ID').' '.escape_input($POST->subnetId).' '._('(subnet has been deleted)');
+    } elseif ($subnet->description) {
         $network = $Subnets->transform_to_dotted($subnet->subnet).'/'.$subnet->mask.' ('.$subnet->description.')';
     } else {
         $network = $Subnets->transform_to_dotted($subnet->subnet).'/'.$subnet->mask;
@@ -121,18 +140,21 @@ if ($POST->action == 'delete') { ?>
     // display the subnet if already configured
     if ($POST->sectionId) {
         print '<td><div class="sectionSubnets">';
-        print $Subnets->print_mastersubnet_dropdown_menu($POST->sectionId, $POST->subnetId);
+        print $Subnets->print_mastersubnet_dropdown_menu($POST->sectionId, (int) $POST->subnetId, false, $User->user);
         print '</div></td>';
-    } else {
+    } elseif (count($sections) == 0) {
+        // no section is accessible to this user, so there is nothing to select
+        print '<td>';
+        $Result->warn('danger', _('You do not have permissions to access any section.'));
+        print '</td>';
+    } elseif (count($sections) == 1) {
         // if there is only one section, fetch the subnets of that section
-        if (count($sections) <= 1) {
-            print '<td>';
-            print $Subnets->print_mastersubnet_dropdown_menu($sections[0]->id, $firewallZone->subnetId);
-            print '</td>';
-        } else {
-            // if there are more than one section, use ajax to fetch the subnets of the selected section
-            print '<td><div class="sectionSubnets"></div></td>';
-        }
+        print '<td>';
+        print $Subnets->print_mastersubnet_dropdown_menu($sections[0]->id, (int) $POST->subnetId, false, $User->user);
+        print '</td>';
+    } else {
+        // if there are more than one section, use ajax to fetch the subnets of the selected section
+        print '<td><div class="sectionSubnets"></div></td>';
     }
     ?>
     </tr>
@@ -140,6 +162,7 @@ if ($POST->action == 'delete') { ?>
 <?php } ?>
 </table>
 <input type="hidden" name="action" value="<?php print escape_input($POST->action); ?>">
+<input type="hidden" name="csrf_cookie" value="<?php print escape_input($csrf_cookie); ?>">
 <?php
 if ($POST->id) {
     print '<input type="hidden" name="netZoneId" value="'.escape_input($POST->id).'">';

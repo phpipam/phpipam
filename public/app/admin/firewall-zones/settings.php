@@ -12,6 +12,9 @@ if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
     $Result->warn('danger', _('You do not have permissions to access this module'));
 }
 
+// csrf cookie for the settings form
+$csrf_cookie = $User->Crypto->csrf_session_token();
+
 // default settings for firewall zones and firewall address objects: (JSON)
 // {
 //   /* zoneLength defines the maximum padding length of the unique generated or free text zone name */
@@ -112,6 +115,7 @@ $(function() {
 
 <!-- database settings -->
 <form name="firewallZoneSettings" id="firewallZoneSettings">
+<input type="hidden" name="csrf_cookie" value="<?php print escape_input($csrf_cookie); ?>">
 <table id="settings" class="table table-hover table-condensed table-auto">
 <!-- zone settings -->
     <!-- zoneLength -->

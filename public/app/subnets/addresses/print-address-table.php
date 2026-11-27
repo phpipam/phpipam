@@ -436,7 +436,7 @@ else {
 
             // set subnet nat
             if ($User->get_module_permissions('nat') >= User::ACCESS_R) {
-                $Addresses->print_nat_link($all_nats, $all_nats_per_object, $subnet, $addresses[$n]);
+                $Addresses->print_nat_link($all_nats, $all_nats_per_object, $subnet, $addresses[$n], 'ipaddress', $User->user);
             }
 
             print $dns_records2_txt.'</td>';
@@ -612,7 +612,7 @@ else {
                 } print ">	<i class='fa fa-gray fa-search'></i></a>";
                 print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$addresses[$n]->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>																																		<i class='fa fa-gray fa-envelope-o'></i></a>";
                 if ($zone) {
-                    print "<a class='fw_autogen	   	  btn btn-default btn-xs          ' href='#' data-subnetid='".$addresses[$n]->subnetId."' data-action='adr' data-ipid='".$addresses[$n]->id."' data-dnsname='".$addresses[$n]->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
+                    print "<a class='fw_autogen	   	  btn btn-default btn-xs          ' href='#' data-csrf_cookie='".escape_input($User->Crypto->csrf_session_token())."' data-subnetid='".$addresses[$n]->subnetId."' data-action='adr' data-ipid='".$addresses[$n]->id."' data-dnsname='".$addresses[$n]->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
                 }
                 print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' href='#' id2='".$Subnets->transform_to_dotted($addresses[$n]->ip_addr)."'>		<i class='fa fa-gray fa-times'>  </i></a>";
             }
@@ -659,7 +659,7 @@ else {
 
                 // check permissions on the subnets where each 'similar' is located
                 foreach ($similar as $k => $s) {
-                    if ($Subnets->check_permission($User->user, $s->subnetId) == 0) {
+                    if ($Subnets->check_permission($User->user, $s->subnetId) == User::ACCESS_NONE) {
                         unset($similar[$k]);
                     }
                 }

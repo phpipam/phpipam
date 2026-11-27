@@ -11,7 +11,18 @@ $('body').tooltip({ selector: '[rel=tooltip]' });
 //
 // Only if some are present
 //
+// set subnets
+$subnets = [];
+
 if (isset($objects['subnets'])) {
+    // set subnets - only in sections the user has access to
+    $subnets = array_values(array_filter($objects['subnets'], function ($subnet) use ($Subnets, $User) {
+        return $Subnets->check_permission($User->user, $subnet->id) > User::ACCESS_NONE;
+    }));
+}
+
+// only if any are visible
+if ($subnets !== []) {
     // set which custom fields to display
     $hidden_fields = db_json_decode($User->settings->hiddenCustomFields, true);
     $visible_fields = [];
@@ -52,7 +63,7 @@ if (isset($objects['subnets'])) {
 
     // loop
     print '<tbody>';
-    foreach ($objects['subnets'] as $slave_subnet) {
+    foreach ($subnets as $slave_subnet) {
         // cast to array
         $slave_subnet = (array) $slave_subnet;
 
@@ -122,7 +133,7 @@ if (isset($objects['subnets'])) {
         print "	<td class='actions'>";
 
         // actions
-        $slave_subnet_permission = $Subnets->check_permission($User->user, $subnet['id']);
+        $slave_subnet_permission = $Subnets->check_permission($User->user, $slave_subnet['id']);
 
         $links = [];
 

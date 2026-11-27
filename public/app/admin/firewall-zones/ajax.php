@@ -29,7 +29,7 @@ if ($POST->operation == 'fetchSectionSubnets') {
     if ($POST->sectionId) {
         if (preg_match('/^[0-9]+$/i', (string) $POST->sectionId)) {
             $sectionId = $POST->sectionId;
-            print $Subnets->print_mastersubnet_dropdown_menu($sectionId);
+            print $Subnets->print_mastersubnet_dropdown_menu($sectionId, 0, false, $User->user);
         } else {
             $Result->die('danger', _('Invalid ID.'));
         }
@@ -64,11 +64,19 @@ if ($POST->noZone == 1) {
         $POST->network = [$POST->masterSubnetId];
     }
     if ($POST->network) {
-        $rowspan = count($POST->network);
+        // permissions - only subnets the user has access to
+        $networks = [];
+        foreach ((array) $POST->network as $key => $subnet_id) {
+            $network = $Subnets->fetch_subnet(null, $subnet_id);
+            if ($network !== false && $Subnets->check_permission($User->user, $network->id) > User::ACCESS_NONE) {
+                $networks[$key] = $network;
+            }
+        }
+
+        $rowspan = count($networks);
         $i = 1;
         print '<table class="table table-noborder table-condensed" style="padding-bottom:20px;">';
-        foreach ($POST->network as $key => $network) {
-            $network = $Subnets->fetch_subnet(null, $network);
+        foreach ($networks as $key => $network) {
             print '<tr>';
             if ($i === 1) {
                 print '<td rowspan="'.$rowspan.'" style="width:150px;">Network</td>';
@@ -95,6 +103,16 @@ if ($POST->noZone == 1) {
 
 // generate a new firewall address object on request
 if ($POST->operation == 'autogen') {
+    // validate csrf cookie
+    if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+        $Result->die('danger', _('Invalid CSRF cookie'));
+    }
+
+    // permissions - only subnets the user has access to
+    if (preg_match('/^[0-9]+$/i', (string) $POST->subnetId) && $Subnets->check_permission($User->user, $POST->subnetId) == User::ACCESS_NONE) {
+        $Result->die('danger', _('You do not have permissions to access this subnet.'));
+    }
+
     if ($POST->action == 'net') {
         if (preg_match('/^[0-9]+$/i', (string) $POST->subnetId)) {
             $Zones->update_address_objects($POST->subnetId);

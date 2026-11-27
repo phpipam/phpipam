@@ -41,7 +41,7 @@ if ($type !== 'snmp-route' && ($type !== 'snmp-route-all' || ! $ajax_loaded)) {
     }
 
     // verify that user has write permissionss for subnet
-    if ($Subnets->check_permission($User->user, $POST->subnetId) < 2) {
+    if ($Subnets->check_permission($User->user, $POST->subnetId) < User::ACCESS_RW) {
         $Result->die('danger', _('You do not have permissions to modify hosts in this subnet').'!', true);
     }
 

@@ -20,6 +20,11 @@ $User->check_user_session();
 // validate NAT permissions
 $User->check_module_permissions('nat', User::ACCESS_RWA, true, true);
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // fetch all nat items
 $all_nat = $Tools->fetch_all_objects('nat');
 $all_nat = $all_nat === false ? [] : $all_nat;

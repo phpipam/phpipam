@@ -164,7 +164,7 @@ if ($slaves) {
     $slave_subnets = (array) $Subnets->fetch_subnet_slaves($subnet['id']);
     // check slave permissions
     foreach ($slave_subnets as $k => $slave) {
-        if ($Subnets->check_permission($User->user, $slave->id, $slave) == 0) {
+        if ($Subnets->check_permission($User->user, $slave->id, $slave) == User::ACCESS_NONE) {
             unset($slave_subnets[$k]);
         }
     }

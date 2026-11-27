@@ -13,6 +13,7 @@ $Database = new Database_PDO;
 $User = new User($Database);
 $Result = new Result;
 $Zones = new FirewallZones($Database);
+$Subnets = new Subnets($Database);
 
 // validate session parameters
 $User->check_user_session();
@@ -23,9 +24,24 @@ if ($POST->action == 'edit') {
     $User->check_module_permissions('fwzones', User::ACCESS_RWA, true, true);
 }
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
+// validate the action type
+if (! in_array($POST->action, ['add', 'edit'])) {
+    $Result->die('danger', _('Invalid action.'));
+}
+
 // validate $POST->subnetId values
 if (! preg_match('/^[0-9]+$/i', (string) $POST->subnetId)) {
     $Result->die('danger', _('Invalid subnet ID. Do not manipulate the POST values!'));
+}
+
+// check permission - only subnets the user has access to can be bound to a zone
+if ($Subnets->check_permission($User->user, $POST->subnetId) == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this subnet.'));
 }
 
 // validate $POST->zoneId values

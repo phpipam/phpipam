@@ -52,10 +52,20 @@ if (! is_object($section)) {
     return '';
 }
 
+// permissions - only subnets in sections the user has access to
+if ($Sections->check_permission($User->user, $sectionId) == User::ACCESS_NONE) {
+    return '';
+}
+
 // Don't fetch all fields
 $fields = ['id', 'masterSubnetId', 'isFolder', 'subnet', 'mask', 'description'];
 
 $strict_subnets = get_strict_subnets($Subnets, $sectionId, $cidr, $fields);
+
+// permissions - only subnets the user has access to
+$strict_subnets = array_values(array_filter($strict_subnets, function ($subnet) use ($Subnets, $User) {
+    return $Subnets->check_permission($User->user, $subnet->id) > User::ACCESS_NONE;
+}));
 
 $folders = $Subnets->fetch_section_subnets($sectionId, 'isFolder', '1', $fields);
 if (! is_array($folders)) {
@@ -68,7 +78,7 @@ $subnetsTree = new SubnetsTree($Subnets, $User->user);
 $dropdown = new SubnetsMasterDropDown($Subnets, $previously_selected);
 
 // Show overlapping subnets (possible parents)
-if (! empty($strict_subnets)) {
+if ($strict_subnets !== []) {
     $dropdown->optgroup_open(_('Strict Subnets'));
     foreach ($strict_subnets as $subnet) {
         $dropdown->add_option($subnet);

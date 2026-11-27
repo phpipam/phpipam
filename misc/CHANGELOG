@@ -18,6 +18,12 @@
     + Prevent re-use of CAPTCHA codes;
     + HTTP authentication fixes;
     + Multiple XSS fixes;
+    + Tools modules (customers, locations, NAT) no longer disclose subnets and addresses from sections the user has no access to;
+    + Locations list no longer counts objects from sections the user has no access to;
+    + NAT: mapping and unmapping objects requires section permissions, mapping also requires a valid CSRF token;
+    + Firewall zones: networks in sections the user has no access to are neither listed nor bound;
+    + Master subnet dropdown only offers sections the user has access to;
+    + Firewall zones & NAT: missing CSRF checks;
 
 == 1.9.0
 

@@ -162,7 +162,7 @@ $devices = $Tools->fetch_all_objects('devices', 'hostname');
             <td class='nat-src'>
                 <?php
             // print sources
-            $sources = $Tools->translate_nat_objects_for_display($nat->src, $nat->id, $link);
+            $sources = $Tools->translate_nat_objects_for_display($nat->src, $nat->id, $link, false, false, $User->user);
             // sources
             if ($sources !== false) {
                 print implode('<br>', $sources);
@@ -198,7 +198,7 @@ $devices = $Tools->fetch_all_objects('devices', 'hostname');
             <td class='nat-dst'>
                 <?php
                 // print sources
-                $destinations = $Tools->translate_nat_objects_for_display($nat->dst, $nat->id, $link);
+                $destinations = $Tools->translate_nat_objects_for_display($nat->dst, $nat->id, $link, false, false, $User->user);
             // destinations
             if ($destinations !== false) {
                 print implode('<br>', $destinations);
