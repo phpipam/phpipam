@@ -60,7 +60,7 @@ class Install extends Common_functions
      * @param  bool  $create_database  (default: false)
      * @param  bool  $create_grants  (default: false)
      * @param  bool  $migrate  (default: false)
-     * @return void
+     * @return bool
      */
     public function install_database($rootuser, $rootpass, $drop_database = false, $create_database = false, $create_grants = false, $migrate = false)
     {
@@ -93,13 +93,21 @@ class Install extends Common_functions
         if ($this->install_database_execute($migrate) !== false) {
             // return true, if some errors occurred script already died! */
             sleep(1);
-            $this->Log = new Logging($this->Database);
-            $this->Log->write(_('Database installation'), _('Database installed successfully.')._(' Version ').VERSION.'.'.REVISION._(' installed'), 1);
+
+            // log installation - this needs a connection with the credentials from config.php,
+            // which can be rejected (access denied) even if the import via the root account worked,
+            // so store the error instead of letting it bubble up as a fatal.
+            try {
+                $this->Log = new Logging($this->Database);
+                $this->Log->write(_('Database installation'), _('Database installed successfully.')._(' Version ').VERSION.'.'.REVISION._(' installed'), 1);
+            } catch (Exception $exception) {
+                $this->exception = $exception->getMessage();
+            }
 
             return true;
         }
 
-        return null;
+        return false;
     }
 
     /**
