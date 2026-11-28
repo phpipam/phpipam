@@ -46,14 +46,14 @@
 * Before asking questions, please read the Documentation at
 * http://adldap.sourceforge.net/wiki/doku.php?id=api
 */
-require_once(dirname(__FILE__).'/collections/adLDAPCollection.php');
-require_once(dirname(__FILE__).'/classes/adLDAPGroups.php');
-require_once(dirname(__FILE__).'/classes/adLDAPUsers.php');
-require_once(dirname(__FILE__).'/classes/adLDAPFolders.php');
-require_once(dirname(__FILE__).'/classes/adLDAPUtils.php');
-require_once(dirname(__FILE__).'/classes/adLDAPContacts.php');
-require_once(dirname(__FILE__).'/classes/adLDAPExchange.php');
-require_once(dirname(__FILE__).'/classes/adLDAPComputers.php');
+require_once(__DIR__.'/collections/adLDAPCollection.php');
+require_once(__DIR__.'/classes/adLDAPGroups.php');
+require_once(__DIR__.'/classes/adLDAPUsers.php');
+require_once(__DIR__.'/classes/adLDAPFolders.php');
+require_once(__DIR__.'/classes/adLDAPUtils.php');
+require_once(__DIR__.'/classes/adLDAPContacts.php');
+require_once(__DIR__.'/classes/adLDAPExchange.php');
+require_once(__DIR__.'/classes/adLDAPComputers.php');
 
 class adLDAP {
 
@@ -115,7 +115,7 @@ class adLDAP {
      *
      * @var array
      */
-    protected $domainControllers = array("dc01.mydomain.local");
+    protected $domainControllers = ["dc01.mydomain.local"];
 
     /**
      * Optional account with higher privileges for searching
@@ -339,10 +339,10 @@ class adLDAP {
      * @return adLDAPComputers
      */
     public function computer() {
-        if (!$this->computerClass) {
-            $this->computerClass = new adLDAPComputers($this);
+        if (!$this->computersClass) {
+            $this->computersClass = new adLDAPComputers($this);
         }
-        return $this->computerClass;
+        return $this->computersClass;
     }
 
     /**
@@ -586,9 +586,9 @@ class adLDAP {
     *
     * @param array $options Array of options to pass to the constructor
     * @throws Exception - if unable to bind to Domain Controller
-    * @return bool
+    * @return void
     */
-    function __construct($options = array()) {
+    public function __construct($options = []) {
         // You can specifically overide any of the default configuration options setup above
         if (count($options) > 0) {
             if (array_key_exists("account_suffix", $options)) { $this->accountSuffix = $options["account_suffix"]; }
@@ -618,7 +618,7 @@ class adLDAP {
             throw new adLDAPException('No LDAP support for PHP.  See: http://www.php.net/ldap');
         }
 
-        return $this->connect();
+        $this->connect();
     }
 
     /**
@@ -628,7 +628,7 @@ class adLDAP {
      *
      * @return void
      */
-    function __destruct() {
+    public function __destruct() {
         $this->close();
     }
 
@@ -641,10 +641,15 @@ class adLDAP {
     {
         // Connect to the AD/LDAP server as the username/password
         $domainController = $this->randomController();
-        if ($this->useSSL) {
-            $this->ldapConnection = ldap_connect("ldaps://".$domainController, $this->adPort);
+        $port = $this->adPort;
+
+        $host_with_port = filter_var($domainController, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? '['.$domainController.']' : $domainController;
+        $host_with_port = $host_with_port.':'.$port;
+
+        if ($this->useSSL && !$this->useTLS) {
+            $this->ldapConnection = ldap_connect("ldaps://$host_with_port");
         } else {
-            $this->ldapConnection = ldap_connect($domainController, $this->adPort);
+            $this->ldapConnection = ldap_connect("ldap://$host_with_port");
         }
 
         // Set some ldap options for talking to AD
@@ -753,7 +758,7 @@ class adLDAP {
      */
     public function findBaseDn()
     {
-        $namingContext = $this->getRootDse(array('defaultnamingcontext'));
+        $namingContext = $this->getRootDse(['defaultnamingcontext']);
         return $namingContext[0]['defaultnamingcontext'][0];
     }
 
@@ -763,10 +768,10 @@ class adLDAP {
     * @param string[] $attributes The attributes you wish to query e.g. defaultnamingcontext
     * @return array
     */
-    public function getRootDse($attributes = array("*", "+")) {
+    public function getRootDse($attributes = ["*", "+"]) {
         if (!$this->ldapBind) { return (false); }
 
-        $sr = @ldap_read($this->ldapConnection, NULL, 'objectClass=*', $attributes);
+        $sr = @ldap_read($this->ldapConnection, "(objectclass=*)", 'objectClass=*', $attributes);
         $entries = @ldap_get_entries($this->ldapConnection, $sr);
         return $entries;
     }
@@ -824,10 +829,10 @@ class adLDAP {
         // LDAP doesn't like NULL attributes, only set them if they have values
         // If you wish to remove an attribute you should set it to a space
         // TO DO: Adapt user_modify to use ldap_mod_delete to remove a NULL attribute
-        $mod = array();
+        $mod = [];
 
         // Check every attribute to see if it contains 8bit characters and then UTF8 encode them
-        array_walk($attributes, array($this, 'encode8bit'));
+        array_walk($attributes, [$this, 'encode8bit']);
 
         if ($attributes["address_city"]) { $mod["l"][0] = $attributes["address_city"]; }
         if ($attributes["address_code"]) { $mod["postalCode"][0] = $attributes["address_code"]; }
@@ -910,7 +915,7 @@ class adLDAP {
             }
         }
         if ($encode === true && $key != 'password') {
-            $item = utf8_encode($item);
+            $item = mb_convert_encoding($item, 'UTF-8', 'ISO-8859-1');
         }
     }
 
@@ -921,7 +926,7 @@ class adLDAP {
      */
     protected function randomController()
     {
-        mt_srand(doubleval(microtime()) * 100000000); // For older PHP versions
+        mt_srand( (int) (microtime(true) * 100000000)); // For older PHP versions
         /*if (sizeof($this->domainControllers) > 1) {
             $adController = $this->domainControllers[array_rand($this->domainControllers)];
             // Test if the controller is responding to pings
@@ -971,5 +976,3 @@ class adLDAP {
 * }
 */
 class adLDAPException extends Exception {}
-
-?>
