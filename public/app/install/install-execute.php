@@ -4,6 +4,12 @@
  *	Script to install database
  **************************************/
 
+// Manually start session as we do not have $User.
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.cookie_httponly', 1);
+    session_start();
+}
+
 /* functions */
 require_once __DIR__.'/../../../functions/functions.php';
 
@@ -19,8 +25,6 @@ $Tools = new Tools($Database);
 $Crypto = new Crypto;
 $Result = new Result;
 
-// Manually start session as we do not have $User.
-session_start();
 if ($Crypto->csrf_validate($POST->csrf_cookie) === false) {
     $Result->show('danger', _('Invalid CSRF cookie'), true);
 }
@@ -47,7 +51,22 @@ $creategrants = $POST->creategrants == 'on';
 $migrate = $POST->install_type === 'migrate';
 
 // try to install new database */
-if ($Install->install_database($POST->mysqlrootuser, $POST->mysqlrootpass, $dropdb, $createdb, $creategrants, $migrate)) {
+$installed = false;
+try {
+    $installed = $Install->install_database($POST->mysqlrootuser, $POST->mysqlrootpass, $dropdb, $createdb, $creategrants, $migrate);
+} catch (Exception $exception) {
+    // database failures (eg, access denied for the configured user) must be fed back to the
+    // user, not left as an uncaught fatal error. The message embeds the username, so escape it.
+    $Result->die('danger', _('Cannot install database').': '.escape_input($exception->getMessage()));
+}
+
+if ($installed) {
+    // schema was imported with the provided account, but phpIPAM might still be unable to
+    // connect with the credentials from config.php
+    if (! is_blank($Install->exception)) {
+        $Result->warn('danger', _('Database installed, but phpIPAM cannot connect to it').': '.escape_input($Install->exception).'<br>'._('Please check the database settings in config.php and the permissions for the phpipam user.'));
+    }
+
     if ($migrate) {
         $Result->show('success alert-block', _('Database installed successfully!').' <a href="'.create_link().'" class="btn btn-sm btn-default">'._('Continue').'</a>', true, false, false, false, false);
     } else {

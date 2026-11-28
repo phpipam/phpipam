@@ -1,4 +1,11 @@
 <?php
+
+// Manually start session as we do not have $User.
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.cookie_httponly', 1);
+    session_start();
+}
+
 require_once __DIR__.'/../../../functions/functions.php';
 
 if (Config::ValueOf('disable_installer')) {
@@ -7,9 +14,6 @@ if (Config::ValueOf('disable_installer')) {
 }
 
 $db = Config::ValueOf('db');
-
-// Manually start session as we do not have $User.
-session_start();
 
 $Crypto = new Crypto;
 $csrf = $Crypto->csrf_session_token();
