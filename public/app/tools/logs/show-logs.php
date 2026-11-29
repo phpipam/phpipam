@@ -38,17 +38,17 @@ $(document).ready(function() {
 </script>
 
 
-<table id="logs" class="table sorted nosearch nopagination table-condensed table-hover table-top" style="margin-top:10px;" data-cookie-id-table="show_logs">
+<table id="logs" class="table sortable sorted nosearch nopagination table-condensed table-hover table-top" style="margin-top:10px;" data-cookie-id-table="show_logs">
 
 <!-- print headers -->
 <thead>
 <tr>
-    <th class="date" style="width:130px;white-space:nowrap"><?php print _('Date'); ?></th>
-    <th><?php print _('Severity'); ?></th>
-    <th><?php print _('Username'); ?></th>
-    <th><?php print _('IP address'); ?></th>
-    <th><?php print _('Event'); ?></th>
-    <th></th>
+    <th data-sortable="true" class="date" style="width:130px;white-space:nowrap"><?php print _('Date'); ?></th>
+    <th data-sortable="true"><?php print _('Severity'); ?></th>
+    <th data-sortable="true"><?php print _('Username'); ?></th>
+    <th data-sortable="true"><?php print _('IP address'); ?></th>
+    <th data-sortable="true"><?php print _('Event'); ?></th>
+    <th data-switchable="false"></th>
 </tr>
 </thead>
 

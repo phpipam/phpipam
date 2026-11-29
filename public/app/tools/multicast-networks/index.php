@@ -36,7 +36,7 @@ print '<h4>'._('Multicast networks').'</h4>';
 print '<hr>';
 
 // table
-print "<table class='ipaddresses multicast sorted table table-condensed table-full table-top'>";
+print "<table class='ipaddresses multicast sorted sortable table table-condensed table-full table-top' data-cookie-id-table='multicast_networks'>";
 
 $subnet_count = 0;
 // print multicast subnets
@@ -46,40 +46,40 @@ if ($subnets !== false) {
     print " <tr class='th1'>";
 
     // IP address - mandatory
-    print '<th>'._('IP address').'</th>';
+    print '<th data-sortable="true">'._('IP address').'</th>';
     // hostname - mandatory
-    print '<th>'._('Hostname').'</th>';
+    print '<th data-sortable="true">'._('Hostname').'</th>';
     // Description - mandatory
-    print '<th>'._('Description').'</th>';
+    print '<th data-sortable="true">'._('Description').'</th>';
     // MAC address
     if (in_array('mac', $selected_ip_fields)) {
-        print '<th>'._('MAC address').'</th>';
+        print '<th data-sortable="true">'._('MAC address').'</th>';
     }
     // note
     if (in_array('note', $selected_ip_fields)) {
-        print '<th></th>';
+        print '<th data-sortable="false" data-switchable="false"></th>';
     }
     // switch
     if (in_array('switch', $selected_ip_fields)) {
-        print "<th class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
+        print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
     }
     // port
     if (in_array('port', $selected_ip_fields)) {
-        print "<th class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
+        print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
     }
     // owner
     if (in_array('owner', $selected_ip_fields)) {
-        print "<th class='hidden-xs hidden-sm'>"._('Owner').'</th>';
+        print "<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
     }
 
     // custom fields
     if (is_array($custom_fields)) {
         foreach ($custom_fields as $myField) {
-            print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
+            print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
         }
     }
     // actions
-    print '<th class="actions"></th>';
+    print '<th data-sortable="false" data-switchable="false" class="actions"></th>';
     print '</tr>';
     print '</thead>';
 

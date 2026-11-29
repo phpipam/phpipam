@@ -126,28 +126,28 @@ if ($provider !== false) {
         $Result->warn('info', _('No circuits'));
     } else {
         // table
-        print '<table id="circuitManagement" class="table sorted table-striped table-top" data-cookie-id-table="circu_prov_details">';
+        print '<table id="circuitManagement" class="table sortable sorted table-striped table-top" data-cookie-id-table="circu_prov_details">';
 
         // headers
         print '<thead>';
         print '<tr>';
-        print '	<th>'._('Circuit ID').'</th>';
-        print '	<th>'._('Provider').'</th>';
-        print '	<th>'._('Type').'</th>';
-        print '	<th>'._('Capacity').'</th>';
-        print '	<th>'._('Status').'</th>';
-        print '	<th>'._('Point A').'</th>';
-        print '	<th>'._('Point B').'</th>';
+        print '	<th data-sortable="true">'._('Circuit ID').'</th>';
+        print '	<th data-sortable="true">'._('Provider').'</th>';
+        print '	<th data-sortable="true">'._('Type').'</th>';
+        print '	<th data-sortable="true">'._('Capacity').'</th>';
+        print '	<th data-sortable="true">'._('Status').'</th>';
+        print '	<th data-sortable="true">'._('Point A').'</th>';
+        print '	<th data-sortable="true">'._('Point B').'</th>';
         if (is_array(@$custom_fields_circuits)) {
             foreach ($custom_fields_circuits as $field) {
                 if (! in_array($field['name'], $hidden_circuit_fields)) {
-                    print '<th>'.$Tools->print_custom_field_name($field['name']).'</th>';
+                    print '<th data-sortable="true">'.$Tools->print_custom_field_name($field['name']).'</th>';
                     $colspanCustom++;
                 }
             }
         }
 
-        print '	<th class="actions"></th>';
+        print '	<th class="actions" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

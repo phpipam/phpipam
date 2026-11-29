@@ -16,50 +16,50 @@ $result_addresses = $Tools->search_addresses($searchTerm, $searchTerm_edited['hi
 <hr>
 
 <!-- search result table -->
-<table class="searchTable table sorted table-striped table-condensed table-top" data-cookie-id-table="search_subnets">
+<table class="searchTable table sorted table-striped table-condensed table-top sortable" data-cookie-id-table="search_addresses">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
 <?php
     $address_span = 4;
-print '<th>'._('IP address').'</th>'."\n";
+print '<th data-sortable="true">'._('IP address').'</th>'."\n";
 // description
-print '<th>'._('Description').'</th>'."\n";
-print '<th>'._('Hostname').'</th>'."\n";
+print '<th data-sortable="true">'._('Description').'</th>'."\n";
+print '<th data-sortable="true">'._('Hostname').'</th>'."\n";
 // mac
 if (in_array('mac', $selected_ip_fields)) {
-    print '<th></th>'."\n";
+    print '<th data-sortable="false" data-switchable="false"></th>'."\n";
     $address_span++;
 }
 // switch
 if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
     if (in_array('switch', $selected_ip_fields)) {
-        print '<th class="hidden-sm hidden-xs">'._('Device').'</th>'."\n";
+        print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Device').'</th>'."\n";
         $address_span++;
     }
 }
 // port
 if (in_array('port', $selected_ip_fields)) {
-    print '<th>'._('Port').'</th>'."\n";
+    print '<th data-sortable="true">'._('Port').'</th>'."\n";
     $address_span++;
 }
 // location
 if ($User->get_module_permissions('locations') >= User::ACCESS_R) {
     if (in_array('location', $selected_ip_fields)) {
-        print '<th>'._('Location').'</th>'."\n";
+        print '<th data-sortable="true">'._('Location').'</th>'."\n";
         $address_span++;
     }
 }
 // owner and note
 if ((in_array('owner', $selected_ip_fields)) && (in_array('note', $selected_ip_fields))) {
-    print '<th class="hidden-sm hidden-xs">'._('Owner').'</th><th></th>'."\n";
+    print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th><th data-sortable="false" data-switchable="false"></th>'."\n";
     $address_span += 2;
 } elseif (in_array('owner', $selected_ip_fields)) {
-    print '<th class="hidden-sm hidden-xs">'._('Owner').'</th>'."\n";
+    print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th>'."\n";
     $address_span++;
 } elseif (in_array('note', $selected_ip_fields)) {
-    print '<th></th>'."\n";
+    print '<th data-sortable="false" data-switchable="false"></th>'."\n";
     $address_span++;
 }
 
@@ -67,14 +67,14 @@ if ((in_array('owner', $selected_ip_fields)) && (in_array('note', $selected_ip_f
 if (is_array($custom_address_fields)) {
     foreach ($custom_address_fields as $field) {
         if (! in_array($field['name'], $hidden_address_fields)) {
-            print "<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            print "<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $address_span++;
         }
     }
 }
 
 // actions
-print '<th class="actions"></th>';
+print '<th data-sortable="false" data-switchable="false" class="actions"></th>';
 ?>
 </tr>
 </thead>

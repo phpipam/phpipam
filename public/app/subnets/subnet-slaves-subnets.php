@@ -30,7 +30,7 @@ $subnet = (array) $subnet;
 print "<h4 style='margin-top:25px;'>$subnet[description] ($subnet[ip]/$subnet[mask]) "._('has').' '.count($slave_subnets).' '._('directly nested subnets').':</h4><hr><br>';
 
 // print HTML table
-print '<table class="slaves table sorted table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="subnet_slaves">'."\n";
+print '<table class="slaves table sorted table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="subnet_slaves_subnets">'."\n";
 
 // headers
 print '<thead>';

@@ -28,20 +28,20 @@ if ($favourite_subnets === []) {
     print '<small>'._('You can add subnets to favourites by clicking star icon in subnet details').'!</small><br>';
     print '</blockquote>';
 } else {
-    print "<table class='table sorted table-condensed table-striped table-hover table-top' data-cookie-id-table='tools_favs'>";
+    print "<table class='table sortable sorted table-condensed table-striped table-hover table-top' data-cookie-id-table='tools_favs'>";
 
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('Object').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('Section').'</th>';
+    print '	<th data-sortable="true">'._('Object').'</th>';
+    print '	<th data-sortable="true">'._('Description').'</th>';
+    print '	<th data-sortable="true">'._('Section').'</th>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "	<th class='hidden-xs hidden-sm'>"._('VLAN').'</th>';
+        print "	<th data-sortable='true' class='hidden-xs hidden-sm'>"._('VLAN').'</th>';
     }
 
-    print "	<th class='hidden-xs hidden-sm'>"._('Used').'</th>';
-    print '	<th></th>';
+    print "	<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Used').'</th>';
+    print '	<th data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

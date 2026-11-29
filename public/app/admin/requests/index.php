@@ -24,18 +24,18 @@ if ($active_requests === false) {
     print "<div class='alert alert-info'>"._('No IP address requests available').'!</div>';
 } else {
     ?>
-<table id="requestedIPaddresses" class="table sorted table-striped table-condensed table-hover table-top" data-cookie-id-table="admin_requests">
+<table id="requestedIPaddresses" class="table sortable sorted table-striped table-condensed table-hover table-top" data-cookie-id-table="admin_requests">
 
 <!-- headers -->
 <thead>
 <tr>
-    <th style="width:50px;"></th>
-    <th><?php print _('IP'); ?></th>
-    <th><?php print _('Subnet'); ?></th>
-    <th><?php print _('Hostname'); ?></th>
-    <th><?php print _('Description'); ?></th>
-    <th><?php print _('Requested by'); ?></th>
-    <th><?php print _('Comment'); ?></th>
+    <th style="width:50px;" data-switchable="false"></th>
+    <th data-sortable="true"><?php print _('IP'); ?></th>
+    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Requested by'); ?></th>
+    <th data-sortable="true"><?php print _('Comment'); ?></th>
     <!-- Custom fields -->
     <?php
     $custom_fields = $Tools->fetch_custom_fields('requests');
@@ -50,7 +50,7 @@ if ($active_requests === false) {
     // print custom field
     if (is_array($custom_fields)) {
         foreach ($custom_fields as $field) {
-            print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            print "<th class='hidden-xs hidden-sm hidden-md' data-sortable=\"true\">".$Tools->print_custom_field_name($field['name']).'</th>';
             if (! in_array($myField['name'], $hidden_cfields)) {
                 print '<td>'.ucwords((string) $Tools->print_custom_field_name($field['name'])).'</td>';
             }
@@ -102,18 +102,18 @@ if ($inactive_requests !== false && ! isset($tools)) { ?>
 <h4 style="margin-top:50px;"><?php print _('List of all processes IP addresses requests'); ?></h4>
 <hr><br>
 
-<table id="requestedIPaddresses" class="table sorted table-striped table-condensed table-hover" data-cookie-id-table="admin_requests_2">
+<table id="requestedIPaddresses" class="table sortable sorted table-striped table-condensed table-hover" data-cookie-id-table="admin_requests_2">
 
 <!-- headers -->
 <thead>
 <tr>
-    <th><?php print _('Subnet'); ?></th>
-    <th><?php print _('Hostname'); ?></th>
-    <th><?php print _('Description'); ?></th>
-    <th><?php print _('Requested by'); ?></th>
-    <th><?php print _('Comment'); ?></th>
-    <th><?php print _('Admin comment'); ?></th>
-    <th><?php print _('Accepted'); ?></th>
+    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Requested by'); ?></th>
+    <th data-sortable="true"><?php print _('Comment'); ?></th>
+    <th data-sortable="true"><?php print _('Admin comment'); ?></th>
+    <th data-sortable="true"><?php print _('Accepted'); ?></th>
 </tr>
 </thead>
 

@@ -67,18 +67,18 @@ function print_leases($s)
 <br>
 
 <!-- table -->
-<table id="zonesPrint" class="table sorted table-striped table-top table-td-top" data-cookie-id-table="dhcp_reservations">
+<table id="zonesPrint" class="table sortable sorted table-striped table-top table-td-top" data-cookie-id-table="dhcp_reservations">
 
 <!-- Headers -->
 <thead>
 <tr>
-    <th><?php print _('Subnet'); ?></th>
-    <th><?php print _('Address'); ?></th>
-    <th><?php print _('MAC'); ?></th>
-    <th><?php print _('Hostname'); ?></th>
-    <th><?php print _('Reserved in'); ?></th>
-    <th><?php print _('Options'); ?></th>
-    <th><?php print _('Classes'); ?></th>
+    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-sortable="true"><?php print _('Address'); ?></th>
+    <th data-sortable="true"><?php print _('MAC'); ?></th>
+    <th data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-sortable="true"><?php print _('Reserved in'); ?></th>
+    <th data-sortable="true"><?php print _('Options'); ?></th>
+    <th data-sortable="true"><?php print _('Classes'); ?></th>
 </tr>
 </thead>
 

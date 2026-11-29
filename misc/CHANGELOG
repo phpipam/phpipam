@@ -8,6 +8,7 @@
     + Label colours overwritten by dark theme CSS (#3950);
     + fping scan result validation and thread wait handling;
     + Rack dropdown rows stripped when loaded via AJAX (#4701);
+    + Enable column sorting on bootstrap tables;
 
     Enhancements, changes:
     ----------------------------

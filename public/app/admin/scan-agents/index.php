@@ -24,17 +24,17 @@ $all_agents = $Admin->fetch_all_objects('scanAgents');
 <?php
 /* print existing APIs */
 if ($all_agents !== false) {
-    print '<table id="userPrint" class="table sorted table-striped table-top table-auto nopagination nosearch" data-cookie-id-table="scanagents">';
+    print '<table id="userPrint" class="table sortable sorted table-striped table-top table-auto nopagination nosearch" data-cookie-id-table="scanagents">';
     // headers
     print '<thead>';
     print '<tr>';
-    print '<th>'._('Agent id').'</th>';
-    print '<th>'._('Name').'</th>';
-    print '<th>'._('Description').'</th>';
-    print '<th>'._('Type').'</th>';
-    print '<th>'._('Code').'</th>';
-    print '<th>'._('Last access').'</th>';
-    print '<th></th>';
+    print '<th data-sortable="true">'._('Agent id').'</th>';
+    print '<th data-sortable="true">'._('Name').'</th>';
+    print '<th data-sortable="true">'._('Description').'</th>';
+    print '<th data-sortable="true">'._('Type').'</th>';
+    print '<th data-sortable="true">'._('Code').'</th>';
+    print '<th data-sortable="true">'._('Last access').'</th>';
+    print '<th data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

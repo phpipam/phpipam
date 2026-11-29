@@ -13,31 +13,31 @@ $colspan_dhcp = 4;
 ?>
 
 
-<table class="table sorted table-striped table-top ipaddresses" data-cookie-id-table="pstn_prefixes">
+<table class="table sortable sorted table-striped table-top ipaddresses" data-cookie-id-table="pstn_prefix_numbers">
     <!-- headers -->
     <thead>
     <tr>
-        <th><?php print _('Number'); ?></th>
-        <th><?php print _('Short'); ?></th>
-        <th><?php print _('Name'); ?></th>
-        <th><?php print _('Owner'); ?></th>
-        <th><?php print _('State'); ?></th>
+        <th data-sortable="true"><?php print _('Number'); ?></th>
+        <th data-sortable="true"><?php print _('Short'); ?></th>
+        <th data-sortable="true"><?php print _('Name'); ?></th>
+        <th data-sortable="true"><?php print _('Owner'); ?></th>
+        <th data-sortable="true"><?php print _('State'); ?></th>
         <?php if ($User->get_module_permissions('devices') >= User::ACCESS_R) { ?>
-        <th><?php print _('Device'); ?></th>
+        <th data-sortable="true"><?php print _('Device'); ?></th>
         <?php } ?>
-        <th></th>
+        <th data-switchable="false"></th>
         <?php
         // custom fields
         if (is_array($custom_fields)) {
             foreach ($custom_fields as $myField) {
-                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</span></th>';
+                print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</span></th>';
                 $colspan++;
                 $colspan_dhcp++;
             }
         }
 ?>
         <?php if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) { ?>
-        <th></th>
+        <th data-switchable="false"></th>
         <?php } ?>
     </tr>
     </thead>

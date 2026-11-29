@@ -19,25 +19,25 @@ if ($subnets === false) {
     $Result->warn('info', _('BGP has no mapped subnets').'!');
 } else {
     // table
-    print '<table class="table slaves sorted table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="vrf_subnets_slaves">'."\n";
+    print '<table class="table slaves sorted table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="bgp_subnets">'."\n";
 
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('Direction').'</th>';
+    print '	<th data-sortable="true">'._('Subnet').'</th>';
+    print '	<th data-sortable="true">'._('Description').'</th>';
+    print '	<th data-sortable="true">'._('Direction').'</th>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "	<th class='small'>"._('VLAN').'</th>';
+        print "	<th data-sortable='true' class='small'>"._('VLAN').'</th>';
         $colspan++;
     }
 
     if ($User->get_module_permissions('vrf') >= User::ACCESS_R) {
-        print "	<th class='small'>"._('VRF').'</th>';
+        print "	<th data-sortable='true' class='small'>"._('VRF').'</th>';
         $colspan++;
     }
 
-    print " <th class='actions'></th>";
+    print " <th data-sortable=\"false\" data-switchable=\"false\" class='actions'></th>";
     print '</tr>';
     print '</thead>';
 

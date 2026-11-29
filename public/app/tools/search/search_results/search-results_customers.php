@@ -19,24 +19,24 @@ $result_customers = $Tools->search_customers($searchTerm, $custom_customers_fiel
 <h4><?php print _('Search results (Customers)'); ?>:</h4>
 <hr>
 
-<table class="searchTable table sorted table-striped table-top" data-cookie-id-table="customers">
+<table class="searchTable table sorted table-striped table-top sortable" data-cookie-id-table="search_customers">
 
 <!-- headers -->
 <thead>
 <tr>
-    <th><?php print _('Title'); ?></th>
-    <th><?php print _('Address'); ?></th>
-    <th><?php print _('Contact'); ?></th>
+    <th data-sortable="true"><?php print _('Title'); ?></th>
+    <th data-sortable="true"><?php print _('Address'); ?></th>
+    <th data-sortable="true"><?php print _('Contact'); ?></th>
     <?php
     if (is_array(@$custom_customers_fields)) {
         foreach ($custom_customers_fields as $field) {
             if (! in_array($field['name'], $hidden_customers_fields)) {
-                print "<th class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "<th data-sortable='true' class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th class="actions"></th>
+    <th data-sortable="false" data-switchable="false" class="actions"></th>
 </tr>
 </thead>
 <tbody>

@@ -21,17 +21,17 @@ if ($agents === false) {
 // print
 else {
     // table
-    print "<table class='table sorted table-striped table-condensed table-top' data-cookie-id-table='scanned'>";
+    print "<table class='table sortable sorted table-striped table-condensed table-top' data-cookie-id-table='scanned'>";
 
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('Section').'</th>';
-    print '	<th>'._('Hosts check').'</th>';
-    print '	<th>'._('Discover').'</th>';
-    print '	<th>'._('Resolve DNS names').'</th>';
-    print '	<th></th>';
+    print '	<th data-sortable="true">'._('Subnet').'</th>';
+    print '	<th data-sortable="true">'._('Description').'</th>';
+    print '	<th data-sortable="true">'._('Section').'</th>';
+    print '	<th data-sortable="true">'._('Hosts check').'</th>';
+    print '	<th data-sortable="true">'._('Discover').'</th>';
+    print '	<th data-sortable="true">'._('Resolve DNS names').'</th>';
+    print '	<th data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

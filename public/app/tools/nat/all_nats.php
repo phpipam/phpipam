@@ -54,33 +54,33 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
     }
 
     // table
-    print "<table class='table sorted table-striped table-top table-td-top' data-cookie-id-table='nat_table'>";
+    print "<table class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='nat_table'>";
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th>'._('Name').'</th>';
-    print ' <th>'._('Type').'</th>';
-    print ' <th>'._('Translation').'</th>';
-    print ' <th></th>';
-    print ' <th></th>';
+    print ' <th data-sortable="true">'._('Name').'</th>';
+    print ' <th data-sortable="true">'._('Type').'</th>';
+    print ' <th data-sortable="true">'._('Translation').'</th>';
+    print ' <th data-switchable="false"></th>';
+    print ' <th data-switchable="false"></th>';
     if ($policy_nat_found) {
-        print ' <th>'._('Policy SRC/DST IP').'</th>';
+        print ' <th data-sortable="true">'._('Policy SRC/DST IP').'</th>';
     }
-    print ' <th>'._('Device').'</th>';
-    print ' <th>'._('Src Port').'</th>';
-    print ' <th>'._('Dst Port').'</th>';
-    print ' <th>'._('Description').'</th>';
+    print ' <th data-sortable="true">'._('Device').'</th>';
+    print ' <th data-sortable="true">'._('Src Port').'</th>';
+    print ' <th data-sortable="true">'._('Dst Port').'</th>';
+    print ' <th data-sortable="true">'._('Description').'</th>';
 
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 
     if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
-        print " <th style='width:80px'></th>";
+        print " <th data-switchable='false' style='width:80px'></th>";
     }
     print '</tr>';
     print '</thead>';

@@ -87,9 +87,11 @@ print '</table>';
 ?>
 
     <div style='margin-top:50px;'></div>
+    <div id="bgp_mapping_subnets">
     <?php
     include __DIR__.'/../../tools/routing/bgp/details-subnets.php';
 ?>
+    </div>
 
     <div style='margin-top:50px;'></div>
     <h4><?php print _('Map new subnet'); ?></h4><hr>
@@ -117,6 +119,25 @@ print '</table>';
 
 <script>
 $(document).ready(function() {
+    /* bootstrap-table is only initialised for tables present at page load (magic.js), and this
+       page arrives inside a popup, so the mapped subnets table has to be initialised here.
+       Each sortable column opts in with data-sortable on its <th>; the cookie id is picked up
+       from the table's data-cookie-id-table attribute. */
+    $('#bgp_mapping_subnets table').bootstrapTable({
+        pagination: true,
+        pageSize: 250,
+        pageList: [50, 100, 250, 500, 'All'],
+        search: true,
+        showColumns: true,
+        classes: 'table-no-bordered',
+        iconSize: 'sm',
+        iconsPrefix: 'fa',
+        icons: window.icons,
+        cookie: true,
+        sortable: true,
+        onPostBody: function() { if ($('[rel=tooltip]').length) { $('[rel=tooltip]').tooltip(); } }
+    });
+
     $('.searchSubmit').click(function() {
         var subnet = $('#bgp_subnet_mapping input[name=ip]').val();
         var bgp_id = $('#bgp_subnet_mapping input[name=bgp_id]').val();

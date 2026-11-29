@@ -17,21 +17,21 @@ $custom_fields = $Tools->fetch_custom_fields('vaultItems');
 $csize = count($custom_fields) + 5;
 
 // printout
-print "<table class='table sorted table-striped sorted table-passwords' data-cookie-id-table='vault-passwords'>";
+print "<table class='table sortable sorted table-striped table-passwords' data-cookie-id-table='vault-passwords'>";
 
 // headers
 print '<thead>';
-print '	<th>'._('Name').'</th>';
-print '	<th>'._('Username').'</th>';
-print "	<th data-width='300' data-width-unit='px'>"._('Password').'</th>';
-print "	<th class='hidden-sm'>"._('Description').'</th>';
+print '	<th data-sortable="true">'._('Name').'</th>';
+print '	<th data-sortable="true">'._('Username').'</th>';
+print "	<th data-sortable='true' data-width='300' data-width-unit='px'>"._('Password').'</th>';
+print "	<th data-sortable='true' class='hidden-sm'>"._('Description').'</th>';
 // custom
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
-        print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
 }
-print "	<th style='width:50px;'></th>";
+print "	<th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 print '<tbody>';

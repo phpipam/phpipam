@@ -29,7 +29,7 @@ if (isset($objects['vlans'])) {
     $disabled = $User->is_admin(false) == true ? '' : 'hidden';
 
     // table
-    print "<table class='table sorted vlans table-condensed table-top' data-cookie-id-table='customer_vlans'>";
+    print "<table class='table sortable sorted vlans table-condensed table-top' data-cookie-id-table='customer_vlans'>";
 
     // headers
     print '<thead>';

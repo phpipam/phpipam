@@ -84,15 +84,15 @@ function print_subnets($s)
 <br>
 
 <!-- table -->
-<table id="zonesPrint" class="table sorted table-striped table-top table-td-top" data-cookie-id-table="dhcp_subnets">
+<table id="zonesPrint" class="table sortable sorted table-striped table-top table-td-top" data-cookie-id-table="dhcp_subnets">
 
 <!-- Headers -->
 <thead>
 <tr>
-    <th><?php print _('Subnet'); ?></th>
-    <th><?php print _('id'); ?></th>
-    <th><?php print _('Pools'); ?></th>
-    <th><?php print _('Options'); ?></th>
+    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-sortable="true"><?php print _('id'); ?></th>
+    <th data-sortable="true"><?php print _('Pools'); ?></th>
+    <th data-sortable="true"><?php print _('Options'); ?></th>
 </tr>
 </thead>
 

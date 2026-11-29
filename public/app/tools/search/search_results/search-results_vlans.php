@@ -19,24 +19,24 @@ $result_vlans = $Tools->search_vlans($searchTerm, $custom_vlan_fields);
 <h4><?php print _('Search results (VLANs)'); ?>:</h4>
 <hr>
 
-<table class="searchTable table sorted table-striped table-condensed table-top" data-cookie-id-table="search_vlan">
+<table class="searchTable table sorted table-striped table-condensed table-top sortable" data-cookie-id-table="search_vlan">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Number'); ?></th>
-    <th><?php print _('Name'); ?></th>
-    <th><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Number'); ?></th>
+    <th data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
     <?php
     if (is_array($custom_vlan_fields)) {
         foreach ($custom_vlan_fields as $field) {
             if (! in_array($field['name'], $hidden_vlan_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th></th>
+    <th data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 

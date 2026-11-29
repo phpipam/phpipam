@@ -43,7 +43,7 @@ if ($vlans === false) {
     $Result->warn('info', _('No VLANS configured'));
 } else {
     // table
-    print "<table class='table sorted vlans table-condensed table-top' data-cookie-id-table='tools_vl_all_domains'>";
+    print "<table class='table sortable sorted vlans table-condensed table-top' data-cookie-id-table='tools_vl_all_domains'>";
 
     // headers
     print '<thead>';

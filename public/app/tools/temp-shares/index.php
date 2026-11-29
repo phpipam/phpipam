@@ -26,17 +26,17 @@ elseif (! is_object($temp_shares)) {
     $Result->warn('info alert-absolute', _('No temporary shares available'));
 } else {
     ?>
-<table class="table sorted table-striped table-hover table-top" data-cookie-id-table="shares">
+<table class="table sortable sorted table-striped table-hover table-top" data-cookie-id-table="shares">
 
 <thead>
 <tr>
-    <th><?php print _('Share type'); ?></th>
-    <th><?php print _('Details'); ?></th>
-    <th><?php print _('Code'); ?></th>
-    <th><?php print _('Valid until'); ?></th>
-    <th><?php print _('Created by'); ?></th>
-    <th><?php print _('Access log'); ?></th>
-    <th></th>
+    <th data-sortable="true"><?php print _('Share type'); ?></th>
+    <th data-sortable="true"><?php print _('Details'); ?></th>
+    <th data-sortable="true"><?php print _('Code'); ?></th>
+    <th data-sortable="true"><?php print _('Valid until'); ?></th>
+    <th data-sortable="true"><?php print _('Created by'); ?></th>
+    <th data-sortable="true"><?php print _('Access log'); ?></th>
+    <th data-switchable="false"></th>
 </tr>
 </thead>
 

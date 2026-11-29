@@ -98,19 +98,19 @@ elseif ($domains === false) {
     ?>
 
 <!-- table -->
-<table id="zonesPrint" class="table sorted table-striped table-top" data-cookie-id-table="pdns">
+<table id="zonesPrint" class="table sortable sorted table-striped table-top" data-cookie-id-table="pdns">
 
 <!-- Headers -->
 <thead>
 <tr>
     <?php if ($User->get_module_permissions('pdns') >= User::ACCESS_RW) { ?>
-    <th style="width:80px;"></th>
+    <th style="width:80px;" data-switchable="false"></th>
     <?php } ?>
-    <th><?php print _('Domain'); ?></th>
-    <th><?php print _('Type'); ?></th>
-    <th><?php print _('Master NS'); ?></th>
-    <th><?php print _('Records'); ?></th>
-    <th><?php print _('Serial number'); ?></th>
+    <th data-sortable="true"><?php print _('Domain'); ?></th>
+    <th data-sortable="true"><?php print _('Type'); ?></th>
+    <th data-sortable="true"><?php print _('Master NS'); ?></th>
+    <th data-sortable="true"><?php print _('Records'); ?></th>
+    <th data-sortable="true"><?php print _('Serial number'); ?></th>
 </tr>
 </thead>
 

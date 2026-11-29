@@ -35,21 +35,21 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
         // title
         print "<h4 style='margin-top:30px;'>"._(ucwords((string) $key)).'</h4><hr>';
 
-        print '<table id="userPrint" class="table sorted table-striped sorted tab1le-auto" data-cookie-id-table="admin_vaults">';
+        print '<table id="userPrint" class="table sortable sorted table-striped table-auto" data-cookie-id-table="admin_vaults">';
         // headers
         print '<thead>';
         print '<tr>';
-        print "<th data-width='300' data-width-unit='px'>"._('Name').'</th>';
-        print "<th data-width='120' data-width-unit='px'>"._('Status').'</th>';
-        print '<th>'._('Description').'</th>';
+        print "<th data-sortable='true' data-width='300' data-width-unit='px'>"._('Name').'</th>';
+        print "<th data-sortable='true' data-width='120' data-width-unit='px'>"._('Status').'</th>';
+        print '<th data-sortable="true">'._('Description').'</th>';
         // custom
         if (is_array(@$custom_fields_v)) {
             foreach ($custom_fields_v as $field) {
-                print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
 
-        print '<th></th>';
+        print '<th data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

@@ -79,12 +79,12 @@ else {
     array_multisort($used, SORT_DESC, $out);
 
     // table
-    print "<table class='table table-threshold table-top sorted table-noborder'>";
+    print "<table class='table table-threshold table-top sortable sorted table-noborder'>";
 
     // headers
     print '<tr>';
-    print ' <th>'._('Subnet').'</th>';
-    print ' <th>'._('Usage').'</th>';
+    print ' <th data-sortable="true">'._('Subnet').'</th>';
+    print ' <th data-sortable="true">'._('Usage').'</th>';
     print '</tr>';
 
     // print

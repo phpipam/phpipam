@@ -33,14 +33,14 @@ $height = filter_var($wparam->height, FILTER_VALIDATE_INT, ['options' => ['defau
 
 // table
 print '<div style="'.(isset($height) ? "height:{$height}px;overflow-y:auto;" : '').'">';
-print '<table id="customers" class="table sorted table-striped table-top" data-cookie-id-table="customers">';
+print '<table id="customers" class="table sortable sorted table-striped table-top" data-cookie-id-table="dashboard_customers">';
 
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th>'._('Title').'</th>';
-print '	<th>'._('Address').'</th>';
-print '	<th>'._('Contact').'</th>';
+print '	<th data-sortable="true">'._('Title').'</th>';
+print '	<th data-sortable="true">'._('Address').'</th>';
+print '	<th data-sortable="true">'._('Contact').'</th>';
 print '</tr>';
 print '</thead>';
 

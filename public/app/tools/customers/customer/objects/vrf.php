@@ -29,7 +29,7 @@ if (isset($objects['vrf'])) {
     $disabled = $User->is_admin(false) == true ? '' : 'hidden';
 
     // table
-    print "<table class='table sorted vrf table-condensed table-top' data-cookie-id-table='customer_vrfs'>";
+    print "<table class='table sortable sorted vrf table-condensed table-top' data-cookie-id-table='customer_vrfs'>";
 
     // headers
     print '<thead>';

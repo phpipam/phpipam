@@ -101,13 +101,13 @@ if (($User->settings->{'2fa_provider'} == 'none')) {
     $Result->warn('info', _('No users have 2fa enabled'));
 } else {
     $html = [];
-    $html[] = "<table class='table table-condensed table-top table-auto1 sorted' data-cookie-id-table='admin_2fa'>";
+    $html[] = "<table class='table table-condensed table-top table-auto sortable sorted' data-cookie-id-table='admin_2fa'>";
     $html[] = '<thead>';
     $html[] = '	<tr>';
-    $html[] = '		<th>'._('Real name').'</th>';
-    $html[] = '		<th>'._('Username').'</th>';
-    $html[] = '		<th>'._('2fa status').'</th>';
-    $html[] = '		<th></th>';
+    $html[] = '		<th data-sortable="true">'._('Real name').'</th>';
+    $html[] = '		<th data-sortable="true">'._('Username').'</th>';
+    $html[] = '		<th data-sortable="true">'._('2fa status').'</th>';
+    $html[] = '		<th data-switchable="false"></th>';
     $html[] = '	</tr>';
     $html[] = '</thead>';
     // users

@@ -37,26 +37,26 @@ if ($User->get_module_permissions('circuits') >= User::ACCESS_RWA) {
 print '</div>';
 
 // table
-print '<table id="userPrint" class="table sorted table-striped table-top" data-cookie-id-table="all_logical_circuits">';
+print '<table id="userPrint" class="table sortable sorted table-striped table-top" data-cookie-id-table="all_logical_circuits">';
 
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th>'._('Circuit ID').'</th>';
-print '	<th>'._('Purpose').'</th>';
-print '	<th>'._('Circuit Count').'</th>';
-print '	<th>'._('Members').'</th>';
-print '	<th>'._('Comment').'</th>';
+print '	<th data-sortable="true">'._('Circuit ID').'</th>';
+print '	<th data-sortable="true">'._('Purpose').'</th>';
+print '	<th data-sortable="true">'._('Circuit Count').'</th>';
+print '	<th data-sortable="true">'._('Members').'</th>';
+print '	<th data-sortable="true">'._('Comment').'</th>';
 $colspanCustom = 0;
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_logical_fields)) {
-            print "<th class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            print "<th class='hidden-sm hidden-xs hidden-md' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspanCustom++;
         }
     }
 }
-print '	<th class="actions"></th>';
+print '	<th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 

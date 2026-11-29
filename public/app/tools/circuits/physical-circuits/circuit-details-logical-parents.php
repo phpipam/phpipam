@@ -13,13 +13,13 @@ if ($logical_circuits !== false) {
     print "<span class='text-muted'>"._('This circuit is member of the following logical circuits').':</span>';
 
     // table
-    print '<table class="table sorted table-striped table-top" data-cookie-id-table="all_logical_circuits">';
+    print '<table class="table sortable sorted table-striped table-top" data-cookie-id-table="circuit_logical_parents">';
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('Circuit ID').'</th>';
-    print '	<th>'._('Purpose').'</th>';
-    print '	<th>'._('Circuit Count').'</th>';
+    print '	<th data-sortable="true">'._('Circuit ID').'</th>';
+    print '	<th data-sortable="true">'._('Purpose').'</th>';
+    print '	<th data-sortable="true">'._('Circuit Count').'</th>';
     print '</tr>';
     print '</thead>';
 

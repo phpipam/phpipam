@@ -53,17 +53,17 @@ else {
     }
 
     // printout
-    print "<table class='table sorted table-striped table-top table-condensed' data-cookie-id-table='changelog_all'>";
+    print "<table class='table sortable sorted table-striped table-top table-condensed' data-cookie-id-table='changelog_all'>";
 
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('User').'</th>';
-    print '	<th>'._('Object').'</th>';
-    print '	<th>'._('Action').'</th>';
-    print '	<th>'._('Result').'</th>';
-    print '	<th>'._('Date').'</th>';
-    print '	<th>'._('Change').'</th>';
+    print '	<th data-sortable="true">'._('User').'</th>';
+    print '	<th data-sortable="true">'._('Object').'</th>';
+    print '	<th data-sortable="true">'._('Action').'</th>';
+    print '	<th data-sortable="true">'._('Result').'</th>';
+    print '	<th data-sortable="true">'._('Date').'</th>';
+    print '	<th data-sortable="true">'._('Change').'</th>';
     print '</tr>';
     print '</thead>';
 

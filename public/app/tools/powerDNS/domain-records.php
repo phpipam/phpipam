@@ -125,20 +125,20 @@ if ($domain === false) {
 <!--  -->
 
 <!-- table -->
-<table id="zonesPrint" class="table sorted table-striped table-top" data-cookie-id-table="pdns_records">
+<table id="zonesPrint" class="table sortable sorted table-striped table-top" data-cookie-id-table="pdns_records">
 
 <!-- Headers -->
 <thead>
 <tr>
         <?php if ($User->get_module_permissions('pdns') >= User::ACCESS_RW) { ?>
-    <th></th>
+    <th data-switchable="false"></th>
         <?php } ?>
-    <th><?php print _('Name'); ?></th>
-    <th><?php print _('Type'); ?></th>
-    <th><?php print _('Content'); ?></th>
-    <th><?php print _('TTL'); ?></th>
-    <th><?php print _('Prio'); ?></th>
-    <th><?php print _('Last update'); ?></th>
+    <th data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-sortable="true"><?php print _('Type'); ?></th>
+    <th data-sortable="true"><?php print _('Content'); ?></th>
+    <th data-sortable="true"><?php print _('TTL'); ?></th>
+    <th data-sortable="true"><?php print _('Prio'); ?></th>
+    <th data-sortable="true"><?php print _('Last update'); ?></th>
 </tr>
 </thead>
 

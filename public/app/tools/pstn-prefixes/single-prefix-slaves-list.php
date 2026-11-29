@@ -14,31 +14,31 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
     $colspan = $User->get_module_permissions('devices') >= User::ACCESS_R ? 8 : 7;
 
     // table
-    print "<table id='manageSubnets' class='ipaddresses table sorted table-striped table-top table-td-top' data-cookie-id-table='pstn_prefixes'>";
+    print "<table id='manageSubnets' class='ipaddresses table sorted table-striped table-top table-td-top sortable' data-cookie-id-table='pstn_prefixes'>";
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th>'._('Prefix').'</th>';
-    print ' <th>'._('Name').'</th>';
-    print ' <th>'._('Range').'</th>';
-    print ' <th>'._('Start').'</th>';
-    print ' <th>'._('Stop').'</th>';
-    print ' <th>'._('Objects').'</th>';
+    print ' <th data-sortable="true">'._('Prefix').'</th>';
+    print ' <th data-sortable="true">'._('Name').'</th>';
+    print ' <th data-sortable="true">'._('Range').'</th>';
+    print ' <th data-sortable="true">'._('Start').'</th>';
+    print ' <th data-sortable="true">'._('Stop').'</th>';
+    print ' <th data-sortable="true">'._('Objects').'</th>';
     if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
-        print ' <th>'._('Device').'</th>';
+        print ' <th data-sortable="true">'._('Device').'</th>';
     }
 
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_custom_fields)) {
-                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
                 $colspan++;
             }
         }
     }
 
     if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
-        print " <th style='width:80px'></th>";
+        print " <th data-sortable='false' data-switchable='false' style='width:80px'></th>";
     }
 
     print '</tr>';

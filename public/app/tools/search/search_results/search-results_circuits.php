@@ -31,27 +31,27 @@ foreach ($circuit_types as $t) {
 <h4><?php print _('Search results (Circuits)'); ?>:</h4>
 <hr>
 
-<table class="searchTable table sorted table-striped table-condensed table-top" data-cookie-id-table="search_circuits">
+<table class="searchTable table sorted table-striped table-condensed table-top sortable" data-cookie-id-table="search_circuits">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Circuit ID'); ?></th>
-    <th><?php print _('Provider'); ?></th>
-    <th><?php print _('Type'); ?></th>
-    <th><?php print _('Capacity'); ?></th>
-    <th><?php print _('Status'); ?></th>
-    <th><?php print _('Comment'); ?></th>
+    <th data-sortable="true"><?php print _('Circuit ID'); ?></th>
+    <th data-sortable="true"><?php print _('Provider'); ?></th>
+    <th data-sortable="true"><?php print _('Type'); ?></th>
+    <th data-sortable="true"><?php print _('Capacity'); ?></th>
+    <th data-sortable="true"><?php print _('Status'); ?></th>
+    <th data-sortable="true"><?php print _('Comment'); ?></th>
     <?php
     if (is_array($custom_circuit_fields)) {
         foreach ($custom_circuit_fields as $field) {
             if (! in_array($field['name'], $hidden_circuit_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th></th>
+    <th data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 
@@ -105,19 +105,19 @@ if (count($result_circuits) == 0) {
 <h4><?php print _('Search results (Circuit Providers)'); ?>:</h4>
 <hr>
 
-<table class="searchTable sorted table table-striped table-condensed table-top" data-cookie-id-table="search_circuit_providers">
+<table class="searchTable sorted table table-striped table-condensed table-top sortable" data-cookie-id-table="search_circuit_providers">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Name'); ?></th>
-    <th><?php print _('Description'); ?></th>
-    <th><?php print _('Contact'); ?></th>
+    <th data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Contact'); ?></th>
     <?php
     if (is_array($custom_circuit_p_fields)) {
         foreach ($custom_circuit_p_fields as $field) {
             if (! in_array($field['name'], $hidden_circuit_p_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }

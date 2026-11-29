@@ -37,23 +37,23 @@ if ($User->get_module_permissions('customers') >= User::ACCESS_RWA) {
 print '</div>';
 
 // table
-print '<table id="customers" class="table sorted table-striped table-top" data-cookie-id-table="customers">';
+print '<table id="customers" class="table sortable sorted table-striped table-top" data-cookie-id-table="customers">';
 
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th>'._('Title').'</th>';
-print '	<th>'._('Address').'</th>';
-print '	<th>'._('Contact').'</th>';
+print '	<th data-sortable="true">'._('Title').'</th>';
+print '	<th data-sortable="true">'._('Address').'</th>';
+print '	<th data-sortable="true">'._('Contact').'</th>';
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "<th class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            print "<th data-sortable='true' class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspanCustom++;
         }
     }
 }
-print '	<th class="actions"></th>';
+print '	<th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 

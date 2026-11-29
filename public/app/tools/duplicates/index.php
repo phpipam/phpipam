@@ -30,19 +30,19 @@ if (! $User->is_admin(false)) {
     print '<p>'._('No duplicate subnets found').'</p>';
     print '</blockquote>';
 } else {
-    print '<table class="table sorted 25tall table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="duplicate_subnets">'."\n";
+    print '<table class="table sortable sorted 25tall table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="duplicate_subnets">'."\n";
 
     print '<thead>';
     print '<tr>';
-    print "  <th class=''></th>";
-    print "  <th class=''>"._('Subnet').'</th>';
-    print "  <th class=''>"._('Description').'</th>';
-    print "  <th class=''>"._('Used').'</th>';
-    print "  <th class=''>"._('%Free').'</th>';
-    print "  <th class=''>"._('Section').'</th>';
-    print "  <th class=''>"._('VLAN').'</th>';
-    print "  <th class=''>"._('VRF').'</th>';
-    print "  <th class=''></th>";
+    print "  <th class='' data-switchable='false'></th>";
+    print "  <th class='' data-sortable='true'>"._('Subnet').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Description').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Used').'</th>';
+    print "  <th class='' data-sortable='true'>"._('%Free').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Section').'</th>';
+    print "  <th class='' data-sortable='true'>"._('VLAN').'</th>';
+    print "  <th class='' data-sortable='true'>"._('VRF').'</th>';
+    print "  <th class='' data-switchable='false'></th>";
     print '</tr>';
     print '</thead>';
 
@@ -110,19 +110,19 @@ if (! $User->is_admin(false)) {
     print '<p>'._('No duplicate addresses found').'</p>';
     print '</blockquote>';
 } else {
-    print '<table class="table sorted 25tall table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="duplicate_ips">'."\n";
+    print '<table class="table sortable sorted 25tall table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="duplicate_ips">'."\n";
 
     print '<thead>';
     print '<tr>';
-    print "  <th class=''></th>";
-    print "  <th class=''>"._('IP address').'</th>';
-    print "  <th class=''>"._('Hostname').'</th>';
-    print "  <th class=''>"._('Description').'</th>';
-    print "  <th class=''>"._('Subnet').'</th>';
-    print "  <th class=''>"._('Section').'</th>';
-    print "  <th class=''>"._('VLAN').'</th>';
-    print "  <th class=''>"._('VRF').'</th>';
-    print "  <th class=''></th>";
+    print "  <th class='' data-switchable='false'></th>";
+    print "  <th class='' data-sortable='true'>"._('IP address').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Hostname').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Description').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Subnet').'</th>';
+    print "  <th class='' data-sortable='true'>"._('Section').'</th>';
+    print "  <th class='' data-sortable='true'>"._('VLAN').'</th>';
+    print "  <th class='' data-sortable='true'>"._('VRF').'</th>';
+    print "  <th class='' data-switchable='false'></th>";
     print '</tr>';
     print '</thead>';
 

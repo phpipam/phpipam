@@ -25,16 +25,16 @@ $all_nameservers = $Admin->fetch_all_objects('nameservers', 'name');
 if ($all_nameservers === false) {
     $Result->die('danger', _('No nameserver sets defined').'!');
 } else {
-    print '<table id="nameserverManagement" class="table sorted table-striped table-top table-hover table-td-top" data-cookie-id-table="admin_ns">'."\n";
+    print '<table id="nameserverManagement" class="table sortable sorted table-striped table-top table-hover table-td-top" data-cookie-id-table="admin_ns">'."\n";
 
     // headers
     print '<thead>';
     print '<tr>'."\n";
-    print '	<th>'._('Nameserver set').'</th>'."\n";
-    print '	<th>'._('Nameservers').'</th>'."\n";
-    print '	<th>'._('Sections').'</th>'."\n";
-    print '	<th>'._('Description').'</th>'."\n";
-    print '	<th></th>'."\n";
+    print '	<th data-sortable="true">'._('Nameserver set').'</th>'."\n";
+    print '	<th data-sortable="true">'._('Nameservers').'</th>'."\n";
+    print '	<th data-sortable="true">'._('Sections').'</th>'."\n";
+    print '	<th data-sortable="true">'._('Description').'</th>'."\n";
+    print '	<th data-switchable="false"></th>'."\n";
     print '</tr>'."\n";
     print '</thead>';
 

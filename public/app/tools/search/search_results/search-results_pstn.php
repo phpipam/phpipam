@@ -24,25 +24,25 @@ $result_pstnn = $Tools->search_pstn_numbers($searchTerm, $custom_pstnn_fields);
 <h4><?php print _('Search results (PSTN Prefixes)'); ?>:</h4>
 <hr>
 
-<table class="searchTable sorted table table-striped table-condensed table-top" data-cookie-id-table="search_pstn">
+<table class="searchTable sorted table table-striped table-condensed table-top sortable" data-cookie-id-table="search_pstn">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Prefix'); ?></th>
-    <th><?php print _('Name'); ?></th>
-    <th><?php print _('Range'); ?></th>
-    <th><?php print _('Device'); ?></th>
+    <th data-sortable="true"><?php print _('Prefix'); ?></th>
+    <th data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-sortable="true"><?php print _('Range'); ?></th>
+    <th data-sortable="true"><?php print _('Device'); ?></th>
     <?php
     if (is_array($custom_pstn_fields)) {
         foreach ($custom_pstn_fields as $field) {
             if (! in_array($field['name'], $hidden_pstn_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th></th>
+    <th data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 
@@ -103,25 +103,25 @@ if (count($result_pstn) == 0) {
 <h4><?php print _('Search results (PSTN Numbers)'); ?>:</h4>
 <hr>
 
-<table class="searchTable sorted table table-striped table-condensed table-top" data-cookie-id-table="search_pstn_refixes">
+<table class="searchTable sorted table table-striped table-condensed table-top sortable" data-cookie-id-table="search_pstn_numbers">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Number'); ?></th>
-    <th><?php print _('Name'); ?></th>
-    <th><?php print _('Owner'); ?></th>
-    <th><?php print _('Device'); ?></th>
+    <th data-sortable="true"><?php print _('Number'); ?></th>
+    <th data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-sortable="true"><?php print _('Owner'); ?></th>
+    <th data-sortable="true"><?php print _('Device'); ?></th>
     <?php
     if (is_array($custom_pstnn_fields)) {
         foreach ($custom_pstnn_fields as $field) {
             if (! in_array($field['name'], $hidden_pstnn_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th></th>
+    <th data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 

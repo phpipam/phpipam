@@ -34,7 +34,7 @@ if ($User->settings->enableRouting != '1') {
     // colspan
     $colspan = 7;
     // table
-    print "<table class='table sorted sortable table-striped table-top table-td-top' data-sortable='true' data-cookie-id-table='rack_list'>";
+    print "<table class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='routing_bgp_all'>";
     // headers
     print '<thead>';
     print '<tr>';

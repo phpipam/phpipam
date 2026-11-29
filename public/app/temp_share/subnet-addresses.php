@@ -79,52 +79,52 @@ if (! $slaves) {
 
 
 <!-- table -->
-<table class="ipaddresses sortable sorted normalTable table table-condensed table-full table-top" data-cookie-id-table="ipaddresses">
+<table class="ipaddresses sortable sorted normalTable table table-condensed table-full table-top" data-cookie-id-table="ipaddresses_temp_share">
 
 <!-- headers -->
-<tbody>
+<thead>
 <tr class="th">
 
     <?php
 
     // IP address - mandatory
-                                                  print "<th class='s_ipaddr'>"._('IP address').'</th>';
+                                                  print "<th data-sortable='true' class='s_ipaddr'>"._('IP address').'</th>';
 // hostname - mandatory
-print '<th>'._('Hostname').'</th>';
+print '<th data-sortable="true">'._('Hostname').'</th>';
 // Description - mandatory
-print '<th>'._('Description').'</th>';
+print '<th data-sortable="true">'._('Description').'</th>';
 // MAC address
 if (in_array('mac', $selected_ip_fields)) {
-    print '<th></th>';
+    print '<th data-sortable="false" data-switchable="false"></th>';
 }
 // note
 if (in_array('note', $selected_ip_fields)) {
-    print '<th></th>';
+    print '<th data-sortable="false" data-switchable="false"></th>';
 }
 // switch
 if (in_array('switch', $selected_ip_fields)) {
-    print "<th class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
 }
 // port
 if (in_array('port', $selected_ip_fields)) {
-    print "<th class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
 }
 // owner
 if (in_array('owner', $selected_ip_fields)) {
-    print "<th class='hidden-xs hidden-sm hidden-md'>"._('Owner').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Owner').'</th>';
 }
 
 // custom fields
 if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
         if (! in_array($myField['name'], $hidden_cfields)) {
-            print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
+            print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
         }
     }
 }
 ?>
 </tr>
-</tbody>
+</thead>
 
 
 <?php

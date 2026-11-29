@@ -31,21 +31,21 @@ $app_perms_text = ['SSL with User token' => 'ssl_token', 'SSL with App code toke
     if ($all_apis !== false) {
         print "<div class='clearfix'></div>";
         print '<div class="panel panel-default" style="width:auto;border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;float:left">';
-        print '<table id="userPrint" class="table nosearch sor2ted table-striped table-top table-auto" data-cookie-id-table="admin_api">';
+        print '<table id="userPrint" class="table nosearch sortable sorted table-striped table-top table-auto" data-cookie-id-table="admin_api">';
         // headers
         print '<thead>';
         print '<tr>';
-        print '<th>'._('App id').'</th>';
-        print '<th>'._('App code').'</th>';
-        print '<th>'._('App permissions').'</th>';
-        print '<th>'._('App security').'</th>';
-        print '<th>'._('Transaction locking').'</th>';
-        print '<th>'._('Lock timeout').'</th>';
-        print '<th>'._('Nest custom fields').'</th>';
-        print '<th>'._('Show links').'</th>';
-        print '<th>'._('Comment').'</th>';
-        print '<th>'._('Last access').'</th>';
-        print '<th></th>';
+        print '<th data-sortable="true">'._('App id').'</th>';
+        print '<th data-sortable="true">'._('App code').'</th>';
+        print '<th data-sortable="true">'._('App permissions').'</th>';
+        print '<th data-sortable="true">'._('App security').'</th>';
+        print '<th data-sortable="true">'._('Transaction locking').'</th>';
+        print '<th data-sortable="true">'._('Lock timeout').'</th>';
+        print '<th data-sortable="true">'._('Nest custom fields').'</th>';
+        print '<th data-sortable="true">'._('Show links').'</th>';
+        print '<th data-sortable="true">'._('Comment').'</th>';
+        print '<th data-sortable="true">'._('Last access').'</th>';
+        print '<th data-sortable="false" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

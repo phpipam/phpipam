@@ -41,15 +41,15 @@ if ($User->settings->enableSNMP === false) {
 }
 /* Print them out */
 else {
-    print '<table class="table sorted table-condensed table-striped table-td-top" data-cookie-id-table="admin_snmp">';
+    print '<table class="table sortable sorted table-condensed table-striped table-td-top" data-cookie-id-table="admin_snmp">';
 
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('Query').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('OID').'</th>';
-    print '	<th>'._('Devices').'</th>';
+    print '	<th data-sortable="true">'._('Query').'</th>';
+    print '	<th data-sortable="true">'._('Description').'</th>';
+    print '	<th data-sortable="true">'._('OID').'</th>';
+    print '	<th data-sortable="true">'._('Devices').'</th>';
     //  print ' <th class="actions"></th>';
     print '</tr>';
     print '</thead>';

@@ -20,32 +20,32 @@ $result_subnets = $Tools->search_subnets($searchTerm, $searchTerm_edited['high']
 <h4><?php print _('Search results (Subnet list)'); ?>:</h4>
 <hr>
 
-<table class="searchTable table sorted table-striped table-condensed table-top" data-cookie-id-table="search_addresses">
+<table class="searchTable table sorted table-striped table-condensed table-top sortable" data-cookie-id-table="search_subnets">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Section'); ?></th>
-    <th><?php print _('Subnet'); ?></th>
-    <th><?php print _('Description'); ?></th>
-    <th><?php print _('Master subnet'); ?></th>
+    <th data-sortable="true"><?php print _('Section'); ?></th>
+    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Master subnet'); ?></th>
     <?php if ($User->get_module_permissions('vlan') >= User::ACCESS_R) { ?>
-    <th><?php print _('VLAN'); ?></th>
+    <th data-sortable="true"><?php print _('VLAN'); ?></th>
     <?php } ?>
     <?php if ($User->get_module_permissions('vrf') >= User::ACCESS_R) { ?>
-    <th><?php print _('VRF'); ?></th>
+    <th data-sortable="true"><?php print _('VRF'); ?></th>
     <?php } ?>
-    <th><?php print _('Requests'); ?></th>
+    <th data-sortable="true"><?php print _('Requests'); ?></th>
     <?php
     if (is_array($custom_subnet_fields)) {
         foreach ($custom_subnet_fields as $field) {
             if (! in_array($field['name'], $hidden_subnet_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th style="width:5px;"></th>
+    <th data-sortable="false" data-switchable="false" style="width:5px;"></th>
 </tr>
 </thead>
 

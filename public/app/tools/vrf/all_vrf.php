@@ -52,26 +52,26 @@ $custom_size = count($custom) - count($hidden_fields);
 if ($all_vrfs === false) {
     $Result->warn('info', _('No VRFs configured').'!');
 } else {
-    print '<table id="vrfManagement" class="table sorted table-striped table-top table-hover" data-cookie-id-table="admin_vrf">'."\n";
+    print '<table id="vrfManagement" class="table sortable sorted table-striped table-top table-hover" data-cookie-id-table="admin_vrf">'."\n";
 
     // headers
     print '<thead>';
     print '<tr>'."\n";
-    print '	<th>'._('Name').'</th>'."\n";
-    print '	<th>'._('RD').'</th>'."\n";
-    print '	<th>'._('Sections').'</th>'."\n";
-    print '	<th>'._('Description').'</th>'."\n";
+    print '	<th data-sortable="true">'._('Name').'</th>'."\n";
+    print '	<th data-sortable="true">'._('RD').'</th>'."\n";
+    print '	<th data-sortable="true">'._('Sections').'</th>'."\n";
+    print '	<th data-sortable="true">'._('Description').'</th>'."\n";
     if ($User->settings->enableCustomers == '1') {
         print ' <th data-field="customer" data-sortable="true">'._('Customer').'</th>'."\n";
     }
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "<th class='customField hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "<th class='customField hidden-xs hidden-sm' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
-    print '	<th></th>'."\n";
+    print '	<th data-switchable="false"></th>'."\n";
     print '</tr>'."\n";
     print '</thead>';
 

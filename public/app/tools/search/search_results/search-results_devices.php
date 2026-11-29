@@ -25,24 +25,24 @@ foreach ($device_types as $t) {
 <h4><?php print _('Search results (Devices)'); ?>:</h4>
 <hr>
 
-<table class="searchTable table sorted table-striped table-condensed table-top" data-cookie-id-table="search_vlan">
+<table class="searchTable table sorted table-striped table-condensed table-top sortable" data-cookie-id-table="search_devices">
 
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th><?php print _('Hostname'); ?></th>
-    <th><?php print _('Description'); ?></th>
-    <th><?php print _('Type'); ?></th>
+    <th data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Type'); ?></th>
     <?php
     if (is_array($custom_device_fields)) {
         foreach ($custom_device_fields as $field) {
             if (! in_array($field['name'], $hidden_device_fields)) {
-                print "	<th class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th></th>
+    <th data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 

@@ -24,16 +24,16 @@ $User->check_module_permissions('vlan', User::ACCESS_R, true, false);
 </div>
 <?php } ?>
 
-<table class="table sorted nosearch nopagination table-striped table-top table-condensed table-auto-wide" data-cookie-id-table='tools_l2_all'>
+<table class="table sortable sorted nosearch nopagination table-striped table-top table-condensed table-auto-wide" data-cookie-id-table='tools_l2_all'>
 <!-- headers -->
 <thead>
 <tr>
-    <th><?php print _('Name'); ?></th>
-    <th><?php print _('Description'); ?></th>
-    <th><?php print _('Count'); ?></th>
-    <th><?php print _('Sections'); ?></th>
-    <th></th>
-    <th></th>
+    <th data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-sortable="true"><?php print _('Count'); ?></th>
+    <th data-sortable="true"><?php print _('Sections'); ?></th>
+    <th data-switchable="false"></th>
+    <th data-switchable="false"></th>
 </tr>
 </thead>
 

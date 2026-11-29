@@ -31,25 +31,25 @@ elseif ($User->settings->enableLocations != '1') {
     $colspan = 6;
 
     // table
-    print "<table class='table sorted table-striped table-top table-td-top' data-cookie-id-table='all_locations'>";
+    print "<table class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='all_locations'>";
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th>'._('Name').'</th>';
-    print ' <th>'._('Objects').'</th>';
-    print ' <th>'._('Description').'</th>';
-    print ' <th>'._('Address').'</th>';
-    print ' <th>'._('Coordinates').'</th>';
+    print ' <th data-sortable="true">'._('Name').'</th>';
+    print ' <th data-sortable="true">'._('Objects').'</th>';
+    print ' <th data-sortable="true">'._('Description').'</th>';
+    print ' <th data-sortable="true">'._('Address').'</th>';
+    print ' <th data-sortable="true">'._('Coordinates').'</th>';
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_custom_fields)) {
-                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
                 $colspan++;
             }
         }
     }
     if ($User->get_module_permissions('locations') >= User::ACCESS_RW) {
-        print " <th style='width:80px'></th>";
+        print " <th data-switchable='false' style='width:80px'></th>";
     }
     print '</tr>';
     print '</thead>';

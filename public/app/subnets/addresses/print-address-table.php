@@ -172,46 +172,46 @@ if ($location === 'customers') {
 <thead>
 <tr class="th">
     <?php
-    print "<th class='s_ipaddr'>"._('IP address').'</th>';
-print '<th>'._('Hostname').'</th>';
+print "<th data-sortable='true' class='s_ipaddr'>"._('IP address').'</th>';
+print '<th data-sortable="true">'._('Hostname').'</th>';
 // firewall address object - mandatory if enabled
 if ($zone) {
-    print '<th>'._('FW object').'</th>';
+    print '<th data-sortable="true">'._('FW object').'</th>';
 }
 // description
-print '<th>'._('Description').'</th>';
+print '<th data-sortable="true">'._('Description').'</th>';
 // mac
 if (in_array('mac', $selected_ip_fields)) {
-    print '<th>'._('MAC').'</th>';
+    print '<th data-sortable="true">'._('MAC').'</th>';
 }
 // note, device, port, owner, location
 if (in_array('note', $selected_ip_fields)) {
-    print '<th></th>';
+    print '<th data-sortable="false" data-switchable="false"></th>';
 }
 if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('devices') >= User::ACCESS_R) {
-    print "<th class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
 }
 if (in_array('port', $selected_ip_fields)) {
-    print "<th class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
 }
 if (in_array('location', $selected_ip_fields) && $User->get_module_permissions('locations') >= User::ACCESS_R) {
-    print "<th class='hidden-xs hidden-sm hidden-md'>"._('Location').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Location').'</th>';
 }
 if (in_array('owner', $selected_ip_fields)) {
-    print "<th class='hidden-xs hidden-sm'>"._('Owner').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
 }
 if ($User->settings->enableCustomers == '1' && @$cnt_obj['customer_id'] > 0 && $User->get_module_permissions('customers') >= User::ACCESS_R) {
-    print "<th class='hidden-xs hidden-sm'>"._('Customer').'</th>';
+    print "<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Customer').'</th>';
 }
 // custom fields
 if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
-        print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
+        print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
     }
 }
 ?>
     <!-- actions -->
-    <th class="actions"></th>
+    <th data-sortable="false" data-switchable="false" class="actions"></th>
 </tr>
 </thead>
 

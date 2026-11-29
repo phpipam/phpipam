@@ -38,7 +38,7 @@ if ($subnets !== []) {
     $colspan_subnets = 5 + count($visible_fields);
 
     // print HTML table
-    print '<table class="slaves table sorted table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="subnet_slaves">'."\n";
+    print '<table class="slaves table sorted table-striped table-condensed table-hover table-full table-top" data-cookie-id-table="customer_subnets">'."\n";
 
     // headers
     print '<thead>';

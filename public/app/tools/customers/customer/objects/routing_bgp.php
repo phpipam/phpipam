@@ -23,26 +23,26 @@ if (isset($objects['routing_bgp'])) {
     // colspan
     $colspan = 7;
     // table
-    print "<table class='table sorted table-striped table-top table-td-top' data-cookie-id-table='rack_list'>";
+    print "<table class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='customer_routing_bgp'>";
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th>'._('Peer name').'</th>';
-    print ' <th>'._('Peer AS').'</th>';
-    print ' <th>'._('Local AS').'</th>';
-    print ' <th>'._('Peer address').'</th>';
-    print ' <th>'._('Local address').'</th>';
-    print ' <th>'._('BGP type').'</th>';
-    print ' <th>'._('Subnets').'</th>';
+    print ' <th data-sortable="true">'._('Peer name').'</th>';
+    print ' <th data-sortable="true">'._('Peer AS').'</th>';
+    print ' <th data-sortable="true">'._('Local AS').'</th>';
+    print ' <th data-sortable="true">'._('Peer address').'</th>';
+    print ' <th data-sortable="true">'._('Local address').'</th>';
+    print ' <th data-sortable="true">'._('BGP type').'</th>';
+    print ' <th data-sortable="true">'._('Subnets').'</th>';
     if (is_array($custom_bgp)) {
         foreach ($custom_bgp as $field) {
             if (! in_array($field['name'], $hidden_custom_fields_bgp)) {
-                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "<th class='hidden-xs hidden-sm hidden-md' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
                 $colspan++;
             }
         }
     }
-    print " <th style='width:80px'></th>";
+    print " <th style='width:80px' data-switchable='false'></th>";
     print '</tr>';
     print '</thead>';
 

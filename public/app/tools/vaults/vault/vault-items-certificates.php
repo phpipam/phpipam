@@ -17,25 +17,25 @@ $custom_fields = $Tools->fetch_custom_fields('vaultItems');
 $csize = count($custom_fields) + 9;
 
 // printout
-print "<table class='table sorted table-striped sorted table-certificates' data-cookie-id-table='vault-certificates'>";
+print "<table class='table sortable sorted table-striped table-certificates' data-cookie-id-table='vault-certificates'>";
 
 // headers
 print '<thead>';
-print '	<th>'._('Name').'</th>';
-print '	<th>'._('Key').'</th>';
-print '	<th>'._('Status').'</th>';
-print '	<th>'._('Name').'</th>';
-print "	<th class='hidden-sm'>"._('Expires').'</th>';
-print "	<th class='hidden-sm'>"._('Issuer').'</th>';
-print "	<th class='hidden-sm'>"._('Alt names').'</th>';
+print '	<th data-sortable="true">'._('Name').'</th>';
+print '	<th data-sortable="true">'._('Key').'</th>';
+print '	<th data-sortable="true">'._('Status').'</th>';
+print '	<th data-sortable="true">'._('Name').'</th>';
+print "	<th data-sortable='true' class='hidden-sm'>"._('Expires').'</th>';
+print "	<th data-sortable='true' class='hidden-sm'>"._('Issuer').'</th>';
+print "	<th data-sortable='true' class='hidden-sm'>"._('Alt names').'</th>';
 // custom
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
-        print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
 }
 
-print "	<th style='width:50px;'></th>";
+print "	<th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 print '<tbody>';

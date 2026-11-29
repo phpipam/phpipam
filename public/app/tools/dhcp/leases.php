@@ -55,19 +55,19 @@ function print_leases($s)
 <br>
 
 <!-- table -->
-<table id="zonesPrint" class="table sorted table-striped table-top table-td-top" data-cookie-id-table="dhcp_leases">
+<table id="zonesPrint" class="table sortable sorted table-striped table-top table-td-top" data-cookie-id-table="dhcp_leases">
 
 <!-- Headers -->
 <thead>
 <tr>
-    <th><?php print _('Address'); ?></th>
-    <th><?php print _('MAC'); ?></th>
-    <th><?php print _('Subnet id'); ?></th>
-    <th><?php print _('Client_id'); ?></th>
-    <th><?php print _('Lifetime'); ?></th>
-    <th><?php print _('Expires'); ?></th>
-    <th><?php print _('State'); ?></th>
-    <th><?php print _('Hostname'); ?></th>
+    <th data-sortable="true"><?php print _('Address'); ?></th>
+    <th data-sortable="true"><?php print _('MAC'); ?></th>
+    <th data-sortable="true"><?php print _('Subnet id'); ?></th>
+    <th data-sortable="true"><?php print _('Client_id'); ?></th>
+    <th data-sortable="true"><?php print _('Lifetime'); ?></th>
+    <th data-sortable="true"><?php print _('Expires'); ?></th>
+    <th data-sortable="true"><?php print _('State'); ?></th>
+    <th data-sortable="true"><?php print _('Hostname'); ?></th>
 </tr>
 </thead>
 
