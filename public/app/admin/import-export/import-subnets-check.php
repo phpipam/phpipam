@@ -55,7 +55,7 @@ foreach ($vlan_domains as $vlan_domain) {
     $vlan_domain = (array) $vlan_domain;
     // read vlans
     $all_vlans = $Admin->fetch_multiple_objects('vlans', 'domainId', $vlan_domain['id'], 'number');
-    $all_vlans = (array) $all_vlans;
+    $all_vlans = is_array($all_vlans) ? $all_vlans : [];
     // skip empty domains
     if (count($all_vlans) == 0) {
         // create entry for domain check
@@ -87,7 +87,7 @@ foreach ($all_vrfs as $vrf) {
     // cast
     $vrf = (array) $vrf;
     $vrf_data[$vrf['name']] = $vrf;
-    $vrf_data[$vrf['rd']] = $vrf;   // add also RD as VRF name, will allow matches against both name and RD
+    $vrf_data[(string) $vrf['rd']] = $vrf;   // add also RD as VRF name, will allow matches against both name and RD
 }
 
 // fetch all sections and load all subnets
@@ -106,16 +106,16 @@ foreach ($all_sections as $section) {
         foreach ($section_subnets as $subnet) {
             $subnet = (array) $subnet;
             // load whole record in array
-            $edata[$section['id']][$subnet['vrfId']][$subnet['ip']][$subnet['mask']] = $subnet;
-            $edata[$section['id']][$subnet['vrfId']][$subnet['ip']][$subnet['mask']]['type'] = $Subnets->identify_address($subnet['ip']);
+            $edata[$section['id']][(int) $subnet['vrfId']][(string) $subnet['ip']][(int) $subnet['mask']] = $subnet;
+            $edata[$section['id']][(int) $subnet['vrfId']][(string) $subnet['ip']][(int) $subnet['mask']]['type'] = $Subnets->identify_address($subnet['ip']);
         }
     }
 }
 
-error_log('vlan data : '.json_encode($vlan_data, true));
+// error_log('vlan data : '.json_encode($vlan_data, true));
 
 $rows = '';
-$counters = [];
+$counters = ['add' => 0, 'edit' => 0, 'skip' => 0, 'error' => 0];
 $ndata = []; // store new networks in a similar format with edata for easier processing
 
 // check the fields
@@ -305,13 +305,13 @@ foreach ($data as &$cdata) {
         }
     }
 
-    $cdata['msg'] .= $msg;
+    $cdata['msg'] = isset($cdata['msg']) ? $cdata['msg'].$msg : $msg;
     $cdata['action'] = $action;
     $counters[$action]++;
 
-    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>";
+    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>";
     foreach ($expfields as $cfield) {
-        $rows .= '<td>'.$cdata[$cfield].'</td>';
+        $rows .= '<td>'.(isset($cdata[$cfield]) ? escape_input($cdata[$cfield]) : '').'</td>';
     }
 
     $rows .= '<td>'._((string) $cdata['msg']).'</td></tr>';

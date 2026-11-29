@@ -5,20 +5,25 @@ on:
 
 jobs:
   close-issues:
+    # Guard: never let forks or mirrors run this against their own issues.
+    if: github.repository == 'phpipam/phpipam'
     runs-on: ubuntu-latest
+    # Add "pull-requests: write" if PR staleness is ever enabled, or the run fails with 403s.
     permissions:
       issues: write
     steps:
       - uses: actions/stale@v11
         with:
-          operations-per-run: 30
-          sort-by: created
+          operations-per-run: 160
+          sort-by: updated
           ascending: true
-          days-before-issue-stale: 730
+          days-before-issue-stale: 365
           days-before-issue-close: 14
+          remove-stale-when-updated: true
           stale-issue-label: "stale"
-          stale-issue-message: "This issue is stale because it has been open for 730 days with no activity."
-          close-issue-message: "This issue was closed because it has been inactive for 14 days since being marked as stale."
+          stale-issue-message: "This issue has been marked as stale after one year of inactivity. It will close automatically in two weeks unless you comment to keep it open."
+          close-issue-message: "Closing this issue due to 14 days of inactivity after being marked as stale."
+          close-issue-reason: completed
           days-before-pr-stale: -1
           days-before-pr-close: -1
           repo-token: ${{ secrets.GITHUB_TOKEN }}

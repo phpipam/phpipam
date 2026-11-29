@@ -63,9 +63,8 @@ elseif ($User->settings->enableLocations != '1') {
         print '</tr>';
     } else {
         foreach ($all_locations as $l) {
-            // count
+            // Do not count subnets and addresses in sections the user has no access to
             $cnt = $Tools->fetch_location_objects($l->id, true);
-            $cnt = $cnt[0]->cnt;
 
             // print
             print '<tr>';

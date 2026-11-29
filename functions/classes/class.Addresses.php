@@ -630,11 +630,11 @@ class Addresses extends Common_functions
                 $s = db_json_decode($nat->src, true);
                 $d = db_json_decode($nat->dst, true);
 
-                if (is_array($s['ipaddresses'])) {
+                if (is_array($s['ipaddresses'] ?? null)) {
                     $s['ipaddresses'] = array_diff($s['ipaddresses'], [$obj_id]);
                 }
 
-                if (is_array($d['ipaddresses'])) {
+                if (is_array($d['ipaddresses'] ?? null)) {
                     $d['ipaddresses'] = array_diff($d['ipaddresses'], [$obj_id]);
                 }
 
@@ -1804,13 +1804,17 @@ class Addresses extends Common_functions
      * @param  object  $subnet
      * @param  object  $address
      * @param  mixed  $address
+     * @param  bool|object  $user  (default: false) - user to check permissions for, defaults to session user
      * @return void
      */
-    public function print_nat_link($all_nats, $all_nats_per_object, $subnet, $address, $type = 'ipaddress')
+    public function print_nat_link($all_nats, $all_nats_per_object, $subnet, $address, $type = 'ipaddress', $user = false)
     {
         // cast
         $subnet = new Params($subnet);
         $address = new Params($address);
+
+        // permissions - a nat entry can reference objects in sections the user has no access to
+        $user = is_object($user) ? $user : $this->get_session_user();
 
         // cnt
         $html = [];
@@ -1818,25 +1822,38 @@ class Addresses extends Common_functions
 
         $cnt = 0;
 
+        // object ids - only one of the two objects is always provided, so the other one is empty
+        $subnet_id = is_null($subnet->id) ? '' : (string) $subnet->id;
+        $address_id = is_null($address->id) ? '' : (string) $address->id;
+
         // subnets
-        if (isset($all_nats_per_object['subnets'][$subnet->id])) {
-            foreach ($all_nats_per_object['subnets'][$subnet->id] as $nat) {
+        if ($subnet_id !== '' && isset($all_nats_per_object['subnets'][$subnet_id])) {
+            foreach ($all_nats_per_object['subnets'][$subnet_id] as $nat) {
+                // nat entry must still exist
+                if (! isset($all_nats[$nat])) {
+                    continue;
+                }
+
                 // set object
                 $n = $all_nats[$nat];
                 // print
-                $html[] = str_replace("'", '"', $this->print_nat_link_line($n, false, 'subnets', $subnet->id));
+                $html[] = str_replace("'", '"', $this->print_nat_link_line($n, false, 'subnets', $subnet->id, $user));
+                $cnt++;
             }
-
-            $cnt++;
         }
 
         // addresses
-        if (isset($all_nats_per_object['ipaddresses'][$address->id])) {
-            foreach ($all_nats_per_object['ipaddresses'][$address->id] as $nat) {
+        if ($address_id !== '' && isset($all_nats_per_object['ipaddresses'][$address_id])) {
+            foreach ($all_nats_per_object['ipaddresses'][$address_id] as $nat) {
+                // nat entry must still exist
+                if (! isset($all_nats[$nat])) {
+                    continue;
+                }
+
                 // set object
                 $n = $all_nats[$nat];
                 // print
-                $html[] = str_replace("'", '"', $this->print_nat_link_line($n, false, 'ipaddresses', $address->id));
+                $html[] = str_replace("'", '"', $this->print_nat_link_line($n, false, 'ipaddresses', $address->id, $user));
                 $cnt++;
             }
         }
@@ -1859,16 +1876,17 @@ class Addresses extends Common_functions
      * @param  bool|int  $nat_id  (default: false)
      * @param  bool|mixed  $object_type  (default: false)
      * @param  bool  $object_id  (default: false)
+     * @param  bool|object  $user  (default: false) - user to check permissions for, defaults to session user
      * @return string
      */
-    public function print_nat_link_line($n, $nat_id = false, $object_type = false, $object_id = false)
+    public function print_nat_link_line($n, $nat_id = false, $object_type = false, $object_id = false, $user = false)
     {
         // cast to object to be sure if array provided
         $n = (object) $n;
 
         // translate json to array, links etc
-        $sources = $this->translate_nat_objects_for_popup($n->src, $nat_id, false, $object_type, $object_id);
-        $destinations = $this->translate_nat_objects_for_popup($n->dst, $nat_id, false, $object_type, $object_id);
+        $sources = $this->translate_nat_objects_for_popup($n->src, $nat_id, false, $object_type, $object_id, $user);
+        $destinations = $this->translate_nat_objects_for_popup($n->dst, $nat_id, false, $object_type, $object_id, $user);
 
         // no src/dst
         if ($sources === false) {
@@ -1919,43 +1937,82 @@ class Addresses extends Common_functions
      *
      * @param  string  $json_objects
      * @param  int|bool  $nat_id  (default: false)
-     * @param  bool  $json_objects  (default: false)
+     * @param  bool  $admin  (default: false)
      * @param  bool  $object_type  (default: false) - to bold it (ipaddresses / subnets)
      * @param  int|bool  $object_id  (default: false) - to bold it
+     * @param  bool|object  $user  (default: false) - user to check permissions for, defaults to session user
      * @return string[]|false
      */
-    public function translate_nat_objects_for_popup($json_objects, $nat_id = false, $admin = false, $object_type = false, $object_id = false)
+    public function translate_nat_objects_for_popup($json_objects, $nat_id = false, $admin = false, $object_type = false, $object_id = false, $user = false)
     {
         // to array "subnets"=>array(1,2,3)
         $objects = db_json_decode($json_objects, true);
         // init out array
         $out = [];
+
+        // permissions - a nat entry can reference subnets and addresses in sections the user has no access to
+        $user = is_object($user) ? $user : $this->get_session_user();
+
+        // no user, nothing can be shown
+        if (! is_object($user)) {
+            return false;
+        }
+
+        // init permission check object
+        $this->initialize_subnets_object();
+
+        // count of objects that are not shown due to missing permissions
+        $hidden = 0;
+
         // check
         if (is_array($objects)) {
             foreach ($objects as $ot => $ids) {
-                if (count($ids) > 0) {
-                    foreach ($ids as $id) {
-                        // Check table names - MySQL on Windows is case-insensitive
-                        if (! in_array(strtolower((string) $ot), ['subnets', 'ipaddresses'])) {
+                if (! is_array($ids)) {
+                    continue;
+                }
+
+                foreach ($ids as $id) {
+                    if (! in_array((string) $ot, ['subnets', 'ipaddresses'])) {
+                        continue;
+                    }
+
+                    // only integer object ids are valid
+                    if (! is_numeric($id)) {
+                        continue;
+                    }
+
+                    // fetch
+                    $item = $this->fetch_object($ot, 'id', $id);
+                    if ($item !== false) {
+                        // permissions - the object must belong to a subnet the user has access to
+                        $permission_subnet_id = $ot == 'subnets' ? $item->id : ($item->subnetId ?? null);
+                        // provide the already fetched subnet to avoid fetching it again
+                        $permission_subnet = $ot == 'subnets' ? $item : false;
+
+                        // an object without a subnet cannot be permission checked
+                        if (is_null($permission_subnet_id) || $this->Subnets->check_permission($user, $permission_subnet_id, $permission_subnet) == User::ACCESS_NONE) {
+                            $hidden++;
+
                             continue;
                         }
 
-                        // fetch
-                        $item = $this->fetch_object($ot, 'id', $id);
-                        if ($item !== false) {
-                            // bold
-                            $bold = $item->id == $object_id && $ot == $object_type ? "<span class='strong'>" : '<span>';
-                            // subnets
-                            if ($ot == 'subnets') {
-                                $out[] = "$bold".$this->transform_address($item->subnet, 'dotted').'/'.$item->mask.'</span></span>';
-                            } else {
-                                // addresses
-                                $out[] = "$bold".$this->transform_address($item->ip_addr, 'dotted').'</span>';
-                            }
+                        // bold
+                        $bold = $item->id == $object_id && $ot == $object_type ? "<span class='strong'>" : '<span>';
+                        // subnets
+                        if ($ot == 'subnets') {
+                            $out[] = "$bold".$this->transform_address($item->subnet, 'dotted').'/'.$item->mask.'</span></span>';
+                        } else {
+                            // addresses
+                            $out[] = "$bold".$this->transform_address($item->ip_addr, 'dotted').'</span>';
                         }
                     }
                 }
             }
+        }
+
+        // objects in sections the user has no access to are not disclosed
+        if ($hidden > 0) {
+            $out[] = "<span class='badge badge1 badge5' rel='tooltip' data-container='body' title='"._('Objects in sections you have no access to')."'>"._('Hidden')." ($hidden)</span>";
         }
 
         // result

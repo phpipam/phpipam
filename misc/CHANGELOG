@@ -1,3 +1,13 @@
+== 1.9.2
+
+    Bugfixes:
+    ----------------------------
+    + PHP8 compatibility fixes;
+
+    Enhancements, changes:
+    ----------------------------
+    + Active Directory authentication SSL/TLS and port validation;
+
 == 1.9.1
 
     Bugfixes:
@@ -5,12 +15,22 @@
     + PHP8 compatibility fixes;
     + BASE not read from config.php;
     + logo.php upload fixes;
+    + Label colours overwritten by dark theme CSS (#3950);
+    + fping scan result validation and thread wait handling;
 
     Security Fixes:
     ----------------------------
     + Prevent re-use of CAPTCHA codes;
     + HTTP authentication fixes;
     + Multiple XSS fixes;
+    + Tools modules (customers, locations, NAT) no longer disclose subnets and addresses from sections the user has no access to;
+    + Locations list no longer counts objects from sections the user has no access to;
+    + NAT: mapping and unmapping objects requires section permissions, mapping also requires a valid CSRF token;
+    + Firewall zones: networks in sections the user has no access to are neither listed nor bound;
+    + Master subnet dropdown only offers sections the user has access to;
+    + Firewall zones & NAT: missing CSRF checks;
+    + Add CSRF guards to admin/AJAX endpoints, escape imported values at render time;
+    + Require CSRF tokens on unguarded admin and AJAX endpoints;
 
 == 1.9.0
 

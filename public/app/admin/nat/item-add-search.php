@@ -12,6 +12,7 @@ $Database = new Database_PDO;
 $User = new User($Database);
 $Admin = new Admin($Database, false);
 $Tools = new Tools($Database);
+$Subnets = new Subnets($Database);
 $Result = new Result;
 
 // verify that user is logged in
@@ -57,6 +58,12 @@ $nat = $Tools->fetch_object('nat', 'id', $POST->id);
 $nat->src = db_json_decode($nat->src, true);
 $nat->dst = db_json_decode($nat->dst, true);
 
+// objects already mapped to this NAT, they are not offered again
+$src_subnets = is_array($nat->src) && isset($nat->src['subnets']) ? (array) $nat->src['subnets'] : [];
+$dst_subnets = is_array($nat->dst) && isset($nat->dst['subnets']) ? (array) $nat->dst['subnets'] : [];
+$src_addresses = is_array($nat->src) && isset($nat->src['ipaddresses']) ? (array) $nat->src['ipaddresses'] : [];
+$dst_addresses = is_array($nat->dst) && isset($nat->dst['ipaddresses']) ? (array) $nat->dst['ipaddresses'] : [];
+
 // identify
 $type = $Admin->identify_address($search_term); // identify address type
 
@@ -82,13 +89,17 @@ if (count($result_addresses) > 0 || count($result_subnets) > 0) {
     if (count($result_subnets) > 0) {
         $html1[] = '<h4>Subnets</h4>';
         foreach ($result_subnets as $s) {
-            if (isset($nat->src) && isset($nat->dst) && is_array($nat->src['subnets']) && is_array($nat->dst['subnets'])) {
-                if (! in_array($s->id, $nat->src['subnets']) && ! in_array($s->id, $nat->dst['subnets'])) {
-                    $html1[] = "<a class='btn btn-xs btn-success addNatObjectFromSearch' data-id='".escape_input($POST->id)."' data-object-id='".$s->id."' data-object-type='subnets' data-type='".escape_input($POST->type)."'><i class='fa fa-plus'></i></a> ".$Tools->transform_address($s->subnet, 'dotted').'/'.$s->mask.' ('.$s->description.')<br>';
-                }
+            // skip subnets in sections the user has no access to
+            if ($Subnets->check_permission($User->user, $s->id) == User::ACCESS_NONE) {
+                continue;
             }
 
-            $html1[] = "<a class='btn btn-xs btn-success addNatObjectFromSearch' data-id='".escape_input($POST->id)."' data-object-id='".$s->id."' data-object-type='subnets' data-type='".escape_input($POST->type)."'><i class='fa fa-plus'></i></a> ".$Tools->transform_address($s->subnet, 'dotted').'/'.$s->mask.' ('.$s->description.')<br>';
+            // skip subnets already mapped to this NAT
+            if (in_array($s->id, $src_subnets) || in_array($s->id, $dst_subnets)) {
+                continue;
+            }
+
+            $html1[] = "<a class='btn btn-xs btn-success addNatObjectFromSearch' data-id='".escape_input($POST->id)."' data-object-id='".$s->id."' data-object-type='subnets' data-type='".escape_input($POST->type)."' data-csrf='".escape_input($POST->csrf_cookie)."'><i class='fa fa-plus'></i></a> ".$Tools->transform_address($s->subnet, 'dotted').'/'.$s->mask.' ('.$s->description.')<br>';
         }
 
         if (count($html1) == 1) {
@@ -99,13 +110,17 @@ if (count($result_addresses) > 0 || count($result_subnets) > 0) {
     if (count($result_addresses) > 0) {
         $html2[] = '<h4>Addresses</h4>';
         foreach ($result_addresses as $a) {
-            if (isset($nat->src) && isset($nat->dst) && is_array($nat->src['ipaddresses']) && is_array($nat->dst['ipaddresses'])) {
-                if (! in_array($a->id, $nat->src['ipaddresses']) && ! in_array($a->id, $nat->dst['ipaddresses'])) {
-                    $html2[] = "<a class='btn btn-xs btn-success addNatObjectFromSearch' data-id='".escape_input($POST->id)."' data-object-id='".$a->id."' data-object-type='ipaddresses' data-type='".escape_input($POST->type)."'><i class='fa fa-plus'></i></a> ".$Tools->transform_address($a->ip_addr, 'dotted').' ('.$a->description.')<br>';
-                }
+            // skip addresses in sections the user has no access to
+            if ($Subnets->check_permission($User->user, $a->subnetId) == User::ACCESS_NONE) {
+                continue;
             }
 
-            $html2[] = "<a class='btn btn-xs btn-success addNatObjectFromSearch' data-id='".escape_input($POST->id)."' data-object-id='".$a->id."' data-object-type='ipaddresses' data-type='".escape_input($POST->type)."'><i class='fa fa-plus'></i></a> ".$Tools->transform_address($a->ip_addr, 'dotted').' ('.$a->description.')<br>';
+            // skip addresses already mapped to this NAT
+            if (in_array($a->id, $src_addresses) || in_array($a->id, $dst_addresses)) {
+                continue;
+            }
+
+            $html2[] = "<a class='btn btn-xs btn-success addNatObjectFromSearch' data-id='".escape_input($POST->id)."' data-object-id='".$a->id."' data-object-type='ipaddresses' data-type='".escape_input($POST->type)."' data-csrf='".escape_input($POST->csrf_cookie)."'><i class='fa fa-plus'></i></a> ".$Tools->transform_address($a->ip_addr, 'dotted').' ('.$a->description.')<br>';
         }
 
         if (count($html2) == 1) {

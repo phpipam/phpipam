@@ -4,6 +4,12 @@
  *  Post-installation submit
  */
 
+// Manually start session as we do not have $User.
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.cookie_httponly', 1);
+    session_start();
+}
+
 // functions
 require_once __DIR__.'/../../../functions/functions.php';
 
@@ -16,8 +22,15 @@ if (Config::ValueOf('disable_installer')) {
 $Database = new Database_PDO;
 $Admin = new Admin($Database, false);
 $Install = new Install($Database);
-$User = new User($Database);
 $Result = new Result;
+$Crypto = new Crypto;
+
+// validate csrf cookie
+if ($Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
+$User = new User($Database);
 
 // only permit if Admin user has default pass !!!
 $admin = $Admin->fetch_object('users', 'username', 'Admin');

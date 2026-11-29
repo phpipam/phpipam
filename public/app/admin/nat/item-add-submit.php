@@ -12,6 +12,7 @@ $Database = new Database_PDO;
 $User = new User($Database);
 $Admin = new Admin($Database, false);
 $Tools = new Tools($Database);
+$Subnets = new Subnets($Database);
 $Result = new Result;
 
 // verify that user is logged in
@@ -20,6 +21,11 @@ $User->check_user_session();
 $User->check_maintaneance_mode();
 // validate permissions
 $User->check_module_permissions('nat', User::ACCESS_RW, true, true);
+
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
 
 // get NAT object
 $nat = $Admin->fetch_object('nat', 'id', $POST->id);
@@ -99,13 +105,19 @@ if (isset($POST->object_type) && isset($POST->object_id)) {
     }
 
     // validate object id
-    if (! is_numeric($obj_id)) {
-        $Result->show('danger', _('Invalid object id'), true);
+    if (! preg_match('/^[0-9]+$/', (string) $obj_id)) {
+        $Result->die('danger', _('Invalid object id'));
     }
 
     // validate object
     $item = $Tools->fetch_object($obj_type, 'id', $obj_id);
     if ($item !== false) {
+        // check permission - only objects in sections the user has access to can be linked
+        $permission_subnet_id = $obj_type == 'subnets' ? $item->id : $item->subnetId;
+        if ($Subnets->check_permission($User->user, $permission_subnet_id) == User::ACCESS_NONE) {
+            $Result->die('danger', _('You do not have permissions to access this object'));
+        }
+
         // update
         if ($nat_type == 'src') {
             $nat_array = db_json_decode($nat->src, true);
@@ -114,7 +126,8 @@ if (isset($POST->object_type) && isset($POST->object_id)) {
         }
 
         if (is_array($nat_array) && is_array($nat_array[$obj_type])) {
-            $nat_array[$obj_type] = array_merge($nat_array[$obj_type], [$obj_id]);
+            // do not map the same object twice
+            $nat_array[$obj_type] = array_values(array_unique(array_merge($nat_array[$obj_type], [$obj_id])));
         } else {
             $nat_array[$obj_type] = [$obj_id];
         }

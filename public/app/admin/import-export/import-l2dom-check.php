@@ -42,7 +42,7 @@ foreach ($vlan_domains as $vlan_domain) {
 }
 
 $rows = '';
-$counters = [];
+$counters = ['add' => 0, 'edit' => 0, 'skip' => 0, 'error' => 0];
 $unique = [];
 
 // check the fields
@@ -97,15 +97,15 @@ foreach ($data as &$cdata) {
         }
     }
 
-    $cdata['msg'] .= $msg;
+    $cdata['msg'] = isset($cdata['msg']) ? $cdata['msg'].$msg : $msg;
     $cdata['action'] = $action;
     $counters[$action]++;
     if (! isset($unique[$cdata['name']])) {
         $unique[$cdata['name']] = $cdata['name'];
     }
 
-    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>
-		<td>".$cdata['name'].'</td>
-		<td>'.$cdata['description'].'</td>
+    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>
+		<td>".escape_input($cdata['name']).'</td>
+		<td>'.escape_input($cdata['description']).'</td>
 		<td>'._((string) $cdata['msg']).'</td></tr>';
 }

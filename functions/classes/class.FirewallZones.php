@@ -6,13 +6,6 @@
 class FirewallZones extends Common_functions
 {
     /**
-     * Private Users object
-     *
-     * @var User
-     */
-    private $User;
-
-    /**
      * Private Addresses object
      *
      * @var Addresses
@@ -132,9 +125,7 @@ class FirewallZones extends Common_functions
         try {
             $maxZone = $this->Database->getObjectsQuery('firewallZones', 'SELECT MAX(CAST(zone as UNSIGNED)) as zone FROM firewallZones WHERE generator NOT LIKE 2;');
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Database error: '));
         }
 
         if ($maxZone[0]->zone) {
@@ -186,9 +177,7 @@ class FirewallZones extends Common_functions
         try {
             $uniqueZone = $this->Database->getObjectsQuery('firewallZones', $query, $params);
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Database error: '));
         }
 
         if (! empty($uniqueZone) && $uniqueZone[0]->zone && $firewallZoneSettings['strictMode'] == 'on') {
@@ -229,10 +218,8 @@ class FirewallZones extends Common_functions
 						RIGHT JOIN firewallZones ON zoneId = firewallZones.id
 						LEFT JOIN devices ON deviceId = devices.id
 						having  deviceId is not NULL order by firewallZones.id ASC;');
-        }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // try to fetch all subnet and vlan informations for all zones
@@ -248,15 +235,17 @@ class FirewallZones extends Common_functions
 						vlans.vlanId AS vlanId,
 						vlans.domainId AS domainId,
 						vlans.number AS vlan,
-						vlans.name AS vlanName
+						vlans.name AS vlanName,
+						case when subnets.id is null then 1 else 0 end as staleBinding
 						FROM firewallZoneSubnet
 						LEFT JOIN subnets ON subnetId = subnets.id
 						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId ORDER BY subnet ASC;');
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
-        }
+
+        // permissions - only networks in sections the user has access to
+        $networkInformation = $this->filter_zone_networks($networkInformation, $this->get_session_user());
 
         // modify the zone output values
         foreach ($mappings as $key => $val) {
@@ -271,6 +260,9 @@ class FirewallZones extends Common_functions
                 // add some padding to reach the maximum zone name length
                 $mappings[$key]->zone = str_pad(ltrim((string) $mappings[$key]->zone, 0), $mappings[$key]->length, '0', STR_PAD_LEFT);
             }
+
+            // init network array, consumers can always expect an array
+            $mappings[$key]->network = [];
 
             // inject network informations
             foreach ($networkInformation as $nkey => $nval) {
@@ -312,10 +304,8 @@ class FirewallZones extends Common_functions
 						RIGHT JOIN firewallZones ON zoneId = firewallZones.id
 						LEFT JOIN devices ON deviceId = devices.id
 						having  deviceId is not NULL AND mappingId = ?;', $id);
-        }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // try to fetch all subnet and vlan informations for all zones
@@ -331,16 +321,18 @@ class FirewallZones extends Common_functions
 						vlans.vlanId AS vlanId,
 						vlans.domainId AS domainId,
 						vlans.number AS vlan,
-						vlans.name AS vlanName
+						vlans.name AS vlanName,
+						case when subnets.id is null then 1 else 0 end as staleBinding
 						FROM firewallZoneSubnet
 						LEFT JOIN subnets ON subnetId = subnets.id
 						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId
 						HAVING zoneId = ? ORDER BY subnet ASC;', $mapping[0]->id);
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
-        }
+
+        // permissions - only networks in sections the user has access to
+        $networkInformation = $this->filter_zone_networks($networkInformation, $this->get_session_user());
 
         // modify the zone output values
         foreach ($mapping as $key => $val) {
@@ -355,6 +347,9 @@ class FirewallZones extends Common_functions
                 // add some padding to reach the maximum zone name length
                 $mapping[$key]->zone = str_pad(ltrim((string) $mapping[$key]->zone, 0), $mapping[$key]->length, '0', STR_PAD_LEFT);
             }
+
+            // init network array, consumers can always expect an array
+            $mapping[$key]->network = [];
 
             // inject network informations
             foreach ($networkInformation as $nkey => $nval) {
@@ -382,11 +377,8 @@ class FirewallZones extends Common_functions
         // try to fetch id specific zone mapping
         try {
             $mapping = $this->Database->getObjectsQuery('firewallZoneMapping', 'SELECT id FROM firewallZoneMapping WHERE zoneId = ?;', $zoneId);
-        }
-
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // return the values
@@ -424,10 +416,8 @@ class FirewallZones extends Common_functions
 						LEFT JOIN devices ON firewallZoneMapping.deviceId = devices.id
 						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
 						HAVING firewallZoneSubnet.subnetId = ?;', $id);
-        }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         if ($info) {
@@ -461,10 +451,8 @@ class FirewallZones extends Common_functions
         // try to fetch all zones
         try {
             $zones = $this->Database->getObjectsQuery('firewallZones', 'SELECT * FROM firewallZones;');
-        }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // try to fetch all subnet and vlan informations for all zones
@@ -480,15 +468,17 @@ class FirewallZones extends Common_functions
 						vlans.vlanId AS vlanId,
 						vlans.domainId AS domainId,
 						vlans.number AS vlan,
-						vlans.name AS vlanName
+						vlans.name AS vlanName,
+						case when subnets.id is null then 1 else 0 end as staleBinding
 						FROM firewallZoneSubnet
 						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
 						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId ORDER BY subnet ASC;');
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
-        }
+
+        // permissions - only networks in sections the user has access to
+        $networkInformation = $this->filter_zone_networks($networkInformation, $this->get_session_user());
 
         // modify the zone output values
         foreach ($zones as $key => $val) {
@@ -503,6 +493,9 @@ class FirewallZones extends Common_functions
                 // add some padding to reach the maximum zone name length
                 $zones[$key]->zone = str_pad(ltrim((string) $zones[$key]->zone, 0), $zones[$key]->length, '0', STR_PAD_LEFT);
             }
+
+            // init network array, consumers can always expect an array
+            $zones[$key]->network = [];
 
             // inject network informations
             foreach ($networkInformation as $nkey => $nval) {
@@ -530,11 +523,8 @@ class FirewallZones extends Common_functions
         // try to fetch zone with ID $id
         try {
             $zone = $this->Database->getObjectsQuery('firewallZones', 'SELECT * FROM firewallZones WHERE id = ?;', $id);
-        }
-
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // try to fetch all subnet and vlan informations for this zone
@@ -550,15 +540,17 @@ class FirewallZones extends Common_functions
 						vlans.vlanId AS vlanId,
 						vlans.domainId AS domainId,
 						vlans.number AS vlan,
-						vlans.name AS vlanName
+						vlans.name AS vlanName,
+						case when subnets.id is null then 1 else 0 end as staleBinding
 						FROM firewallZoneSubnet
 						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
 						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId HAVING zoneId = ? ORDER BY subnet ASC;', $id);
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
-        }
+
+        // permissions - only networks in sections the user has access to
+        $networkInformation = $this->filter_zone_networks($networkInformation, $this->get_session_user());
 
         // modify the zone output values
         foreach ($zone as $key => $val) {
@@ -574,6 +566,9 @@ class FirewallZones extends Common_functions
                 $zone[$key]->zone = str_pad(ltrim((string) $zone[$key]->zone, 0), $zone[$key]->length, '0', STR_PAD_LEFT);
             }
 
+            // init network array, consumers can always expect an array
+            $zone[$key]->network = [];
+
             // inject network informations
             foreach ($networkInformation as $nkey => $nval) {
                 if ($zone[$key]->id == $nval->zoneId) {
@@ -587,6 +582,42 @@ class FirewallZones extends Common_functions
 
         // return the values
         return count($zone) > 0 ? $zone[0] : false;
+    }
+
+    /**
+     * Filter list of zone networks - networks in sections the user has no access to are removed.
+     * Bindings to an already deleted subnet are kept, so stale bindings can still be removed.
+     *
+     * @param  mixed  $networks
+     * @param  bool|object  $user  (default: false) - user to check permissions for, defaults to the current session user
+     * @return array
+     */
+    private function filter_zone_networks($networks, $user = false)
+    {
+        // no networks
+        if (! is_array($networks)) {
+            return [];
+        }
+
+        // user
+        if ($user === false) {
+            $user = $this->get_session_user();
+        }
+
+        // no user, no networks
+        if (! is_object($user)) {
+            return [];
+        }
+
+        return array_values(array_filter($networks, function ($network) use ($user) {
+            // stale binding - the subnet no longer exists, so there is nothing left to disclose.
+            // Keep it, the binding must still be removable.
+            if (! empty($network->staleBinding)) {
+                return true;
+            }
+
+            return $this->Subnets->check_permission($user, $network->subnetId) > User::ACCESS_NONE;
+        }));
     }
 
     /**
@@ -664,15 +695,17 @@ class FirewallZones extends Common_functions
 						vlans.vlanId AS vlanId,
 						vlans.domainId AS domainId,
 						vlans.number AS vlan,
-						vlans.name AS vlanName
+						vlans.name AS vlanName,
+						case when subnets.id is null then 1 else 0 end as staleBinding
 						FROM firewallZoneSubnet
 						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
 						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId HAVING zoneId = ? ORDER BY subnet ASC;', $id);
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
-        }
+
+        // permissions - only networks in sections the user has access to
+        $networkInformation = $this->filter_zone_networks($networkInformation, $this->get_session_user());
 
         $rowspan = count($networkInformation);
         $i = 1;
@@ -688,7 +721,9 @@ class FirewallZones extends Common_functions
             print '<span><i class="fa fa-close"></i></span>';
             print '</a>';
 
-            if ($network->subnetIsFolder == 1) {
+            if (! empty($network->staleBinding)) {
+                print _('Deleted network');
+            } elseif ($network->subnetIsFolder == 1) {
                 print _('Folder').': '.$network->subnetDescription;
             } else {
                 // display network information with or without description
@@ -717,11 +752,8 @@ class FirewallZones extends Common_functions
         // check if the subnet is already bound to this or any other zone
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT * FROM firewallZoneSubnet WHERE subnetId = ?;', $subnetId);
-        }
-
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         if (! count($networkInformation) > 0) {
@@ -746,11 +778,8 @@ class FirewallZones extends Common_functions
         // check if the subnet is already bound to this or any other zone
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT * FROM firewallZoneSubnet WHERE subnetId = ?;', $subnetId);
-        }
-
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         if (! count($networkInformation) > 0) {
@@ -759,11 +788,8 @@ class FirewallZones extends Common_functions
             // try to fetch all subnet and vlan informations for this zone
             try {
                 $this->Database->insertObject('firewallZoneSubnet', $params);
-            }
-
-            // throw exception
-            catch (Exception $e) {
-                $this->Result->show('danger', _('Database error: ').$e->getMessage());
+            } catch (Exception $e) {
+                $this->Result->die('danger', _('Database error: '));
             }
         } else {
             $this->Result->show('danger', '<strong>'._('Error').':</strong><br>'._('This network is already bound to this or another zone.').'<br>'._('The binding must be unique.'), false);
@@ -787,11 +813,8 @@ class FirewallZones extends Common_functions
         // try to fetch all subnet and vlan informations for this zone
         try {
             $deleteRow = $this->Database->deleteRow('firewallZoneSubnet', 'zoneId', $zoneId, 'subnetId', $subnetId);
-        }
-
-        // throw exception
-        catch (Exception $exception) {
-            $this->Result->show('danger', _('Database error: ').$exception->getMessage());
+        } catch (Exception $exception) {
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // return dummy value or false
@@ -869,9 +892,7 @@ class FirewallZones extends Common_functions
         try {
             $lastId = $this->Database->getObjectsQuery('firewallZones', 'SELECT MAX(id) AS id FROM firewallZones WHERE zone = ? ;', $values['zone']);
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Database error: '));
         }
 
         if ($network) {
@@ -881,9 +902,7 @@ class FirewallZones extends Common_functions
                 try {
                     $this->Database->insertObject('firewallZoneSubnet', $values);
                 } catch (Exception $e) {
-                    $this->Result->show('danger', _('Error: ').$e->getMessage(), false);
-
-                    return false;
+                    $this->Result->die('danger', _('Database error: '));
                 }
             }
 
@@ -907,10 +926,8 @@ class FirewallZones extends Common_functions
         try {
             $this->Database->updateObject('firewallZones', $values, 'id');
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
             $this->Log->write(_('Firewall zone edit'), _('Failed to edit firewall zone').'.<hr>'.$exception->getMessage(), 2, $this->User->username);
-
-            return false;
+            $this->Result->die('danger', _('Database error: '));
         }
 
         // ok
@@ -935,9 +952,7 @@ class FirewallZones extends Common_functions
             $this->Database->deleteRow('firewallZoneMapping', 'zoneId', $id);
         } catch (Exception $exception) {
             $this->Log->write(_('Firewall zone and mappings delete'), _('Failed to delete firewall zone mappings of')." $old_zone->zone<hr>".$exception->getMessage(), 2, $this->User->username);
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Error: '));
         }
 
         // delete zone
@@ -945,9 +960,7 @@ class FirewallZones extends Common_functions
             $this->Database->deleteRow('firewallZones', 'id', $id);
         } catch (Exception $exception) {
             $this->Log->write(_('Firewall zone delete'), _('Failed to delete firewall zone')." $old_zone->zone<hr>".$exception->getMessage(), 2, $this->User->username);
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Error: '));
         }
 
         // ok
@@ -998,10 +1011,8 @@ class FirewallZones extends Common_functions
         try {
             $this->Database->insertObject('firewallZoneMapping', $values);
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
             $this->Log->write(_('Firewall zone mapping create'), _('Failed to add new firewall zone mapping').'.<hr>'.$exception->getMessage(), 2, $this->User->username);
-
-            return false;
+            $this->Result->die('danger', _('Error: '));
         }
 
         // ok
@@ -1022,10 +1033,8 @@ class FirewallZones extends Common_functions
         try {
             $this->Database->updateObject('firewallZoneMapping', $values, 'id');
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
             $this->Log->write(_('Firewall zone mapping edit'), _('Failed to edit firewall zone mapping').'.<hr>'.$exception->getMessage(), 2, $this->User->username);
-
-            return false;
+            $this->Result->die('danger', _('Error: '));
         }
 
         // ok
@@ -1050,9 +1059,7 @@ class FirewallZones extends Common_functions
             $this->Database->deleteRow('firewallZoneMapping', 'id', $id);
         } catch (Exception $exception) {
             $this->Log->write(_('Firewall zone mapping delete'), _('Failed to delete firewall zone mapping').' '.$old_mapping->zone.'.<hr>'.$exception->getMessage(), 2, $this->User->username);
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Error: '));
         }
 
         // ok
@@ -1127,9 +1134,7 @@ class FirewallZones extends Common_functions
             try {
                 $this->Database->updateObject('subnets', $values, 'id');
             } catch (Exception $e) {
-                $this->Result->show('danger', _('Error: ').$e->getMessage(), false);
-
-                return false;
+                $this->Result->die('danger', _('Error: '));
             }
 
             // clone the address_old obj and replace the firewallAddressObject field to get a diff for logging
@@ -1267,9 +1272,7 @@ class FirewallZones extends Common_functions
             try {
                 $this->Database->updateObject('ipaddresses', $values, 'id', 'subnetId');
             } catch (Exception $e) {
-                $this->Result->show('danger', _('Error: ').$e->getMessage(), false);
-
-                return false;
+                $this->Result->die('danger', _('Error: '));
             }
 
             // clone the address_old obj and replace the firewallAddressObject field to get a diff for logging
@@ -1301,17 +1304,16 @@ class FirewallZones extends Common_functions
 
         // fetch zone informations
         $zone = $this->get_zone_subnet_info($subnetId);
-        $firewallAddressObject = '';
 
         try {
             $ipaddresses = $this->Database->getObjectsQuery('ipaddresses', 'SELECT id, hostname FROM ipaddresses WHERE subnetId = ? ', $subnetId);
         } catch (Exception $exception) {
-            $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
-
-            return false;
+            $this->Result->die('danger', _('Database error: '));
         }
 
         foreach ($ipaddresses as $ipaddress) {
+            $firewallAddressObject = '';
+
             // fetch old details for logging
             $address_old = $this->Addresses->fetch_address(null, $ipaddress->id);
 
@@ -1356,9 +1358,7 @@ class FirewallZones extends Common_functions
                 try {
                     $this->Database->updateObject('ipaddresses', $values, 'id', 'subnetId');
                 } catch (Exception $e) {
-                    $this->Result->show('danger', _('Error: ').$e->getMessage(), false);
-
-                    return false;
+                    $this->Result->die('danger', _('Database error: '));
                 }
 
                 // clone the address_old obj and replace the firewallAddressObject field to get a diff for logging
@@ -1368,9 +1368,6 @@ class FirewallZones extends Common_functions
                 // write changelog
                 $this->Log->write_changelog('ip_addr', 'edit', 'success', (array) $address_old, (array) $address);
             }
-
-            // unset firewallAddressObject to avoid chaining
-            unset($firewallAddressObject);
         }
 
         return true;

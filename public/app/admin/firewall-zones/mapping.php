@@ -87,9 +87,9 @@ if (is_array($firewallZoneMappings)) {
                         print '<td rowspan="'.$counter.'">'.$mapping->interface.'</td>';
                     }
                     // display subnet informations
-                    if ($network->subnetId) {
+                    if ($network->subnetId && empty($network->staleBinding)) {
                         // description fix
-                        $subnetDescription = ! empty($network->subnetDescription) ? ' ('.escape_input($network->subnetDescription).')' : '';
+                        $subnetDescription = ! empty($network->subnetDescription) ? ' ('.$network->subnetDescription.')' : '';
                         // subnet
                         if (! $network->subnetIsFolder) {
                             print '<td><a href="'.create_link('subnets', $network->sectionId, $network->subnetId).'">'.$Subnets->transform_to_dotted($network->subnet).'/'.$network->subnetMask.$subnetDescription.'</a></td>';

@@ -22,6 +22,11 @@ $User->is_admin();
 // check maintaneance mode
 $User->check_maintaneance_mode();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger alert-absolute', _('Invalid CSRF cookie'));
+}
+
 // get size of subnets - $POST/4
 $size = count($POST) / 4;
 

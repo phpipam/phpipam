@@ -99,7 +99,7 @@ if (isset($objects['racks'])) {
         if ($User->get_module_permissions('customers') >= User::ACCESS_RW) {
             $links[] = ['type' => 'divider'];
             $links[] = ['type' => 'header', 'text' => _('Unlink')];
-            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='racks' data-id='$r->id'", 'icon' => 'unlink'];
+            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='racks' data-id='$r->id' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'unlink'];
         }
         // print links
         print $User->print_actions($User->user->compress_actions, $links);

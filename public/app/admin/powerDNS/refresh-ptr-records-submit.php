@@ -22,6 +22,11 @@ $User->check_maintaneance_mode();
 // perm check
 $User->check_module_permissions('pdns', User::ACCESS_RW, true, false);
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // fetch subnet
 $subnet = $Subnets->fetch_subnet('id', $POST->subnetId);
 

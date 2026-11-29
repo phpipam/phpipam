@@ -1,7 +1,17 @@
 <?php if (! defined('VERSION_VISIBLE') || Config::ValueOf('disable_installer')) {
     print _('Install scripts disabled');
     exit(0);
-} ?>
+}
+
+// Manually start session as we do not have $User.
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.cookie_httponly', 1);
+    session_start();
+}
+
+$Crypto = new Crypto;
+$csrf = $Crypto->csrf_session_token();
+?>
 
 <div class="widget-dash col-xs-12 col-md-8 col-md-offset-2">
 <div class="inner install" style="min-height:auto;">
@@ -51,6 +61,7 @@ else {
 
 
         <form name="postinstall" id="postinstall" class="form-inline" method="post">
+        <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
         <div class="row" style="margin-top:10px;padding:20px 10px;">
 
             <!-- MySQL install username -->

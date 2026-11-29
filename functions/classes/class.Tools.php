@@ -2078,17 +2078,36 @@ class Tools extends Common_functions
      * @param  bool  $json_objects  (default: false)
      * @param  bool  $object_type  (default: false) - to bold it (ipaddresses / subnets)
      * @param  int|bool  $object_id  (default: false) - to bold it
+     * @param  bool|object  $user  (default: false) - if provided only objects in sections user has access to are shown
      * @return array|false
      */
-    public function translate_nat_objects_for_display($json_objects, $nat_id = false, $admin = false, $object_type = false, $object_id = false)
+    public function translate_nat_objects_for_display($json_objects, $nat_id = false, $admin = false, $object_type = false, $object_id = false, $user = false)
     {
         // to array "subnets"=>array(1,2,3)
         $objects = db_json_decode($json_objects, true);
         // init out array
         $out = [];
+
+        // permissions - a nat entry can reference subnets and addresses in sections the user has no access to
+        $user = is_object($user) ? $user : $this->get_session_user();
+
+        // section permissions can only be checked for a valid user
+        if (! is_object($user)) {
+            return false;
+        }
+
+        // init permission check object
+        if (! isset($this->Subnets)) {
+            $this->Subnets = new Subnets($this->Database);
+        }
+
         // set ping statuses for warning and offline
         $this->get_settings();
         $statuses = explode(';', (string) $this->settings->pingStatus);
+
+        // count of objects that are not shown due to missing permissions
+        $hidden = 0;
+
         // check
         if (is_array($objects)) {
             foreach ($objects as $ot => $ids) {
@@ -2097,13 +2116,35 @@ class Tools extends Common_functions
                 }
 
                 foreach ($ids as $id) {
-                    // Check table names - MySQL on Windows is case-insensitive
-                    if (! in_array(strtolower((string) $ot), ['subnets', 'ipaddresses'])) {
+                    if (! in_array($ot, ['subnets', 'ipaddresses'])) {
+                        continue;
+                    }
+
+                    // only integer object ids are valid
+                    if (! is_numeric($id)) {
                         continue;
                     }
 
                     $item = $this->fetch_object($ot, 'id', $id);
+
+                    // the mapped object no longer exists, there is nothing to disclose, but the mapping is
+                    // still there - keep it visible so it can be removed, as it is done for firewall zones
                     if (! is_object($item)) {
+                        $item_id = (int) $id;
+                        // remove
+                        $remove = $admin && $nat_id ? "<span class='remove-nat-item-wrapper_".$ot.'_'.$item_id."'><a class='btn btn-xs btn-danger removeNatItem' data-id='$nat_id' data-type='$ot' data-item-id='$item_id' rel='tooltip' title='"._('Remove')."'><i class='fa fa-times'></i></a>" : '<span>';
+                        $out[] = "$remove <span class='badge badge1 badge5 alert-danger' rel='tooltip' data-container='body' title='"._('This object no longer exists')."'>"._('Deleted').'</span></span>';
+
+                        continue;
+                    }
+
+                    // check permission - skip objects in sections the user has no access to
+                    $permission_subnet_id = ($ot === 'subnets') ? $item->id : $item->subnetId;
+
+                    // an object without a subnet cannot be permission checked
+                    if (is_null($permission_subnet_id) || $this->Subnets->check_permission($user, $permission_subnet_id) == User::ACCESS_NONE) {
+                        $hidden++;
+
                         continue;
                     }
 
@@ -2161,6 +2202,11 @@ class Tools extends Common_functions
                     }
                 }
             }
+        }
+
+        // objects in sections the user has no access to are not disclosed
+        if ($hidden > 0) {
+            $out[] = "<span class='badge badge1 badge5' rel='tooltip' data-container='body' title='"._('Objects in sections you have no access to')."'>"._('Hidden')." ($hidden)</span>";
         }
 
         // result
@@ -2239,16 +2285,17 @@ class Tools extends Common_functions
      * @param  bool|mixed  $object_type  (default: false)
      * @param  bool  $object_id  (default: false)
      * @param  string  $actions_menu
+     * @param  bool|object  $user  (default: false) - if provided only objects in sections user has access to are shown
      * @return string
      */
-    public function print_nat_table($n, $is_admin = false, $nat_id = false, $admin = false, $object_type = false, $object_id = false, $actions_menu = '')
+    public function print_nat_table($n, $is_admin = false, $nat_id = false, $admin = false, $object_type = false, $object_id = false, $actions_menu = '', $user = false)
     {
         // cast to object to be sure if array provided
         $n = (object) $n;
 
         // translate json to array, links etc
-        $sources = $this->translate_nat_objects_for_display($n->src, $nat_id, $admin, $object_type, $object_id);
-        $destinations = $this->translate_nat_objects_for_display($n->dst, $nat_id, $admin, $object_type, $object_id);
+        $sources = $this->translate_nat_objects_for_display($n->src, $nat_id, $admin, $object_type, $object_id, $user);
+        $destinations = $this->translate_nat_objects_for_display($n->dst, $nat_id, $admin, $object_type, $object_id, $user);
 
         // no src/dst
         if ($sources === false) {
@@ -2508,9 +2555,10 @@ class Tools extends Common_functions
      */
     public function print_menu_prefixes($user, $prefixes, $custom_fields)
     {
-
         // user class for permissions
-        $User = new User($this->Database);
+        if ($this->User === null) {
+            $this->User = new User($this->Database);
+        }
 
         // set hidden fields
         $this->get_settings();
@@ -2528,7 +2576,7 @@ class Tools extends Common_functions
 
         // remove all not permitted!
         foreach ($prefixes as $k => $s) {
-            if ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
+            if ($this->User->get_module_permissions('pstn') == User::ACCESS_NONE) {
                 unset($prefixes[$k]);
             }
         }
@@ -2613,7 +2661,7 @@ class Tools extends Common_functions
                 $html[] = "	<td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
 
                 // device
-                if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
+                if ($this->User->get_module_permissions('devices') >= User::ACCESS_RW) {
                     $device = ($option['deviceId'] == 0 || empty($option['deviceId'])) ? false : true;
 
                     if ($device === false) {
@@ -2659,23 +2707,23 @@ class Tools extends Common_functions
                 }
 
                 // actions
-                if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
+                if ($this->User->get_module_permissions('pstn') >= User::ACCESS_R) {
                     $html[] = "	<td class='actions' style='padding:0px;'>";
                     $links = [];
                     $links[] = ['type' => 'header', 'text' => _('Show')];
                     $links[] = ['type' => 'link', 'text' => _('View prefix'), 'href' => create_link($_GET['page'], 'pstn-prefixes', $option['id']), 'icon' => 'eye', 'visible' => 'dropdown'];
 
-                    if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
+                    if ($this->User->get_module_permissions('pstn') >= User::ACCESS_RW) {
                         $links[] = ['type' => 'divider'];
                         $links[] = ['type' => 'header', 'text' => _('Manage')];
                         $links[] = ['type' => 'link', 'text' => _('Edit prefix'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/tools/pstn-prefixes/edit.php' data-class='700' data-action='edit' data-id='$option[id]'", 'icon' => 'pencil'];
                     }
 
-                    if ($User->get_module_permissions('pstn') >= User::ACCESS_RWA) {
+                    if ($this->User->get_module_permissions('pstn') >= User::ACCESS_RWA) {
                         $links[] = ['type' => 'link', 'text' => _('Delete prefix'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/tools/pstn-prefixes/edit.php' data-class='700' data-action='delete' data-id='$option[id]'", 'icon' => 'times'];
                     }
 
-                    $html[] = $User->print_actions($User->user->compress_actions, $links);
+                    $html[] = $this->User->print_actions($this->User->user->compress_actions, $links);
                     $html[] = '	</td>';
                 }
 
@@ -2930,16 +2978,17 @@ class Tools extends Common_functions
      *
      * @param  bool|int  $id  (default: false)
      * @param  bool  $count  (default: false)
-     * @return array|bool
+     * @return int|array - number of objects or the objects themselves, only objects in sections the user has access to
      */
     public function fetch_location_objects($id = false, $count = false)
     {
         // check
-        if (is_numeric($id)) {
-            // count ?
-            $select = $count ? 'count(*) as cnt ' : '*';
-            // query
-            $query = "select $select from
+        if (! is_numeric($id)) {
+            $this->Result->die('danger', _('Invalid ID'));
+        }
+
+        // query
+        $query = "select * from
                         (
                         SELECT d.id, d.hostname as name, '' as mask, 'devices' as type, '' as sectionId, d.location, d.description
                         FROM devices d
@@ -2984,18 +3033,45 @@ class Tools extends Common_functions
                         )
                         as linked ORDER BY CASE `type` WHEN 'subnets' THEN LPAD(name,39,0) WHEN 'addresses' THEN LPAD(name,39,0) ELSE name END ASC;";
 
-            // fetch
-            try {
-                $objects = $this->Database->getObjectsQuery('devices', $query, [':id' => $id]);
-            } catch (Exception $e) {
-                $this->Result->show('danger', $e->getMessage(), true);
-            }
-
-            // return
-            return count($objects) > 0 ? $objects : false;
+        // fetch
+        try {
+            $objects = $this->Database->getObjectsQuery('devices', $query, [':id' => $id]);
+        } catch (Exception $exception) {
+            $this->Result->die('danger', $exception->getMessage());
         }
 
-        return false;
+        // init permission check objects
+        if (! isset($this->Subnets)) {
+            $this->Subnets = new Subnets($this->Database);
+        }
+
+        $user = $this->get_session_user();
+
+        // no user, no objects
+        if (! is_object($user)) {
+            $objects = [];
+        } else {
+            // permissions - subnets and addresses in sections the user has no access to are removed
+            $objects = array_values(array_filter((array) $objects, function ($o) use ($user) {
+                // only subnets and addresses belong to a section
+                if ($o->type != 'subnets' && $o->type != 'addresses') {
+                    return true;
+                }
+
+                // addresses store their belonging subnet in the sectionId column
+                $subnet_id = (int) ($o->type == 'addresses' ? $o->sectionId : $o->id);
+
+                // an object without a subnet cannot be permission checked
+                if ($subnet_id === 0) {
+                    return false;
+                }
+
+                return $this->Subnets->check_permission($user, $subnet_id) > User::ACCESS_NONE;
+            }));
+        }
+
+        // count ?
+        return $count ? count($objects) : $objects;
     }
 
     /**
@@ -3270,7 +3346,7 @@ class Tools extends Common_functions
      * Fetch all objects belonging to customer
      *
      * @param  int  $customer_id
-     * @return void
+     * @return array - objects per object type, only objects in sections the user has access to
      */
     public function fetch_customer_objects($customer_id)
     {
@@ -3281,6 +3357,13 @@ class Tools extends Common_functions
             foreach ($this->get_customer_object_types() as $table => $name) {
                 $objects = $this->fetch_multiple_objects($table, 'customer_id', $customer_id, $this->get_customer_object_types_sorts($table));
                 if ($objects !== false) {
+                    // permissions - only objects in sections the user has access to
+                    if ($table == 'subnets') {
+                        $objects = $this->filter_objects_by_subnet_permission($objects, 'id');
+                    } elseif ($table == 'ipaddresses') {
+                        $objects = $this->filter_objects_by_subnet_permission($objects, 'subnetId');
+                    }
+
                     $out[$table] = $objects;
                 }
             }
@@ -3288,6 +3371,41 @@ class Tools extends Common_functions
 
         // return
         return $out;
+    }
+
+    /**
+     * Filter list of objects - objects belonging to a subnet in a section the user has no access to are removed.
+     *
+     * @param  array  $objects
+     * @param  string  $field  - field of the object holding the id of the belonging subnet
+     * @return array
+     */
+    private function filter_objects_by_subnet_permission($objects, $field)
+    {
+        if (! is_array($objects)) {
+            return [];
+        }
+
+        // init permission check objects
+        if (! isset($this->Subnets)) {
+            $this->Subnets = new Subnets($this->Database);
+        }
+
+        $user = $this->get_session_user();
+
+        // no user, no objects
+        if (! is_object($user)) {
+            return [];
+        }
+
+        return array_values(array_filter($objects, function ($object) use ($user, $field) {
+            // an object without a subnet cannot be permission checked
+            if (! isset($object->{$field}) || is_null($object->{$field})) {
+                return false;
+            }
+
+            return $this->Subnets->check_permission($user, $object->{$field}) > User::ACCESS_NONE;
+        }));
     }
 
     /**

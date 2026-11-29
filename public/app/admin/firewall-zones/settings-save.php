@@ -23,6 +23,11 @@ if ($POST->action == 'edit') {
     $User->check_module_permissions('fwzones', User::ACCESS_RWA, true, true);
 }
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // validations
 
 // check for the maximum length of the zone name, it has to be between 3 and 31. also be sure that this value is decimal.

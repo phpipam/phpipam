@@ -231,7 +231,7 @@ if ($POST->action != 'add') {
                 <button type="button" class="btn btn-xs btn-default show-masks" rel='tooltip' data-placement="bottom" title='<?php print _('Subnet masks'); ?>' data-closeClass="hidePopup2"><i class="fa fa-th-large"></i></button>
                 <?php if ($User->settings->enableSNMP == '1' && $POST->action == 'add') {
                     $csrf_scan = $User->Crypto->csrf_session_token(); ?>
-                <button type="button" class="btn btn-xs btn-default"  id='snmp-routing' rel='tooltip' data-placement="bottom" data-csrf-cookie='<?php print $csrf_scan; ?>' title='<?php print _('Search for subnets through SNMP'); ?>'><i class="fa fa-cogs"></i></button>
+                <button type="button" class="btn btn-xs btn-default"  id='snmp-routing' rel='tooltip' data-placement="bottom" data-csrf_cookie='<?php print $csrf_scan; ?>' title='<?php print _('Search for subnets through SNMP'); ?>'><i class="fa fa-cogs"></i></button>
                 <?php } ?>
                 <button type="button" class="btn btn-xs btn-default"  id='get-ripe' rel='tooltip' data-placement="bottom" title='<?php print _('Get information from RIPE / ARIN database'); ?>'><i class="fa fa-refresh"></i></button>
             </div>
@@ -333,7 +333,7 @@ if ($POST->action != 'add') {
             if ($showDropMenuFull) {
                 $Subnets->subnet_dropdown_master_only(@$subnet_old_details['masterSubnetId']);
             } else {
-                $Subnets->print_mastersubnet_dropdown_menu($POST->sectionId, @$subnet_old_details['masterSubnetId']);
+                $Subnets->print_mastersubnet_dropdown_menu($POST->sectionId, @$subnet_old_details['masterSubnetId'], false, $User->user);
             }
 ?>
         </td>

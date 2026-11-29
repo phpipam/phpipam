@@ -38,13 +38,6 @@ class Admin extends Common_functions
     private $admin_required = true;
 
     /**
-     * User
-     *
-     * @var User
-     */
-    protected $User;
-
-    /**
      * __construct function.
      *
      * @param  bool  $admin_required  (default: true)

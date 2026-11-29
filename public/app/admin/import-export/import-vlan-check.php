@@ -49,7 +49,7 @@ foreach ($vlan_domains as $vlan_domain) {
     $vdomid[$vlan_domain['name']] = $vlan_domain['id'];
     // read vlans
     $all_vlans = $Admin->fetch_multiple_objects('vlans', 'domainId', $vlan_domain['id'], 'number');
-    $all_vlans = (array) $all_vlans;
+    $all_vlans = is_array($all_vlans) ? $all_vlans : [];
     // skip empty domains
     if (count($all_vlans) == 0) {
         continue;
@@ -64,7 +64,7 @@ foreach ($vlan_domains as $vlan_domain) {
 }
 
 $rows = '';
-$counters = [];
+$counters = ['add' => 0, 'edit' => 0, 'skip' => 0, 'error' => 0];
 $unique = [];
 
 // check the fields
@@ -129,7 +129,7 @@ foreach ($data as &$cdata) {
     // Generate the custom fields columns
     if (is_array($custom_fields)) {
         foreach ($custom_fields as $myField) {
-            $cfieldtds .= '<td>'.$cdata[$myField['name']].'</td>';
+            $cfieldtds .= '<td>'.(isset($cdata[$myField['name']]) ? escape_input($cdata[$myField['name']]) : '').'</td>';
         }
     }
 
@@ -173,18 +173,18 @@ foreach ($data as &$cdata) {
         }
     }
 
-    $cdata['msg'] .= $msg;
+    $cdata['msg'] = isset($cdata['msg']) ? $cdata['msg'].$msg : $msg;
     $cdata['action'] = $action;
     $counters[$action]++;
     if (! isset($unique[$cdom][$cdata['number']])) {
         $unique[$cdom][$cdata['number']] = $cdata['name'];
     }
 
-    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>
-		<td>".$cdata['name'].'</td>
-		<td>'.$cdata['number'].'</td>
-		<td>'.$cdata['description'].'</td>
-		<td>'.$cdata['domain'].'</td>
+    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>
+		<td>".escape_input($cdata['name']).'</td>
+		<td>'.escape_input($cdata['number']).'</td>
+		<td>'.escape_input($cdata['description']).'</td>
+		<td>'.escape_input($cdata['domain']).'</td>
 		'.$cfieldtds.'
 		<td>'._((string) $cdata['msg']).'</td></tr>';
 }

@@ -21,6 +21,9 @@ $User->check_maintaneance_mode();
 // perm check popup
 $User->check_module_permissions('vlan', User::ACCESS_RW, true, false);
 
+// validate csrf cookie
+$User->Crypto->csrf_validate($POST->csrf_cookie) === false ? $Result->die('danger', _('Invalid CSRF cookie')) : '';
+
 // checks
 if (! is_numeric($POST->newDomainId)) {
     $Result->show('danger', _('Invalid ID'), true);

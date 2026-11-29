@@ -25,6 +25,9 @@ if (! is_numeric($POST->g_id)) {
 
 // get group details
 $group = $Admin->fetch_object('userGroups', 'g_id', $POST->g_id);
+if ($group === false) {
+    $Result->die('danger', _('Invalid ID'), true);
+}
 // not in group - array of ids
 $missing = $Admin->group_fetch_missing_users($POST->g_id);
 ?>
@@ -44,6 +47,7 @@ $missing = $Admin->group_fetch_missing_users($POST->g_id);
     <tr>
         <th>
             <input type="hidden" name="gid" value="<?php print escape_input($POST->g_id); ?>">
+            <input type="hidden" name="csrf_cookie" value="<?php print $User->Crypto->csrf_session_token(); ?>">
         </th>
         <th><?php print _('Name'); ?></th>
         <th><?php print _('Username'); ?></th>

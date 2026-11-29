@@ -91,7 +91,7 @@ foreach ($deviceTypes as $d) {
 // error_log ( "devicestypes : " . json_encode ($deviceTypes) ) ;
 
 $rows = '';
-$counters = [];
+$counters = ['add' => 0, 'edit' => 0, 'skip' => 0, 'error' => 0];
 $ndata = []; // store new addresses in a similar format with edata for easier processing
 
 // check the fields
@@ -222,15 +222,13 @@ foreach ($data as &$cdata) {
         }
     }
 
-    $cdata['msg'] .= $msg;
+    $cdata['msg'] = isset($cdata['msg']) ? $cdata['msg'].$msg : $msg;
     $cdata['action'] = $action;
     $counters[$action]++;
 
-    $cdata['subnet'] = $cdata['subnet'].'/'.$cdata['mask'];
-
-    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>";
+    $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>";
     foreach ($expfields as $cfield) {
-        $rows .= '<td>'.$cdata[$cfield].'</td>';
+        $rows .= '<td>'.(isset($cdata[$cfield]) ? escape_input($cdata[$cfield]) : '').'</td>';
     }
 
     $rows .= '<td>'._((string) $cdata['msg']).'</td></tr>';

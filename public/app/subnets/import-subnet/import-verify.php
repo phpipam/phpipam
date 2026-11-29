@@ -19,6 +19,12 @@ if (! isset($Tools)) {
 // verify that user is logged in, to guard against direct access of page and possible exploits
 $User->check_user_session();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    print '{"status":"error","error":"'._('Invalid CSRF cookie').'"}';
+    exit;
+}
+
 // Don't corrupt output with php errors!
 disable_php_errors();
 

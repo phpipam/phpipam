@@ -130,7 +130,7 @@ if (! is_numeric($GET->subnetId)) {
             print '</tr>';
 
             // none
-            if ($objects === false) {
+            if ($objects === []) {
                 print '<tr>';
                 print "	<td colspan='2'>".$Result->show('info', _('No objects'), false, false, true).'</td>';
                 print '</tr>';
@@ -153,7 +153,7 @@ if (! is_numeric($GET->subnetId)) {
 
                 // permissions
                 if ($User->get_module_permissions('circuits') == User::ACCESS_NONE) {
-                    unset($object_groups['circuits']);
+                    unset($object_groups['circuit']);
                 }
 
                 // loop

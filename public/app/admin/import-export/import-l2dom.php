@@ -9,11 +9,17 @@ require_once __DIR__.'/../../../../functions/functions.php';
 // initialize user object
 $Database = new Database_PDO;
 $User = new User($Database);
+$Result = new Result;
 
 // verify that user is logged in, to guard against direct access of page and possible exploits
 $User->check_user_session();
 // admin check
 $User->is_admin();
+
+// validate csrf token
+if ($User->Crypto->csrf_validate($GET->csrf) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'), true);
+}
 
 // load data from uploaded file
 include __DIR__.'/import-load-data.php';

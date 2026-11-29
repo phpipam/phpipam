@@ -21,6 +21,14 @@ $User->is_admin();
 // check maintaneance mode
 $User->check_maintaneance_mode();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger alert-absolute', _('Invalid CSRF cookie'));
+}
+
+// remove csrf token, it is not a filter field
+unset($POST->csrf_cookie);
+
 // set fields to update
 $values = ['id' => 1,
     'IPfilter' => implode(';', $POST->as_array())];

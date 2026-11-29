@@ -17,6 +17,11 @@ $User->check_user_session();
 // admin check
 $User->is_admin();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // define file
 $file = __DIR__.'/../../../../css/images/logo/logo.png';
 

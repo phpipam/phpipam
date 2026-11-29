@@ -16,11 +16,19 @@ $('body').tooltip({ selector: '[rel=tooltip]' });
  * Print IP addresses
  *******************/
 
+// set addresses
+$addresses = [];
+
 // only if set
 if (isset($objects['ipaddresses'])) {
-    // set addresses
-    $addresses = $objects['ipaddresses'];
+    // set addresses - only in sections the user has access to
+    $addresses = array_values(array_filter($objects['ipaddresses'], function ($address) use ($Subnets, $User) {
+        return $Subnets->check_permission($User->user, $address->subnetId) > User::ACCESS_NONE;
+    }));
+}
 
+// only if any are visible
+if ($addresses !== []) {
     // reset custom fields to ip addresses
     $custom_fields = $Tools->fetch_custom_fields('ipaddresses');
     // set hidden custom fields
@@ -76,10 +84,8 @@ if (isset($objects['ipaddresses'])) {
     <?php
 
 /* Addresses content print */
-    $n = 0;             // count for IP addresses - $n++ per IP address
-
     // print
-    foreach ($addresses as $dummy) {
+    foreach ($addresses as $n => $dummy) {
         // get permission and subnet
         $subnet = (array) $Tools->fetch_object('subnets', 'id', $dummy->subnetId);
         $subnet_permission = $Subnets->check_permission($User->user, $dummy->subnetId);                        // subnet permission
@@ -170,11 +176,12 @@ if (isset($objects['ipaddresses'])) {
             // get device details
             $device = (array) $Tools->fetch_object('devices', 'id', $addresses[$n]->switch);
             // set rack
-            if ($User->settings->enableRACK == '1') {
-                $rack = $device['rack'] > 0 ? "<i class='btn btn-default btn-xs fa fa-server showRackPopup' data-rackid='$device[rack]' data-deviceid='$device[id]'></i>" : '';
+            $rack = '';
+            if ($User->settings->enableRACK == '1' && ($device['rack'] ?? 0) > 0) {
+                $rack = "<i class='btn btn-default btn-xs fa fa-server showRackPopup' data-rackid='".(int) $device['rack']."' data-deviceid='".(int) ($device['id'] ?? 0)."'></i>";
             }
 
-            print "<td class='hidden-xs hidden-sm hidden-md'>$rack <a href='".create_link('tools', 'devices', @$device['id'])."'>".@$device['hostname'].'</a></td>';
+            print "<td class='hidden-xs hidden-sm hidden-md'>$rack <a href='".create_link('tools', 'devices', $device['id'] ?? '')."'>".($device['hostname'] ?? '').'</a></td>';
         }
 
         // print port
@@ -203,21 +210,18 @@ if (isset($objects['ipaddresses'])) {
             // ping
             $links[] = ['type' => 'divider'];
             $links[] = ['type' => 'header', 'text' => _('Status check')];
-            $links[] = ['type' => 'link', 'text' => _('Check availability'), 'href' => '', 'class' => 'ping_ipaddress', 'dataparams' => " data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."'", 'icon' => 'cogs'];
+            $links[] = ['type' => 'link', 'text' => _('Check availability'), 'href' => '', 'class' => 'ping_ipaddress', 'dataparams' => " data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'cogs'];
         }
         if ($User->get_module_permissions('customers') >= User::ACCESS_RW) {
             $links[] = ['type' => 'divider'];
             $links[] = ['type' => 'header', 'text' => _('Unlink')];
-            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='ipaddresses' data-id='{$addresses[$n]->id}'", 'icon' => 'unlink'];
+            $links[] = ['type' => 'link', 'text' => _('Unlink object'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/customers/unlink.php' data-class='700' data-object='ipaddresses' data-id='{$addresses[$n]->id}' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'unlink'];
         }
         // print links
         print $User->print_actions($User->user->compress_actions, $links);
         print '</td>';
 
         print '</tr>'."\n";
-
-        // next
-        $n++;
     }
     ?>
 

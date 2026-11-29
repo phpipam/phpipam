@@ -15,7 +15,7 @@ $User->check_user_session();
 <?php if ($User->settings->enableNAT == '1' && $User->get_module_permissions('nat') >= User::ACCESS_RWA) { ?>
 <div class="btn-group">
     <a href="" class='btn btn-sm btn-default open_popup' data-script='app/admin/nat/edit.php' data-class='700' data-action='add' data-id='' style='margin-bottom:10px;'><i class='fa fa-plus'></i> <?php print _('Add nat'); ?></a>
-    <a class='btn btn-sm btn-default open_popup' data-script='app/admin/nat/cleanup.php' data-class='700'><i class="fa fa-legal"></i> <?php print _('Cleanup'); ?></a>
+    <a class='btn btn-sm btn-default open_popup' data-script='app/admin/nat/cleanup.php' data-class='700' data-csrf_cookie='<?php print $User->Crypto->csrf_session_token(); ?>'><i class="fa fa-legal"></i> <?php print _('Cleanup'); ?></a>
 </div>
 <br>
 <?php } ?>
@@ -121,9 +121,9 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
             print '</tr>';
         } else {
             foreach ($nats as $n) {
-                // translate json to array, links etc
-                $sources = $Tools->translate_nat_objects_for_display($n->src);
-                $destinations = $Tools->translate_nat_objects_for_display($n->dst);
+                // translate json to array, links etc - only objects the user has access to
+                $sources = $Tools->translate_nat_objects_for_display($n->src, false, false, false, false, $User->user);
+                $destinations = $Tools->translate_nat_objects_for_display($n->dst, false, false, false, false, $User->user);
 
                 // no src/dst
                 if ($sources === false) {

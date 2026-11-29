@@ -1,11 +1,13 @@
 <?php
-/* site functions */
-require_once __DIR__.'/../functions/functions.php';
 
 /* config */
+require_once __DIR__.'/../functions/classes/class.Config.php';
 if (! file_exists(Config::config_file_path())) {
     exit("<br><hr>-- config.php file missing! Please copy default config file `config.dist.php` to `config.php` and set configuration! --<hr><br>phpipam installation documentation: <a href='http://phpipam.net/documents/installation/'>http://phpipam.net/documents/installation/</a>");
 }
+
+/* site functions */
+require_once __DIR__.'/../functions/functions.php';
 
 /* API check - process API if requested */
 if ($Rewrite->is_api()) {
@@ -217,7 +219,7 @@ if ($Rewrite->is_api()) {
 
     <!-- maintenance mode -->
             <?php
-            $text_append_maint = $User->is_admin(false) ? "<a class='btn btn-xs btn-default open_popup' data-script='app/admin/settings/remove-maintaneance.php' data-class='400' data-action='edit'>"._('Remove').'</a>' : '';
+            $text_append_maint = $User->is_admin(false) ? "<a class='btn btn-xs btn-default open_popup' data-script='app/admin/settings/remove-maintaneance.php' data-class='400' data-action='edit' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'>"._('Remove').'</a>' : '';
         if ($User->settings->maintaneanceMode == '1') {
             $Result->show('warning text-center nomargin', "<i class='fa fa-info'></i> "._('System is running in maintenance mode').' !'.$text_append_maint, false);
         }

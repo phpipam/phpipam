@@ -26,6 +26,15 @@ class Common_functions
     public $settings;
 
     /**
+     * User object
+     *
+     * (default value: null)
+     *
+     * @var User|null
+     */
+    protected $User;
+
+    /**
      * If Jdon validation error occurs it will be saved here
      *
      * (default value: false)
@@ -481,6 +490,21 @@ class Common_functions
         $this->settings = $settings;
 
         return $this->settings;
+    }
+
+    /**
+     * Current session user.
+     * The User object is created only once per object, and only if it is really needed.
+     *
+     * @return mixed
+     */
+    protected function get_session_user()
+    {
+        if (! isset($this->User)) {
+            $this->User = new User($this->Database);
+        }
+
+        return $this->User->user;
     }
 
     /**
@@ -1796,7 +1820,7 @@ class Common_functions
         } elseif ($type == 'text') {
             // text
             if (! is_blank($value)) {
-                print "<i class='fa fa-gray fa-comment' rel='tooltip' data-container='body' data-html='true' title='".str_replace("\n", '<br>', escape_input($value))."'>";
+                print "<i class='fa fa-gray fa-comment' rel='tooltip' data-container='body' data-html='true' title='".str_replace("\n", '<br>', $value)."'>";
             } else {
                 print '';
             }

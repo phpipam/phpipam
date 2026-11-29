@@ -1,6 +1,10 @@
 <?php
 /* functions */
 require_once __DIR__.'/../../../../functions/functions.php';
+
+// initialize user object
+$Database = new Database_PDO;
+$User = new User($Database);
 ?>
 <!-- header -->
 <div class="pHeader"><?php print _('PTR zone refresh records'); ?></div>
@@ -14,7 +18,7 @@ require_once __DIR__.'/../../../../functions/functions.php';
     <br>
 
     <div class="text-righ2t">
-        <a class="btn btn-default btn-sm refreshPTRsubnetSubmit" data-subnetId=<?php print escape_input($POST->subnetId); ?>><i class="fa fa-refresh"></i> Regenerate</a>
+        <a class="btn btn-default btn-sm refreshPTRsubnetSubmit" data-subnetId=<?php print escape_input($POST->subnetId); ?> data-csrf_cookie="<?php print $User->Crypto->csrf_session_token(); ?>"><i class="fa fa-refresh"></i> Regenerate</a>
         <hr>
     </div>
 

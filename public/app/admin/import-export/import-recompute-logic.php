@@ -59,6 +59,9 @@ foreach ($GET as $key => $value) {
     }
 }
 
+// pass csrf token to the save form
+$pass_inputs .= "<input name='csrf' type='hidden' value='".$User->Crypto->csrf_session_token()."' style='display:none;'>";
+
 // print "<pre>";print_r($rlist);print "</pre>";
 
 // fetch all sections and store their names

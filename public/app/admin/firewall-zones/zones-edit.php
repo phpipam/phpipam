@@ -25,6 +25,9 @@ if ($POST->action == 'edit') {
     $User->check_module_permissions('fwzones', User::ACCESS_RWA, true, true);
 }
 
+// csrf cookie for the form
+$csrf_cookie = $User->Crypto->csrf_session_token();
+
 // validate action
 $Admin->validate_action(false);
 
@@ -70,6 +73,7 @@ $(document).ready(function() {
 <div class="pContent">
 <!-- form -->
 <form id="zoneEdit">
+<input type="hidden" name="csrf_cookie" value="<?php print escape_input($csrf_cookie); ?>">
 <!-- table -->
 <table class="table table-noborder table-condensed">
     <!-- zone name -->
@@ -160,7 +164,7 @@ if ($POST->action == 'add') {
 <div class="zoneNetwork">
 <table class="table table-noborder table-condensed" style="padding-bottom:20px;">
 <?php
-if (isset($firewallZone->network)) {
+if (! empty($firewallZone->network)) {
     print "<tr><td colspan='2'><hr></tr>";
     $rowspan = count($firewallZone->network);
     $i = 1;
@@ -174,7 +178,9 @@ if (isset($firewallZone->network)) {
         print '<span><i class="fa fa-close"></i></span>';
         print '</a>';
 
-        if ($network->subnetIsFolder == 1) {
+        if (! empty($network->staleBinding)) {
+            print _('Deleted network').'</td>';
+        } elseif ($network->subnetIsFolder == 1) {
             print 'Folder: '.$network->subnetDescription.'</td>';
         } else {
             // display network information with or without description
