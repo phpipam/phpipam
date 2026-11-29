@@ -77,24 +77,6 @@ if ($POST->rackid > 0 || @$device['rack'] > 0) {
     // available spaces
     [$available, $available_back] = $Racks->free_u($rack, $rack_devices, $rack_contents, $device);
     ?>
-    <script>
-    $(document).ready(function(){
-        if ($("[rel=tooltip]").length) {
-            $("[rel=tooltip]").tooltip();
-        }
-
-        /* bootstrap switch */
-        var switch_options = {
-            onColor: 'default',
-            offColor: 'default',
-            onText: 'Yes',
-            offText: 'No',
-            size: "mini"
-        };
-        $(".input-switch").bootstrapSwitch(switch_options);
-    });
-    </script>
-
     <tr>
         <td></td>
         <td>

@@ -102,6 +102,9 @@ $('#switchManagementEdit select[name=rack]').change(function() {
    // load dropdown
    $.post("app/admin/devices/edit-rack-dropdown.php", {rackid:$('#switchManagementEdit select[name=rack]').val(), deviceid:$('#switchManagementEdit input[name=switchid]').val(), action:$('#switchManagementEdit input[name=action]').val()}, function(data) {
         $('tbody#rack').html(data);
+        /* initialize controls in the newly loaded rows */
+        $('tbody#rack [rel=tooltip]').tooltip();
+        $('tbody#rack .input-switch').bootstrapSwitch({onColor: 'default', offColor: 'default', onText: 'Yes', offText: 'No', size: "mini"});
    });
 });
 </script>
