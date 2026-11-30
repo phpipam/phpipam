@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     # Add "pull-requests: write" if PR staleness is ever enabled, or the run fails with 403s.
     permissions:
+      actions: write
       issues: write
     steps:
       - uses: actions/stale@v11
