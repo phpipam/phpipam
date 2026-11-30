@@ -54,25 +54,19 @@ if (isset($objects['circuits'])) {
     print '</tr>';
     print '</thead>';
 
-    // no circuits
-    if ($circuits === false) {
-        $colspan = 6 + $colspanCustom;
-        print '<tr>';
-        print "	<td colspan='$colspan'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-        print '</tr>';
-    }
+    print '<tbody>';
     // result
-    else {
+    if ($circuits !== false) {
         foreach ($circuits as $circuit) {
             // reformat locations
             $locationA = $Tools->reformat_circuit_location($circuit->device1, $circuit->location1);
-            $locationA_html = "<span class='text-muted'>Not set</span>";
+            $locationA_html = "<span class='text-muted'>"._('Not set').'</span>';
             if ($locationA !== false) {
                 $locationA_html = "<a href='".create_link($GET->page, $locationA['type'], $locationA['id'])."'>$locationA[name]</a> <i class='fa fa-gray $locationA[icon]'></i>";
             }
 
             $locationB = $Tools->reformat_circuit_location($circuit->device2, $circuit->location2);
-            $locationB_html = "<span class='text-muted'>Not set</span>";
+            $locationB_html = "<span class='text-muted'>"._('Not set').'</span>';
             if ($locationB !== false) {
                 $locationB_html = "<a href='".create_link($GET->page, $locationB['type'], $locationB['id'])."'>$locationB[name]</a> <i class='fa fa-gray $locationB[icon]'></i>";
             }
@@ -127,6 +121,12 @@ if (isset($objects['circuits'])) {
 
             print '</tr>'."\n";
         }
+    }
+    print '</tbody>';
+    print '</table>';
+
+    if ($circuits === false) {
+        $Result->warn('info', _('No results').'!');
     }
 } else {
     $Result->warn('info', _('No objects'));

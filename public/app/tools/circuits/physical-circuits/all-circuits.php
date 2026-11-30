@@ -66,18 +66,9 @@ print '	<th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
-// no circuits
-if ($circuits === false) {
-    $colspan = 9 + $colspanCustom;
-    if ($User->settings->enableCustomers == '1') {
-        $colspan++;
-    }
-    print '<tr>';
-    print "	<td colspan='$colspan'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-    print '</tr>';
-}
+print '<tbody>';
 // result
-else {
+if ($circuits !== false) {
     foreach ($circuits as $circuit) {
         // reformat locations
         $locationA = $Tools->reformat_circuit_location($circuit->device1, $circuit->location1);
@@ -142,4 +133,9 @@ else {
     }
 }
 
+print '</tbody>';
 print '</table>';
+
+if ($circuits === false) {
+    $Result->warn('info', _('No results').'!');
+}

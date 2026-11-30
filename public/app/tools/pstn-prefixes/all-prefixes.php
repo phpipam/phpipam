@@ -60,21 +60,21 @@ elseif ($User->settings->enablePSTN != '1') {
 
     print '<tbody>';
 
-    // if none than print
+    $notice = [];
     if ($all_prefixes === false) {
-        print '<tr>';
-        print " <td colspan='$colspan'>".$Result->warn('info', _('No PSTN prefixes configured'), false, true).'</td>';
-        print '</tr>';
+        $notice[] = $Result->warn('info', _('No PSTN prefixes configured'), false, true);
     } else {
         $html = $Tools->print_menu_prefixes($User->user, $all_prefixes, $custom);
         if ($html !== false) {
             print implode("\n", $html);
         } else {
-            print '<tr>';
-            print " <td colspan='$colspan'>".$Result->warn('info', _('No PSTN prefixes available'), false, true).'</td>';
-            print '</tr>';
+            $notice[] = $Result->warn('info', _('No PSTN prefixes available'), false, true);
         }
     }
     print '</tbody>';
     print '</table>';
+
+    foreach ($notice as $n) {
+        print $n;
+    }
 }

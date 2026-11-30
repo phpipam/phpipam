@@ -63,8 +63,8 @@ print '</div>';
 if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
     $csrf = $User->Crypto->csrf_session_token();
     print '<div class="btn-group pull-right" style="margin-bottom:10px;">';
-    print '	<div class="hidden"><select name="dataType" csrf="'.$csrf.'"><option value="devices" selected="selected">Devices</option></select></div>';
-    print '	<button class="dataExport btn btn-sm btn-default" rel="tooltip" data-placement="bottom" title="" data-original-title="Export data entries for the selected type"><i class="fa fa-download"></i> Export</button>';
+    print '	<div class="hidden"><select name="dataType" csrf="'.$csrf.'"><option value="devices" selected="selected">'._('Devices').'</option></select></div>';
+    print '	<button class="dataExport btn btn-sm btn-default" rel="tooltip" data-placement="bottom" title="" data-original-title="'._('Export data entries for the selected type').'"><i class="fa fa-download"></i> '._('Export').'</button>';
     print '</div>';
     print '<div class="clearfix"></div>';
 }
@@ -109,15 +109,8 @@ print '</tr>';
 print '</thead>';
 
 print '<tbody>';
-// no devices
-if ($devices === false) {
-    $colspan = 6 + $colspanCustom;
-    print '<tr>';
-    print "	<td colspan='$colspan'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-    print '</tr>';
-}
 // result
-else {
+if ($devices !== false) {
     $cnt_ips = $Tools->count_all_database_objects('ipaddresses', 'switch');
     $cnt_subnets = $Tools->count_all_database_objects('subnets', 'device');
 
@@ -230,3 +223,7 @@ else {
 }
 print '</tbody>';
 print '</table>';
+
+if ($devices === false) {
+    $Result->warn('info', _('No results').'!');
+}

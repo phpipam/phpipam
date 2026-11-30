@@ -68,16 +68,12 @@ if ($slaves) {
                 $m++;
             }
         }
-        // no because of permissions
-        if ($m == 0) {
-            print '<tr>';
-            print "<td colspan='2'>";
-            $Result->warn('info', _('Folder has no subfolders').'!');
-            print '</td>';
-            print '</tr>';
-        }
         print '</tbody>';
         print '</table>';
+
+        if ($m == 0) {
+            $Result->warn('info', _('Folder has no subfolders').'!');
+        }
     }
     // print subnets
     if (count($subnets) > 0 && $GET->sPage !== 'map' && $GET->sPage !== 'mapsearch') {
@@ -196,17 +192,12 @@ if ($slaves) {
                 $m++;               // for count
             }
         }
-        // no because of permissions
-        if ($m == 0) {
-            print '<tr>';
-            print "<td colspan='7' class='visible-md visible-lg'>";
-            print "<td colspan='4' class='visible-xs visible-sm'>";
-            $Result->warn('info', _('Folder has no belonging subnets').'!');
-            print '</td>';
-            print '</tr>';
-        }
         print '</tbody>';
         print '</table>'."\n";
+
+        if ($m == 0) {
+            $Result->warn('info', _('Folder has no belonging subnets').'!');
+        }
     }
 } else {
     print '<hr>';

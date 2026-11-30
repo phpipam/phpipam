@@ -312,7 +312,7 @@ else {
                         $m++;
                     }
                 }
-                // none
+                // none: notice stays inside this device's <tbody>, it belongs to the device above
                 if ($dc == 0) {
                     print "<tr><td colspan='$colspan'>".$Result->warn('info', _('No subnets found'), false, true).'</td></tr>';
                 }

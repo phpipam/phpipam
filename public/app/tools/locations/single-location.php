@@ -129,12 +129,8 @@ if (! is_numeric($GET->subnetId)) {
             print "	<td colspan='2'><h4 style='margin-top:50px;'>"._('Belonging objects').'</h4><hr></td>';
             print '</tr>';
 
-            // none
-            if ($objects === []) {
-                print '<tr>';
-                print "	<td colspan='2'>".$Result->warn('info', _('No objects'), false, true).'</td>';
-                print '</tr>';
-            } else {
+            // print belonging objects
+            if ($objects !== []) {
                 // reindex
                 $object_groups = ['racks' => [], 'devices' => [], 'subnets' => []];
                 foreach ($objects as $o) {
@@ -208,6 +204,10 @@ if (! is_numeric($GET->subnetId)) {
             }
 
             print '</table>';
+
+            if ($objects === []) {
+                $Result->warn('info', _('No objects'));
+            }
 
             print '</div>';
 

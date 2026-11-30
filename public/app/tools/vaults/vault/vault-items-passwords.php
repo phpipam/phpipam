@@ -34,6 +34,8 @@ if (is_array(@$custom_fields)) {
 print "	<th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
+$notice = [];
+
 print '<tbody>';
 if ($passwords !== false) {
     // loop
@@ -56,7 +58,7 @@ if ($passwords !== false) {
         if ($trclass == 'alert-danger') {
             print "	<td><i class='fa fa-warning' style='width:20px;'></i> <span>********</span></td>";
         } else {
-            print "	<td><i class='fa fa-eye passShow' style='width:20px;' rel='tooltip' title='Show password' data-pass='".escape_input($values['password'])."'></i> <span>********</span></td>";
+            print "	<td><i class='fa fa-eye passShow' style='width:20px;' rel='tooltip' title='"._('Show password')."' data-pass='".escape_input($values['password'])."'></i> <span>********</span></td>";
         }
         print "	<td class='hidden-sm'>".escape_input($values['description']).'</td>';
 
@@ -84,15 +86,15 @@ if ($passwords !== false) {
         print '	</tr>';
     }
 } else {
-    print '<tr>';
-    print "	<td colspan='$csize'>";
-    $Result->warn('info', _('No items'));
-    print '	</td>';
-    print '</tr>';
+    $notice[] = $Result->warn('info', _('No items'), false, true);
 }
 
 print '</tbody>';
 print '</table>';
+
+foreach ($notice as $n) {
+    print $n;
+}
 ?>
 
 <script type="text/javascript">
@@ -100,14 +102,14 @@ $(document).ready(function () {
 //show pass
 $(document).on("click", ".fa-eye.passShow", function () {
     $(this).removeClass('fa-eye').addClass('fa-lock');
-    $(this).attr('data-original-title', "Hide password");
+    $(this).attr('data-original-title', "<?php print _('Hide password'); ?>");
     $(this).next().next().html($(this).attr("data-pass"))
 })
 
 // hide pass
 $(document).on("click", ".fa-lock.passShow", function () {
     $(this).removeClass('fa-lock').addClass('fa-eye');
-    $(this).attr('data-original-title', "Show password");
+    $(this).attr('data-original-title', "<?php print _('Show password'); ?>");
     $(this).next().next().html("********")
 })
 

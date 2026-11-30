@@ -45,11 +45,7 @@ $colspan_dhcp = 4;
     <tbody>
     <?php
     // none
-    if (! is_array($numbers)) {
-        print '<tr>';
-        print " <td colspan='$colspan'>".$Result->warn('info', _('No numbers'), false, true).'</td>';
-        print '</tr>';
-    } else {
+    if (is_array($numbers)) {
         // add raw
         foreach ($numbers as $n) {
             // number to raw - just number
@@ -188,3 +184,9 @@ $colspan_dhcp = 4;
     </tbody>
 
 </table>
+
+<?php
+if (! is_array($numbers)) {
+    $Result->warn('info', _('No numbers'));
+}
+?>

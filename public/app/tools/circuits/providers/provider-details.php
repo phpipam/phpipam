@@ -151,6 +151,7 @@ if ($provider !== false) {
         print '</tr>';
         print '</thead>';
 
+        print '<tbody>';
         foreach ($provider_circuits as $circuit) {
             // reformat locations
             $locationA = $Tools->reformat_circuit_location($circuit->device1, $circuit->location1);
@@ -211,6 +212,7 @@ if ($provider !== false) {
             print '</tr>'."\n";
         }
 
+        print '</tbody>';
         print '</table>';
     }
 

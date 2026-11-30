@@ -145,7 +145,9 @@ if ($domain === false) {
 <tbody>
         <?php
 
-    // function to print record
+    $notice = [];
+
+        // function to print record
         function print_record($r)
         {
             global $User;
@@ -199,14 +201,15 @@ if ($domain === false) {
                 print_record($r);
             }
         } else {
-            print '<tr>';
-            print "	<td colspan='7'><div class='alert alert-info'>"._('No records').'</div></td>';
-            print '</tr>';
+            $notice[] = $Result->warn('info', _('No records'), false, true);
         }
 
         ?>
 </tbody>
 </table>
         <?php
+        foreach ($notice as $n) {
+            print $n;
+        }
     }
 }

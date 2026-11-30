@@ -126,6 +126,7 @@ if (is_array($custom_fields)) {
 </tr>
 </thead>
 
+<tbody>
 
 <?php
 /* Addresses content print */
@@ -306,4 +307,5 @@ else {
 }
 ?>
 
+</tbody>
 </table>    <!-- end IP address table -->

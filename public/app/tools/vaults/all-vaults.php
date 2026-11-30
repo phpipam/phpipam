@@ -15,7 +15,6 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
 
     // get custom fields
     $custom_fields_v = $Tools->fetch_custom_fields('vaults');
-    $colspan = 4 + count(@$custom_fields_v);
 
     // create new Vault
     if ($User->get_module_permissions('vaults') == User::ACCESS_RWA) {
@@ -59,6 +58,8 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
         } else {
             $icon = 'fa fa-certificate';
         }
+
+        $notice = [];
 
         // loop
         print '<tbody>';
@@ -116,12 +117,14 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
                 print '</tr>'."\n";
             }
         } else {
-            print '<tr class="text-top">';
-            print '	<td colspan="'.$colspan.'">'.$Result->warn('info', _('No vaults created'), false, true).'</td>';
-            print '</tr>';
+            $notice[] = $Result->warn('info', _('No vaults created'), false, true);
         }
 
         print '</tbody>';
         print '</table>';
+
+        foreach ($notice as $n) {
+            print $n;
+        }
     }
 }

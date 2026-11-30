@@ -58,14 +58,8 @@ if ($User->settings->enableRouting != '1') {
     print '</thead>';
 
     print '<tbody>';
-    // none
-    if ($all_bgp_entries === false) {
-        print '<tr>';
-        print " <td colspan='$colspan'>".$Result->warn('info', _('No BGP information available'), false, true).'</td>';
-        print '</tr>';
-    }
     // print
-    else {
+    if ($all_bgp_entries !== false) {
         // set printed locations array
         $printed_locations = [];
 
@@ -119,4 +113,8 @@ if ($User->settings->enableRouting != '1') {
     }
     print '</tbody>';
     print '</table>';
+
+    if ($all_bgp_entries === false) {
+        $Result->warn('info', _('No BGP information available'));
+    }
 }

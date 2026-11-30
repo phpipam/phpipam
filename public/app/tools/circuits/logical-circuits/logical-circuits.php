@@ -60,15 +60,9 @@ print '	<th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
-// no circuits
-if ($circuits === false) {
-    $colspan = 6 + $colspanCustom;
-    print '<tr>';
-    print "	<td colspan='$colspan'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-    print '</tr>';
-}
+print '<tbody>';
 // result
-else {
+if ($circuits !== false) {
     foreach ($circuits as $circuit) {
         // print details
         print '<tr>';
@@ -121,4 +115,9 @@ else {
         print '</tr>'."\n";
     }
 }
+print '</tbody>';
 print '</table>';
+
+if ($circuits === false) {
+    $Result->warn('info', _('No results').'!');
+}

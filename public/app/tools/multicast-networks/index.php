@@ -334,10 +334,11 @@ if ($subnets !== false) {
     print '</tbody>';
 }
 
-// none
-if ($subnet_count === 0) {
-    print "<tr><td colspan='$colSpan'>".$Result->warn('info', _('No multicast subnets available')).'</td></tr>';
-}
-
 ?>
 </table>
+
+<?php
+if ($subnet_count === 0) {
+    $Result->warn('info', _('No multicast subnets available'));
+}
+?>

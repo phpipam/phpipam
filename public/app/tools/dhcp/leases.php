@@ -70,9 +70,11 @@ function print_leases($s)
     <th data-sortable="true"><?php print _('Hostname'); ?></th>
 </tr>
 </thead>
+<tbody>
 
 <!-- subnets -->
 <?php
+$notice = [];
 // v4
 $html[] = '<tr>';
 $html[] = "<td class='th' colspan='8'>"._('IPv4 leases').'</td>';
@@ -80,15 +82,11 @@ $html[] = '</tr>';
 
 // IPv4 not configured
 if ($leases4 === false) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='8'>".$Result->warn('info', _('IPv4 not configured on DHCP server'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('IPv4 not configured on DHCP server'), false, true);
 }
 // no subnets found
 elseif (count($leases4) == 0) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='8'>".$Result->warn('info', _('No IPv4 leases'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('No IPv4 leases'), false, true);
 } else {
     foreach ($leases4 as $s) {
         $html = array_merge($html, print_leases($s));
@@ -100,17 +98,13 @@ $html[] = '<tr>';
 $html[] = "<td class='th' colspan='8'>"._('IPv6 leases').'</td>';
 $html[] = '</tr>';
 
-// IPv4 not configured
+// IPv6 not configured
 if ($leases6 === false) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='8'>".$Result->warn('info', _('IPv6 not configured on DHCP server'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('IPv6 not configured on DHCP server'), false, true);
 }
 // no subnets found
 elseif (count($leases6) == 0) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='8'>".$Result->warn('info', _('No IPv6 leases'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('No IPv6 leases'), false, true);
 } else {
     foreach ($leases6 as $s) {
         $html = array_merge($html, print_leases($s));
@@ -122,3 +116,9 @@ print implode("\n", $html);
 ?>
 </tbody>
 </table>
+
+<?php
+foreach ($notice as $n) {
+    print $n;
+}
+?>

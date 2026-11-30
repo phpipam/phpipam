@@ -82,11 +82,14 @@ else {
     print "<table class='table table-threshold table-top sortable sorted table-noborder'>";
 
     // headers
+    print '<thead>';
     print '<tr>';
     print ' <th data-sortable="true">'._('Subnet').'</th>';
     print ' <th data-sortable="true">'._('Usage').'</th>';
     print '</tr>';
+    print '</thead>';
 
+    print '<tbody>';
     // print
     foreach ($out as $s) {
         // set class
@@ -107,5 +110,6 @@ else {
         print '</tr>';
     }
 
+    print '</tbody>';
     print '</table>';
 }

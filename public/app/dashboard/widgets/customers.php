@@ -44,14 +44,9 @@ print '	<th data-sortable="true">'._('Contact').'</th>';
 print '</tr>';
 print '</thead>';
 
-// no customers
-if ($customers === false) {
-    print '<tr>';
-    print "	<td colspan='3'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-    print '</tr>';
-}
+print '<tbody>';
 // result
-else {
+if ($customers !== false) {
     foreach ($customers as $customer) {
         // print details
         print '<tr>'."\n";
@@ -62,5 +57,11 @@ else {
     }
 }
 
+print '</tbody>';
 print '</table>';
+
+if ($customers === false) {
+    $Result->warn('info', _('No results').'!');
+}
+
 print '</div>';

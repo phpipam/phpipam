@@ -52,14 +52,8 @@ if ($User->settings->enableRACK != '1') {
     print '</thead>';
 
     print '<tbody>';
-    // none
-    if ($Racks->all_racks === false) {
-        print '<tr>';
-        print " <td colspan='".$colspan."'>".$Result->warn('info', _('No racks available'), false, true).'</td>';
-        print '</tr>';
-    }
     // print
-    else {
+    if ($Racks->all_racks !== false) {
         // set printed locations array
         $printed_locations = [];
 
@@ -145,4 +139,8 @@ if ($User->settings->enableRACK != '1') {
     }
     print '</tbody>';
     print '</table>';
+
+    if ($Racks->all_racks === false) {
+        $Result->warn('info', _('No racks available'));
+    }
 }

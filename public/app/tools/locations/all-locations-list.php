@@ -57,11 +57,7 @@ elseif ($User->settings->enableLocations != '1') {
     print '<tbody>';
 
     // if none than print
-    if ($all_locations === false) {
-        print '<tr>';
-        print " <td colspan='$colspan'>".$Result->warn('info', _('No Locations configured'), false, true).'</td>';
-        print '</tr>';
-    } else {
+    if ($all_locations !== false) {
         foreach ($all_locations as $l) {
             // Do not count subnets and addresses in sections the user has no access to
             $cnt = $Tools->fetch_location_objects($l->id, true);
@@ -117,4 +113,8 @@ elseif ($User->settings->enableLocations != '1') {
     }
     print '</tbody>';
     print '</table>';
+
+    if ($all_locations === false) {
+        $Result->warn('info', _('No Locations configured'));
+    }
 }

@@ -89,6 +89,7 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
 
     // init array
     $nats_reordered = ['source' => [], 'static' => [], 'destination' => []];
+    $notice = [];
 
     // rearrange based on type
     if ($all_nats !== false) {
@@ -116,9 +117,7 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
 
         // if none than print
         if (count($nats) == 0) {
-            print '<tr>';
-            print " <td colspan='$colspan'>".$Result->warn('info', _('No')." $k "._('NAT configured'), false, true).'</td>';
-            print '</tr>';
+            $notice[] = $Result->warn('info', _('No')." $k "._('NAT configured'), false, true);
         } else {
             foreach ($nats as $n) {
                 // translate json to array, links etc - only objects the user has access to
@@ -203,4 +202,8 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
     }
     print '</tbody>';
     print '</table>';
+
+    foreach ($notice as $n) {
+        print $n;
+    }
 }

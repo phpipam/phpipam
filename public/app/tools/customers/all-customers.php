@@ -57,15 +57,9 @@ print '	<th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
-// no customers
-if ($customers === false) {
-    $colspan = 4 + $colspanCustom;
-    print '<tr>';
-    print "	<td colspan='$colspan'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-    print '</tr>';
-}
+print '<tbody>';
 // result
-else {
+if ($customers !== false) {
     foreach ($customers as $customer) {
         // print details
         print '<tr>'."\n";
@@ -111,4 +105,9 @@ else {
     }
 }
 
+print '</tbody>';
 print '</table>';
+
+if ($customers === false) {
+    $Result->warn('info', _('No results').'!');
+}

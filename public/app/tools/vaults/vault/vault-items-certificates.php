@@ -38,6 +38,8 @@ if (is_array(@$custom_fields)) {
 print "	<th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
+$notice = [];
+
 print '<tbody>';
 if ($certificates_db !== false) {
     // loop
@@ -131,12 +133,12 @@ if ($certificates_db !== false) {
         }
     }
 } else {
-    print '<tr>';
-    print "	<td colspan='$csize'>";
-    $Result->warn('info', 'No items');
-    print '	</td>';
-    print '</tr>';
+    $notice[] = $Result->warn('info', _('No items'), false, true);
 }
 
 print '</tbody>';
 print '</table>';
+
+foreach ($notice as $n) {
+    print $n;
+}

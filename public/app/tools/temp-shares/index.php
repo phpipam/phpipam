@@ -108,14 +108,16 @@ elseif (! is_object($temp_shares)) {
             print '</tr>';
         }
     }
-    // none permitted
+    $notice = [];
     if ($cnt === 0) {
-        print '<tr>';
-        print "	<td colspan='7'><div class='alert alert-info'>"._('No temporary shares available').'</div></td>';
-        print '</tr>';
+        $notice[] = $Result->warn('info', _('No temporary shares available'), false, true);
     }
 
     ?>
 </tbody>
 </table>
-<?php } ?>
+<?php
+    foreach ($notice as $n) {
+        print $n;
+    }
+} ?>

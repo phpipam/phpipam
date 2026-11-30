@@ -58,15 +58,9 @@ print '	<th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
-// no circuits
-if ($circuit_providers === false) {
-    $colspan = 5 + $colspanCustom;
-    print '<tr>';
-    print "	<td colspan='$colspan'>".$Result->warn('info', _('No results').'!', false, true).'</td>';
-    print '</tr>';
-}
+print '<tbody>';
 // result
-else {
+if ($circuit_providers !== false) {
     foreach ($circuit_providers as $provider) {
         // count items belonging to provider
         $cnt = $Database->numObjectsFilter('circuits', 'provider', $provider->id);
@@ -110,4 +104,9 @@ else {
     }
 }
 
+print '</tbody>';
 print '</table>';
+
+if ($circuit_providers === false) {
+    $Result->warn('info', _('No results').'!');
+}

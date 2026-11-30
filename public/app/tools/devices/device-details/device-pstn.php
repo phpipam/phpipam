@@ -66,11 +66,7 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
 
     print '<tbody>';
     // if none than print
-    if ($subprefixes === false) {
-        print '<tr>';
-        print " <td colspan='$colspan'>".$Result->warn('info', _('No PSTN prefixes attached to device'), false, true).'</td>';
-        print '</tr>';
-    } else {
+    if ($subprefixes !== false) {
         // print
         foreach ($subprefixes as $sp) {
             print '<tr>';
@@ -124,4 +120,8 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
 
     print '</tbody>';
     print '</table>';
+
+    if ($subprefixes === false) {
+        $Result->warn('info', _('No PSTN prefixes attached to device'));
+    }
 }

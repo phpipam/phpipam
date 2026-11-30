@@ -95,9 +95,11 @@ function print_subnets($s)
     <th data-sortable="true"><?php print _('Options'); ?></th>
 </tr>
 </thead>
+<tbody>
 
 <!-- subnets -->
 <?php
+$notice = [];
 // v4
 $html[] = '<tr>';
 $html[] = "<td class='th' colspan='4'>"._('IPv4 subnets').'</td>';
@@ -105,15 +107,11 @@ $html[] = '</tr>';
 
 // IPv4 not configured
 if ($subnets4 === false) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='4'>".$Result->warn('info', _('IPv4 not configured on DHCP server'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('IPv4 not configured on DHCP server'), false, true);
 }
 // no subnets found
 elseif (count($subnets4) == 0) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='4'>".$Result->warn('info', _('No IPv4 subnets'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('No IPv4 subnets'), false, true);
 } else {
     foreach ($subnets4 as $s) {
         $html = array_merge($html, print_subnets($s));
@@ -127,15 +125,11 @@ $html[] = '</tr>';
 
 // IPv6 not configured
 if ($subnets6 === false) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='4'>".$Result->warn('info', _('IPv6 not configured on DHCP server'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('IPv6 not configured on DHCP server'), false, true);
 }
 // no subnets found
 elseif (count($subnets6) == 0) {
-    $html[] = '<tr>';
-    $html[] = " <td colspan='4'>".$Result->warn('info', _('No IPv6 subnets'), false, true).'</td>';
-    $html[] = '</tr>';
+    $notice[] = $Result->warn('info', _('No IPv6 subnets'), false, true);
 } else {
     foreach ($subnets6 as $s) {
         $html = array_merge($html, print_subnets($s));
@@ -147,3 +141,9 @@ print implode("\n", $html);
 ?>
 </tbody>
 </table>
+
+<?php
+foreach ($notice as $n) {
+    print $n;
+}
+?>

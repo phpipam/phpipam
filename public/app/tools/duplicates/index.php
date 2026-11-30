@@ -46,6 +46,7 @@ if (! $User->is_admin(false)) {
     print '</tr>';
     print '</thead>';
 
+    print '<tbody>';
     foreach ($duplicate_subnets as $s) {
         print '<tr>';
 
@@ -98,6 +99,7 @@ if (! $User->is_admin(false)) {
         print '</tr>';
     }
 
+    print '</tbody>';
     print '</table>';
 }
 
@@ -127,6 +129,7 @@ if (! $User->is_admin(false)) {
     print '</thead>';
 
     // print
+    print '<tbody>';
     foreach ($duplicate_address as $a) {
         $s = $Tools->fetch_object('subnets', 'id', $a->subnetId);
 
@@ -193,5 +196,6 @@ if (! $User->is_admin(false)) {
         print '</tr>';
     }
 
+    print '</tbody>';
     print '</table>';
 }

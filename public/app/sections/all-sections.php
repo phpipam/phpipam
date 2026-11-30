@@ -147,16 +147,16 @@ $colspan = 8;
                 print '</tr>'."\n";
             }
         }
-        // none
-        if ($count == 0) {
-            print '<tr>';
-            print "	<td colspan='$colspan'>".$Result->warn('info', _('No sections available'), false, true).'</td>';
-            print '</tr>';
-        }
     }
     ?>
 </tbody>
 </table>    <!-- end table -->
+
+<?php
+if (isset($sections_sorted) && $count == 0) {
+    $Result->warn('info', _('No sections available'));
+}
+?>
 
 <!-- show no configured -->
 <?php } else { ?>
