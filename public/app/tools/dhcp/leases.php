@@ -14,7 +14,7 @@ $leases4 = $DHCP->read_leases('IPv4');
 $leases6 = $DHCP->read_leases('IPv6');
 
 // this function returns single item as table item for subnets
-function print_leases($s)
+function print_leases($s, $type)
 {
     // get user class
     global $User;
@@ -24,6 +24,8 @@ function print_leases($s)
     $html[] = '<tr>';
 
     $html[] = ' <td>'.$s->address.'</td>';
+    // IPv4/IPv6 : the address family is a column, not a full-width caption row inside <tbody>
+    $html[] = ' <td>'.$type.'</td>';
     $html[] = ' <td>'.$User->reformat_mac_address($s->hwaddr, 1).'</td>';
     $html[] = ' <td>'.$s->subnet_id.'</td>';
     $html[] = ' <td>'.$s->client_id.'</td>';
@@ -61,6 +63,7 @@ function print_leases($s)
 <thead>
 <tr>
     <th data-sortable="true"><?php print _('Address'); ?></th>
+    <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
     <th data-sortable="true"><?php print _('MAC'); ?></th>
     <th data-sortable="true"><?php print _('Subnet id'); ?></th>
     <th data-sortable="true"><?php print _('Client_id'); ?></th>
@@ -75,10 +78,8 @@ function print_leases($s)
 <!-- subnets -->
 <?php
 $notice = [];
-// v4
-$html[] = '<tr>';
-$html[] = "<td class='th' colspan='8'>"._('IPv4 leases').'</td>';
-$html[] = '</tr>';
+// rows are collected here ; the IPv4/IPv6 group is the 'Type' column, there are no caption rows
+$html = [];
 
 // IPv4 not configured
 if ($leases4 === false) {
@@ -89,15 +90,11 @@ elseif (count($leases4) == 0) {
     $notice[] = $Result->warn('info', _('No IPv4 leases'), false, true);
 } else {
     foreach ($leases4 as $s) {
-        $html = array_merge($html, print_leases($s));
+        $html = array_merge($html, print_leases($s, _('IPv4')));
     }
 }
 
 // v6
-$html[] = '<tr>';
-$html[] = "<td class='th' colspan='8'>"._('IPv6 leases').'</td>';
-$html[] = '</tr>';
-
 // IPv6 not configured
 if ($leases6 === false) {
     $notice[] = $Result->warn('info', _('IPv6 not configured on DHCP server'), false, true);
@@ -107,7 +104,7 @@ elseif (count($leases6) == 0) {
     $notice[] = $Result->warn('info', _('No IPv6 leases'), false, true);
 } else {
     foreach ($leases6 as $s) {
-        $html = array_merge($html, print_leases($s));
+        $html = array_merge($html, print_leases($s, _('IPv6')));
     }
 }
 

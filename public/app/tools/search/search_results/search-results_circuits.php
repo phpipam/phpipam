@@ -63,7 +63,7 @@ if (count($result_circuits) > 0) {
         print "<tr class='nolink'>";
         print " <td><dd><a class='btn btn-xs btn-default' href='".create_link('tools', 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></dd></td>";
         print " <td><dd><a href='".create_link('tools', 'circuits', 'providers', $circuit->pid)."'>$circuit->name</a></dd></td>";
-        print ' <td><dd>'.$type_hash[$circuit->type].'</dd></td>';
+        print ' <td><dd>'.($type_hash[$circuit->type] ?? '').'</dd></td>';
         print " <td><dd>$circuit->capacity</dd></td>";
         print " <td><dd>$circuit->status</dd></td>";
         print " <td><dd>$circuit->comment</dd></td>";

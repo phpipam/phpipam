@@ -47,7 +47,7 @@ $all_locations = array_values($all_locations);
 if (count($all_locations) == 1) {
     $OSM->add_location($all_locations[0]);
 } elseif (count($all_locations) == 2) {
-    $OSM->add_circuit($all_locations[0], $all_locations[1], $type_hash[$circuit->type]);
+    $OSM->add_circuit($all_locations[0], $all_locations[1], $type_hash[$circuit->type] ?? null);
 }
 
 $OSM->map($height ?? null);

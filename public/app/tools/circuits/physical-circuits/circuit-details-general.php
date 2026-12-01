@@ -38,7 +38,7 @@ print '</tr>';
 
 print '<tr>';
 print '	<th>'._('Type').'</th>';
-print '	<td>'.$type_hash[$circuit->type].'</td>';
+print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
 print '</tr>';
 
 print '<tr>';

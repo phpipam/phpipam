@@ -39,9 +39,6 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
     $hidden_fields = db_json_decode($User->settings->hiddenCustomFields, true);
     $hidden_fields = is_array(@$hidden_fields['nat']) ? $hidden_fields['nat'] : [];
 
-    // size of custom fields
-    $csize = count($custom_fields) - count($hidden_fields);
-
     // check if we have any policy nat !
     $policy_nat_found = false;
     if ($all_nats !== false) {
@@ -108,12 +105,8 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
 
     // loop
     foreach ($nats_reordered as $k => $nats) {
-        // header
-        $colspan = $policy_nat_found ? 11 : 10;
-        $colspan += $csize;
-        print '<tr>';
-        print " <td colspan='$colspan' class='th'><i class='fa fa-exchange'></i> "._(ucwords((string) $k).' NAT').'</td>';
-        print '</tr>';
+        // no group caption row : the 'Type' column already carries the group, and a full-width
+        // row inside <tbody> is parsed as an ordinary record that sorting can move anywhere
 
         // if none than print
         if (count($nats) == 0) {

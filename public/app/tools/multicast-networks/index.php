@@ -11,79 +11,85 @@ $User->check_user_session();
 $subnets = $Subnets->fetch_multicast_subnets();
 
 // get custom fields
-$custom_fields = $Tools->fetch_custom_fields('subnets');
+// the subnets only provide the captions, every printed row is an IP address, so the custom
+// columns must come from the ipaddresses table - $Subnets->fetch_multicast_subnets() rows never
+// carry them and no address owns the subnet ones.
+$custom_fields = $Tools->fetch_custom_fields('ipaddresses');
 
 // set hidden fields
-$hidden_cfields = db_json_decode($User->settings->hiddenCustomFields, true) ?: ['subnets' => null];
-$hidden_cfields = is_array($hidden_cfields['subnets']) ? $hidden_cfields['subnets'] : [];
+$hidden_cfields = db_json_decode($User->settings->hiddenCustomFields, true) ?: ['ipaddresses' => null];
+$hidden_cfields = is_array($hidden_cfields['ipaddresses']) ? $hidden_cfields['ipaddresses'] : [];
 
 // set selected address fields array
 $selected_ip_fields = $Tools->explode_filtered(';', $User->settings->IPfilter);                                                                     // format to array
-// if fw not set remove!
-unset($selected_ip_fields['firewallAddressObject']);
+// if fw not set remove!  explode_filtered returns a list, so the value has to be searched for
+if (($key = array_search('firewallAddressObject', $selected_ip_fields, true)) !== false) {
+    unset($selected_ip_fields[$key]);
+}
+$selected_ip_fields = array_values($selected_ip_fields);
 
-// set size
-$selected_ip_fields_size = in_array('state', $selected_ip_fields) ? count($selected_ip_fields) - 1 : count($selected_ip_fields);    // set size of selected fields
-if ($selected_ip_fields_size == 1 && is_blank($selected_ip_fields[0])) {
-    $selected_ip_fields_size = 0;
-}                               // fix for 0
+// set ping statuses for warning and offline, used by the status icon below
+$statuses = explode(';', (string) $User->settings->pingStatus);
 
-// colspan
-$colSpan = $selected_ip_fields_size + count($custom_fields) + 3;      // empty colspan
+// firewall address objects are not listed here, but the address actions below still test the zone
+$zone = false;
 
 // title
 print '<h4>'._('Multicast networks').'</h4>';
 print '<hr>';
 
-// table
-print "<table class='ipaddresses multicast sorted sortable table table-condensed table-full table-top' data-cookie-id-table='multicast_networks'>";
-
 $subnet_count = 0;
-// print multicast subnets
+// headers ; identical for every subnet table, so build them once
+$thead = " <tr class='th1'>";
+
+// IP address - mandatory
+$thead .= '<th data-sortable="true">'._('IP address').'</th>';
+// hostname - mandatory
+$thead .= '<th data-sortable="true">'._('Hostname').'</th>';
+// Description - mandatory
+$thead .= '<th data-sortable="true">'._('Description').'</th>';
+// MAC address
+if (in_array('mac', $selected_ip_fields)) {
+    $thead .= '<th data-sortable="true">'._('MAC address').'</th>';
+}
+// note
+if (in_array('note', $selected_ip_fields)) {
+    $thead .= '<th data-sortable="false" data-switchable="false"></th>';
+}
+// switch
+if (in_array('switch', $selected_ip_fields)) {
+    $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
+}
+// port
+if (in_array('port', $selected_ip_fields)) {
+    $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
+}
+// owner
+if (in_array('owner', $selected_ip_fields)) {
+    $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
+}
+
+// custom fields
+if (is_array($custom_fields)) {
+    foreach ($custom_fields as $myField) {
+        $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
+    }
+}
+// actions
+$thead .= '<th data-sortable="false" data-switchable="false" class="actions"></th>';
+$thead .= '</tr>';
+
+// a subnet without hosts gets a footer row instead of records ; it has to span every printed column,
+// so the count is taken from the header itself - it cannot drift when a column is added or hidden
+$colSpan = substr_count($thead, '<th');
+
+// print multicast subnets ; both multicast ranges (ipv4 224.0.0.0/4 and ipv6 ff00::/8) are fetched
+// by Subnets::fetch_multicast_subnets().  Each subnet gets its own table, and that table holds only
+// address rows: it is sorted+sortable+searchable, so a subnet title, a notice or an add-address row
+// inside <tbody> is parsed by bootstrap-table as an ordinary record - it is counted by the pager,
+// matched by the search box, and a single header click moves it away from the addresses it belongs
+// to.  bootstrap-table never reads <tfoot>, so the notice of a subnet without hosts goes there.
 if ($subnets !== false) {
-    // headers
-    print '<thead>';
-    print " <tr class='th1'>";
-
-    // IP address - mandatory
-    print '<th data-sortable="true">'._('IP address').'</th>';
-    // hostname - mandatory
-    print '<th data-sortable="true">'._('Hostname').'</th>';
-    // Description - mandatory
-    print '<th data-sortable="true">'._('Description').'</th>';
-    // MAC address
-    if (in_array('mac', $selected_ip_fields)) {
-        print '<th data-sortable="true">'._('MAC address').'</th>';
-    }
-    // note
-    if (in_array('note', $selected_ip_fields)) {
-        print '<th data-sortable="false" data-switchable="false"></th>';
-    }
-    // switch
-    if (in_array('switch', $selected_ip_fields)) {
-        print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
-    }
-    // port
-    if (in_array('port', $selected_ip_fields)) {
-        print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
-    }
-    // owner
-    if (in_array('owner', $selected_ip_fields)) {
-        print "<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
-    }
-
-    // custom fields
-    if (is_array($custom_fields)) {
-        foreach ($custom_fields as $myField) {
-            print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
-        }
-    }
-    // actions
-    print '<th data-sortable="false" data-switchable="false" class="actions"></th>';
-    print '</tr>';
-    print '</thead>';
-
-    print '<tbody>';
     // loop
     $sp = [];
     foreach ($subnets as $subnet) {
@@ -116,25 +122,45 @@ if ($subnets !== false) {
                 $subnet->description = ! is_blank($subnet->description) ? '['.$subnet->description.']' : '';
             }
 
-            // section names
-            print "	<tr class='subnets-title'>";
-            print "		<td colspan='$colSpan' style='padding-top:20px;'>";
+            // section names ; heading above the table, linked to the subnet or folder
+            print "<div class='subnets-title'>";
+            print '<h4>';
             if ($subnet->isFolder == '1') {
-                print "     <h4><i class='fa fa-folder-o fa-gray'></i> $subnet->description</h4>";
+                print "<a href='".create_link('folder', $subnet->sectionId, $subnet->id)."'><i class='fa fa-folder-o fa-gray'></i> ".(! is_blank($subnet->description) ? $subnet->description : _('Folder')).'</a>';
             } else {
-                print '     <h4>'.$Subnets->transform_address($subnet->subnet, 'dotted')."/$subnet->mask $subnet->description</h4>";
+                print "<a href='".create_link('subnets', $subnet->sectionId, $subnet->id)."'>".$Subnets->transform_address($subnet->subnet, 'dotted')."/$subnet->mask $subnet->description</a>";
             }
+            // if full prevent new
+            if ($subnet_usage['freehosts'] > 0 && $sp['addip']) {
+                print "<a class='modIPaddr btn btn-sm btn-default pull-right' href='' data-subnetId='$subnet->id' data-action='add' data-id=''>    <i class='fa fa-plus'> "._('Add new address').'</i></a> ';
+            }
+            print "<span class='clearfix'></span>";
+            print '</h4>';
+            print '</div>';
 
-            print ' </td>';
-            print '</tr>';
-
-            // print addresses
-            // no subnets
+            // print addresses ; one table per subnet
             if (count($addresses) == 0) {
-                print "<tr><td colspan='$colSpan'>";
-                $Result->warn('info', _('Subnets has no hosts').'!');
-                print '</td></tr>';
+                // a subnet without hosts keeps its own table, with the notice as a footer row : a row
+                // inside <tbody> would be parsed by bootstrap-table as a record, but <tfoot> is never
+                // read by it, so the notice spans the table and stays put.  This table is not made
+                // sortable or searchable - there is nothing to sort or filter, and the plugin would
+                // only add its own "no records" row to the body above the notice.
+                print "<table class='ipaddresses multicast table table-condensed table-full table-top'>";
+                print '<thead>';
+                print $thead;
+                print '</thead>';
+                print '<tfoot>';
+                // $inline = true returns the <div class='alert alert-info'> instead of printing it, so
+                // it can go inside the footer cell
+                print "\t<tr><td colspan='$colSpan' class='text-center'>".$Result->warn('info', _('Subnets has no hosts'), false, true).'</td></tr>';
+                print '</tfoot>';
+                print '</table>';
             } else {
+                print "<table class='ipaddresses multicast sorted sortable table table-condensed table-full table-top' data-cookie-id-table='multicast_networks_$subnet->id'>";
+                print '<thead>';
+                print $thead;
+                print '</thead>';
+                print '<tbody>';
                 foreach ($addresses as $address) {
                     print '<tr>';
 
@@ -285,10 +311,10 @@ if ($subnets !== false) {
                         print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' >															<i class='fa fa-gray fa-pencil'></i></a>";
                         print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$address->subnetId."' data-id='".$address->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
                         print "<a class='search_ipaddress btn btn-xs btn-default         ";
-                        if (is_blank($resolve['name'])) {
+                        if (is_blank($address->hostname)) {
                             print 'disabled';
-                        } print "' href='".create_link('tools', 'search', $resolve['name'])."' ";
-                        if (! is_blank($resolve['name'])) {
+                        } print "' href='".create_link('tools', 'search', $address->hostname)."' ";
+                        if (! is_blank($address->hostname)) {
                             print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
                         } print ">	<i class='fa fa-gray fa-search'></i></a>";
                         print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>																																		<i class='fa fa-gray fa-envelope-o'></i></a>";
@@ -304,10 +330,10 @@ if ($subnets !== false) {
                         print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>													<i class='fa fa-gray fa-pencil'></i></a>";
                         print "<a class='				   btn btn-xs btn-default disabled'  data-id='".$address->id."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
                         print "<a class='search_ipaddress btn btn-xs btn-default         ";
-                        if (is_blank($resolve['name'])) {
+                        if (is_blank($address->hostname)) {
                             print 'disabled';
-                        } print "' href='".create_link('tools', 'search', $resolve['name'])."' ";
-                        if (! is_blank($resolve['name'])) {
+                        } print "' href='".create_link('tools', 'search', $address->hostname)."' ";
+                        if (! is_blank($address->hostname)) {
                             print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
                         } print ">	<i class='fa fa-gray fa-search'></i></a>";
                         print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>				<i class='fa fa-gray fa-envelope-o'></i></a>";
@@ -319,23 +345,15 @@ if ($subnets !== false) {
 
                     print '</tr>'."\n";
                 }
+                print '</tbody>';
+                print '</table>';
             }
-            print '<tr>';
-            print " <td colspan='$colSpan'>";
-            // if full prevent new
-            if ($subnet_usage['freehosts'] > 0 && $sp['addip']) {
-                print "     <a class='modIPaddr btn btn-sm btn-default pull-right' 	href='' data-subnetId='$subnet->id' data-action='add' data-id=''>	<i class='fa fa-plus'> "._('Add new address').'</i></a> ';
-            }
-            print " <span class='clearfix'></span><hr>";
-            print ' </td>';
-            print '</tr>';
+            print '<hr>';
         }
     }
-    print '</tbody>';
 }
 
 ?>
-</table>
 
 <?php
 if ($subnet_count === 0) {

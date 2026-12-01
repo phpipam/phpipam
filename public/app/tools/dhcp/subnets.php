@@ -14,7 +14,7 @@ $subnets4 = $DHCP->read_subnets('IPv4');
 $subnets6 = $DHCP->read_subnets('IPv6');
 
 // this function returns single item as table item for subnets
-function print_subnets($s)
+function print_subnets($s, $type)
 {
     // cast
     $s = (object) $s;
@@ -26,6 +26,8 @@ function print_subnets($s)
     $html[] = '<tr>';
     // subnet
     $html[] = ' <td>'.$s->subnet.'</td>';
+    // IPv4/IPv6 : the address family is a column, not a full-width caption row inside <tbody>
+    $html[] = ' <td>'.$type.'</td>';
     $html[] = ' <td>'.$s->id.'</td>';
     // pools
     $html[] = ' <td>';
@@ -34,7 +36,7 @@ function print_subnets($s)
             $html[] = $p['pool'].'<br>';
         }
     } else {
-        $html[] = 'No pools configured';
+        $html[] = _('No pools configured');
     }
     $html[] = ' </td>';
     // options
@@ -90,6 +92,7 @@ function print_subnets($s)
 <thead>
 <tr>
     <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
     <th data-sortable="true"><?php print _('id'); ?></th>
     <th data-sortable="true"><?php print _('Pools'); ?></th>
     <th data-sortable="true"><?php print _('Options'); ?></th>
@@ -100,10 +103,8 @@ function print_subnets($s)
 <!-- subnets -->
 <?php
 $notice = [];
-// v4
-$html[] = '<tr>';
-$html[] = "<td class='th' colspan='4'>"._('IPv4 subnets').'</td>';
-$html[] = '</tr>';
+// rows are collected here ; the IPv4/IPv6 group is the 'Type' column, there are no caption rows
+$html = [];
 
 // IPv4 not configured
 if ($subnets4 === false) {
@@ -114,15 +115,11 @@ elseif (count($subnets4) == 0) {
     $notice[] = $Result->warn('info', _('No IPv4 subnets'), false, true);
 } else {
     foreach ($subnets4 as $s) {
-        $html = array_merge($html, print_subnets($s));
+        $html = array_merge($html, print_subnets($s, _('IPv4')));
     }
 }
 
 // v6
-$html[] = '<tr>';
-$html[] = "<td class='th' colspan='4'>"._('IPv6 subnets').'</td>';
-$html[] = '</tr>';
-
 // IPv6 not configured
 if ($subnets6 === false) {
     $notice[] = $Result->warn('info', _('IPv6 not configured on DHCP server'), false, true);
@@ -132,7 +129,7 @@ elseif (count($subnets6) == 0) {
     $notice[] = $Result->warn('info', _('No IPv6 subnets'), false, true);
 } else {
     foreach ($subnets6 as $s) {
-        $html = array_merge($html, print_subnets($s));
+        $html = array_merge($html, print_subnets($s, _('IPv6')));
     }
 }
 

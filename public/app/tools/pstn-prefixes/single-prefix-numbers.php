@@ -7,32 +7,39 @@ $custom_fields = $Tools->fetch_custom_fields('pstnNumbers');
 // perm check
 $User->check_module_permissions('pstn', User::ACCESS_R, true, false);
 
-// colspan
-$colspan = 8;
-$colspan_dhcp = 4;
+// colspan for the free-space ("N Unused") rows printed below: Number, Short, Name, Owner, State,
+// description and the actions column ; the Device column is only printed when the devices module is
+// readable and the custom fields below add to it
+$colspan = 7;
+if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
+    $colspan++;
+}
 ?>
 
 
-<table class="table sortable sorted table-striped table-top ipaddresses" data-cookie-id-table="pstn_prefix_numbers">
+<!-- table.sorted provides search, pagination and the column toggle ; it is deliberately NOT sortable
+     (no `sortable` class and no `data-sortable` headers) : the free-space rows below are interleaved
+     with the numbers, and bootstrap-table reads every row in <tbody> as an ordinary record, so a
+     header click would sort those full-width "Unused" rows away from the numbers they belong to. -->
+<table class="table sorted table-striped table-top ipaddresses" data-cookie-id-table="pstn_prefix_numbers">
     <!-- headers -->
     <thead>
     <tr>
-        <th data-sortable="true"><?php print _('Number'); ?></th>
-        <th data-sortable="true"><?php print _('Short'); ?></th>
-        <th data-sortable="true"><?php print _('Name'); ?></th>
-        <th data-sortable="true"><?php print _('Owner'); ?></th>
-        <th data-sortable="true"><?php print _('State'); ?></th>
+        <th><?php print _('Number'); ?></th>
+        <th><?php print _('Short'); ?></th>
+        <th><?php print _('Name'); ?></th>
+        <th><?php print _('Owner'); ?></th>
+        <th><?php print _('State'); ?></th>
         <?php if ($User->get_module_permissions('devices') >= User::ACCESS_R) { ?>
-        <th data-sortable="true"><?php print _('Device'); ?></th>
+        <th><?php print _('Device'); ?></th>
         <?php } ?>
         <th data-switchable="false"></th>
         <?php
         // custom fields
         if (is_array($custom_fields)) {
             foreach ($custom_fields as $myField) {
-                print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</span></th>';
+                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
                 $colspan++;
-                $colspan_dhcp++;
             }
         }
 ?>
@@ -144,8 +151,9 @@ $colspan_dhcp = 4;
                 }
             }
 
-            // actions
-            if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
+            // actions ; same permission as the actions header above, so header and body keep the same
+            // number of columns (a read-only user gets no links here anyway)
+            if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
                 print "	<td class='actions'>";
 
                 $links = [];

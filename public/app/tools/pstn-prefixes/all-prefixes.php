@@ -30,24 +30,29 @@ elseif ($User->settings->enablePSTN != '1') {
 
     $colspan = $User->get_module_permissions('pstn') >= User::ACCESS_RWA ? 9 : 8;
 
-    // table
-    print "<table id='manageSubnets' class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='pstn_p'>";
+    // table.sorted provides search, pagination and the column toggle ; it is deliberately NOT sortable
+    // (no `sortable` class and no `data-sortable` headers) : the rows are printed as a prefix tree by
+    // Tools::print_menu_prefixes(), which walks master/slave prefixes depth-first and indents each one
+    // with the `level$count` classes and the `structure`/`structure-last` connector spans. bootstrap-table
+    // reads every row in <tbody> as an independent record, so a header click would scatter the children
+    // away from their parent and leave the indentation attached to the wrong prefix.
+    print "<table id='manageSubnets' class='table sorted table-striped table-top table-td-top' data-cookie-id-table='pstn_p'>";
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th data-sortable="true">'._('Prefix').'</th>';
-    print ' <th data-sortable="true">'._('Name').'</th>';
-    print ' <th data-sortable="true">'._('Range').'</th>';
-    print ' <th data-sortable="true">'._('Start').'</th>';
-    print ' <th data-sortable="true">'._('Stop').'</th>';
-    print ' <th data-sortable="true">'._('Numbers').'</th>';
+    print ' <th>'._('Prefix').'</th>';
+    print ' <th>'._('Name').'</th>';
+    print ' <th>'._('Range').'</th>';
+    print ' <th>'._('Start').'</th>';
+    print ' <th>'._('Stop').'</th>';
+    print ' <th>'._('Numbers').'</th>';
     if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
-        print ' <th data-sortable="true">'._('Device').'</th>';
+        print ' <th>'._('Device').'</th>';
     }
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_custom_fields)) {
-                print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
                 $colspan++;
             }
         }

@@ -28,6 +28,7 @@ else {
     print '	<th data-sortable="true">'._('Subnet').'</th>';
     print '	<th data-sortable="true">'._('Description').'</th>';
     print '	<th data-sortable="true">'._('Section').'</th>';
+    print '	<th data-sortable="true" data-field="agent">'._('Scan agent').'</th>';
     print '	<th data-sortable="true">'._('Hosts check').'</th>';
     print '	<th data-sortable="true">'._('Discover').'</th>';
     print '	<th data-sortable="true">'._('Resolve DNS names').'</th>';
@@ -35,17 +36,12 @@ else {
     print '</tr>';
     print '</thead>';
 
-    // loop
-    $ac = 0;
+    // rows carry their scan agent in a column instead of a full-width caption row, which
+    // bootstrap-table would parse as an ordinary record and sorting would scatter
+    $notice = [];
 
     print '<tbody>';
     foreach ($agents as $a) {
-        $ac++;  // for ids
-
-        print '<tr>';
-        print "	<td colspan='7' class='th'>$ac.) $a->name ($a->description) :: $a->type</td>";
-        print '</tr>';
-
         // fetch all scanned subnets
         $subnets = $Subnets->fetch_scanned_subnets($a->id);
 
@@ -75,6 +71,7 @@ else {
                     print "	<td><a href='".create_link('subnets', $section->id, $subnet->id)."'>".$Subnets->transform_to_dotted($subnet->subnet)."/$subnet->mask</a></td>";
                     print "	<td>$subnet->description</td>";
                     print "	<td>$section->name ($section->description)</td>";
+                    print "	<td>$a->name</td>";
                     print "	<td>$status_check</td>";
                     print "	<td>$discovery</td>";
                     print "	<td>$dns</td>";
@@ -91,21 +88,17 @@ else {
 
             // none available
             if ($cnt === 0) {
-                print '<tr>';
-                print '	<td colspan=7>';
-                $Result->warn('info', _('No subnets available'));
-                print '	</td>';
-                print '</tr>';
+                $notice[] = $Result->warn('info', _('No subnets available for scan agent').' '.$a->name, false, true);
             }
         } else {
-            print '<tr>';
-            print '	<td colspan=7>';
-            $Result->warn('info', _('No subnets'));
-            print '	</td>';
-            print '</tr>';
+            $notice[] = $Result->warn('info', _('No subnets for scan agent').' '.$a->name, false, true);
         }
     }
 
     print '</tbody>';
     print '</table>';
+
+    foreach ($notice as $n) {
+        print $n;
+    }
 }

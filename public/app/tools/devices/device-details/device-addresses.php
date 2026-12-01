@@ -92,15 +92,18 @@ if (is_array($addresses)) {
     }
 }
 
-// empty
-if ($ipcnt == 0) {
-    print "<tr class='alert text-info'>";
-    print "	<td colspan='8'>"._('No hosts belonging to this device').'!</td>';
-    print '</tr>';
-}
-
 print '</tbody>';
 print '</table>';           // end table
+
+// nothing to show : the notice stays out of <tbody>.  This table is sorted+sortable, so a
+// <tr><td colspan> row inside it is parsed by bootstrap-table as an ordinary record - it is
+// counted by the pager ("Showing 1 to 1 of 1 rows" for a device without a single host) and it
+// matches the search box.  The sibling fragments device-pstn.php and device-circuits.php print
+// the notice after the table, so do the same.
+if ($ipcnt == 0) {
+    $Result->warn('info', _('No hosts belonging to this device').'!');
+}
+
 print '</td>';
 
 print '</tr>';

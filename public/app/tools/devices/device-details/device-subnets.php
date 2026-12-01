@@ -66,12 +66,10 @@ if ($subnets !== false) {
     }
 }
 
-// empty
-if ($ipcnt == 0) {
-    print "<tr class='alert text-info'>";
-    print "	<td colspan='8'>"._('No subnets belong to this device').'!</td>';
-    print '</tr>';
-}
-
 print '</tbody>';
 print '</table>';
+
+// nothing to show : the notice stays out of <tbody>, see device-addresses.php
+if ($ipcnt == 0) {
+    $Result->warn('info', _('No subnets belong to this device').'!');
+}

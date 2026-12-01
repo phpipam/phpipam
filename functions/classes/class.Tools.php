@@ -2563,7 +2563,7 @@ class Tools extends Common_functions
         // set hidden fields
         $this->get_settings();
         $hidden_fields = db_json_decode($this->settings->hiddenCustomFields, true);
-        $hidden_fields = $hidden_fields['subnets'] ?? [];
+        $hidden_fields = $hidden_fields['pstnPrefixes'] ?? [];
 
         // set html array
         $html = [];
@@ -2707,7 +2707,7 @@ class Tools extends Common_functions
                 }
 
                 // actions
-                if ($this->User->get_module_permissions('pstn') >= User::ACCESS_R) {
+                if ($this->User->get_module_permissions('pstn') >= User::ACCESS_RW) {
                     $html[] = "	<td class='actions' style='padding:0px;'>";
                     $links = [];
                     $links[] = ['type' => 'header', 'text' => _('Show')];

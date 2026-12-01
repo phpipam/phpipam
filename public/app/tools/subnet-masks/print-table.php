@@ -77,20 +77,27 @@ foreach ($masks as $m) {
 }
 ?>
 
-<tr>
-<td colspan="<?php print $colspan; ?>">
-    <form>
-    <div class="input-group pull-right">
-      <input type="text" class="form-control input-sm" name='mask' placeholder="<?php print _('Enter mask'); ?>" value='<?php print escape_input($posted_mask); ?>'>
-      <span class="input-group-btn">
-        <button class="btn btn-default input-sm" type="submit"><?php print _('Update'); ?></button>
-      </span>
-    </div>
-    </form>
-</td>
-</tr>
 
 </tbody>
+
+<!-- the mask lookup form is not a record : inside <tbody> bootstrap-table parses it as an
+     ordinary row and sorting moves it into the middle of the mask list. It stays inside the
+     table as a footer row so that it spans exactly the table width (this table is
+     table.table-auto, i.e. width:auto, so a div beside the table would span the whole page) -->
+<tfoot>
+    <tr>
+        <td colspan="<?php print $colspan; ?>">
+            <form>
+            <div class="input-group pull-right">
+              <input type="text" class="form-control input-sm" name='mask' placeholder="<?php print _('Enter mask'); ?>" value='<?php print escape_input($posted_mask); ?>'>
+              <span class="input-group-btn">
+                <button class="btn btn-default input-sm" type="submit"><?php print _('Update'); ?></button>
+              </span>
+            </div>
+            </form>
+        </td>
+    </tr>
+</tfoot>
 </table>
 </div>
 

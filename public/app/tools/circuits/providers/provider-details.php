@@ -170,7 +170,7 @@ if ($provider !== false) {
             print '<tr>'."\n";
             print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
             print "	<td>$circuit->name</td>";
-            print "	<td>{$type_hash[$circuit->type]}</td>";
+            print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
             print " <td class='hidden-xs hidden-sm'>$circuit->capacity</td>";
             print " <td class='hidden-xs hidden-sm'>$circuit->status</td>";
             print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";

@@ -178,12 +178,10 @@ if ($domain === false) {
             print '</tr>';
         }
 
-        // default records
+        // default records (SOA/NS) print first, host records after them. There are no caption rows : the
+        // 'Type' column already names the group, and a full-width row inside <tbody> is parsed as an
+        // ordinary record that sorting can move anywhere.
         if (isset($records_default)) {
-            print '<tr>';
-            print "	<td class='th' colspan='7'  style='padding-top:20px;'>"._('SOA, NS records').'</td>';
-            print '</tr>';
-
             // defaults
             foreach ($records_default as $r) {
                 print_record((object) $r);
@@ -191,11 +189,6 @@ if ($domain === false) {
         }
 
         // host records
-        print '<tr>';
-        print "	<td class='th' colspan='7' style='padding-top:20px;'>"._('Domain records').'</td>';
-        print '</tr>';
-
-        // defaults
         if (is_array($records) && $records != []) {
             foreach ($records as $r) {
                 print_record($r);

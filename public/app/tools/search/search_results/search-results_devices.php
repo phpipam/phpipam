@@ -57,7 +57,8 @@ if (count($result_devices) > 0) {
         print '<tr class="nolink">'."\n";
         print ' <td><dd><a class="btn btn-xs btn-default" href="'.create_link('tools', 'devices', $device['id']).'">'.$device['hostname'].'</a></dd></td>'."\n";
         print ' <td><dd>'.$device['description'].'</dd></td>'."\n";
-        print ' <td><dd>'.$type_hash[$device['type']].'</dd></td>'."\n";
+        // devices.type defaults to 0, which has no deviceTypes row -> no type name
+        print ' <td><dd>'.($type_hash[$device['type']] ?? '').'</dd></td>'."\n";
         // custom fields
         if (is_array($custom_device_fields)) {
             foreach ($custom_device_fields as $field) {

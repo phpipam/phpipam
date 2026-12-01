@@ -92,7 +92,7 @@ if ($circuits !== false) {
             $customer = $Tools->fetch_object('customers', 'id', $circuit->customer_id);
             print $customer === false ? '<td></td>' : '<td>'.$customer->title." <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></td>";
         }
-        print '	<td>'.$type_hash[$circuit->type].'</td>';
+        print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
         print " <td class='hidden-xs hidden-sm'>$circuit->capacity</td>";
         print " <td class='hidden-xs hidden-sm'>$circuit->status</td>";
         print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";

@@ -3041,7 +3041,7 @@ class Subnets extends Common_functions
     public function fetch_multicast_subnets()
     {
         // set query
-        $query = "select * from `subnets` where `subnet` between '3758096384' and '4026531839' or `subnet` between '338953138925153547590470800371487866878' and '338958331222012082418099330867817086976' order by subnet asc, mask asc;";
+        $query = "select * from `subnets` where `subnet` between '3758096384' and '4026531839' or `subnet` between '338953138925153547590470800371487866878' and '338958331222012082418099330867817086976' order by LPAD(`subnet`,39,0) asc, mask asc;";
         // fetch
         try {
             $res = $this->Database->getObjectsQuery('subnets', $query);

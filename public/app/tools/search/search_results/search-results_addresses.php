@@ -22,45 +22,40 @@ $result_addresses = $Tools->search_addresses($searchTerm, $searchTerm_edited['hi
 <thead>
 <tr id="searchHeader">
 <?php
-    $address_span = 4;
 print '<th data-sortable="true">'._('IP address').'</th>'."\n";
+// subnet each address belongs to. This column replaces the "section :: subnet" caption rows that
+// used to sit inside <tbody>, where they were parsed as records and sorting scattered them.
+print '<th data-sortable="true" data-field="subnet">'._('Subnet').'</th>'."\n";
 // description
 print '<th data-sortable="true">'._('Description').'</th>'."\n";
 print '<th data-sortable="true">'._('Hostname').'</th>'."\n";
 // mac
 if (in_array('mac', $selected_ip_fields)) {
     print '<th data-sortable="false" data-switchable="false"></th>'."\n";
-    $address_span++;
 }
 // switch
 if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
     if (in_array('switch', $selected_ip_fields)) {
         print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Device').'</th>'."\n";
-        $address_span++;
     }
 }
 // port
 if (in_array('port', $selected_ip_fields)) {
     print '<th data-sortable="true">'._('Port').'</th>'."\n";
-    $address_span++;
 }
 // location
 if ($User->get_module_permissions('locations') >= User::ACCESS_R) {
     if (in_array('location', $selected_ip_fields)) {
         print '<th data-sortable="true">'._('Location').'</th>'."\n";
-        $address_span++;
     }
 }
 // owner and note
 if ((in_array('owner', $selected_ip_fields)) && (in_array('note', $selected_ip_fields))) {
     print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th><th data-sortable="false" data-switchable="false"></th>'."\n";
-    $address_span += 2;
 } elseif (in_array('owner', $selected_ip_fields)) {
     print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th>'."\n";
-    $address_span++;
 } elseif (in_array('note', $selected_ip_fields)) {
     print '<th data-sortable="false" data-switchable="false"></th>'."\n";
-    $address_span++;
 }
 
 // custom fields
@@ -68,7 +63,6 @@ if (is_array($custom_address_fields)) {
     foreach ($custom_address_fields as $field) {
         if (! in_array($field['name'], $hidden_address_fields)) {
             print "<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
-            $address_span++;
         }
     }
 }
@@ -84,7 +78,6 @@ print '<th data-sortable="false" data-switchable="false" class="actions"></th>';
 <!-- IP addresses -->
 <?php
 
-$m = 0;     // for section change
 $n = 0;     // for permission and result count
 
 /* if no result print nothing found */
@@ -104,17 +97,6 @@ if (is_array($result_addresses)) {
             // get section
             $section = (array) $Sections->fetch_section(null, $subnet['sectionId']);
 
-            // detect section change and print headers
-            if ($result_addresses[$m]->subnetId != @$result_addresses[$m - 1]->subnetId) {
-                print '<tr>'."\n";
-                if ($subnet['isFolder']) {
-                    print '	<td class="th" colspan="'.$address_span.'">'.$section['name'].' :: <a href="'.create_link('subnets', $subnet['sectionId'], $subnet['id']).'" style="font-weight:300">'.$subnet['description'].'</a></td>';
-                } else {
-                    print '	<td class="th" colspan="'.$address_span.'">'.$section['name'].' :: <a href="'.create_link('subnets', $subnet['sectionId'], $subnet['id']).'" style="font-weight:300">'.$subnet['description'].' ('.$Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].')</a></td>';
-                }
-                print '</tr>';
-            }
-
             // print table
             print '<tr class="ipSearch" id="'.$line['id'].'" subnetId="'.$line['subnetId'].'" sectionId="'.$subnet['sectionId'].'" link="'.$section['name'].'|'.$subnet['id'].'">'."\n";
             // address
@@ -122,6 +104,8 @@ if (is_array($result_addresses)) {
             // tag
             print $Addresses->address_type_format_tag($line['state']);
             print ' </td>'."\n";
+            // subnet each address belongs to
+            print ' <td>'.$section['name'].' :: <a href="'.create_link('subnets', $subnet['sectionId'], $subnet['id']).'" style="font-weight:300">'.($subnet['isFolder'] ? $subnet['description'] : $subnet['description'].' ('.$Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].')').'</a></td>'."\n";
             // description
             print ' <td>'.$Addresses->shorten_text($line['description'], $chars = 50).'</td>'."\n";
             // dns
@@ -210,7 +194,6 @@ if (is_array($result_addresses)) {
 
             print '</tr>'."\n";
         }
-        $m++;
     }
 }
 ?>

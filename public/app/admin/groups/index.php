@@ -77,23 +77,6 @@ $colspanCustom = 0;
 </thead>
 
 <tbody>
-<!-- admins -->
-<tr>
-    <td>
-        <span class='badge badge1 badge-white'><?php print _('Administrators'); ?></span><br>
-        <span class="muted"><?php print _('Administrator level users'); ?></span>
-    </td>
-    <td>
-    <?php
-foreach ($admins as $user) {
-    print '<img src="css/images/userVader.png" alt="Standard user icon" rel="tooltip" title="" data-original-title="User"> '."<a href='".create_link('administration', 'users', $user->id)."'>".$user->real_name.'</a><br>';
-}
-?>
-    </td>
-    <td><?php print _('All sections:'); ?> <span class="badge badge1 badge5"><?php print _('Read / Write'); ?></span></td>
-    <td colspan="<?php print 2 + $colspanCustom; ?>"></td>
-</tr>
-
 <?php
 /* print existing sections */
 if (is_array($groups)) {
@@ -164,4 +147,21 @@ if (is_array($groups)) {
 
 ?>
 </tbody>
+<tfoot>
+<tr>
+    <td>
+        <span class='badge badge1 badge-white'><?php print _('Administrators'); ?></span><br>
+        <span class="muted"><?php print _('Administrator level users'); ?></span>
+    </td>
+    <td>
+    <?php
+foreach ($admins as $user) {
+    print '<img src="css/images/userVader.png" alt="Standard user icon" rel="tooltip" title="" data-original-title="User"> '."<a href='".create_link('administration', 'users', $user->id)."'>".$user->real_name.'</a><br>';
+}
+?>
+    </td>
+    <td><?php print _('All sections:'); ?> <span class="badge badge1 badge5"><?php print _('Read / Write'); ?></span></td>
+    <td colspan="<?php print 2 + $colspanCustom; ?>"></td>
+</tr>
+</tfoot>
 </table>

@@ -68,7 +68,7 @@ foreach ($circuits as $circuit) {
     $circuit_l1 = $all_locations[$rcl1['location']];
     $circuit_l2 = $all_locations[$rcl2['location']];
 
-    $OSM->add_circuit($circuit_l1, $circuit_l2, $type_hash[$circuit->type]);
+    $OSM->add_circuit($circuit_l1, $circuit_l2, $type_hash[$circuit->type] ?? null);
 }
 
 $OSM->map();
