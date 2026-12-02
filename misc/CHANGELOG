@@ -2,6 +2,7 @@
 
     Bugfixes:
     ----------------------------
+    + Empty error alert when adding IP address (#4708);
 
 == 1.9.2
 
