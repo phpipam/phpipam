@@ -207,7 +207,7 @@ class Subnets_controller extends Common_api_functions
                         }
                     }
 
-                    if (count($result) == 0) {
+                    if (!is_array($result) || count($result) == 0) {
                         $result = false;
                     }
                 }
