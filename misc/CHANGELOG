@@ -9,6 +9,7 @@
     + fping scan result validation and thread wait handling;
     + Rack dropdown rows stripped when loaded via AJAX (#4701);
     + Enable column sorting on bootstrap tables;
+    + Empty error alert when adding IP address (#4708);
 
     Enhancements, changes:
     ----------------------------

@@ -2039,10 +2039,10 @@ class Logging extends Common_functions
 
             // no isFolder
             if ($field !== 'isFolder') {
-                if (is_array($this->changelog_keys[$this->object_type])) {
-                    if (array_key_exists($field, $this->changelog_keys[$this->object_type])) {
-                        $field = $this->changelog_keys[$this->object_type][$field];
-                    }
+                // 'address range' (and any custom type) has no mapping table
+                $changelog_keys = $this->changelog_keys[$this->object_type] ?? [];
+                if (array_key_exists($field, $changelog_keys)) {
+                    $field = $changelog_keys[$field];
                 }
 
                 $content[] = '<tr>';

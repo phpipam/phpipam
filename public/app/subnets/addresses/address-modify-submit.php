@@ -271,7 +271,7 @@ if (! is_blank(strstr((string) $POST->ip_addr, '-'))) {
         }
 
         // print errors if they exist
-        if (isset($errors)) {
+        if ($errors !== []) {
             $log = $Log->array_to_log($errors);
             $Result->warn('danger', $log);
             $Log->write(_('IP address modification'), _('Error').' '.$action.' '._('range').' '.$POST->start.' - '.$POST->stop."<br> $log", 2);
