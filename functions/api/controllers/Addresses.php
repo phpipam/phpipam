@@ -474,7 +474,7 @@ class Addresses_controller extends Common_api_functions
                 }
             }
 
-            if (count($result) == 0 || $result === false) {
+            if ($result === false || count($result) == 0) {
                 $this->Response->throw_exception(404, 'No addresses found');
             } else {
                 // rekey
