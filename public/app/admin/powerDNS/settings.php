@@ -83,6 +83,7 @@ $(document).ready(function() {
         <input type="checkbox" class="input-switch" value="Yes" name="autoserial" <?php if (@$pdns->autoserial == 'Yes') {
             print 'checked';
         } ?>>
+        <div class="text-muted" style="margin-top:4px;"><?php print _('Enable legacy PowerDNS autoserial (sets SOA serial to 0; removed in PowerDNS 4.2+). Disable to let phpIPAM automatically update SOA serials in YYYYMMDDnn format.'); ?></div>
     </td>
 </tr>
 <!-- submit -->
