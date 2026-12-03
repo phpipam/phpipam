@@ -148,6 +148,11 @@ class Nat_controller extends Common_api_functions
         } elseif (isset($this->_params->id) && is_numeric($this->_params->id)) {
             $result = $this->Tools->fetch_multiple_objects('nat', 'id', $this->_params->id, 'id', true);
 
+            // no such NAT
+            if (empty($result)) {
+                $this->Response->throw_exception(404, 'NAT not found');
+            }
+
             return ['code' => 200, 'data' => $this->convert_from_DB($result), true, true];
         } else {
             $this->Response->throw_exception(400, 'Invalid ID format');
@@ -177,8 +182,10 @@ class Nat_controller extends Common_api_functions
                 } else {
                     // Better source and destination presentation (json decode values from DB)
                     $jd = (array) db_json_decode($v, true);
-                    if ($jd && $jd['ipaddresses']) {
-                        $rr[$k] = ['ipaddresses' => $jd['ipaddresses']];
+                    // src/dst can also hold subnets or be empty, so the key is not always present
+                    $ipaddresses = $jd['ipaddresses'] ?? null;
+                    if ($ipaddresses) {
+                        $rr[$k] = ['ipaddresses' => $ipaddresses];
                     }
                 }
             }

@@ -2013,13 +2013,15 @@ class User extends Common_functions
         $groups = [];
         foreach ((array) db_json_decode($json, true) as $group_id => $perm) {
             $group_details = $this->groups_parse([$group_id]);
+            // the group itself can be missing if it was deleted after being granted access
+            $group = $group_details[$group_id] ?? [];
 
             $tmp = [];
             $tmp['group_id'] = $group_id;
             $tmp['permission'] = $perm;
-            $tmp['name'] = $group_details[$group_id]['g_name'];
-            $tmp['desc'] = $group_details[$group_id]['g_desc'];
-            $tmp['members'] = $group_details[$group_id]['members'];
+            $tmp['name'] = $group['g_name'] ?? null;
+            $tmp['desc'] = $group['g_desc'] ?? null;
+            $tmp['members'] = $group['members'] ?? [];
 
             $groups[] = $tmp;
         }
@@ -2050,9 +2052,8 @@ class User extends Common_functions
                 if (is_object($group)) {
                     $out[$group->g_id] = (array) $group;
                     $members = $this->fetch_multiple_objects('users', 'groups', "%\"$g_id\"%", 'real_name', true, true, ['username']);
-                    if (is_array($members)) {
-                        $out[$group->g_id]['members'] = $members;
-                    }
+                    // a group without members yields false, not an empty array
+                    $out[$group->g_id]['members'] = is_array($members) ? $members : [];
                 }
             }
         }

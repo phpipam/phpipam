@@ -541,7 +541,7 @@ class Tools_controller extends Common_api_functions
     {
         $obj = $this->Tools->fetch_object($table_name, $this->sort_key, $this->_params->{$this->sort_key});
         if (! is_object($obj)) {
-            $this->Response->throw_exception(400, 'Invalid identifier');
+            $this->Response->throw_exception(404, 'Invalid identifier');
         }
     }
 

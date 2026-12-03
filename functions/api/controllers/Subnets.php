@@ -198,12 +198,10 @@ class Subnets_controller extends Common_api_functions
             if ($this->_params->id2 == 'addresses') {
                 $result = $this->read_subnet_addresses();
                 // if {ip} is set filter it out
-                if (isset($this->_params->id3)) {
-                    if (is_array($result)) {
-                        foreach ($result as $k => $r) {
-                            if ($r->ip !== $this->_params->id3) {
-                                unset($result[$k]);
-                            }
+                if (isset($this->_params->id3) && is_array($result)) {
+                    foreach ($result as $k => $r) {
+                        if ($r->ip !== $this->_params->id3) {
+                            unset($result[$k]);
                         }
                     }
 
@@ -273,7 +271,7 @@ class Subnets_controller extends Common_api_functions
             $result = $this->read_subnet();
             // check result
             if ($result == false) {
-                $this->Response->throw_exception(400, 'Invalid subnet Id ('.$this->_params->id.')');
+                $this->Response->throw_exception(404, 'Invalid subnet Id ('.$this->_params->id.')');
             } else {
                 return ['code' => 200, 'data' => $this->prepare_result($result, 'subnets', true, true)];
             }
@@ -609,6 +607,11 @@ class Subnets_controller extends Common_api_functions
             $this->Response->throw_exception(400, 'Subnet does not exist');
         }
 
+        // folders have no address space of their own, so usage cannot be calculated
+        if ($subnet->isFolder == 1) {
+            $this->Response->throw_exception(409, 'Subnet is a folder');
+        }
+
         // get usage
         $subnet_usage = $this->Subnets->calculate_subnet_usage($subnet);
 
@@ -808,8 +811,9 @@ class Subnets_controller extends Common_api_functions
         // fetch
         $result = $this->Addresses->fetch_subnet_addresses($this->_params->id);
 
-        // result
-        return count($result) == 0 ? false : $result;
+        // result : fetch_subnet_addresses() returns an empty array for a subnet without
+        // addresses and false on error, so it must not be counted blindly
+        return (! is_array($result) || count($result) == 0) ? false : $result;
     }
 
     /**

@@ -6,6 +6,7 @@
 class Crypto
 {
     public const TEMP_SHARE_TOKEN_LEN = 32;
+
     private const CSRF_TOKEN_LEN = 32;
 
     /**

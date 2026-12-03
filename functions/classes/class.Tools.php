@@ -184,6 +184,16 @@ class Tools extends Common_functions
         $result1 = $this->search_subnets_range($search_term, $high, $low, $custom_fields);
         // search inside subnets even if IP does not exist!
         $result2 = $this->search_subnets_inside($search_term, $high, $low);
+
+        // both return false if the query failed, and array_merge () needs arrays
+        if (! is_array($result1)) {
+            $result1 = [];
+        }
+
+        if (! is_array($result2)) {
+            $result2 = [];
+        }
+
         // filter results based on id
         $results = [];
         foreach (array_merge($result1, $result2) as $result) {
