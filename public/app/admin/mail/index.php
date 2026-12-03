@@ -168,7 +168,7 @@ $csrf = $User->Crypto->csrf_session_token();
 
 </table>
 </form>
-</div>
 
 <!-- Result -->
 <div id="settingsMailEdit"></div>
+</div>

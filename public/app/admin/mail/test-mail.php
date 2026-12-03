@@ -21,6 +21,11 @@ $User->is_admin();
 // check if site is demo
 $User->is_demo();
 
+// this handler sends mail out, verify the request
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 // try to send
 try {
     // fetch mailer settings
@@ -29,6 +34,11 @@ try {
     // verify admin mail and name
     if (is_blank($mail_settings->mAdminMail) || is_blank($mail_settings->mAdminName)) {
         $Result->show('danger', _('Mail settings are missing. Please set admin mail and name!'), true);
+    }
+
+    // the test is sent with the posted (not yet saved) settings, so they must be valid too
+    if (is_blank($POST->mAdminMail) || is_blank($POST->mAdminName)) {
+        $Result->die('danger', _('Mail settings are missing. Please set admin mail and name!'));
     }
 
     // initialize mailer

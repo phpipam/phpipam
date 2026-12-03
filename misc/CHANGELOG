@@ -3,6 +3,11 @@
     Bugfixes:
     ----------------------------
     + Empty error alert when adding IP address (#4708);
+    + Missing username in user notification emails on account edit (#4709);
+
+    Security Fixes:
+    ----------------------------
+    + User account notification email no longer contains the account password;
 
 == 1.9.2
 

@@ -1986,9 +1986,16 @@ class Logging extends Common_functions
         }
 
         // if address we need subnet details !
+        // the changelog diff does not always carry the subnet id (eg. resolved hostname)
         $address_subnet = [];
+        $subnet_id = $this->object_orig['subnetId'] ?? ($obj_details['subnetId'] ?? null);
         if ($this->object_type == 'address') {
-            $address_subnet = (array) $this->Tools->fetch_object('subnets', 'id', $this->object_orig['subnetId']);
+            if (is_null($subnet_id) && ! is_null($obj_details['id'])) {
+                $address_row = $this->Tools->fetch_object('ipaddresses', 'id', $obj_details['id']);
+                $subnet_id = is_object($address_row) ? $address_row->subnetId : null;
+            }
+
+            $address_subnet = (array) $this->Tools->fetch_object('subnets', 'id', $subnet_id);
         }
 
         // set object details
@@ -2000,7 +2007,12 @@ class Logging extends Common_functions
         } elseif ($this->object_type == 'folder') {
             $details = "<a style='font-family:Helvetica, Verdana, Arial, sans-serif; font-size:12px;color:#a0ce4e;' href='".$this->createURL().create_link('folder', $this->object_orig['sectionId'], $obj_details['id'])."'>".$obj_details['description'].' - id '.$obj_details['id'].'</a>';
         } elseif ($this->object_type == 'address') {
-            $details = "<a style='font-family:Helvetica, Verdana, Arial, sans-serif; font-size:12px;color:#a0ce4e;' href='".$this->createURL().create_link('subnets', $address_subnet['sectionId'], $this->object_orig['subnetId'], 'address-details', $this->object_orig['id'])."'>".$this->Subnets->transform_address($obj_details['ip_addr'], 'dotted').' ( hostname '.$obj_details['hostname'].', subnet: '.$this->Subnets->transform_address($address_subnet['subnet'], 'dotted').'/'.$address_subnet['mask'].')- id '.$obj_details['id'].'</a>';
+            // the subnet may have been removed already, or is not part of the changelog diff
+            if (isset($address_subnet['sectionId'], $address_subnet['subnet'], $address_subnet['mask'])) {
+                $details = "<a style='font-family:Helvetica, Verdana, Arial, sans-serif; font-size:12px;color:#a0ce4e;' href='".$this->createURL().create_link('subnets', $address_subnet['sectionId'], $subnet_id, 'address-details', $obj_details['id'])."'>".$this->Subnets->transform_address($obj_details['ip_addr'], 'dotted').' ( hostname '.$obj_details['hostname'].', subnet: '.$this->Subnets->transform_address($address_subnet['subnet'], 'dotted').'/'.$address_subnet['mask'].')- id '.$obj_details['id'].'</a>';
+            } else {
+                $details = $this->Subnets->transform_address($obj_details['ip_addr'], 'dotted').' - id '.$obj_details['id'];
+            }
         } elseif ($this->object_type == 'address range') {
             $details = $changelog;
         }
@@ -2022,7 +2034,7 @@ class Logging extends Common_functions
         $content[] = "<tr><td>$this->mail_font_style Action:</font><td>$this->mail_font_style".$this->object_action.'</font></td></tr>';
         $content[] = "<tr><td>$this->mail_font_style Date:</font><td>$this->mail_font_style".date('Y-m-d H:i:s').'</font></td></tr>';
         $content[] = "<tr><td colspan='2'><hr style='height:0px;border-top:0px;border-bottom:1px solid #ddd;'></td></tr>";
-        $content[] = "<tr><td style='vertical-align:top;'>$this->mail_font_style Changes:</td>";
+        $content[] = "<tr><td style='vertical-align:top;'>$this->mail_font_style Changes:</td></tr>";
         $content[] = '<td>';
         // add changelog
         $changelog = str_replace("\r\n", '<br>', $changelog);
@@ -2079,7 +2091,7 @@ class Logging extends Common_functions
             if ($this->object_type == 'subnet') {
                 $recipients = $this->changelog_mail_get_recipients($obj_details['id']);
             } else {
-                $recipients = $this->changelog_mail_get_recipients($obj_details['subnetId']);
+                $recipients = $this->changelog_mail_get_recipients($subnet_id);
             }
         } else {
             $recipients = $this->changelog_mail_get_recipients(false);

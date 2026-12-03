@@ -516,6 +516,12 @@ if ($address_change !== [] && $config['ping_check_send_mail']) {
 
             // set subnet
             $subnet = $Subnets->fetch_subnet(null, $change['subnetId']);
+
+            // subnet may have been removed while the check was running
+            if (! is_object($subnet)) {
+                continue;
+            }
+
             // ago
             if (is_null($change['lastSeen']) || $change['lastSeen'] == '1970-01-01 00:00:01' || $change['lastSeen'] == '0000-00-00 00:00:00') {
                 $ago = 'never';
