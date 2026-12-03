@@ -2,6 +2,13 @@ name: Close inactive issues
 on:
   schedule:
     - cron: "30 1 * * *"
+  # Manual trigger: "Run workflow" on the Actions tab. Runs for real by default,
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: log what would be marked stale or closed, without touching any issue"
+        type: boolean
+        default: false
 
 jobs:
   close-issues:
@@ -15,13 +22,19 @@ jobs:
     steps:
       - uses: actions/stale@v11
         with:
-          operations-per-run: 160
+          operations-per-run: 320
+          # Scheduled runs have no "inputs" context, so this renders as "false";
+          # a manual run with "Dry run" ticked renders as "true" and nothing is changed.
+          debug-only: ${{ inputs.dry_run == true }}
           sort-by: updated
           ascending: true
           days-before-issue-stale: 365
           days-before-issue-close: 14
           remove-stale-when-updated: true
           stale-issue-label: "stale"
+          # Issues assigned to the maintainers are treated as work in progress: they
+          # are never marked stale and never closed.
+          exempt-assignees: "phpipam,GaryAllan"
           stale-issue-message: "This issue has been marked as stale after one year of inactivity. It will close automatically in two weeks unless you comment to keep it open."
           close-issue-message: "Closing this issue due to 14 days of inactivity after being marked as stale."
           close-issue-reason: completed
