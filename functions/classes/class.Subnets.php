@@ -1469,6 +1469,10 @@ class Subnets extends Common_functions
 
         $max_hosts = $this->max_hosts($subnet);
 
+        // percentages are derived from the address space of the subnet itself ; a folder
+        // (or any other record without a netmask) has none, so they are all reported as 0
+        $percent_factor = $max_hosts > 0 ? 100.0 / $max_hosts : 0;
+
         $total = $subnet->isFull ? $max_hosts : 0;
         $subnet_usage['Used'] = $total;
         $subnet_usage['Reserved'] = 0;
@@ -1476,7 +1480,7 @@ class Subnets extends Common_functions
         foreach ($iptags as $i) {
             $total = gmp_strval(gmp_add($total, $i->total));
             $subnet_usage[$i->type] = $i->total;
-            $subnet_usage[$i->type.'_percent'] = round((($i->total * 100.0) / $max_hosts), 2);
+            $subnet_usage[$i->type.'_percent'] = round($i->total * $percent_factor, 2);
         }
 
         foreach ($leaf_nodes as $i) {
@@ -1498,11 +1502,13 @@ class Subnets extends Common_functions
         }
 
         $subnet_usage['used'] = $total;
-        $subnet_usage['Used_percent'] = round((($subnet_usage['Used'] * 100.0) / $max_hosts), 2);
-        $subnet_usage['Reserved_percent'] = round((($subnet_usage['Reserved'] * 100.0) / $max_hosts), 2);
+        $subnet_usage['Used_percent'] = round($subnet_usage['Used'] * $percent_factor, 2);
+        $subnet_usage['Reserved_percent'] = round($subnet_usage['Reserved'] * $percent_factor, 2);
 
-        $subnet_usage['freehosts'] = gmp_strval(gmp_sub($max_hosts, $total));
-        $subnet_usage['freehosts_percent'] = round((($subnet_usage['freehosts'] * 100.0) / $max_hosts), 2);
+        // a subnet without address space cannot have a negative amount of free hosts
+        $freehosts = gmp_sub($max_hosts, $total);
+        $subnet_usage['freehosts'] = gmp_strval(gmp_cmp($freehosts, 0) < 0 ? 0 : $freehosts);
+        $subnet_usage['freehosts_percent'] = round($subnet_usage['freehosts'] * $percent_factor, 2);
 
         $subnet_usage['maxhosts'] = $max_hosts;
 
@@ -1735,7 +1741,13 @@ class Subnets extends Common_functions
 
         $ipversion = $this->identify_address($subnet->subnet);
 
-        $max_hosts = $this->gmp_bitmasks[$ipversion][$subnet->mask]['size'];
+        // folders and pools have no network address/mask of their own, so the bitmask
+        // lookup misses and there is no address space to count
+        $max_hosts = $this->gmp_bitmasks[$ipversion][$subnet->mask]['size'] ?? null;
+
+        if ($max_hosts === null) {
+            return '0';
+        }
 
         if ($this->has_network_broadcast($subnet)) {
             $max_hosts = gmp_sub($max_hosts, 2);

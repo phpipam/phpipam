@@ -474,7 +474,9 @@ class Addresses_controller extends Common_api_functions
                 }
             }
 
-            if (count($result) == 0 || $result === false) {
+            // fetch_multiple_objects() returns false when nothing is found, so it must be
+            // checked before being counted
+            if ($result === false || count($result) == 0) {
                 $this->Response->throw_exception(404, 'No addresses found');
             } else {
                 // rekey

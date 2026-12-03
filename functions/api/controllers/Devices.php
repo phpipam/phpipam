@@ -331,6 +331,11 @@ class Devices_controller extends Common_api_functions
                 $this->Response->throw_exception(400, 'Invalid device id');
             }
 
+            // check that device exists
+            if ($this->Admin->fetch_object('devices', 'id', $this->_params->id) === false) {
+                $this->Response->throw_exception(404, 'Device does not exist');
+            }
+
             // name cannot be nothing
             if (isset($this->_params->hostname) && @$this->_params->hostname == '') {
                 $this->Response->throw_exception(400, 'Hostname is mandatory');

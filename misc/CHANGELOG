@@ -11,6 +11,9 @@
     + Enable column sorting on bootstrap tables;
     + Empty error alert when adding IP address (#4708);
     + Missing username in user notification emails on account edit (#4709);
+    + API fatals on empty-subnet address lookup (#4711);
+    + API returns 404 instead of 400 for missing subnet, VRF, tools objects and NAT records (#4706);
+    + API PATCH on a nonexistent device reported success;
 
     Enhancements, changes:
     ----------------------------

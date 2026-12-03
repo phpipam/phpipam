@@ -200,8 +200,8 @@ function set_ui_language($default_lang = null)
             continue;
         }
 
-		putenv("LC_ALL=".$lang);
-		putenv("LANG=".$lang);
+        putenv('LC_ALL='.$lang);
+        putenv('LANG='.$lang);
 
         setlocale(LC_ALL, $lang);
 

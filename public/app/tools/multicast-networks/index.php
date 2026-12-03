@@ -120,7 +120,7 @@ if ($subnets !== false) {
             // calculate usage
             $addresses = $Addresses->fetch_subnet_addresses($subnet->id);
             // firewall zone this subnet belongs to, used by the address actions below
-            $zone = $Zones === null ? false : $Zones->get_zone_subnet_info($subnet->id);
+            $zone = $Zones instanceof FirewallZones ? $Zones->get_zone_subnet_info($subnet->id) : false;
             // save count
             $addresses_cnt = gmp_strval(count($addresses));
             $subnet_usage = $Subnets->calculate_subnet_usage($subnet);        // Calculate free/used etc

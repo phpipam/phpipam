@@ -18,6 +18,7 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
     if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
         $colspan++;
     }
+
     if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
         $colspan++;
     }

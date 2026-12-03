@@ -65,6 +65,7 @@ else {
     if ($section === false) {
         $Result->die('danger', _('Section does not exist'));
     }
+
     $section = (array) $section;
 
     // verify permissions
