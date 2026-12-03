@@ -1092,7 +1092,7 @@ class Tools extends Common_functions
             $recipients = $this->ip_request_get_mail_recipients($values['subnetId']);
 
             // add requester to cc
-            $recipients_requester = $values['requester'];
+            $recipients_requester = $values['requester'] ?? '';
 
             // reformat key / values
             $values = $this->ip_request_reformat_mail_values($values);
@@ -1112,7 +1112,7 @@ class Tools extends Common_functions
 
             // set html content
             $content[] = "<table style='margin-left:10px;margin-top:20px;width:auto;padding:0px;border-collapse:collapse;'>";
-            $content[] = "<tr><td colspan='2' style='margin:0px;>$this->mail_font_style <strong>$subject</strong></font></td></tr>";
+            $content[] = "<tr><td colspan='2' style='margin:0px;'>$this->mail_font_style <strong>$subject</strong></font></td></tr>";
             foreach ($values as $k => $v) {
                 // title search
                 if (preg_match('/s_title_/', (string) $k)) {
@@ -1232,8 +1232,10 @@ class Tools extends Common_functions
                 $mail['s_title_1'] = '<br>'._('Subnet details');
 
                 $subnet = $this->fetch_object('subnets', 'id', $v);
-                $mail['Subnet'] = $this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask;
-                $mail['Subnet'] .= ! is_blank($subnet->description) ? ' - '.$subnet->description : '';
+                if (is_object($subnet)) {
+                    $mail['Subnet'] = $this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask;
+                    $mail['Subnet'] .= ! is_blank($subnet->description) ? ' - '.$subnet->description : '';
+                }
             } elseif ($k == 'ip_addr') {
                 // ip_addr
                 // add title
@@ -1249,37 +1251,37 @@ class Tools extends Common_functions
                 $mail['State'] = $this->Addresses->address_type_index_to_type($v);
             } elseif ($k == 'description') {
                 // description
-                $mail['Description'] = $v;
+                $mail['Description'] = escape_input($v);
             } elseif ($k == 'hostname') {
                 // hostname
-                $mail['Hostname'] = $v;
+                $mail['Hostname'] = escape_input($v);
             } elseif ($k == 'owner') {
                 // owner
-                $mail['Address owner'] = $v;
+                $mail['Address owner'] = escape_input($v);
             } elseif ($k == 'requester') {
                 // requester
-                $mail['Requested by'] = $v;
+                $mail['Requested by'] = escape_input($v);
             } elseif ($k == 'comment') {
                 // comment
-                $mail['Request comment'] = $v;
+                $mail['Request comment'] = escape_input($v);
             } elseif ($k == 'adminComment') {
                 // admin comment
                 // add title
                 $mail['s_title_3'] = '<br>'._('Admin comment');
 
-                $mail['Admin comment'] = $v;
+                $mail['Admin comment'] = escape_input($v);
             } elseif ($k == 'gateway') {
                 // admin comment
-                $mail['Gateway'] = $v;
+                $mail['Gateway'] = escape_input($v);
             } elseif ($k == 'dns') {
                 // nameservers
                 if (! is_blank($v)) {
-                    $mail['DNS servers'] = $v;
+                    $mail['DNS servers'] = escape_input($v);
                 }
             } elseif ($k == 'vlan') {
                 // vlans
                 if (! is_blank($v)) {
-                    $mail['VLAN'] = $v;
+                    $mail['VLAN'] = escape_input($v);
                 }
             }
         }

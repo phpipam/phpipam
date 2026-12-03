@@ -121,6 +121,11 @@ if (count($removed_addresses) > 0 && $config['removed_addresses_send_mail']) {
             // set subnet
             $subnet = $Subnets->fetch_subnet(null, $change['subnetId']);
 
+            // subnet may have been removed in the meantime
+            if (! is_object($subnet)) {
+                continue;
+            }
+
             // desc
             $change['description'] = ! is_blank($change['description']) ? "$Subnets->mail_font_style $change[description]</font>" : "$Subnets->mail_font_style / </font>";
             // subnet desc

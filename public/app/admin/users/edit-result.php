@@ -210,7 +210,7 @@ if (is_array($passkeys_to_remove)) {
     }
 }
 
-// mail user
-if ($Admin->verify_checkbox($POST->notifyUser) != 0) {
+// mail user : only new and updated accounts get a notification mail
+if ($POST->action != 'delete' && $Admin->verify_checkbox($POST->notifyUser) != 0) {
     include __DIR__.'/edit-notify.php';
 }

@@ -376,6 +376,11 @@ if ($discovered > 0 && $config['discovery_check_send_mail']) {
                     // set section
                     $section = $Admin->fetch_object('sections', 'id', $s->sectionId);
 
+                    // subnet or section may have been removed while the scan was running
+                    if (! is_object($subnet) || ! is_object($section)) {
+                        continue;
+                    }
+
                     $content[] = '<tr>';
                     $content[] = "  <td style='padding:3px 8px;border:1px solid silver;'>$ip</td>";
                     $content[] = "  <td style='padding:3px 8px;border:1px solid silver;'>".$hostnames[$ip].'</td>';

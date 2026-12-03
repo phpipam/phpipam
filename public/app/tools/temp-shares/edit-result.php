@@ -34,7 +34,7 @@ if (! is_numeric($POST->id)) {
     $Result->die('danger', _('Invalid ID'));
 }
 
-if (strlen((string) $POST->code) != 32) {
+if (strlen((string) $POST->code) != Crypto::TEMP_SHARE_TOKEN_LEN || ! preg_match('/^[a-zA-Z0-9_-]+$/', (string) $POST->code)) {
     $Result->die('danger', _('Invalid code'));
 }
 
@@ -134,7 +134,7 @@ if (! is_blank($POST->email)) {
 
         $content[] = "<tr><td colspan='2'>$User->mail_font_style Hi, new share was created on ".$User->settings->siteTitle.', available on following address:</font></td></tr>';
         $content[] = "<tr><td colspan='2'><a href='$url'>$User->mail_font_style_href <xmp>$url</xmp></font></a></td></tr>";
-        $content[] = "<tr><td colsapn='2' style='line-height:18px;'>$User->mail_font_style <strong>Details:</strong><br>".implode('<br> - ', $tmp).'</font><br></td></tr>';
+        $content[] = "<tr><td colspan='2' style='line-height:18px;'>$User->mail_font_style <strong>Details:</strong><br>".implode('<br> - ', $tmp).'</font><br></td></tr>';
         $content[] = "<tr><td style='padding:5px;padding-left:15px;padding-top:20px;font-style:italic;'>$User->mail_font_style_light Sent by user ".$User->user->real_name.' at '.date('Y/m/d H:i').'</font></td></tr>';
         // set al content
         $content_plain = [];
