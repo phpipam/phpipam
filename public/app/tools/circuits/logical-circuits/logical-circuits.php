@@ -19,6 +19,7 @@ $custom_fields = $Tools->fetch_custom_fields('circuitsLogical');
 // filter circuits or fetch print all?
 $circuits = $Tools->fetch_all_objects('circuitsLogical', 'logical_cid');
 $circuit_types = $Tools->fetch_all_objects('circuitTypes', 'ctname');
+$circuit_types = is_array($circuit_types) ? $circuit_types : [];
 $type_hash = [];
 foreach ($circuit_types as $t) {
     $type_hash[$t->id] = $t->ctname;

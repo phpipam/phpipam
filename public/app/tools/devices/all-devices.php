@@ -38,7 +38,9 @@ $filter = false;
 
 // reindex types
 $device_types_indexed = [];
-if (isset($device_types)) {
+// fetch_all_objects() returns false when deviceTypes holds no rows, and isset() is true for
+// false - only is_array() keeps the foreach below from warning on an empty table
+if (is_array($device_types)) {
     foreach ($device_types as $dt) {
         $device_types_indexed[$dt->tid] = $dt->tname;
     }
@@ -102,7 +104,7 @@ if (is_array(@$custom_fields)) {
     }
 }
 
-if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
+if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
     print '	<th data-sortable="false" data-switchable="false" class="actions"></th>';
 }
 print '</tr>';
@@ -169,12 +171,19 @@ if ($devices !== false) {
         }
 
         // actions
-        if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
+        // actions ; rendered for every reader of the module, the write links inside
+        // it are gated RW (edit, SNMP) and RWA (delete)
+        if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
             // links
             print "<td class='actions'>";
             $links = [];
-            $links[] = ['type' => 'header', 'text' => _('Manage device')];
-            $links[] = ['type' => 'link', 'text' => _('Edit device'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/devices/edit.php' data-class='500' data-action='edit' data-switchId='$device[id]'", 'icon' => 'pencil'];
+            $links[] = ['type' => 'header', 'text' => _('Show')];
+            $links[] = ['type' => 'link', 'text' => _('View device'), 'href' => create_link('tools', 'devices', $device['id']), 'icon' => 'eye', 'visible' => 'dropdown'];
+            if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
+                $links[] = ['type' => 'divider'];
+                $links[] = ['type' => 'header', 'text' => _('Manage device')];
+                $links[] = ['type' => 'link', 'text' => _('Edit device'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/devices/edit.php' data-class='500' data-action='edit' data-switchId='$device[id]'", 'icon' => 'pencil'];
+            }
 
             if ($User->get_module_permissions('devices') >= User::ACCESS_RWA) {
                 $links[] = ['type' => 'link', 'text' => _('Delete device'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/devices/edit.php' data-class='500' data-action='delete' data-switchId='$device[id]'", 'icon' => 'times'];
@@ -207,7 +216,10 @@ if ($devices !== false) {
         if ($User->settings->enableRACK == '1' && $User->get_module_permissions('racks') >= User::ACCESS_R) {
             print '	<td></td>'."\n";
         }
-        if ($User->settings->enableSNMP == '1' && $User->is_admin(false)) {
+        // this placeholder cell stands for the Location column above, so it has to follow the
+        // same condition as the header and the per-device rows ; it used to be gated on SNMP,
+        // which left the row one cell short whenever the Location column was shown
+        if ($User->settings->enableLocations == '1' && $User->get_module_permissions('locations') >= User::ACCESS_R) {
             print '	<td></td>'."\n";
         }
         print '	<td><span class="badge badge1 badge5">'.$cnt.'</span> '._('Objects').'</td>'."\n";
@@ -215,7 +227,7 @@ if ($devices !== false) {
 
         print ' <td colspan="'.$csize.'"></td>';
 
-        if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
+        if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
             print '	<td class="actions"></td>';
         }
         print '</tr>'."\n";

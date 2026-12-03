@@ -15,6 +15,7 @@ is_numeric($GET->sPage) ?: $Result->die('danger', _('Invalid ID'));
 // fetch provider
 $provider = $Tools->fetch_object('circuitProviders', 'id', $GET->sPage);
 $circuit_types = $Tools->fetch_all_objects('circuitTypes', 'ctname');
+$circuit_types = is_array($circuit_types) ? $circuit_types : [];
 $type_hash = [];
 foreach ($circuit_types as $t) {
     $type_hash[$t->id] = $t->ctname;

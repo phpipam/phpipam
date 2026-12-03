@@ -69,7 +69,10 @@ class SubnetsMenu
         }
 
         $this->expandall = $expandall;
-        $this->selected = $selected;
+        // $selected comes straight from $GET->subnetId and is null when the menu is printed for a
+        // section with no selected subnet ; it is used as an array key below (:238), where null is
+        // deprecated on PHP 8.1+, so fall back to the declared default of 0 (no subnet has id 0)
+        $this->selected = $selected ?? 0;
     }
 
     /**

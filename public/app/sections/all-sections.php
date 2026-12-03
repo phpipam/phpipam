@@ -8,8 +8,13 @@ $User->check_user_session();
 // fetch all sections
 $sections = $Sections->fetch_all_objects('sections', 'order');
 
-// Lets do some reordering to show slaves!
+// Lets do some reordering to show slaves!  Both lists are initialised up front : a section set whose
+// rows all have a masterSection produces an empty list, and the "no sections" notice below has to be
+// able to tell that apart from an undefined variable instead of relying on isset().
+$sections_sorted = [];
+$count = 0;
 if ($sections !== false) {
+    $sectionssorted = [];
     foreach ($sections as $s) {
         if ($s->masterSection == '0') {
             // it is master
@@ -25,7 +30,7 @@ if ($sections !== false) {
         }
     }
     // set new array
-    $sections_sorted = @$sectionssorted;
+    $sections_sorted = $sectionssorted;
 }
 
 // colspan
@@ -66,8 +71,7 @@ $colspan = 8;
 <tbody>
 <!-- existing sections -->
     <?php
-    if (isset($sections_sorted)) {
-        $count = 0;
+    if ($sections_sorted !== []) {
         foreach ($sections_sorted as $section) {
             // check permissions for user
             $perm = $Sections->check_permission($User->user, $section->id);
@@ -153,10 +157,10 @@ $colspan = 8;
 </table>    <!-- end table -->
 
 <?php
-if (isset($sections_sorted) && $count == 0) {
+if ($count == 0) {
     $Result->warn('info', _('No sections available'));
 }
-?>
+    ?>
 
 <!-- show no configured -->
 <?php } else { ?>

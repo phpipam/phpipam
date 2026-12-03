@@ -19,6 +19,7 @@ $result_circuits = $Tools->search_circuits($searchTerm, $custom_circuit_fields);
 $result_circuits_p = $Tools->search_circuit_providers($searchTerm, $custom_circuit_p_fields);
 
 $circuit_types = $Tools->fetch_all_objects('circuitTypes', 'ctname');
+$circuit_types = is_array($circuit_types) ? $circuit_types : [];
 $type_hash = [];
 foreach ($circuit_types as $t) {
     $type_hash[$t->id] = $t->ctname;

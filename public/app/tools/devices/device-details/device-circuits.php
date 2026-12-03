@@ -15,6 +15,7 @@ $User->check_module_permissions('circuits', User::ACCESS_R, true, false);
 $custom = $Tools->fetch_custom_fields('circuits');
 // fetch circuit types
 $circuit_types = $Tools->fetch_all_objects('circuitTypes', 'ctname');
+$circuit_types = is_array($circuit_types) ? $circuit_types : [];
 $type_hash = [];
 foreach ($circuit_types as $t) {
     $type_hash[$t->id] = $t->ctname;

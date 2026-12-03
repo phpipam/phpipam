@@ -10,8 +10,12 @@ $User->check_user_session();
 // fetch all sections
 $sections = $Sections->fetch_all_sections();
 
-// Lets do some reordering to show slaves!
+// Lets do some reordering to show slaves!  The list is initialised up front so that a section set whose
+// rows all have a masterSection produces an empty list rather than an undefined variable, and the loop
+// below can test it by value instead of with isset().
+$sections_sorted = [];
 if ($sections !== false) {
+    $sectionssorted = [];
     foreach ($sections as $s) {
         if ($s->masterSection == '0') {
             // it is master
@@ -27,7 +31,7 @@ if ($sections !== false) {
         }
     }
     // set new array
-    $sections_sorted = @$sectionssorted;
+    $sections_sorted = $sectionssorted;
 }
 ?>
 
@@ -62,7 +66,7 @@ if ($sections !== false) {
 <tbody>
 <!-- existing sections -->
     <?php
-    if (isset($sections_sorted)) {
+    if ($sections_sorted !== []) {
         foreach ($sections_sorted as $section) {
             // cast
             $section = (array) $section;

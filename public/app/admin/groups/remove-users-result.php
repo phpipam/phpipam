@@ -60,7 +60,8 @@ if (isset($errors)) {
     print _('Failed to remove users').':<hr>';
     print '<ul>';
     foreach ($errors as $e) {
-        print '<li>'.escape_input($e).'</li>';
+        // either a translation or users.real_name, which the PDO layer already HTML-escaped
+        print '<li>'.$e.'</li>';
     }
 
     print '</ul>';

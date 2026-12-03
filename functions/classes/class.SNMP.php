@@ -288,12 +288,14 @@ class phpipamSNMP extends Common_functions
                 $res = $this->snmp_session->{$type}($query_num);
             }
         } catch (Exception $exception) {
-            throw new Exception("<strong>$this->snmp_hostname</strong>: ".$exception->getMessage().'<br> oid: '.$query, $exception->getCode(), $exception);
+            // $this->snmp_hostname is a database value (already HTML escaped by the PDO layer),
+            // the library message and the OID are not -> escape those, keep the markup intact
+            throw new Exception("<strong>$this->snmp_hostname</strong>: ".escape_input($exception->getMessage()).'<br> oid: '.$query, $exception->getCode(), $exception);
         }
 
         // check for errors
         if ($this->snmp_session->getErrno() != 0) {
-            throw new Exception("<strong>$this->snmp_hostname</strong>: ".$this->snmp_session->getError().'<br> oid: '.$query);
+            throw new Exception("<strong>$this->snmp_hostname</strong>: ".escape_input($this->snmp_session->getError()).'<br> oid: '.$query);
         }
 
         return $res;

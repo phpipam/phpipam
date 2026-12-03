@@ -18,9 +18,6 @@ if (! $vrf) {
 $cfields = $Tools->fetch_custom_fields('vrf');
 ?>
 
-<!-- for adding IP address! -->
-<div id="subnetId" style="display:none"><?php print $subnetId; ?></div>
-
 <!-- subnet details upper table -->
 <h4><?php print _('VRF details'); ?></h4>
 <hr>

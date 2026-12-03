@@ -2660,8 +2660,9 @@ class Tools extends Common_functions
 
                 $html[] = "	<td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
 
-                // device
-                if ($this->User->get_module_permissions('devices') >= User::ACCESS_RW) {
+                // device ; readable for anyone who can read the devices module, same as the
+                // single-prefix templates (single-prefix-numbers.php, single-prefix-slaves-list.php)
+                if ($this->User->get_module_permissions('devices') >= User::ACCESS_R) {
                     $device = ($option['deviceId'] == 0 || empty($option['deviceId'])) ? false : true;
 
                     if ($device === false) {
@@ -2706,8 +2707,9 @@ class Tools extends Common_functions
                     }
                 }
 
-                // actions
-                if ($this->User->get_module_permissions('pstn') >= User::ACCESS_RW) {
+                // actions ; the column is shown to every user who can read the module, the
+                // individual links below are gated RW (edit) and RWA (delete)
+                if ($this->User->get_module_permissions('pstn') >= User::ACCESS_R) {
                     $html[] = "	<td class='actions' style='padding:0px;'>";
                     $links = [];
                     $links[] = ['type' => 'header', 'text' => _('Show')];

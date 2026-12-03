@@ -258,7 +258,9 @@ if ($errors !== []) {
     $errors = array_unique($errors);
     print '<div class="alert alert-danger"><strong>'._('Please fix following problems').'</strong>:';
     foreach ($errors as $error) {
-        print '<br>'.escape_input($error);
+        // these messages already contain HTML-escaped database values (subnet/section names),
+        // and any request input reaching them passed through strip_tags() in the Params object
+        print '<br>'.$error;
     }
 
     print '</div>';

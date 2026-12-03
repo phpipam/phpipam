@@ -38,6 +38,6 @@ elseif ($User->settings->enableLocations != '1') {
     foreach ($all_locations as $l) {
         $OSM->add_location($l);
     }
-    $height = $height ?? null;
-    $OSM->map($height ?? null);
+    // map() renders the 600px tall div by itself, no height is picked on this page
+    $OSM->map();
 }

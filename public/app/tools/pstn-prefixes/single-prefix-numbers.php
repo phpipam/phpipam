@@ -7,11 +7,15 @@ $custom_fields = $Tools->fetch_custom_fields('pstnNumbers');
 // perm check
 $User->check_module_permissions('pstn', User::ACCESS_R, true, false);
 
-// colspan for the free-space ("N Unused") rows printed below: Number, Short, Name, Owner, State,
-// description and the actions column ; the Device column is only printed when the devices module is
-// readable and the custom fields below add to it
-$colspan = 7;
+// colspan for the free-space ("N Unused") rows printed below: Number, Short, Name, Owner, State and
+// description.  The Device column is printed when the devices module is readable ; the actions column
+// only when PSTN is writable, because a number has no read-only action (there is no number detail
+// page), so an ACCESS_R user gets neither the header nor the cell.  The custom fields below add to it
+$colspan = 6;
 if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
+    $colspan++;
+}
+if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
     $colspan++;
 }
 ?>
@@ -151,8 +155,8 @@ if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
                 }
             }
 
-            // actions ; same permission as the actions header above, so header and body keep the same
-            // number of columns (a read-only user gets no links here anyway)
+            // actions ; gated exactly like the actions header above and like the $colspan at the top of
+            // this file.  Only the links are permission-tiered : edit needs RW, delete needs RWA.
             if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
                 print "	<td class='actions'>";
 

@@ -16,9 +16,10 @@ $subnets = $Subnets->fetch_multicast_subnets();
 // carry them and no address owns the subnet ones.
 $custom_fields = $Tools->fetch_custom_fields('ipaddresses');
 
-// set hidden fields
-$hidden_cfields = db_json_decode($User->settings->hiddenCustomFields, true) ?: ['ipaddresses' => null];
-$hidden_cfields = is_array($hidden_cfields['ipaddresses']) ? $hidden_cfields['ipaddresses'] : [];
+// set hidden fields ; hiddenCustomFields is a json object keyed by table name, and the
+// 'ipaddresses' key only appears once somebody has hidden an address field - so read it with ??
+$hidden_cfields = db_json_decode($User->settings->hiddenCustomFields, true);
+$hidden_cfields = is_array($hidden_cfields['ipaddresses'] ?? null) ? $hidden_cfields['ipaddresses'] : [];
 
 // set selected address fields array
 $selected_ip_fields = $Tools->explode_filtered(';', $User->settings->IPfilter);                                                                     // format to array
@@ -31,7 +32,14 @@ $selected_ip_fields = array_values($selected_ip_fields);
 // set ping statuses for warning and offline, used by the status icon below
 $statuses = explode(';', (string) $User->settings->pingStatus);
 
-// firewall address objects are not listed here, but the address actions below still test the zone
+// the address actions further below offer the "generate or regenerate firewall address object" button,
+// which is only valid for an address whose subnet belongs to a firewall zone.  firewallAddressObject is
+// not printed as a column here, but it can still be selected in the IPfilter setting, so the zone is
+// resolved per subnet below exactly like app/subnets/addresses/print-address-table.php does.
+$Zones = null;
+if (in_array('firewallAddressObject', $selected_ip_fields)) {
+    $Zones = new FirewallZones($Database);
+}
 $zone = false;
 
 // title
@@ -111,6 +119,8 @@ if ($subnets !== false) {
 
             // calculate usage
             $addresses = $Addresses->fetch_subnet_addresses($subnet->id);
+            // firewall zone this subnet belongs to, used by the address actions below
+            $zone = $Zones === null ? false : $Zones->get_zone_subnet_info($subnet->id);
             // save count
             $addresses_cnt = gmp_strval(count($addresses));
             $subnet_usage = $Subnets->calculate_subnet_usage($subnet);        // Calculate free/used etc

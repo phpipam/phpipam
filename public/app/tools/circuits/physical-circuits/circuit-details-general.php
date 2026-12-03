@@ -16,6 +16,7 @@ $circuit->status = $circuit->status == 'Inactive' ? "<span class='badge badge1 b
 $circuit->status = $circuit->status == 'Active' ? "<span class='badge badge1 badge5 alert-success'>"._('Active').'</span>' : $circuit->status;
 $circuit->status = $circuit->status == 'Reserved' ? "<span class='badge badge1 badge5 alert-default'>"._('Reserved').'</span>' : $circuit->status;
 $circuit_types = $Tools->fetch_all_objects('circuitTypes', 'ctname');
+$circuit_types = is_array($circuit_types) ? $circuit_types : [];
 $type_hash = [];
 foreach ($circuit_types as $t) {
     $type_hash[$t->id] = $t->ctname;

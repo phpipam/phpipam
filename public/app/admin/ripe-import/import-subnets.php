@@ -72,7 +72,8 @@ foreach ($allSubnets as $subnet) {
 if (isset($errors)) {
     print '<div class="alert alert-danger alert-absolute">'._('Please fix the following errors before inserting').':<hr>'."\n";
     foreach ($errors as $line) {
-        print escape_input($line).'<br>';
+        // already contains HTML-escaped database values (subnet description, section name)
+        print $line.'<br>';
     }
 
     print '</div>';

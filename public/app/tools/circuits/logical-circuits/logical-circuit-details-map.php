@@ -57,14 +57,20 @@ foreach ($member_circuits as $circuit) {
         continue;
     }
 
-    // Convert location id to location object
+    // Convert location id to location object ; a location without coordinates was dropped from
+    // $all_locations above, and reformat_circuit_location() happily returns an id for such a location,
+    // so the circuit simply cannot be drawn and is skipped.
+    if (! isset($all_locations[$rcl1['location']]) || ! isset($all_locations[$rcl2['location']])) {
+        continue;
+    }
+
     $circuit_l1 = $all_locations[$rcl1['location']];
     $circuit_l2 = $all_locations[$rcl2['location']];
 
     $OSM->add_circuit($circuit_l1, $circuit_l2, $type_hash[$circuit->type] ?? null);
 }
 
-$OSM->map($height ?? null);
+$OSM->map();
 
 print '<hr>';
 print "<div class='text-right'>";

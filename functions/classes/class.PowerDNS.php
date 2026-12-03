@@ -1744,7 +1744,9 @@ class PowerDNS extends Common_functions
     public function remove_all_ptr_records($domain_id, $indexes = [])
     {
         // if false return ok and don't execute
-        if (count($indexes) == 0 || ! is_array($indexes)) {
+        // is_array() first: ptr_get_subnet_indexes() returns false on a DB error, and
+        // count(false) is a fatal TypeError on PHP 8
+        if (! is_array($indexes) || count($indexes) == 0) {
             return true;
         }
 

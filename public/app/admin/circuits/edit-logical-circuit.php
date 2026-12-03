@@ -52,12 +52,12 @@ else {
     $circuit->provider = 0;
 }
 
-// fetch all providers, devices, locations
+// fetch all providers and circuits ; this form has no device or location dropdown, so the devices and
+// locations tables are not fetched
 $circuit_providers = $Tools->fetch_all_objects('circuitProviders', 'name');
-$all_devices = $Tools->fetch_all_objects('devices', 'hostname');
-$all_locations = $Tools->fetch_all_objects('locations', 'name');
 $all_circuits = $Tools->fetch_all_circuits();
 $circuit_types = $Tools->fetch_all_objects('circuitTypes', 'ctname');
+$circuit_types = is_array($circuit_types) ? $circuit_types : [];
 $type_hash = [];
 foreach ($circuit_types as $t) {
     $type_hash[$t->id] = $t->ctname;

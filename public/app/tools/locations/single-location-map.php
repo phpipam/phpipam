@@ -33,12 +33,10 @@ elseif (! is_object($location)) {
         }
     }
 
-    // resize ?
-    $resize = @$resize !== false;
-
     // no long/lat
     if ((! is_blank($location->long) && ! is_blank($location->lat))) {
         $OSM->add_location($location);
-        $OSM->map($height ?? null);
+        // map() renders the 600px tall div by itself, no height is picked on this page
+        $OSM->map();
     }
 }

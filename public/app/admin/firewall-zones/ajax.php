@@ -131,6 +131,11 @@ if ($POST->operation == 'autogen') {
 // check if there is any mapping for a specific zone, if not, display inputs
 if ($POST->operation == 'checkMapping') {
     if (! $Zones->check_zone_mapping($POST->zoneId) && $POST->zoneId != 0) {
+        // this form is only rendered when the zone has no device mapping yet, so there is nothing
+        // to prefill and nothing to disable ($readonly lives in mapping-edit.php / zones-edit.php)
+        $mapping = new StdClass;
+        $readonly = '';
+
         // fetch all firewall zones
         $firewallZones = $Zones->get_zones();
 
@@ -153,12 +158,12 @@ if ($POST->operation == 'checkMapping') {
                     <?php print _('Firewall to map'); ?>
                 </td>
                 <td>
-                    <select name="deviceId" class="form-control input-sm input-w-auto input-max-200" <?php print $readonly ?? ''; ?>>
+                    <select name="deviceId" class="form-control input-sm input-w-auto input-max-200" <?php print $readonly; ?>>
                     <option value="0"><?php print _('Select firewall'); ?></option>
                     <?php
                     if ($devices !== false) {
                         foreach ($devices as $device) {
-                            if ($device->id == $mapping->deviceId) {
+                            if ($device->id == ($mapping->deviceId ?? 0)) {
                                 if ($device->description) {
                                     print '<option value="'.$device->id.'" selected>'.$device->hostname.' ('.$device->description.')</option>';
                                 } else {
@@ -182,7 +187,7 @@ if ($POST->operation == 'checkMapping') {
                     <?php print _('Interface'); ?>
                 </td>
                 <td>
-                    <input type="text" class="form-control input-sm" name="interface" placeholder="<?php print _('Firewall interface'); ?>" value="<?php print $mapping->interface; ?>" <?php print $readonly ?? ''; ?>>
+                    <input type="text" class="form-control input-sm" name="interface" placeholder="<?php print _('Firewall interface'); ?>" value="<?php print $mapping->interface ?? ''; ?>" <?php print $readonly; ?>>
                 </td>
             </tr>
             <tr>
@@ -191,7 +196,7 @@ if ($POST->operation == 'checkMapping') {
                     <?php print _('Zone alias'); ?>
                 </td>
                 <td>
-                    <input type="text" class="form-control input-sm" name="alias" placeholder="<?php print _('Local zone alias'); ?>" value="<?php print $mapping->alias; ?>" <?php print $readonly ?? ''; ?>>
+                    <input type="text" class="form-control input-sm" name="alias" placeholder="<?php print _('Local zone alias'); ?>" value="<?php print $mapping->alias ?? ''; ?>" <?php print $readonly; ?>>
                 </td>
             </tr>
         </table>

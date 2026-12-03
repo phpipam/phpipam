@@ -50,4 +50,4 @@ if (count($all_locations) == 1) {
     $OSM->add_circuit($all_locations[0], $all_locations[1], $type_hash[$circuit->type] ?? null);
 }
 
-$OSM->map($height ?? null);
+$OSM->map();

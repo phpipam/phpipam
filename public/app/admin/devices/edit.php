@@ -39,12 +39,13 @@ if ($POST->action != 'add' && ! is_numeric($POST->switchid)) {
 
 // fetch device details
 if (($POST->action == 'edit') || ($POST->action == 'delete')) {
-    $device = (array) $Admin->fetch_object('devices', 'id', $POST->switchid);
-    $device['type'] = ($device['type'] > 0) ? $device['type'] : 0;
+    $device = $Admin->fetch_object('devices', 'id', $POST->switchid);
     // false
     if ($device === false) {
         $Result->die('danger', _('Invalid ID'), true);
     }
+    $device = (array) $device;
+    $device['type'] = ($device['type'] > 0) ? $device['type'] : 0;
 }
 // defaults
 else {
@@ -145,7 +146,7 @@ $('#switchManagementEdit select[name=rack]').change(function() {
         <td>
             <select name="type" class="form-control input-sm input-w-auto">
             <?php
-            $types = $Admin->fetch_all_objects('deviceTypes', 'tid');
+            $types = $Admin->fetch_all_objects('deviceTypes', 'tid') ?: [];
 // if the type of this device isn't found in the list of device types, then prepend it
 if (! in_array($device['type'], array_column($types, 'tid'))) {
     array_unshift($types, (object) ['tid' => $device['type'], 'tname' => 'Undefined']);

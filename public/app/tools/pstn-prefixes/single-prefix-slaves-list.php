@@ -12,13 +12,13 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
     $Result->warn('danger', _('You do not have permissions to access this module'));
 } else {
     // colspan for the free-space ("N Unused") rows : Prefix, Name, Range, Start, Stop and Objects,
-    // plus the Device column when the devices module is readable and the actions column for editors ;
-    // the custom fields below add to it
+    // plus the Device column when the devices module is readable and the actions column for anyone who
+    // can read PSTN (its edit/delete links are gated RW/RWA below) ; the custom fields add to it
     $colspan = 6;
     if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
         $colspan++;
     }
-    if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
+    if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
         $colspan++;
     }
 
@@ -49,7 +49,7 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
         }
     }
 
-    if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
+    if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
         print " <th data-switchable='false' style='width:80px'></th>";
     }
 
@@ -126,10 +126,13 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
                 }
             }
 
-            if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
+            if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
                 print "	<td class='actions' style='padding:0px;'>";
 
                 $links = [];
+                $links[] = ['type' => 'header', 'text' => _('Show')];
+                $links[] = ['type' => 'link', 'text' => _('View prefix'), 'href' => create_link($GET->page, 'pstn-prefixes', $sp->id), 'icon' => 'eye', 'visible' => 'dropdown'];
+
                 if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
                     $links[] = ['type' => 'header', 'text' => _('Manage')];
                     $links[] = ['type' => 'link', 'text' => _('Edit prefix'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/tools/pstn-prefixes/edit.php' data-class='700' data-action='edit' data-id='$sp->id'", 'icon' => 'pencil'];

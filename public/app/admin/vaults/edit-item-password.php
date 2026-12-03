@@ -125,7 +125,7 @@ $custom = $Tools->fetch_custom_fields('vaultItems');
                 // disabled
                 $cust_disabled = $POST->action == 'delete';
                 // create input > result is array (required, input(html), timepicker_index)
-                $custom_input = $Tools->create_custom_field_input($field, $item, $timepicker_index, $disabled ?? false);
+                $custom_input = $Tools->create_custom_field_input($field, $item, $timepicker_index, $cust_disabled);
                 // add datepicker index
                 $timepicker_index++;
                 // print

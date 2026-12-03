@@ -57,8 +57,15 @@ else {
 
     /* print Subnets */
 
-    // get section details
-    $section = (array) $Sections->fetch_section('id', $GET->section);
+    // get section details ; fetch_section() returns false for an unknown id and (array) false is a
+    // one-element array, so the row must be tested before it is cast and read below
+    $section = $Sections->fetch_section('id', $GET->section);
+
+    // invalid section id
+    if ($section === false) {
+        $Result->die('danger', _('Section does not exist'));
+    }
+    $section = (array) $section;
 
     // verify permissions
     $section_permission = $Sections->check_permission($User->user, $GET->section);
@@ -66,11 +73,6 @@ else {
     // no access
     if ($section_permission == 0) {
         $Result->die('danger', _('You do not have access to this section'));
-    }
-
-    // invalid section id
-    if (count($section) == 0) {
-        $Result->die('danger', _('Section does not exist'));
     }
 
     // expand all folders?
@@ -89,12 +91,16 @@ else {
 
     // Check if it has parent, and if so print back link
     if ($section['masterSection'] != 0 && $section['masterSection'] != null) {
-        // get details
-        $master_section = (array) $Sections->fetch_section('id', $section['masterSection']);
+        // get details ; the master section can have been deleted since, leaving a dangling id behind
+        $master_section = $Sections->fetch_section('id', $section['masterSection']);
 
-        print "<div class='subnets' style='padding-top:10px;'>";
-        print "	<a href='".create_link('subnets', $master_section['id'])."'><i class='fa fa-gray fa-angle-left fa-pad-left'></i> "._('Back to')." $master_section[name]</a><hr>";
-        print '</div>';
+        if ($master_section !== false) {
+            $master_section = (array) $master_section;
+
+            print "<div class='subnets' style='padding-top:10px;'>";
+            print "	<a href='".create_link('subnets', $master_section['id'])."'><i class='fa fa-gray fa-angle-left fa-pad-left'></i> "._('Back to')." $master_section[name]</a><hr>";
+            print '</div>';
+        }
     }
 
     /* print subnets menu ---------- */

@@ -15,6 +15,7 @@ $hidden_device_fields = is_array(@$hidden_fields['devices']) ? $hidden_fields['d
 $result_devices = $Tools->search_devices($searchTerm, $custom_device_fields);
 
 $device_types = $Tools->fetch_all_objects('deviceTypes', 'tname');
+$device_types = is_array($device_types) ? $device_types : [];
 $type_hash = [];
 foreach ($device_types as $t) {
     $type_hash[$t->tid] = $t->tname;

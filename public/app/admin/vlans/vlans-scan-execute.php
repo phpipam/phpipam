@@ -201,7 +201,7 @@ else {
     if (isset($errors)) {
         print '<hr>';
         foreach ($errors as $e) {
-            print $Result->warn('warning', escape_input($e));
+            print $Result->warn('warning', $e);
         }
     }
 }

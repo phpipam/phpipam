@@ -28,8 +28,6 @@ elseif ($User->settings->enablePSTN != '1') {
     // fetch all locations
     $all_prefixes = $Tools->fetch_all_prefixes();
 
-    $colspan = $User->get_module_permissions('pstn') >= User::ACCESS_RWA ? 9 : 8;
-
     // table.sorted provides search, pagination and the column toggle ; it is deliberately NOT sortable
     // (no `sortable` class and no `data-sortable` headers) : the rows are printed as a prefix tree by
     // Tools::print_menu_prefixes(), which walks master/slave prefixes depth-first and indents each one
@@ -46,18 +44,20 @@ elseif ($User->settings->enablePSTN != '1') {
     print ' <th>'._('Start').'</th>';
     print ' <th>'._('Stop').'</th>';
     print ' <th>'._('Numbers').'</th>';
-    if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
+    // the header gates below must match the body gates in Tools::print_menu_prefixes() : the device
+    // column is readable with devices ACCESS_R, the actions column is present for every user who can
+    // read PSTN and its links are gated RW/RWA inside that method.
+    if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
         print ' <th>'._('Device').'</th>';
     }
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_custom_fields)) {
                 print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
-                $colspan++;
             }
         }
     }
-    if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
+    if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
         print " <th data-switchable='false' style='width:80px'></th>";
     }
     print '</tr>';

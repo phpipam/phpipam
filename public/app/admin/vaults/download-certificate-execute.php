@@ -128,9 +128,15 @@ try {
 }
 
 // headers
+// only the formats handled above may reach the filename, and the item name is decrypted JSON
+// (raw, not HTML escaped by the PDO layer) -> keep it from breaking the quoted header value
+$certtype = in_array(strtolower((string) $GET->certtype), ['crt', 'pem', 'cer', 'der', 'p12'], true)
+    ? strtolower((string) $GET->certtype) : 'pem';
+$filename = preg_replace('/[^A-Za-z0-9 ._-]/', '', (string) $vault_item_values->name);
+
 header('Cache-Control: private');
 header('Content-Description: File Transfer');
 header('Content-type: application/octet-stream');
-header('Content-Disposition: attachment; filename="'.$vault_item_values->name.'.'.escape_input($GET->certtype).'"');
+header('Content-Disposition: attachment; filename="'.$filename.'.'.$certtype.'"');
 
 print $content;
