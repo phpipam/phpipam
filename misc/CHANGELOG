@@ -34,6 +34,7 @@
     + Add CSRF guards to admin/AJAX endpoints, escape imported values at render time;
     + Require CSRF tokens on unguarded admin and AJAX endpoints;
     + User account notification email no longer contains the account password;
+    + Search no longer discloses subnets and addresses the user has no access to;
 
 == 1.9.0
 

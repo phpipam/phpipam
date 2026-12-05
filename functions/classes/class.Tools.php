@@ -105,13 +105,17 @@ class Tools extends Common_functions
     /**
      * Search database for addresses
      *
+     *  Only addresses in subnets the user has access to are returned.
+     *  Pass an explicit $user for callers without an application session, e.g. the API.
+     *
      * @param  mixed  $search_term
      * @param  string  $high  (default: "")
      * @param  string  $low  (default: "")
      * @param  array  $custom_fields  (default: array())
+     * @param  bool|object  $user  (default: false) - user to filter for, defaults to session user
      * @return array
      */
-    public function search_addresses($search_term, $high = '', $low = '', $custom_fields = [])
+    public function search_addresses($search_term, $high = '', $low = '', $custom_fields = [], $user = false)
     {
 
         $tags = $this->fetch_all_objects('ipTags', 'id');
@@ -158,11 +162,11 @@ class Tools extends Common_functions
         } catch (Exception $exception) {
             $this->Result->warn('danger', _('Error: ').$exception->getMessage());
 
-            return false;
+            return [];
         }
 
-        // result
-        return $result;
+        // result - only addresses in subnets the user has access to
+        return $this->filter_objects_by_subnet_permission($result, 'subnetId', $user);
     }
 
     /**
@@ -171,14 +175,18 @@ class Tools extends Common_functions
      *  First search range
      *  If host provided search also inside subnet ranges
      *
+     *  Only subnets the user has access to are returned.
+     *  Pass an explicit $user for callers without an application session, e.g. the API.
+     *
      * @param  mixed  $search_term
      * @param  string  $high
      * @param  string  $low
      * @param  mixed  $search_req
      * @param  mixed  $custom_fields  (default: array())
+     * @param  bool|object  $user  (default: false) - user to filter for, defaults to session user
      * @return array
      */
-    public function search_subnets($search_term, $high, $low, $search_req, $custom_fields = [])
+    public function search_subnets($search_term, $high, $low, $search_req, $custom_fields = [], $user = false)
     {
         // first search if range provided
         $result1 = $this->search_subnets_range($search_term, $high, $low, $custom_fields);
@@ -200,8 +208,8 @@ class Tools extends Common_functions
             $results[$result->id] = $result;
         }
 
-        // result
-        return $results;
+        // result - only subnets the user has access to
+        return $this->filter_objects_by_subnet_permission($results, 'id', $user);
     }
 
     /**
@@ -3392,11 +3400,20 @@ class Tools extends Common_functions
      *
      * @param  array  $objects
      * @param  string  $field  - field of the object holding the id of the belonging subnet
+     * @param  bool|object  $user  (default: false) - user to filter for, defaults to session user
      * @return array
      */
-    private function filter_objects_by_subnet_permission($objects, $field)
+    private function filter_objects_by_subnet_permission($objects, $field, $user = false)
     {
         if (! is_array($objects)) {
+            return [];
+        }
+
+        // user
+        $user = is_object($user) ? $user : $this->get_session_user();
+
+        // no user, no objects
+        if (! is_object($user)) {
             return [];
         }
 
@@ -3405,20 +3422,19 @@ class Tools extends Common_functions
             $this->Subnets = new Subnets($this->Database);
         }
 
-        $user = $this->get_session_user();
-
-        // no user, no objects
-        if (! is_object($user)) {
-            return [];
-        }
-
         return array_values(array_filter($objects, function ($object) use ($user, $field) {
-            // an object without a subnet cannot be permission checked
+            // an object without a subnet cannot be permission checked and is
+            // dropped, e.g. an address whose subnet row no longer exists
             if (! isset($object->{$field}) || is_null($object->{$field})) {
                 return false;
             }
 
-            return $this->Subnets->check_permission($user, $object->{$field}) > User::ACCESS_NONE;
+            // when the object *is* the subnet, hand it to check_permission() and skip the
+            // re-fetch; it only trusts an object that carries permissions + sectionId, and
+            // falls back to fetching the row when those are absent.
+            $subnet = $field === 'id' ? $object : false;
+
+            return $this->Subnets->check_permission($user, $object->{$field}, $subnet) > User::ACCESS_NONE;
         }));
     }
 

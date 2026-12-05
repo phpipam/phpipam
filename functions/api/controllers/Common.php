@@ -128,6 +128,17 @@ class Common_api_functions
     protected $User;
 
     /**
+     * The user record for database queries.
+     *
+     * api/index.php assigns FakeUser alongside $app.
+     * The API model currently inherits the application permissions level for all requests (inc user tokens).
+     * See misc/Roadmap
+     *
+     * @var object
+     */
+    public $user;
+
+    /**
      * Master Admin object
      *
      * @var Admin

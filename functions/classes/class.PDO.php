@@ -1220,6 +1220,14 @@ abstract class DB
 /**
  *   PDO class wrapper
  *       Database class
+ *
+ *  Read results are cached for the lifetime of the object (DB::$cache, filled by
+ *  Common_functions::cache_write()), and some of those caches are keyed by the row
+ *  they describe rather than by the user they were resolved for - subnet permissions
+ *  in particular.  A database object therefore belongs to a single user/session:
+ *  never share one instance between users, or one user can be served another user's
+ *  cached rows or permission results.  Build a new object per session, or discard
+ *  the cache with resetConn().
  */
 class Database_PDO extends DB
 {
