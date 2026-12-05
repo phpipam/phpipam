@@ -264,6 +264,9 @@ try {
     // pass app params for links result
     $controller->app = $app;
 
+    // TODO: Implement user-token permission model (misc/Roadmap)
+    $controller->user = (new FakeUser(false))->get_user();
+
     // Unmarshal the custom_fields JSON object into the main object for
     // POST and PATCH. This only works for controllers that support custom
     // fields and if the app has nested custom fields enabled, otherwise

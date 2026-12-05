@@ -157,7 +157,7 @@ class Search_controller extends Common_api_functions
         // edit search rterm
         $searchTerm_edited = $this->reformat_for_search();
         // search subnets
-        $result = $this->Tools->search_subnets($this->_params->id, $searchTerm_edited['high'], $searchTerm_edited['low'], null, $this->Tools->fetch_custom_fields('subnets'));
+        $result = $this->Tools->search_subnets($this->_params->id, $searchTerm_edited['high'], $searchTerm_edited['low'], null, $this->Tools->fetch_custom_fields('subnets'), $this->user);
 
         // result
         if (count($result) == 0) {
@@ -177,7 +177,7 @@ class Search_controller extends Common_api_functions
         // edit search rterm
         $searchTerm_edited = $this->reformat_for_search();
         // search
-        $result = $this->Tools->search_addresses($this->_params->id, $searchTerm_edited['high'], $searchTerm_edited['low'], $this->Tools->fetch_custom_fields('ipaddresses'));
+        $result = $this->Tools->search_addresses($this->_params->id, $searchTerm_edited['high'], $searchTerm_edited['low'], $this->Tools->fetch_custom_fields('ipaddresses'), $this->user);
 
         // result
         if (count($result) == 0) {
