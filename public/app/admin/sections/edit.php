@@ -230,7 +230,7 @@ if ($groups) {
         print '<td>';
         print "<span class='checkbox inline noborder'>";
 
-        print "	<input type='radio' name='group$g[g_id]' value='0' checked> na";
+        print "    <input type='radio' name='group$g[g_id]' value='0' checked> na";
         if (@$permissions[$g['g_id']] == 1) {
             print " <input type='radio' name='group$g[g_id]' value='1' checked> ro";
         } else {

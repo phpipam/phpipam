@@ -71,7 +71,7 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -179,7 +179,7 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
                 }
                 // actions
                 if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
-                    print "	<td class='actions'>";
+                    print "    <td class='actions'>";
                     $links = [];
                     $links[] = ['type' => 'header', 'text' => _('Manage NAT')];
                     $links[] = ['type' => 'link', 'text' => _('Edit NAT'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/nat/edit.php' data-class='700' data-action='edit' data-id='$n->id'", 'icon' => 'pencil'];

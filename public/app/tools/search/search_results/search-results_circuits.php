@@ -47,7 +47,7 @@ foreach ($circuit_types as $t) {
     if (is_array($custom_circuit_fields)) {
         foreach ($custom_circuit_fields as $field) {
             if (! in_array($field['name'], $hidden_circuit_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -73,7 +73,7 @@ if (count($result_circuits) > 0) {
             foreach ($custom_circuit_fields as $field) {
                 if (! in_array($field['name'], $hidden_circuit_fields)) {
                     $circuit->{$field['name']} = $Tools->create_links($circuit->{$field['name']}, $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>".$circuit->{$field['name']}.'</td>';
+                    print "    <td class='hidden-xs hidden-sm'>".$circuit->{$field['name']}.'</td>';
                 }
             }
         }
@@ -81,8 +81,8 @@ if (count($result_circuits) > 0) {
         print " <td class='actions'>";
         if ($User->is_admin(false)) {
             print '<div class="btn-group">';
-            print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/circuits/edit-circuit.php' data-class='700' data-action='edit' data-circuitid='$circuit->id'><i class='fa fa-pencil'></i></a>";
-            print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/circuits/edit-circuit.php' data-class='700' data-action='delete' data-circuitid='$circuit->id'><i class='fa fa-times'></i></a>";
+            print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/circuits/edit-circuit.php' data-class='700' data-action='edit' data-circuitid='$circuit->id'><i class='fa fa-pencil'></i></a>";
+            print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/circuits/edit-circuit.php' data-class='700' data-action='delete' data-circuitid='$circuit->id'><i class='fa fa-times'></i></a>";
             print '</div>';
         }
         print '</td>';
@@ -118,7 +118,7 @@ if (count($result_circuits) == 0) {
     if (is_array($custom_circuit_p_fields)) {
         foreach ($custom_circuit_p_fields as $field) {
             if (! in_array($field['name'], $hidden_circuit_p_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -140,7 +140,7 @@ if (count($result_circuits_p) > 0) {
             foreach ($custom_circuit_p_fields as $field) {
                 if (! in_array($field['name'], $hidden_circuit_p_fields)) {
                     $provider->{$field['name']} = $Tools->create_links($provider->{$field['name']}, $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>".$provider->{$field['name']}.'</td>';
+                    print "    <td class='hidden-xs hidden-sm'>".$provider->{$field['name']}.'</td>';
                 }
             }
         }

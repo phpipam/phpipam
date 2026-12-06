@@ -17,9 +17,9 @@ if ($logical_circuits !== false) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th data-sortable="true">'._('Circuit ID').'</th>';
-    print '	<th data-sortable="true">'._('Purpose').'</th>';
-    print '	<th data-sortable="true">'._('Circuit Count').'</th>';
+    print '    <th data-sortable="true">'._('Circuit ID').'</th>';
+    print '    <th data-sortable="true">'._('Purpose').'</th>';
+    print '    <th data-sortable="true">'._('Circuit Count').'</th>';
     print '</tr>';
     print '</thead>';
 
@@ -27,9 +27,9 @@ if ($logical_circuits !== false) {
     foreach ($logical_circuits as $circuit) {
         // print details
         print '<tr>'."\n";
-        print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', 'logical', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->logical_cid</a></td>";
-        print '	<td>'.$circuit->purpose.'</td>';
-        print '	<td>'.$circuit->member_count.'</td>';
+        print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', 'logical', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->logical_cid</a></td>";
+        print '    <td>'.$circuit->purpose.'</td>';
+        print '    <td>'.$circuit->member_count.'</td>';
         print '</tr>'."\n";
     }
 

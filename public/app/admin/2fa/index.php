@@ -103,12 +103,12 @@ if (($User->settings->{'2fa_provider'} == 'none')) {
     $html = [];
     $html[] = "<table class='table table-condensed table-top table-auto sortable sorted' data-cookie-id-table='admin_2fa'>";
     $html[] = '<thead>';
-    $html[] = '	<tr>';
-    $html[] = '		<th data-sortable="true">'._('Real name').'</th>';
-    $html[] = '		<th data-sortable="true">'._('Username').'</th>';
-    $html[] = '		<th data-sortable="true">'._('2fa status').'</th>';
-    $html[] = '		<th data-switchable="false"></th>';
-    $html[] = '	</tr>';
+    $html[] = '    <tr>';
+    $html[] = '        <th data-sortable="true">'._('Real name').'</th>';
+    $html[] = '        <th data-sortable="true">'._('Username').'</th>';
+    $html[] = '        <th data-sortable="true">'._('2fa status').'</th>';
+    $html[] = '        <th data-switchable="false"></th>';
+    $html[] = '    </tr>';
     $html[] = '</thead>';
     // users
     $html[] = '<tbody>';
@@ -133,17 +133,17 @@ if (($User->settings->{'2fa_provider'} == 'none')) {
         }
 
         $html[] = '<tr>';
-        $html[] = "		<td><a class='btn btn-xs btn-default'>$u->real_name</a></td>";
-        $html[] = "		<td>$u->username</td>";
-        $html[] = "		<td>$status</td>";
-        $html[] = "		<td class='actions'>";
-        $html[] = "		<div class='btn-group'>";
-        $html[] = "			<button class='btn btn-xs btn-default $btn1_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='activate'   data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Enable')."'><i class='fa fa-check'></i></button>";
-        $html[] = "			<button class='btn btn-xs btn-default $btn2_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='remove_secret' data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Reset secret')."'><i class='fa fa-minus'></i></button>";
-        $html[] = "			<button class='btn btn-xs btn-default $btn3_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='deactivate' data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Disable')."'><i class='fa fa-times'></i></button>";
-        $html[] = '		</div>';
-        $html[] = '		</td>';
-        $html[] = '	</tr>';
+        $html[] = "        <td><a class='btn btn-xs btn-default'>$u->real_name</a></td>";
+        $html[] = "        <td>$u->username</td>";
+        $html[] = "        <td>$status</td>";
+        $html[] = "        <td class='actions'>";
+        $html[] = "        <div class='btn-group'>";
+        $html[] = "            <button class='btn btn-xs btn-default $btn1_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='activate'   data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Enable')."'><i class='fa fa-check'></i></button>";
+        $html[] = "            <button class='btn btn-xs btn-default $btn2_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='remove_secret' data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Reset secret')."'><i class='fa fa-minus'></i></button>";
+        $html[] = "            <button class='btn btn-xs btn-default $btn3_class' data-script='app/admin/2fa/edit_user.php' data-class='700' data-action='deactivate' data-id='$u->id' data-csrf_cookie='".$csrf."' rel='tooltip' title='"._('Disable')."'><i class='fa fa-times'></i></button>";
+        $html[] = '        </div>';
+        $html[] = '        </td>';
+        $html[] = '    </tr>';
     }
     $html[] = '</tbody>';
     $html[] = '</table>';

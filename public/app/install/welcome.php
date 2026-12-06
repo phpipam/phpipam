@@ -39,7 +39,7 @@
                 <a href="<?php print create_link('install', 'sql_error'); ?>" class="btn btn-sm btn-default"><?php print _('Working installation'); ?></a>
                 <br>
                 <div class="text-muted"><?php print _('Select this option if you have a working phpipam installation and this screen occured. Generally it means
-					phpipam was unable to connnect to the database. This will check for connection errors.'); ?></div>
+                    phpipam was unable to connnect to the database. This will check for connection errors.'); ?></div>
                 <br>
             </li>
 

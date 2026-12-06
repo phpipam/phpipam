@@ -43,18 +43,18 @@ if ($subnets !== []) {
     // headers
     print '<thead>';
     print '<tr>';
-    print "	<th class='small'>"._('VLAN').'</th>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Description').'</th>';
+    print "    <th class='small'>"._('VLAN').'</th>';
+    print '    <th>'._('Subnet').'</th>';
+    print '    <th>'._('Description').'</th>';
     // custom
     if (is_array($visible_fields)) {
         foreach ($visible_fields as $f) {
-            print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($f['name']).'</th>';
+            print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($f['name']).'</th>';
         }
     }
-    print "	<th class='small hidden-xs hidden-sm hidden-md'>"._('Used').'</th>';
-    print "	<th class='small hidden-xs hidden-sm hidden-md'>% "._('Free').'</th>';
-    print "	<th class='small hidden-xs hidden-sm hidden-md'>"._('Requests').'</th>';
+    print "    <th class='small hidden-xs hidden-sm hidden-md'>"._('Used').'</th>';
+    print "    <th class='small hidden-xs hidden-sm hidden-md'>% "._('Free').'</th>';
+    print "    <th class='small hidden-xs hidden-sm hidden-md'>"._('Requests').'</th>';
     print " <th style='width:80px;'></th>";
     print '</tr>';
     print '</thead>';
@@ -97,9 +97,9 @@ if ($subnets !== []) {
         $section = $Tools->fetch_object('sections', 'id', $slave_subnet['sectionId']);
 
         print '<tr>';
-        print "	<td class='small'>".@$slave_vlan['number'].'</td>';
-        print "	<td><a href='".create_link('subnets', $section->id, $slave_subnet['id'])."'>".$Subnets->transform_address($slave_subnet['subnet'], 'dotted')."/$slave_subnet[mask]</a> $fullinfo</td>";
-        print "	<td><a href='".create_link('subnets', $section->id, $slave_subnet['id'])."'>$slave_subnet[description]</a></td>";
+        print "    <td class='small'>".@$slave_vlan['number'].'</td>';
+        print "    <td><a href='".create_link('subnets', $section->id, $slave_subnet['id'])."'>".$Subnets->transform_address($slave_subnet['subnet'], 'dotted')."/$slave_subnet[mask]</a> $fullinfo</td>";
+        print "    <td><a href='".create_link('subnets', $section->id, $slave_subnet['id'])."'>$slave_subnet[description]</a></td>";
 
         // custom
         if (is_array($visible_fields)) {
@@ -120,7 +120,7 @@ if ($subnets !== []) {
         }
 
         print ' <td class="small hidden-xs hidden-sm hidden-md">'.$calculate['used'].'/'.$calculate['maxhosts'].'</td>'."\n";
-        print '	<td class="small hidden-xs hidden-sm hidden-md">'.$calculate['freehosts_percent'].'</td>';
+        print '    <td class="small hidden-xs hidden-sm hidden-md">'.$calculate['freehosts_percent'].'</td>';
 
         // allow requests
         if ($slave_subnet['allowRequests'] == 1) {
@@ -130,7 +130,7 @@ if ($subnets !== []) {
         }
 
         // edit
-        print "	<td class='actions'>";
+        print "    <td class='actions'>";
 
         // actions
         $slave_subnet_permission = $Subnets->check_permission($User->user, $slave_subnet['id']);

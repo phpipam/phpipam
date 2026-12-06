@@ -116,7 +116,7 @@ foreach ($values as $v) {
     if ($v == @$method_settings->params->authProtocol) {
         print "<option value='$v' selected=selected>$v</option>";
     } else {
-        print "<option value='$v'					 >$v</option>";
+        print "<option value='$v'                   >$v</option>";
     }
 }
 ?>
@@ -138,7 +138,7 @@ foreach ($values as $v) {
     if ($v == @$method_settings->params->timeout) {
         print "<option value='$v' selected=selected>$v</option>";
     } else {
-        print "<option value='$v'					 >$v</option>";
+        print "<option value='$v'                   >$v</option>";
     }
 }
 ?>

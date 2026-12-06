@@ -110,17 +110,17 @@ foreach ($logs as $log) {
     }
 
     print '<tr class="'.$color.' '.$log['severityText'].'" id="'.$log['id'].'">'."\n";
-    print '	<td class="date">'.$log['date'].'</td>'."\n";
-    print '	<td class="severity"><span>'.$log['severity'].'</span>'.$log['severityText'].'</td>'."\n";
-    print '	<td class="username">'.$log['username'].'</td>'."\n";
-    print '	<td class="ipaddr">'.$log['ipaddr'].'</td>'."\n";
-    print '	<td class="command"><a href="" class="openLogDetail" data-logid="'.$log['id'].'">'.$log['command'].'</a></td>'."\n";
-    print '	<td class="detailed">';
+    print '    <td class="date">'.$log['date'].'</td>'."\n";
+    print '    <td class="severity"><span>'.$log['severity'].'</span>'.$log['severityText'].'</td>'."\n";
+    print '    <td class="username">'.$log['username'].'</td>'."\n";
+    print '    <td class="ipaddr">'.$log['ipaddr'].'</td>'."\n";
+    print '    <td class="command"><a href="" class="openLogDetail" data-logid="'.$log['id'].'">'.$log['command'].'</a></td>'."\n";
+    print '    <td class="detailed">';
     /* details */
     if (! empty($log['details'])) {
-        print '	<i class="fa fa-comment fa-gray" rel="tooltip" data-html="true" data-placement="left" title="<b>'._('Event details').'</b>:<hr>'.$log['details'].'"></i></td>'."\n";
+        print '    <i class="fa fa-comment fa-gray" rel="tooltip" data-html="true" data-placement="left" title="<b>'._('Event details').'</b>:<hr>'.$log['details'].'"></i></td>'."\n";
     }
-    print '	</td>'."\n";
+    print '    </td>'."\n";
     print '</tr>'."\n";
 }
 ?>

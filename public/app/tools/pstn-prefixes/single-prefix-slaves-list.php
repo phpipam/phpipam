@@ -83,13 +83,13 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
 
             print '<tr>';
             // prefix, name
-            print "	<td><a href='".create_link($GET->page, 'pstn-prefixes', $sp->id)."'>  ".$sp->prefix.'</a></td>';
-            print "	<td><strong>$sp->name</strong></td>";
+            print "    <td><a href='".create_link($GET->page, 'pstn-prefixes', $sp->id)."'>  ".$sp->prefix.'</a></td>';
+            print "    <td><strong>$sp->name</strong></td>";
             // range
             print ' <td>'.$sp->prefix.$sp->start.'<br>'.$sp->prefix.$sp->stop.'</td>';
             // start/stop
-            print '	<td>'.$sp->start.'</td>';
-            print '	<td>'.$sp->stop.'</td>';
+            print '    <td>'.$sp->start.'</td>';
+            print '    <td>'.$sp->stop.'</td>';
             // count slaves
             $cnt_sl = $Tools->count_database_objects('pstnPrefixes', 'master', $sp->id);
             if ($cnt_sl != 0) {
@@ -98,19 +98,19 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
                 $cnt = $Tools->count_database_objects('pstnNumbers', 'prefix', $sp->id).' Addresses';
             }
 
-            print "	<td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
+            print "    <td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
 
             // device
             if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
                 $device = ($sp->deviceId == 0 || empty($sp->deviceId)) ? false : true;
                 if ($device === false) {
-                    print '	<td>/</td>'."\n";
+                    print '    <td>/</td>'."\n";
                 } else {
                     $device = $Tools->fetch_object('devices', 'id', $sp->deviceId);
                     if ($device !== false) {
-                        print "	<td><a href='".create_link('tools', 'devices', $device->id)."'>".$device->hostname.'</a></td>'."\n";
+                        print "    <td><a href='".create_link('tools', 'devices', $device->id)."'>".$device->hostname.'</a></td>'."\n";
                     } else {
-                        print '	<td>/</td>'."\n";
+                        print '    <td>/</td>'."\n";
                     }
                 }
             }
@@ -128,7 +128,7 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
             }
 
             if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
-                print "	<td class='actions' style='padding:0px;'>";
+                print "    <td class='actions' style='padding:0px;'>";
 
                 $links = [];
                 $links[] = ['type' => 'header', 'text' => _('Show')];
@@ -145,7 +145,7 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
 
                 print $User->print_actions($User->user->compress_actions, $links);
 
-                print '	</td>';
+                print '    </td>';
             }
 
             print '</tr>';

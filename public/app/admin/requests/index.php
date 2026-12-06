@@ -76,13 +76,13 @@ if ($active_requests === false) {
             $request['ip_addr'] = ! is_blank($request['ip_addr']) ? $request['ip_addr'] : _('Automatic');
 
             print '<tr>'."\n";
-            print "	<td><button class='btn btn-xs btn-default open_popup' data-script='app/admin/requests/edit.php' data-class='700' data-action='edit' data-requestid='$request[id]'><i class='fa fa-pencil' rel='tooltip' data-title=' "._('Process')."'></i></td>";
-            print '	<td>'.$request['ip_addr'].'</td>'."\n";
-            print '	<td>'.$Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].' ('.$subnet['description'].')</td>'."\n";
-            print '	<td>'.$request['hostname'].'</td>'."\n";
-            print '	<td>'.$request['description'].'</td>'."\n";
-            print '	<td>'.$request['requester'].'</td>'."\n";
-            print '	<td>'.$request['comment'].'</td>'."\n";
+            print "    <td><button class='btn btn-xs btn-default open_popup' data-script='app/admin/requests/edit.php' data-class='700' data-action='edit' data-requestid='$request[id]'><i class='fa fa-pencil' rel='tooltip' data-title=' "._('Process')."'></i></td>";
+            print '    <td>'.$request['ip_addr'].'</td>'."\n";
+            print '    <td>'.$Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].' ('.$subnet['description'].')</td>'."\n";
+            print '    <td>'.$request['hostname'].'</td>'."\n";
+            print '    <td>'.$request['description'].'</td>'."\n";
+            print '    <td>'.$request['requester'].'</td>'."\n";
+            print '    <td>'.$request['comment'].'</td>'."\n";
             // custom fields
             if (is_array($custom_fields)) {
                 foreach ($custom_fields as $field) {
@@ -132,13 +132,13 @@ if ($inactive_requests !== false && ! isset($tools)) { ?>
             unset($inactive_requests[$k]);
         } else {
             print '<tr>'."\n";
-            print '	<td>'.$Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].' ('.$subnet['description'].')</td>'."\n";
-            print '	<td>'.$request['hostname'].'</td>'."\n";
-            print '	<td>'.$request['description'].'</td>'."\n";
-            print '	<td>'.$request['requester'].'</td>'."\n";
-            print '	<td>'.$request['comment'].'</td>'."\n";
-            print '	<td>'.$request['adminComment'].'</td>'."\n";
-            print '	<td>';
+            print '    <td>'.$Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].' ('.$subnet['description'].')</td>'."\n";
+            print '    <td>'.$request['hostname'].'</td>'."\n";
+            print '    <td>'.$request['description'].'</td>'."\n";
+            print '    <td>'.$request['requester'].'</td>'."\n";
+            print '    <td>'.$request['comment'].'</td>'."\n";
+            print '    <td>'.$request['adminComment'].'</td>'."\n";
+            print '    <td>';
             print $request['accepted'] == 1 ? 'Yes' : 'No';
             print '</td>'."\n";
             print '</tr>'."\n";

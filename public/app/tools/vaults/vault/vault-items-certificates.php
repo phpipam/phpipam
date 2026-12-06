@@ -21,21 +21,21 @@ print "<table class='table sortable sorted table-striped table-certificates' dat
 
 // headers
 print '<thead>';
-print '	<th data-sortable="true">'._('Name').'</th>';
-print '	<th data-sortable="true">'._('Key').'</th>';
-print '	<th data-sortable="true">'._('Status').'</th>';
-print '	<th data-sortable="true">'._('Name').'</th>';
-print "	<th data-sortable='true' class='hidden-sm'>"._('Expires').'</th>';
-print "	<th data-sortable='true' class='hidden-sm'>"._('Issuer').'</th>';
-print "	<th data-sortable='true' class='hidden-sm'>"._('Alt names').'</th>';
+print '    <th data-sortable="true">'._('Name').'</th>';
+print '    <th data-sortable="true">'._('Key').'</th>';
+print '    <th data-sortable="true">'._('Status').'</th>';
+print '    <th data-sortable="true">'._('Name').'</th>';
+print "    <th data-sortable='true' class='hidden-sm'>"._('Expires').'</th>';
+print "    <th data-sortable='true' class='hidden-sm'>"._('Issuer').'</th>';
+print "    <th data-sortable='true' class='hidden-sm'>"._('Alt names').'</th>';
 // custom
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
-        print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
 }
 
-print "	<th data-switchable='false' style='width:50px;'></th>";
+print "    <th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 $notice = [];
@@ -50,7 +50,7 @@ if ($certificates_db !== false) {
         if ($values === false || $values === null) {
             // print
             print "<tr class='alert-danger'>";
-            print "	<td colspan='7'><strong>"._('Cannot decrypt').'</strong></td>';
+            print "    <td colspan='7'><strong>"._('Cannot decrypt').'</strong></td>';
             print '</tr>';
         } else {
             $values = db_json_decode($values, true);
@@ -89,13 +89,13 @@ if ($certificates_db !== false) {
 
             // print
             print "<tr class='text-top $warning'>";
-            print "	<td><strong><a href='".create_link('tools', 'vaults', $vault->id, $p->id)."'>".escape_input($values['name'])."</a> $warningIcon</strong></td>";
-            print '	<td>'._($pkey).'</td>';
-            print "	<td>$status</td>";
-            print '	<td>'.$certificate['subject']['CN'].'</td>';
-            print '	<td>'.$validTo." ($valid_days days)</td>";
-            print '	<td>'.$certificate['issuer']['O'].'</td>';
-            print '	<td>'.str_replace([','], '<br>', (string) $certificate['extensions']['subjectAltName']).'</td>';
+            print "    <td><strong><a href='".create_link('tools', 'vaults', $vault->id, $p->id)."'>".escape_input($values['name'])."</a> $warningIcon</strong></td>";
+            print '    <td>'._($pkey).'</td>';
+            print "    <td>$status</td>";
+            print '    <td>'.$certificate['subject']['CN'].'</td>';
+            print '    <td>'.$validTo." ($valid_days days)</td>";
+            print '    <td>'.$certificate['issuer']['O'].'</td>';
+            print '    <td>'.str_replace([','], '<br>', (string) $certificate['extensions']['subjectAltName']).'</td>';
 
             // custom fields
             if (is_array(@$custom_fields)) {
@@ -129,7 +129,7 @@ if ($certificates_db !== false) {
             print $User->print_actions($User->user->compress_actions, $links, false, true);
             print '</td>';
 
-            print '	</tr>';
+            print '    </tr>';
         }
     }
 } else {

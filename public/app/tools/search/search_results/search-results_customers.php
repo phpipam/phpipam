@@ -48,8 +48,8 @@ if (is_array($result_customers)) {
     foreach ($result_customers as $customer) {
         // print details
         print '<tr>'."\n";
-        print "	<td><strong><a class='btn btn-sm btn-default' href='".create_link($GET->page, 'customers', unescape_input($customer->title))."'>$customer->title</a></strong></td>";
-        print "	<td>$customer->address, $customer->postcode $customer->city, $customer->state</td>";
+        print "    <td><strong><a class='btn btn-sm btn-default' href='".create_link($GET->page, 'customers', unescape_input($customer->title))."'>$customer->title</a></strong></td>";
+        print "    <td>$customer->address, $customer->postcode $customer->city, $customer->state</td>";
         // contact
         if (! is_blank($customer->contact_person)) {
             print " <td><a href='mailto:$customer->contact_mail'>$customer->contact_person</a> ($customer->contact_phone)</td>";

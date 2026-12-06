@@ -137,9 +137,9 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('Number').'</th>';
-    print '	<th>'._('Name').'</th>';
-    print '	<th>'._('Description').'</th>';
+    print '    <th>'._('Number').'</th>';
+    print '    <th>'._('Name').'</th>';
+    print '    <th>'._('Description').'</th>';
     // custom
     if (isset($required_fields)) {
         foreach ($required_fields as $field) {
@@ -147,7 +147,7 @@ else {
         }
     }
 
-    print '	<th></th>';
+    print '    <th></th>';
     print '</tr>';
 
     // alive
@@ -158,14 +158,14 @@ else {
         print "<td>$number</td>";
         // name
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='name$m' value='$name'>";
-        print "	<input type='hidden' name='number$m' value='$number'>";
-        print "	<input type='hidden' name='domainId$m' value='".escape_input($POST->domainId)."'>";
+        print "    <input type='text' class='form-control input-sm' name='name$m' value='$name'>";
+        print "    <input type='hidden' name='number$m' value='$number'>";
+        print "    <input type='hidden' name='domainId$m' value='".escape_input($POST->domainId)."'>";
 
         print '</td>';
         // description
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='description$m' value='$name'>";
+        print "    <input type='text' class='form-control input-sm' name='description$m' value='$name'>";
         print '</td>';
         // custom
         if (isset($required_fields)) {
@@ -187,10 +187,10 @@ else {
 
     // submit
     print '<tr>';
-    print "	<td colspan='$colspan'>";
+    print "    <td colspan='$colspan'>";
     print " <div id='vlanScanAddResult'></div>";
-    print "		<a href='' class='btn btn-sm btn-success pull-right' id='saveVlanScanResults' data-script='vlans-scan' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered VLANS').'</a>';
-    print '	</td>';
+    print "        <a href='' class='btn btn-sm btn-success pull-right' id='saveVlanScanResults' data-script='vlans-scan' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered VLANS').'</a>';
+    print '    </td>';
     print '</tr>';
 
     print '</table>';

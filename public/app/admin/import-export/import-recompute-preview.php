@@ -37,7 +37,7 @@ include __DIR__.'/import-recompute-logic.php';
 
 print '<h4>'._('Recomputed data').'</h4><hr>';
 print _('The entries marked with ')."<i class='fa ".$icons['edit']."'></i>, "._('have new masters and will be updated,
-	the ones marked with ')."<i class='fa ".$icons['skip']."'></i>, "._("didn't change the master.");
+    the ones marked with ')."<i class='fa ".$icons['skip']."'></i>, "._("didn't change the master.");
 
 print "<form id='selectImportFields'>".$pass_inputs.'</form>';
 print "<table class='table table-condensed table-hover' id='previewtable'><tbody>";

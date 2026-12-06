@@ -88,14 +88,14 @@ foreach ($tools_menu as $tool) {
     // items
     foreach ($tool as $t) {
         // remove unneeded
-        print "	<div class='col-xs-12 col-md-6 col-lg-6 widget-dash1'>";
-        print "	<div class='inner thumbnail'>";
-        print "		<div class='hContent'>";
-        print "			<div class='icon'><a href='".create_link('tools', $t['href'])."'><i class='fa $t[icon]'></i></a></div>";
-        print "			<div class='text'><a href='".create_link('tools', $t['href'])."'>".$t['name']."</a><hr><span class='text-muted'>".$t['description'].'</span></div>';
-        print '		</div>';
-        print '	</div>';
-        print '	</div>';
+        print "    <div class='col-xs-12 col-md-6 col-lg-6 widget-dash1'>";
+        print "    <div class='inner thumbnail'>";
+        print "        <div class='hContent'>";
+        print "            <div class='icon'><a href='".create_link('tools', $t['href'])."'><i class='fa $t[icon]'></i></a></div>";
+        print "            <div class='text'><a href='".create_link('tools', $t['href'])."'>".$t['name']."</a><hr><span class='text-muted'>".$t['description'].'</span></div>';
+        print '        </div>';
+        print '    </div>';
+        print '    </div>';
     }
 
     // clear and break

@@ -168,7 +168,7 @@ abstract class DB
     /**
      * Returns pdo_mysql attribute constant
      *
-     *	PHP 8.4+ provides Pdo\Mysql::ATTR_*, PDO::MYSQL_ATTR_* is deprecated in PHP 8.5
+     *  PHP 8.4+ provides Pdo\Mysql::ATTR_*, PDO::MYSQL_ATTR_* is deprecated in PHP 8.5
      *
      * @param  string  $name  //e.g. SSL_KEY
      * @return int
@@ -1352,9 +1352,9 @@ class Database_PDO extends DB
         $columns = $this->getObjectsQuery(
             'no_html_escape',
             "SELECT `table_name`, `column_name`, `column_default`, `is_nullable`, `data_type`,`column_key`, `extra`
-			FROM `columns`
-			WHERE `table_schema`='".$this->dbname."';
-		"
+            FROM `columns`
+            WHERE `table_schema`='".$this->dbname."';
+        "
         );
 
         $columnsByTable = [];
@@ -1401,10 +1401,10 @@ class Database_PDO extends DB
         $foreignLinks = $this->getObjectsQuery(
             'no_html_escape',
             "SELECT i.`table_name`, k.`column_name`, i.`constraint_type`, i.`constraint_name`, k.`referenced_table_name`, k.`referenced_column_name`
-			FROM `table_constraints` i
-			LEFT JOIN `key_column_usage` k ON i.`constraint_name` = k.`constraint_name`
-			WHERE i.`constraint_type` = 'FOREIGN KEY' AND i.`table_schema`='".$this->dbname."';
-			"
+            FROM `table_constraints` i
+            LEFT JOIN `key_column_usage` k ON i.`constraint_name` = k.`constraint_name`
+            WHERE i.`constraint_type` = 'FOREIGN KEY' AND i.`table_schema`='".$this->dbname."';
+            "
         );
 
         $foreignLinksByTable = [];

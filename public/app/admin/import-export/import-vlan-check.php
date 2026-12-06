@@ -181,10 +181,10 @@ foreach ($data as &$cdata) {
     }
 
     $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>
-		<td>".escape_input($cdata['name']).'</td>
-		<td>'.escape_input($cdata['number']).'</td>
-		<td>'.escape_input($cdata['description']).'</td>
-		<td>'.escape_input($cdata['domain']).'</td>
-		'.$cfieldtds.'
-		<td>'._((string) $cdata['msg']).'</td></tr>';
+        <td>".escape_input($cdata['name']).'</td>
+        <td>'.escape_input($cdata['number']).'</td>
+        <td>'.escape_input($cdata['description']).'</td>
+        <td>'.escape_input($cdata['domain']).'</td>
+        '.$cfieldtds.'
+        <td>'._((string) $cdata['msg']).'</td></tr>';
 }

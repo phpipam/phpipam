@@ -62,13 +62,13 @@ $missing = $Admin->group_fetch_missing_users($POST->g_id);
 
             print '<tr>';
 
-            print '	<td>';
-            print "	<input type='checkbox' name='user$u[id]'>";
-            print '	</td>';
+            print '    <td>';
+            print "    <input type='checkbox' name='user$u[id]'>";
+            print '    </td>';
 
-            print "	<td>$u[real_name]</td>";
-            print "	<td>$u[username]</td>";
-            print "	<td>$u[email]</td>";
+            print "    <td>$u[real_name]</td>";
+            print "    <td>$u[username]</td>";
+            print "    <td>$u[email]</td>";
 
             print '</tr>';
         }

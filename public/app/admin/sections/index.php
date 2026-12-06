@@ -73,35 +73,35 @@ if ($sections !== false) {
 
             print '<tr class="'.$section['class'].'">'."\n";
 
-            print '	<td><a class="btn btn-xs btn-default" href="'.create_link('subnets', $section['id']).'"><i class="fa fa-server prefix"></i> '.str_replace('_', ' ', (string) $section['name']).'</a></td>'."\n";
-            print '	<td>'.$section['description'].'</td>'."\n";
+            print '    <td><a class="btn btn-xs btn-default" href="'.create_link('subnets', $section['id']).'"><i class="fa fa-server prefix"></i> '.str_replace('_', ' ', (string) $section['name']).'</a></td>'."\n";
+            print '    <td>'.$section['description'].'</td>'."\n";
             // master Section
             if ($section['masterSection'] != 0) {
                 // get section details
                 $ssec = $Admin->fetch_object('sections', 'id', $section['masterSection']);
-                print "	<td>$ssec->name</td>";
+                print "    <td>$ssec->name</td>";
             } else {
-                print '	<td>/</td>';
+                print '    <td>/</td>';
             }
             // strictMode
             $mode = $section['strictMode'] == 0 ? "<span class='badge badge1 badge5 alert-danger'>"._('No') : "<span class='badge badge1 badge5 alert-success'>"._('Yes');
-            print '	<td>'.$mode.'</span></td>'."\n";
+            print '    <td>'.$mode.'</span></td>'."\n";
             // Show Subnets
             print ' <td>';
             print @$section['showSubnet'] == 1 ? "<span class='badge badge1 badge5 alert-success'>"._('Yes') : "<span class='badge badge1 badge5 alert-danger'>"._('No');
-            print '	</span></td>';
+            print '    </span></td>';
             // Show VLANs
             print ' <td>';
             print @$section['showVLAN'] == 1 ? "<span class='badge badge1 badge5 alert-success'>"._('Yes') : "<span class='badge badge1 badge5 alert-danger'>"._('No');
-            print '	</span></td>';
+            print '    </span></td>';
             // Show VRFs
             print ' <td>';
             print @$section['showVRF'] == 1 ? "<span class='badge badge1 badge5 alert-success'>"._('Yes') : "<span class='badge badge1 badge5 alert-danger'>"._('No');
-            print '	</span></td>';
+            print '    </span></td>';
             // Show only supernets
             print ' <td>';
             print @$section['showSupernetOnly'] == 1 ? "<span class='badge badge1 badge5 alert-success'>"._('Yes') : "<span class='badge badge1 badge5 alert-danger'>"._('No');
-            print '	</span></td>';
+            print '    </span></td>';
             // permissions
             print '<td>';
             if (strlen((string) $section['permissions']) > 1 && ! is_null($section['permissions'])) {
@@ -123,13 +123,13 @@ if ($sections !== false) {
             }
             print '</td>';
 
-            print '	<td class="actions">'."\n";
-            print "	<div class='btn-group btn-group-xs'>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/sections/edit.php' data-class='700' data-action='edit' data-sectionid='$section[id]'><i class='fa fa-pencil'></i></button>";
-            print "		<a class='btn btn-default' href='".create_link('administration', 'sections', 'section-changelog', $section['id'])."'><i class='fa fa-clock-o'></i></a>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/sections/edit.php' data-class='700' data-action='delete' data-sectionid='$section[id]'><i class='fa fa-times'></i></button>";
-            print '	</div>';
-            print '	</td>'."\n";
+            print '    <td class="actions">'."\n";
+            print "    <div class='btn-group btn-group-xs'>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/sections/edit.php' data-class='700' data-action='edit' data-sectionid='$section[id]'><i class='fa fa-pencil'></i></button>";
+            print "        <a class='btn btn-default' href='".create_link('administration', 'sections', 'section-changelog', $section['id'])."'><i class='fa fa-clock-o'></i></a>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/sections/edit.php' data-class='700' data-action='delete' data-sectionid='$section[id]'><i class='fa fa-times'></i></button>";
+            print '    </div>';
+            print '    </td>'."\n";
 
             print '</tr>'."\n";
 

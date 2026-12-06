@@ -98,14 +98,14 @@ $uwidgets = array_filter(explode(';', (string) $User->user->widgets));
 // if user has no groups and is not admin print warning
 if ($User->is_admin(false) !== true && (is_blank($User->user->groups) || $User->user->groups === 'null')) {
     print '<div class="row-fluid">';
-    print "	<div class='col-xs-12 col-sm-12 col-md-12 col-lg-12' style='min-height:10px'>";
-    print "	<div class='inner' style='min-height:10px'>";
+    print "    <div class='col-xs-12 col-sm-12 col-md-12 col-lg-12' style='min-height:10px'>";
+    print "    <div class='inner' style='min-height:10px'>";
     print ' <h4>'._('No groups').'</h4>';
-    print "	<div class='hContent'>";
-    print "		<div class='alert alert-info' style='margin:10px;'>"._('You are not member of any group. Please contact system administrator!').'</div>';
-    print '	</div>';
-    print '	</div>';
-    print '	</div>';
+    print "    <div class='hContent'>";
+    print "        <div class='alert alert-info' style='margin:10px;'>"._('You are not member of any group. Please contact system administrator!').'</div>';
+    print '    </div>';
+    print '    </div>';
+    print '    </div>';
     print '</div>';
     print "<div class='clearfix'></div>";
 
@@ -141,7 +141,7 @@ foreach ($uwidgets as $uv) {
 
 // print
 print "<div class='add-widgets' style='display:none;padding-left:20px;'>";
-print "	<a class='btn btn-sm btn-default btn-success open_popup' data-script='app/dashboard/widget-popup.php' data-class='700'><i class='fa fa-plus'></i> "._('Add new widget').'</a>';
+print "    <a class='btn btn-sm btn-default btn-success open_popup' data-script='app/dashboard/widget-popup.php' data-class='700'><i class='fa fa-plus'></i> "._('Add new widget').'</a>';
 print '</div>';
 
 if (count($uwidgets) > 1) {
@@ -163,27 +163,27 @@ if (count($uwidgets) > 1) {
                     $wdet['wsize'] = 6;
                 }
 
-                print "	<div class='col-xs-12 col-sm-12 col-md-12 col-lg-".escape_input($wdet['wsize'])." widget-dash' id='w-".escape_input($wdet['wfile'])."'>";
-                print "	<div class='inner'><i class='fa fa-times remove-widget icon-action fa-gray pull-right'></i>";
+                print "    <div class='col-xs-12 col-sm-12 col-md-12 col-lg-".escape_input($wdet['wsize'])." widget-dash' id='w-".escape_input($wdet['wfile'])."'>";
+                print "    <div class='inner'><i class='fa fa-times remove-widget icon-action fa-gray pull-right'></i>";
                 // href?
                 if ($wdet['whref'] == 'yes') {
                     print "<a href='".create_link('widgets', $wdet['wfile'])."'> <h4>"._(escape_input($wdet['wtitle']))."<i class='fa fa-external-link fa-gray pull-right'></i></h4></a>";
                 } else {
                     print '<h4>'._(escape_input($wdet['wtitle'])).'</h4>';
                 }
-                print "		<div class='hContent'>";
-                print "			<div style='text-align:center;padding-top:50px;'><strong>"._('Loading widget')."</strong><br><i class='fa fa-spinner fa-spin'></i></div>";
-                print '		</div>';
-                print '	</div>';
-                print '	</div>';
+                print "        <div class='hContent'>";
+                print "            <div style='text-align:center;padding-top:50px;'><strong>"._('Loading widget')."</strong><br><i class='fa fa-spinner fa-spin'></i></div>";
+                print '        </div>';
+                print '    </div>';
+                print '    </div>';
             }
             // invalid widget
             else {
-                print "	<div class='col-xs-12 col-sm-12 col-md-12 col-lg-6' id='w-".escape_input($c)."'>";
-                print "	<div class='inner'>";
-                print "		<blockquote style='margin-top:20px;margin-left:20px;'><p>Invalid widget ".escape_input($c).'</p></blockquote>';
-                print '	</div>';
-                print '	</div>';
+                print "    <div class='col-xs-12 col-sm-12 col-md-12 col-lg-6' id='w-".escape_input($c)."'>";
+                print "    <div class='inner'>";
+                print "        <blockquote style='margin-top:20px;margin-left:20px;'><p>Invalid widget ".escape_input($c).'</p></blockquote>';
+                print '    </div>';
+                print '    </div>';
             }
         }
     }

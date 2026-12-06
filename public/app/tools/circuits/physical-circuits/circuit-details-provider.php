@@ -13,23 +13,23 @@ print '<hr>';
 print "<table class='ipaddress_subnet table-condensed table-auto'>";
 
 print '<tr>';
-print '	<th>'._('Provider').'</th>';
-print "	<td><a href='".create_link('tools', 'circuits', 'providers', $provider->id)."'>$provider->name</a></td>";
+print '    <th>'._('Provider').'</th>';
+print "    <td><a href='".create_link('tools', 'circuits', 'providers', $provider->id)."'>$provider->name</a></td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Description').'</th>';
-print "	<td>$provider->description </td>";
+print '    <th>'._('Description').'</th>';
+print "    <td>$provider->description </td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Provider contact').'</a></th>';
-print "	<td>$provider->contact</td>";
+print '    <th>'._('Provider contact').'</a></th>';
+print "    <td>$provider->contact</td>";
 print '</tr>';
 
 if (count($custom_provider_fields) > 0) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     foreach ($custom_provider_fields as $field) {

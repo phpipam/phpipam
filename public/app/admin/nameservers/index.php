@@ -30,11 +30,11 @@ if ($all_nameservers === false) {
     // headers
     print '<thead>';
     print '<tr>'."\n";
-    print '	<th data-sortable="true">'._('Nameserver set').'</th>'."\n";
-    print '	<th data-sortable="true">'._('Nameservers').'</th>'."\n";
-    print '	<th data-sortable="true">'._('Sections').'</th>'."\n";
-    print '	<th data-sortable="true">'._('Description').'</th>'."\n";
-    print '	<th data-switchable="false"></th>'."\n";
+    print '    <th data-sortable="true">'._('Nameserver set').'</th>'."\n";
+    print '    <th data-sortable="true">'._('Nameservers').'</th>'."\n";
+    print '    <th data-sortable="true">'._('Sections').'</th>'."\n";
+    print '    <th data-sortable="true">'._('Description').'</th>'."\n";
+    print '    <th data-switchable="false"></th>'."\n";
     print '</tr>'."\n";
     print '</thead>';
 
@@ -73,16 +73,16 @@ if ($all_nameservers === false) {
 
         // print details
         print '<tr>'."\n";
-        print '	<td class="name"><strong>'.$nameservers['name'].'</strong></td>'."\n";
-        print '	<td class="namesrv1">'.implode('<br>', $all_nameservers).'</td>'."\n";
-        print '	<td class="sections">'.implode('<br>', $permitted_sections).'</td>'."\n";
-        print '	<td class="description">'.$nameservers['description'].'</td>'."\n";
-        print "	<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/nameservers/edit.php' data-class='700' data-action='edit'   data-nameserverid='$nameservers[id]'><i class='fa fa-pencil'></i></button>";
-        print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/nameservers/edit.php' data-class='700' data-action='delete' data-nameserverid='$nameservers[id]'><i class='fa fa-times' ></i></button>";
-        print '	</div>';
-        print '	</td>';
+        print '    <td class="name"><strong>'.$nameservers['name'].'</strong></td>'."\n";
+        print '    <td class="namesrv1">'.implode('<br>', $all_nameservers).'</td>'."\n";
+        print '    <td class="sections">'.implode('<br>', $permitted_sections).'</td>'."\n";
+        print '    <td class="description">'.$nameservers['description'].'</td>'."\n";
+        print "    <td class='actions'>";
+        print "    <div class='btn-group'>";
+        print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/nameservers/edit.php' data-class='700' data-action='edit'   data-nameserverid='$nameservers[id]'><i class='fa fa-pencil'></i></button>";
+        print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/nameservers/edit.php' data-class='700' data-action='delete' data-nameserverid='$nameservers[id]'><i class='fa fa-times' ></i></button>";
+        print '    </div>';
+        print '    </td>';
         print '</tr>'."\n";
     }
     print '</tbody>';

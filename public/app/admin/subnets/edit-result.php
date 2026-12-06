@@ -283,16 +283,16 @@ if ($POST->action == 'delete' && ! isset($POST->deleteconfirm)) {
 
     $ipcnt = $Addresses->count_addresses_in_multiple_subnets($slave_array);
     print '<strong>'._('Warning').'</strong>: '._('I will delete').':<ul>';
-    print "	<li>$subcnt "._('subnets').'</li>';
+    print "    <li>$subcnt "._('subnets').'</li>';
     if ($ipcnt > 0) {
-        print "	<li>$ipcnt "._('IP addresses').'</li>';
+        print "    <li>$ipcnt "._('IP addresses').'</li>';
     }
 
     print '</ul>';
     print "<hr><div style='text-align:right'>";
     print _('Are you sure you want to delete above items?').' ';
     print "<div class='btn-group'>";
-    print "	<a class='btn btn-sm btn-danger editSubnetSubmitDelete' id='editSubnetSubmitDelete'>"._('Confirm').'</a>';
+    print "    <a class='btn btn-sm btn-danger editSubnetSubmitDelete' id='editSubnetSubmitDelete'>"._('Confirm').'</a>';
     print '</div>';
     print '</div>';
     print '</div>';
@@ -488,15 +488,15 @@ else {
                 print "<hr><p class='hidden alert-danger'></p>";
                 print "<div class='alert alert-warning'>";
 
-                print "	<div class='btn-group pull-right'>";
-                print "	<a class='btn btn-danger btn-xs' id='editDomainSubmit'>"._('Yes').'</a>';
-                print "	<a class='btn btn-default btn-xs hidePopupsReload'>"._('No').'</a>';
-                print '	</div>';
+                print "    <div class='btn-group pull-right'>";
+                print "    <a class='btn btn-danger btn-xs' id='editDomainSubmit'>"._('Yes').'</a>';
+                print "    <a class='btn btn-default btn-xs hidePopupsReload'>"._('No').'</a>';
+                print '    </div>';
 
                 print _('Do you wish to delete DNS zone and all records').'?<br>';
-                print '	&nbsp;&nbsp; '._('DNS zone')." <strong>$domain->name</strong></li>";
+                print '    &nbsp;&nbsp; '._('DNS zone')." <strong>$domain->name</strong></li>";
                 print " <form name='domainEdit' id='domainEdit'><input type='hidden' name='action' value='delete'><input type='hidden' name='id' value='$domain->id'><input type='hidden' name='csrf_cookie' value='$csrf'></form>";
-                print "	<div class='domain-edit-result'></div>";
+                print "    <div class='domain-edit-result'></div>";
                 print '</div>';
             }
         }
@@ -520,15 +520,15 @@ else {
                 print "<hr><p class='hidden alert-danger'></p>";
                 print "<div class='alert alert-warning'>";
 
-                print "	<div class='btn-group pull-right'>";
-                print "	<a class='btn btn-danger btn-xs' id='editDomainSubmit'>"._('Yes').'</a>';
-                print "	<a class='btn btn-default btn-xs hidePopupsReload'>"._('No').'</a>';
-                print '	</div>';
+                print "    <div class='btn-group pull-right'>";
+                print "    <a class='btn btn-danger btn-xs' id='editDomainSubmit'>"._('Yes').'</a>';
+                print "    <a class='btn btn-default btn-xs hidePopupsReload'>"._('No').'</a>';
+                print '    </div>';
 
                 print _('Do you wish to delete DNS zone and all records').'?<br>';
-                print '	&nbsp;&nbsp; '._('DNS zone')." <strong>$domain->name</strong></li>";
+                print '    &nbsp;&nbsp; '._('DNS zone')." <strong>$domain->name</strong></li>";
                 print " <form name='domainEdit' id='domainEdit'><input type='hidden' name='action' value='delete'><input type='hidden' name='id' value='$domain->id'><input type='hidden' name='csrf_cookie' value='$csrf'></form>";
-                print "	<div class='domain-edit-result'></div>";
+                print "    <div class='domain-edit-result'></div>";
                 print '</div>';
             }
             // create domain

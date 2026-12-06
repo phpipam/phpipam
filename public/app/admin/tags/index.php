@@ -28,15 +28,15 @@ print '<table class="table table-striped table-top table-auto" data-cookie-id-ta
 // headers
 print '<thead>';
 print '<tr>'."\n";
-print '	<th>'._('Type').'</th>'."\n";
-print '	<th>'._('Show Tag').'</th>'."\n";
-print '	<th>'._('BG color').'</th>'."\n";
-print '	<th>'._('FG color').'</th>'."\n";
-print '	<th>'._('Example').'</th>'."\n";
-print '	<th>'._('Compress range').'</th>'."\n";
-print '	<th>'._('Locked').'</th>'."\n";
-print '	<th>'._('Update Tags').'</th>'."\n";
-print '	<th></th>'."\n";
+print '    <th>'._('Type').'</th>'."\n";
+print '    <th>'._('Show Tag').'</th>'."\n";
+print '    <th>'._('BG color').'</th>'."\n";
+print '    <th>'._('FG color').'</th>'."\n";
+print '    <th>'._('Example').'</th>'."\n";
+print '    <th>'._('Compress range').'</th>'."\n";
+print '    <th>'._('Locked').'</th>'."\n";
+print '    <th>'._('Update Tags').'</th>'."\n";
+print '    <th></th>'."\n";
 print '</tr>'."\n";
 print '</thead>';
 
@@ -56,21 +56,21 @@ if ($all_types !== false) {
 
         // print details
         print '<tr>'."\n";
-        print '	<td>'.$type['type'].'</td>'."\n";
-        print '	<td>'.$showtag.'</td>'."\n";
-        print '	<td style="background-color:'.$type['bgcolor'].' !important">'.$type['bgcolor'].'</td>'."\n";
-        print '	<td style="background-color:'.$type['fgcolor'].' !important">'.$type['fgcolor'].'</td>'."\n";
-        print '	<td><div class="ip_vis"><span class="ip-'.$type['id'].'" style="cursor:default;margin:0;background-color:'.$type['bgcolor'].$alpha.';color:'.$type['fgcolor'].';">.12</span></div></td>'."\n";
-        print '	<td>'.$type['compress'].'</td>'."\n";
-        print '	<td>'.$type['locked'].'</td>'."\n";
-        print '	<td>'.$updatetag.'</td>'."\n";
+        print '    <td>'.$type['type'].'</td>'."\n";
+        print '    <td>'.$showtag.'</td>'."\n";
+        print '    <td style="background-color:'.$type['bgcolor'].' !important">'.$type['bgcolor'].'</td>'."\n";
+        print '    <td style="background-color:'.$type['fgcolor'].' !important">'.$type['fgcolor'].'</td>'."\n";
+        print '    <td><div class="ip_vis"><span class="ip-'.$type['id'].'" style="cursor:default;margin:0;background-color:'.$type['bgcolor'].$alpha.';color:'.$type['fgcolor'].';">.12</span></div></td>'."\n";
+        print '    <td>'.$type['compress'].'</td>'."\n";
+        print '    <td>'.$type['locked'].'</td>'."\n";
+        print '    <td>'.$updatetag.'</td>'."\n";
 
-        print "	<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<button class='btn btn-xs btn-default editType' data-action='edit'   data-id='$type[id]'><i class='fa fa-pencil'></i></button>";
-        print "		<button class='btn btn-xs btn-default editType' data-action='delete' data-id='$type[id]'><i class='fa fa-times'></i></button>";
-        print '	</div>';
-        print '	</td>';
+        print "    <td class='actions'>";
+        print "    <div class='btn-group'>";
+        print "        <button class='btn btn-xs btn-default editType' data-action='edit'   data-id='$type[id]'><i class='fa fa-pencil'></i></button>";
+        print "        <button class='btn btn-xs btn-default editType' data-action='delete' data-id='$type[id]'><i class='fa fa-times'></i></button>";
+        print '    </div>';
+        print '    </td>';
         print '</tr>'."\n";
     }
     print '</tbody>';

@@ -69,14 +69,14 @@ print "<table class='table changelog table-hover table-top table-condensed'>";
 
 // user
 print '<tr>';
-print '	<td>'._('User').'</td>';
-print "	<td>$clog->real_name</td>";
+print '    <td>'._('User').'</td>';
+print "    <td>$clog->real_name</td>";
 print '</tr>';
 
 // changelog type
 print '<tr>';
-print '	<td>'._('Object').'</td>';
-print '	<td>';
+print '    <td>'._('Object').'</td>';
+print '    <td>';
 // print object details
 if (is_blank($clog->tid)) {
     print _((string) $type)." <span class='badge badge1 badge5 alert-danger'>"._('Deleted').'</span>';
@@ -96,26 +96,26 @@ print '</tr>';
 
 // actions
 print '<tr>';
-print '	<td>'._('Action').'</td>';
-print "	<td>$clog->caction</td>";
+print '    <td>'._('Action').'</td>';
+print "    <td>$clog->caction</td>";
 print '</tr>';
 
 // actions
 print '<tr>';
-print '	<td>'._('Result').'</td>';
-print "	<td>$clog->cresult</td>";
+print '    <td>'._('Result').'</td>';
+print "    <td>$clog->cresult</td>";
 print '</tr>';
 
 // Date
 print '<tr>';
-print '	<td>'._('Date').'</td>';
-print "	<td>$clog->cdate</td>";
+print '    <td>'._('Date').'</td>';
+print "    <td>$clog->cdate</td>";
 print '</tr>';
 
 // change
 print '<tr>';
-print '	<td>'._('Change').'</td>';
-print '	<td>';
+print '    <td>'._('Change').'</td>';
+print '    <td>';
 
 // format diff
 $changelog = str_replace("\r\n", '<br>', (string) $clog->cdiff);
@@ -158,7 +158,7 @@ foreach ($changelog as $c) {
 
 print implode('<br>', $diff);
 
-print '	</td>';
+print '    </td>';
 print '</tr>';
 
 print '</table>';

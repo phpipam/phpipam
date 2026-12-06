@@ -64,8 +64,8 @@ if ($folder['sectionId'] != $GET->section) {
         foreach ($cfields as $key => $field) {
             if (! is_blank($folder[$key])) {
                 print '<tr>';
-                print '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-                print '	<td>';
+                print '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+                print '    <td>';
                 // booleans
                 if ($field['type'] == 'tinyint(1)') {
                     if ($folder[$field['name']] == 0) {
@@ -76,7 +76,7 @@ if ($folder['sectionId'] != $GET->section) {
                 } else {
                     print $folder[$field['name']];
                 }
-                print '	</td>';
+                print '    </td>';
                 print '</tr>';
             }
         }
@@ -89,10 +89,10 @@ print '</tr>';
 
 // action button groups
 print '<tr>';
-print '	<th>'._('Actions').'</th>';
-print "	<td class='actions'>";
+print '    <th>'._('Actions').'</th>';
+print "    <td class='actions'>";
 
-print "	<div class='btn-toolbar'>";
+print "    <div class='btn-toolbar'>";
 
 $sp = [];
 /* set values for permissions */
@@ -121,36 +121,36 @@ print "<div class='btn-group'>";
 
 // warning
 if ($folder_permission == 1) {
-    print "<button class='btn btn-xs btn-default btn-danger' 	data-container='body' rel='tooltip' title='"._('You do not have permissions to edit subnet or IP addresses')."'><i class='fa fa-lock'></i></button> ";
+    print "<button class='btn btn-xs btn-default btn-danger'   data-container='body' rel='tooltip' title='"._('You do not have permissions to edit subnet or IP addresses')."'><i class='fa fa-lock'></i></button> ";
 }
 
 // edit subnet
 if ($sp['editsubnet']) {
     print "<a class='add_folder btn btn-xs btn-default' href='' rel='tooltip' data-container='body' title='"._('Edit folder')."' data-action='edit' data-subnetId='$folder[id]' data-sectionId='$folder[sectionId]'><i class='fa fa-pencil'></i></a>";      // edit subnet
 } else {
-    print "<a class='btn btn-xs btn-default disabled'   href='' rel='tooltip' data-container='body' title='"._('Edit folder')."' >																					<i class='fa fa-pencil'></i></a>";      // edit subnet
+    print "<a class='btn btn-xs btn-default disabled'   href='' rel='tooltip' data-container='body' title='"._('Edit folder')."' >                                                                                 <i class='fa fa-pencil'></i></a>";      // edit subnet
 }
 
 // permissions
 if ($sp['editperm']) {
-    print "<a class='showSubnetPerm btn btn-xs btn-default' href='' rel='tooltip' data-container='body' title='"._('Manage folder permissions')."'	data-subnetId='$folder[id]' data-sectionId='$folder[sectionId]' data-action='show'>	<i class='fa fa-tasks'></i></a>";           // edit subnet
+    print "<a class='showSubnetPerm btn btn-xs btn-default' href='' rel='tooltip' data-container='body' title='"._('Manage folder permissions')."'   data-subnetId='$folder[id]' data-sectionId='$folder[sectionId]' data-action='show'> <i class='fa fa-tasks'></i></a>";           // edit subnet
 } else {
-    print "<a class='btn btn-xs btn-default disabled' 		href='' rel='tooltip' data-container='body' title='"._('Manage folder permissions')."'>																						<i class='fa fa-tasks'></i></a>";           // edit subnet
+    print "<a class='btn btn-xs btn-default disabled'      href='' rel='tooltip' data-container='body' title='"._('Manage folder permissions')."'>                                                                                      <i class='fa fa-tasks'></i></a>";           // edit subnet
 }
 
 // add nested subnet
 if ($folder_permission_section == 3) {
-    print "<a class='edit_subnet btn btn-xs btn-default '	href='' data-container='body' rel='tooltip' title='"._('Add new nested subnet')."' 		data-subnetId='$folder[id]' data-action='add' data-id='' data-sectionId='$folder[sectionId]'> <i class='fa fa-plus-circle'></i></a> ";
-    print "<a class='add_folder btn btn-xs btn-default '	href='' rel='tooltip' data-container='body' title='"._('Add new nested folder')."' 		data-subnetId='$folder[id]' data-action='add' data-id='' data-sectionId='$folder[sectionId]'> <i class='fa fa-folder-close-o'></i></a> ";       // add new child subnet
+    print "<a class='edit_subnet btn btn-xs btn-default '  href='' data-container='body' rel='tooltip' title='"._('Add new nested subnet')."'       data-subnetId='$folder[id]' data-action='add' data-id='' data-sectionId='$folder[sectionId]'> <i class='fa fa-plus-circle'></i></a> ";
+    print "<a class='add_folder btn btn-xs btn-default '   href='' rel='tooltip' data-container='body' title='"._('Add new nested folder')."'       data-subnetId='$folder[id]' data-action='add' data-id='' data-sectionId='$folder[sectionId]'> <i class='fa fa-folder-close-o'></i></a> ";       // add new child subnet
 } else {
-    print "<a class='btn btn-xs btn-default disabled' 		href=''> <i class='fa fa-plus-circle'></i></a> ";
-    print "<a class='btn btn-xs btn-default disabled'		href=''> <i class='fa fa-folder-close-o'></i></a> ";        // add new child subnet
+    print "<a class='btn btn-xs btn-default disabled'      href=''> <i class='fa fa-plus-circle'></i></a> ";
+    print "<a class='btn btn-xs btn-default disabled'      href=''> <i class='fa fa-folder-close-o'></i></a> ";        // add new child subnet
 }
 print '</div>';
 
 // add new address
 print "<div class='btn-group'>";
-print "<a class='modIPaddr btn btn-xs btn-default btn-success' 	href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."' data-subnetId='$folder[id]' data-action='add' data-id=''>	<i class='fa fa-plus'></i></a> ";
+print "<a class='modIPaddr btn btn-xs btn-default btn-success'     href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."' data-subnetId='$folder[id]' data-action='add' data-id=''> <i class='fa fa-plus'></i></a> ";
 if ($folder_permission > 1 && $User->settings->enableSNMP == '1') {
     print "<button class='btn btn-xs btn-success' id='snmp-routing-section' rel='tooltip' data-container='body' title='"._('Search for subnets through SNMP')."' data-subnetId='$folder[id]' data-sectionId='$folder[sectionId]' data-csrf_cookie='$csrf'><i class='fa fa-cogs'></i></button>";
     print "<button class='btn btn-xs btn-default' id='truncate' rel='tooltip' data-container='body' title='"._('Truncate subnet')."' data-subnetId='$folder[id]'><i class='fa fa-gray fa-trash-o'></i></button>";
@@ -161,12 +161,12 @@ print '</div>';
 print "<div class='btn-group'>";
 // import
 if ($sp['import']) {
-    print "<a class='csvImport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."' data-subnetId='$folder[id]' csrf='$csrf'>		<i class='fa fa-download'></i></a>";
+    print "<a class='csvImport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."' data-subnetId='$folder[id]' csrf='$csrf'>     <i class='fa fa-download'></i></a>";
 } else {
-    print "<a class='btn btn-xs btn-default disabled'  	href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."'>									<i class='fa fa-download'></i></a>";
+    print "<a class='btn btn-xs btn-default disabled'      href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."'>                                  <i class='fa fa-download'></i></a>";
 }
 // export
-print "<a class='csvExport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Export IP addresses')."' data-subnetId='$folder[id]' csrf='$csrf'>		<i class='fa fa-upload'></i></a>";
+print "<a class='csvExport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Export IP addresses')."' data-subnetId='$folder[id]' csrf='$csrf'>     <i class='fa fa-upload'></i></a>";
 print '</div>';
 
 // favourites / changelog
@@ -175,21 +175,21 @@ print "<div class='btn-group'>";
 if ($User->is_folder_favourite($folder['id'])) {
     print "<a class='btn btn-xs btn-default btn-info editFavourite favourite-$folder[id]' href='' data-container='body' rel='tooltip' title='"._('Click to remove from favourites')."' data-subnetId='$folder[id]' data-action='remove' csrf='$csrf'><i class='fa fa-star'></i></a> ";
 } else {
-    print "<a class='btn btn-xs btn-default editFavourite favourite-$folder[id]' 		 href='' data-container='body' rel='tooltip' title='"._('Click to add to favourites')."' data-subnetId='$folder[id]' data-action='add' csrf='$csrf'>	<i class='fa fa-star fa-star-o' ></i></a> ";
+    print "<a class='btn btn-xs btn-default editFavourite favourite-$folder[id]'        href='' data-container='body' rel='tooltip' title='"._('Click to add to favourites')."' data-subnetId='$folder[id]' data-action='add' csrf='$csrf'>   <i class='fa fa-star fa-star-o' ></i></a> ";
 }
 // changelog
 if ($User->settings->enableChangelog == 1) {
     if ($sp['changelog']) {
         print "<a class='sChangelog btn btn-xs btn-default' href='".create_link('subnets', $folder['sectionId'], $folder['id'], 'changelog')."' data-container='body' rel='tooltip' title='"._('Changelog')."'><i class='fa fa-clock-o'></i></a>";
     } else {
-        print "<a class='btn btn-xs btn-default disabled'   href='' 																		 data-container='body' rel='tooltip' title='"._('Changelog')."'><i class='fa fa-clock-o'></i></a>";
+        print "<a class='btn btn-xs btn-default disabled'   href=''                                                                         data-container='body' rel='tooltip' title='"._('Changelog')."'><i class='fa fa-clock-o'></i></a>";
     }
 }
 print '</div>';
 
-print '	</div>';
+print '    </div>';
 
-print '	</td>';
+print '    </td>';
 print '</tr>';
 
 ?>

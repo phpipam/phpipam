@@ -38,9 +38,9 @@ print '<table id="customers" class="table sortable sorted table-striped table-to
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('Title').'</th>';
-print '	<th data-sortable="true">'._('Address').'</th>';
-print '	<th data-sortable="true">'._('Contact').'</th>';
+print '    <th data-sortable="true">'._('Title').'</th>';
+print '    <th data-sortable="true">'._('Address').'</th>';
+print '    <th data-sortable="true">'._('Contact').'</th>';
 print '</tr>';
 print '</thead>';
 
@@ -50,8 +50,8 @@ if ($customers !== false) {
     foreach ($customers as $customer) {
         // print details
         print '<tr>'."\n";
-        print "	<td><strong><a class='btn btn-sm btn-default' href='".create_link('tools', 'customers', unescape_input($customer->title))."'>$customer->title</a></strong></td>";
-        print "	<td>$customer->address, $customer->postcode $customer->city, $customer->state</td>";
+        print "    <td><strong><a class='btn btn-sm btn-default' href='".create_link('tools', 'customers', unescape_input($customer->title))."'>$customer->title</a></strong></td>";
+        print "    <td>$customer->address, $customer->postcode $customer->city, $customer->state</td>";
         print " <td><a href='mailto:$customer->contact_mail'>$customer->contact_person</a> ($customer->contact_phone)</td>";
         print '</tr>';
     }

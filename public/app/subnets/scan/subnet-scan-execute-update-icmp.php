@@ -155,10 +155,10 @@ else {
 
     // headers
     print '<tr>';
-    print '	<th>'._('IP').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('status').'</th>';
-    print '	<th>'._('hostname').'</th>';
+    print '    <th>'._('IP').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('status').'</th>';
+    print '    <th>'._('hostname').'</th>';
     print '</tr>';
 
     // loop
@@ -173,10 +173,10 @@ else {
         }
 
         print "<tr class='$class'>";
-        print '	<td>'.$Subnets->transform_to_dotted($r['ip_addr']).'</td>';
-        print '	<td>'.$r['description'].'</td>';
-        print '	<td>'._("$r[status]").'</td>';
-        print '	<td>'.$r['hostname'].'</td>';
+        print '    <td>'.$Subnets->transform_to_dotted($r['ip_addr']).'</td>';
+        print '    <td>'.$r['description'].'</td>';
+        print '    <td>'._("$r[status]").'</td>';
+        print '    <td>'.$r['hostname'].'</td>';
 
         print '</tr>';
 

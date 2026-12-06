@@ -99,8 +99,8 @@ else {
         <td>
             <?php
               print ''._('Used').':  '.$Subnets->reformat_number($subnet_usage['used']).' |
-						 '._('Free').':  '.$Subnets->reformat_number($subnet_usage['freehosts']).' ('.$subnet_usage['freehosts_percent'].'%) |
-						 '._('Total').': '.$Subnets->reformat_number($subnet_usage['maxhosts']);
+                         '._('Free').':  '.$Subnets->reformat_number($subnet_usage['freehosts']).' ('.$subnet_usage['freehosts_percent'].'%) |
+                         '._('Total').': '.$Subnets->reformat_number($subnet_usage['maxhosts']);
 ?>
         </td>
     </tr>
@@ -171,8 +171,8 @@ else {
         }
 
         print '<tr>';
-        print '	<th>'._('VRF').'</th>';
-        print "	<td>$vrfText</td>";
+        print '    <th>'._('VRF').'</th>';
+        print "    <td>$vrfText</td>";
         print '</tr>';
 
         $vrf = (array) $vrf;
@@ -351,30 +351,30 @@ if (! empty($subnet['customer_id'])) {
 
             // divider
             print '<tr>';
-            print "	<td colspan='2'><hr></td>";
+            print "    <td colspan='2'><hr></td>";
             print '</tr>';
             // zone details
             print '<tr>';
-            print '	<th>'._('Firewall zone').'</th>';
-            print '	<td>';
+            print '    <th>'._('Firewall zone').'</th>';
+            print '    <td>';
             print $fwZone->zone.' '.$fwZone->alias.' '.$fwZone->description.'<br>'.$fwZone->deviceName.' '.$fwZone->interface;
-            print '	</td>';
+            print '    </td>';
             print '</tr>';
             // divider
             print '<tr>';
-            print "	<td colspan='2'><hr></td>";
+            print "    <td colspan='2'><hr></td>";
             print '</tr>';
             // address object information
             print '<tr>';
-            print '	<th>'._('Address object').'</th>';
-            print '	<td>';
+            print '    <th>'._('Address object').'</th>';
+            print '    <td>';
             if ($fwZone->firewallAddressObject) {
                 print $fwZone->firewallAddressObject;
             }
             if ($subnet_permission > 1) {
                 print '<a style="margin-left:10px;" href="" class="fw_autogen btn btn-default btn-xs" data-action="subnet" data-subnetid="'.$subnet['id'].'" data-csrf_cookie="'.$User->Crypto->csrf_session_token().'" rel="tooltip" title="'._('Generate or regenerate the subnets firewall address object name.').'"><i class="fa fa-repeat"></i></a>';
             }
-            print '	</td>';
+            print '    </td>';
             print '</tr>';
         }
     }
@@ -404,19 +404,19 @@ if (! $slaves) {
     if ($User->settings->enableIPrequests == 1 && $subnet_permission == 3) {
         // divider
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         print '<tr>';
-        print '	<th>'._('IP requests').'</th>';
+        print '    <th>'._('IP requests').'</th>';
         if (@$subnet['isFull'] == 1) {
-            print '	<td>'._('disabled - marked as full').'</td>';
+            print '    <td>'._('disabled - marked as full').'</td>';
         }     // yes
         elseif ($subnet['allowRequests'] == 1) {
-            print "	<td><span class='badge badge1 badge5 alert-success'>"._('enabled').'</span></td>';
+            print "    <td><span class='badge badge1 badge5 alert-success'>"._('enabled').'</span></td>';
         }        // yes
         else {
-            print "	<td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
+            print "    <td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
         }      // no
         print '</tr>';
     }
@@ -425,14 +425,14 @@ if (! $slaves) {
     if ($subnet_permission == 3 && ! $temp_share) {
         // divider
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         // agent
         if ($subnet['pingSubnet'] == 1 || $subnet['discoverSubnet'] == 1) {
             print '<tr>';
-            print '	<th>'._('Scan agent').'</th>';
-            print '	<td>';
+            print '    <th>'._('Scan agent').'</th>';
+            print '    <td>';
             // fetch
             $agent = $Tools->fetch_object('scanAgents', 'id', $subnet['scanAgent']);
             if ($agent === false) {
@@ -441,7 +441,7 @@ if (! $slaves) {
                 $last_check = is_null($agent->last_access) || $agent->last_access == '0000-00-00 00:00:00' || $agent->last_access == '1970-01-01 00:00:01' ? 'Never' : $agent->last_access;
                 print '<strong>'.$agent->name.'</strong> ('.$agent->description.") <br> <span class='text-muted'>"._('Last check')." $last_check</span>";
             }
-            print '	</td>';
+            print '    </td>';
             print '</tr>';
         }
 
@@ -450,32 +450,32 @@ if (! $slaves) {
         $last_check_d = is_null($subnet['lastDiscovery']) || $subnet['lastDiscovery'] == '' || $subnet['lastDiscovery'] == '0000-00-00 00:00:00' ? '' : " <span class='text-muted'>"._('Last scan').' '.$subnet['lastDiscovery'].'</div>';
 
         print '<tr>';
-        print '	<th>'._('Hosts check').'</th>';
+        print '    <th>'._('Hosts check').'</th>';
         if ($subnet['pingSubnet'] == 1) {
-            print "	<td><span class='badge badge1 badge5 alert-success'>"._('enabled')."</span> $last_check_s</td>";
+            print "    <td><span class='badge badge1 badge5 alert-success'>"._('enabled')."</span> $last_check_s</td>";
         }      // yes
         else {
-            print "	<td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
+            print "    <td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
         }      // no
         print '</tr>';
         // scan subnet for new hosts *
         print '<tr>';
-        print '	<th>'._('Discover new hosts').'</th>';
+        print '    <th>'._('Discover new hosts').'</th>';
         if ($subnet['discoverSubnet'] == 1) {
-            print "	<td><span class='badge badge1 badge5 alert-success'>"._('enabled')."</span> $last_check_d</td>";
+            print "    <td><span class='badge badge1 badge5 alert-success'>"._('enabled')."</span> $last_check_d</td>";
         }      // yes
         else {
-            print "	<td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
+            print "    <td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
         }      // no
         print '</tr>';
         // resolve DNS names
         print '<tr>';
-        print '	<th>'._('Resolve DNS names').'</th>';
+        print '    <th>'._('Resolve DNS names').'</th>';
         if ($subnet['resolveDNS'] == 1) {
-            print "	<td><span class='badge badge1 badge5 alert-success'>"._('enabled').'</span></td>';
+            print "    <td><span class='badge badge1 badge5 alert-success'>"._('enabled').'</span></td>';
         }        // yes
         else {
-            print "	<td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
+            print "    <td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
         }      // no
         print '</tr>';
     }
@@ -504,7 +504,7 @@ if ($User->settings->enablePowerDNS == 1 && $subnet_permission == 3 && $User->ge
                     } else {
                         $btns[] = " <a class='btn btn-default btn-xs' href='".create_link('tools', 'powerDNS', 'reverse_v4', 'records', $domain->name)."'><i class='fa fa-eye'></i></a>";
                     }
-                    $btns[] = "	<a class='btn btn-default btn-xs refreshPTRsubnet' data-subnetid='$subnet[id]'><i class='fa fa-refresh'></i></a>";
+                    $btns[] = "    <a class='btn btn-default btn-xs refreshPTRsubnet' data-subnetid='$subnet[id]'><i class='fa fa-refresh'></i></a>";
                     $btns[] = '</div>';
                     $btns_txt = implode("\n", $btns);
                 } else {
@@ -515,7 +515,7 @@ if ($User->settings->enablePowerDNS == 1 && $subnet_permission == 3 && $User->ge
             } else {
                 if ($User->check_module_permissions('pdns', User::ACCESS_RWA, false, false)) {
                     $btns[] = "<div class='btn-group'>";
-                    $btns[] = "	<a class='btn btn-default btn-xs refreshPTRsubnet' data-subnetid='$subnet[id]'><i class='fa fa-refresh'></i></a>";
+                    $btns[] = "    <a class='btn btn-default btn-xs refreshPTRsubnet' data-subnetid='$subnet[id]'><i class='fa fa-refresh'></i></a>";
                     $btns[] = '</div>';
                     $btns_txt = implode("\n", $btns);
                 } else {
@@ -530,25 +530,25 @@ if ($User->settings->enablePowerDNS == 1 && $subnet_permission == 3 && $User->ge
     }
     // divider
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<th>'._('Autocreate reverse records').'</th>';
+    print '    <th>'._('Autocreate reverse records').'</th>';
     if ($subnet['DNSrecursive'] == 1) {
-        print "	<td><span class='badge badge1 badge5 alert-success'>"._('enabled')."</span> $btns_txt $zone</td>";
+        print "    <td><span class='badge badge1 badge5 alert-success'>"._('enabled')."</span> $btns_txt $zone</td>";
     }        // yes
     else {
-        print "	<td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
+        print "    <td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
     }      // no
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('Show DNS records').'</th>';
+    print '    <th>'._('Show DNS records').'</th>';
     if ($subnet['DNSrecords'] == 1) {
-        print "	<td><span class='badge badge1 badge5 alert-success'>"._('enabled').'</span></td>';
+        print "    <td><span class='badge badge1 badge5 alert-success'>"._('enabled').'</span></td>';
     }        // yes
     else {
-        print "	<td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
+        print "    <td><span class='badge badge1 badge5'>"._('disabled').'</span></td>';
     }      // no
     print '</tr>';
 }
@@ -562,8 +562,8 @@ if (is_array($custom_fields)) {
         if (! is_blank($subnet[$key])) {
             $subnet[$key] = str_replace(["\n", "\r\n"], '<br>', (string) $subnet[$key]);
             $html_custom[] = '<tr>';
-            $html_custom[] = '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-            $html_custom[] = '	<td>';
+            $html_custom[] = '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+            $html_custom[] = '    <td>';
             // booleans
             if ($field['type'] == 'tinyint(1)') {
                 if ($subnet[$key] == '0') {
@@ -574,7 +574,7 @@ if (is_array($custom_fields)) {
             } else {
                 $html_custom[] = $Tools->create_links($subnet[$key]);
             }
-            $html_custom[] = '	</td>';
+            $html_custom[] = '    </td>';
             $html_custom[] = '</tr>';
         }
     }
@@ -583,8 +583,8 @@ if (is_array($custom_fields)) {
     if (isset($html_custom)) {
         // divider
         print '<tr>';
-        print '	<th><hr></th>';
-        print '	<td><hr></td>';
+        print '    <th><hr></th>';
+        print '    <td><hr></td>';
         print '</tr>';
 
         print implode("\n", $html_custom);
@@ -608,8 +608,8 @@ if ($User->settings->tempShare == 1 && ! $temp_share) {
     if (isset($active_shares)) {
         // divider
         print '<tr>';
-        print '	<th><hr></th>';
-        print '	<td></td>';
+        print '    <th><hr></th>';
+        print '    <td></td>';
         print '</tr>';
         // print
         print '<tr>';
@@ -626,8 +626,8 @@ if ($User->settings->tempShare == 1 && ! $temp_share) {
     if (isset($expired_shares)) {
         // divider
         print '<tr>';
-        print '	<th><hr></th>';
-        print '	<td></td>';
+        print '    <th><hr></th>';
+        print '    <td></td>';
         print '</tr>';
         // print
         print '<tr>';
@@ -657,10 +657,10 @@ if ($temp_share) {
 
 // action button groups
 print '<tr>';
-print '	<th>'._('Actions').'</th>';
-print "	<td class='actions'>";
+print '    <th>'._('Actions').'</th>';
+print "    <td class='actions'>";
 
-print "	<div class='btn-toolbar'>";
+print "    <div class='btn-toolbar'>";
 
 $sp = [];
 // set values for permissions
@@ -694,31 +694,31 @@ if ($subnet_permission == 1) {
 print "<div class='btn-group'>";
 // warning
 if ($subnet_permission == 1) {
-    print "<button class='btn btn-xs btn-default btn-danger' 	data-container='body' rel='tooltip' title='"._('You do not have permissions to edit subnet or IP addresses')."'>													<i class='fa fa-lock'></i></button> ";
+    print "<button class='btn btn-xs btn-default btn-danger'   data-container='body' rel='tooltip' title='"._('You do not have permissions to edit subnet or IP addresses')."'>                                                  <i class='fa fa-lock'></i></button> ";
 }
 // edit subnet
 if ($sp['editsubnet']) {
-    print "<a class='edit_subnet btn btn-xs btn-default' 	href='' data-container='body' rel='tooltip' title='"._('Edit subnet properties')."'	data-subnetId='$subnet[id]' data-sectionId='$subnet[sectionId]' data-action='edit'>	<i class='fa fa-pencil'></i></a>";
+    print "<a class='edit_subnet btn btn-xs btn-default'   href='' data-container='body' rel='tooltip' title='"._('Edit subnet properties')."'   data-subnetId='$subnet[id]' data-sectionId='$subnet[sectionId]' data-action='edit'> <i class='fa fa-pencil'></i></a>";
 } else {
-    print "<a class='btn btn-xs btn-default disabled' 		href='' data-container='body' rel='tooltip' title='"._('Edit subnet properties')."'>																					<i class='fa fa-pencil'></i></a>";
+    print "<a class='btn btn-xs btn-default disabled'      href='' data-container='body' rel='tooltip' title='"._('Edit subnet properties')."'>                                                                                  <i class='fa fa-pencil'></i></a>";
 }
 // add nested subnet
 if ($section_permission == 3) {
-    print "<a class='edit_subnet btn btn-xs btn-default '	href='' data-container='body' rel='tooltip' title='"._('Add new nested subnet')."' 		data-subnetId='$subnet[id]' data-action='add' data-id='' data-sectionId='$subnet[sectionId]'> <i class='fa fa-plus-circle'></i></a> ";
+    print "<a class='edit_subnet btn btn-xs btn-default '  href='' data-container='body' rel='tooltip' title='"._('Add new nested subnet')."'       data-subnetId='$subnet[id]' data-action='add' data-id='' data-sectionId='$subnet[sectionId]'> <i class='fa fa-plus-circle'></i></a> ";
 } else {
-    print "<a class='btn btn-xs btn-default disabled' 		href=''> 																																											  <i class='fa fa-plus-circle'></i></a> ";
+    print "<a class='btn btn-xs btn-default disabled'      href=''>                                                                                                                                                                              <i class='fa fa-plus-circle'></i></a> ";
 }
 // permissions
 if ($sp['editperm']) {
-    print "<a class='showSubnetPerm btn btn-xs btn-default' href='' data-container='body' rel='tooltip' title='"._('Manage subnet permissions')."'	data-subnetId='$subnet[id]' data-sectionId='$subnet[sectionId]' data-action='show'>	<i class='fa fa-tasks'></i></a>";
+    print "<a class='showSubnetPerm btn btn-xs btn-default' href='' data-container='body' rel='tooltip' title='"._('Manage subnet permissions')."'   data-subnetId='$subnet[id]' data-sectionId='$subnet[sectionId]' data-action='show'> <i class='fa fa-tasks'></i></a>";
 } else {
-    print "<a class='btn btn-xs btn-default disabled' 		href='' data-container='body' rel='tooltip' title='"._('Manage subnet permissions')."'>																						<i class='fa fa-tasks'></i></a>";
+    print "<a class='btn btn-xs btn-default disabled'      href='' data-container='body' rel='tooltip' title='"._('Manage subnet permissions')."'>                                                                                      <i class='fa fa-tasks'></i></a>";
 }
 // linked
 if ($sp['editperm'] && $type == 'IPv4') {
-    print "<a class='editSubnetLink btn btn-xs btn-default' href='' data-container='body' rel='tooltip' title='"._('Manage linked IPv6 subnet')."'	data-subnetId='$subnet[id]' data-action='show'>	<i class='fa fa-link'></i></a>";
+    print "<a class='editSubnetLink btn btn-xs btn-default' href='' data-container='body' rel='tooltip' title='"._('Manage linked IPv6 subnet')."'   data-subnetId='$subnet[id]' data-action='show'> <i class='fa fa-link'></i></a>";
 } else {
-    print "<a class='btn btn-xs btn-default disabled' 		href='' data-container='body' rel='tooltip' title='"._('Manage linked IPv6 subnet')."'>																						<i class='fa fa-link'></i></a>";
+    print "<a class='btn btn-xs btn-default disabled'      href='' data-container='body' rel='tooltip' title='"._('Manage linked IPv6 subnet')."'>                                                                                      <i class='fa fa-link'></i></a>";
 }
 print '</div>';
 
@@ -726,16 +726,16 @@ print '</div>';
 print "<div class='btn-group'>";
 // favourite
 if ($User->is_subnet_favourite($subnet['id'])) {
-    print "<a class='btn btn-xs btn-default btn-info editFavourite favourite-$subnet[id]' href='' data-container='body' rel='tooltip' title='"._('Click to remove from favourites')."' data-subnetId='$subnet[id]' data-action='remove' csrf='$csrf'>			<i class='fa fa-star'></i></a> ";
+    print "<a class='btn btn-xs btn-default btn-info editFavourite favourite-$subnet[id]' href='' data-container='body' rel='tooltip' title='"._('Click to remove from favourites')."' data-subnetId='$subnet[id]' data-action='remove' csrf='$csrf'>            <i class='fa fa-star'></i></a> ";
 } else {
-    print "<a class='btn btn-xs btn-default editFavourite favourite-$subnet[id]' 		 href='' data-container='body' rel='tooltip' title='"._('Click to add to favourites')."' data-subnetId='$subnet[id]' data-action='add' csrf='$csrf'>						<i class='fa fa-star fa-star-o' ></i></a> ";
+    print "<a class='btn btn-xs btn-default editFavourite favourite-$subnet[id]'        href='' data-container='body' rel='tooltip' title='"._('Click to add to favourites')."' data-subnetId='$subnet[id]' data-action='add' csrf='$csrf'>                       <i class='fa fa-star fa-star-o' ></i></a> ";
 }
 // changelog
 if ($User->settings->enableChangelog == 1) {
     if ($sp['changelog']) {
-        print "<a class='sChangelog btn btn-xs btn-default'     									 href='".create_link('subnets', $subnet['sectionId'], $subnet['id'], 'changelog')."' data-container='body' rel='tooltip' title='"._('Changelog')."'>	<i class='fa fa-clock-o'></i></a>";
+        print "<a class='sChangelog btn btn-xs btn-default'                                         href='".create_link('subnets', $subnet['sectionId'], $subnet['id'], 'changelog')."' data-container='body' rel='tooltip' title='"._('Changelog')."'>  <i class='fa fa-clock-o'></i></a>";
     } else {
-        print "<a class='btn btn-xs btn-default disabled'     									 	 href='' 																data-container='body' rel='tooltip' title='"._('Changelog')."'>				<i class='fa fa-clock-o'></i></a>";
+        print "<a class='btn btn-xs btn-default disabled'                                           href=''                                                                data-container='body' rel='tooltip' title='"._('Changelog')."'>              <i class='fa fa-clock-o'></i></a>";
     }
 }
 print '</div>';
@@ -745,19 +745,19 @@ if (! $slaves) {
     print "<div class='btn-group'>";
     // if full prevent new
     if ($Subnets->reformat_number($subnet_usage['freehosts']) == '0' || ! $sp['addip']) {
-        print "<a class='btn btn-xs btn-default btn-success disabled' 	href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."'>															<i class='fa fa-plus'></i></a> ";
+        print "<a class='btn btn-xs btn-default btn-success disabled'  href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."'>                                                          <i class='fa fa-plus'></i></a> ";
     } else {
-        print "<a class='modIPaddr btn btn-xs btn-default btn-success' 	href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."' data-subnetId='$subnet[id]' data-action='add' data-id=''>	<i class='fa fa-plus'></i></a> ";
+        print "<a class='modIPaddr btn btn-xs btn-default btn-success'     href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."' data-subnetId='$subnet[id]' data-action='add' data-id=''> <i class='fa fa-plus'></i></a> ";
     }
     // requests
     if ($subnet['allowRequests'] == 1 && $subnet_permission < 3) {
-        print "<a class='request_ipaddress btn btn-xs btn-default btn-success' 	href='' data-container='body' rel='tooltip' title='"._('Request new IP address')."' data-subnetId='$subnet[id]'>					<i class='fa fa-plus-circle'>  </i></a>";
+        print "<a class='request_ipaddress btn btn-xs btn-default btn-success'     href='' data-container='body' rel='tooltip' title='"._('Request new IP address')."' data-subnetId='$subnet[id]'>                  <i class='fa fa-plus-circle'>  </i></a>";
     }
     // subnet scan
     if ($sp['scan']) {
-        print "<a class='scan_subnet btn btn-xs btn-default'			href='' data-container='body' rel='tooltip' title='"._('Scan subnet for new hosts')."' 	data-subnetId='$subnet[id]'> 						<i class='fa fa-cogs'></i></a> ";
+        print "<a class='scan_subnet btn btn-xs btn-default'           href='' data-container='body' rel='tooltip' title='"._('Scan subnet for new hosts')."'   data-subnetId='$subnet[id]'>                        <i class='fa fa-cogs'></i></a> ";
     } else {
-        print "<a class='btn btn-xs btn-default disabled'				href='' data-container='body' rel='tooltip' title='"._('Scan subnet for new hosts')."'> 													<i class='fa fa-cogs'></i></a> ";
+        print "<a class='btn btn-xs btn-default disabled'              href='' data-container='body' rel='tooltip' title='"._('Scan subnet for new hosts')."'>                                                  <i class='fa fa-cogs'></i></a> ";
     }
     print '</div>';
 
@@ -765,12 +765,12 @@ if (! $slaves) {
     print "<div class='btn-group'>";
     // import
     if ($sp['import']) {
-        print "<a class='csvImport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."' data-subnetId='$subnet[id]' csrf='$csrf'>		<i class='fa fa-download'></i></a>";
+        print "<a class='csvImport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."' data-subnetId='$subnet[id]' csrf='$csrf'>     <i class='fa fa-download'></i></a>";
     } else {
-        print "<a class='btn btn-xs btn-default disabled'  	href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."'>									<i class='fa fa-download'></i></a>";
+        print "<a class='btn btn-xs btn-default disabled'      href='' data-container='body' rel='tooltip' title='"._('Import IP addresses')."'>                                  <i class='fa fa-download'></i></a>";
     }
     // export
-    print "<a class='csvExport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Export IP addresses')."' data-subnetId='$subnet[id]' csrf='$csrf'>		<i class='fa fa-upload'></i></a>";
+    print "<a class='csvExport btn btn-xs btn-default'  href='' data-container='body' rel='tooltip' title='"._('Export IP addresses')."' data-subnetId='$subnet[id]' csrf='$csrf'>     <i class='fa fa-upload'></i></a>";
     // share
     if ($subnet_permission > 1 && $User->settings->tempShare == 1) {
         print "<a class='btn btn-xs btn-default open_popup' data-script='app/tools/temp-shares/edit.php' data-class='700' data-action='edit' data-id='$subnet[id]' data-type='subnets' data-container='body' rel='tooltip' title='"._('Temporary share subnet')."'><i class='fa fa-share-alt'></i></a>";
@@ -783,13 +783,13 @@ if (! $slaves) {
     if ($User->settings->enableFirewallZones == 1 && $subnet_permission > 1) {
         print "<div class='btn-group'>";
         print "<a class='subnet_to_zone btn btn-xs btn-default".(($fwZone == false) ? '' : ' disabled')."' href='' data-container='body' rel='tooltip' title='"._('Map subnet to firewall zone')."' data-subnetId='$subnet[id]' data-operation='subnet2zone'><i class='fa fa-fire'></i></a>";
-        print "<a class='fw_autogen btn btn-xs btn-default ".(($fwZone == false) ? 'disabled' : '')."'  href='' data-container='body' rel='tooltip' title='"._('Generate or regenerate firewall address objects for all ip addresses within this subnet.')."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$subnet['id']."' data-action='net'>		<i class='fa fa-repeat'></i></a>";
+        print "<a class='fw_autogen btn btn-xs btn-default ".(($fwZone == false) ? 'disabled' : '')."'  href='' data-container='body' rel='tooltip' title='"._('Generate or regenerate firewall address objects for all ip addresses within this subnet.')."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$subnet['id']."' data-action='net'>        <i class='fa fa-repeat'></i></a>";
         print '</div>';
     }
 }
 
-print '	</div>';
-print '	</td>';
+print '    </div>';
+print '    </td>';
 print '</tr>';
 ?>
 

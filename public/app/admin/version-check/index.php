@@ -46,11 +46,11 @@ print '</table><br>';
 print "<ul class='nav nav-tabs log-tabs'>";
 print "<li role='presentation' class='active'><a href='' data-target='changelog'>Change log</a></li>";
 if (! is_null($Tools->phpipam_releases)) {
-    print "<li role='presentation'>				  <a href='' data-target='releaselog'>Release log</a></li>";
+    print "<li role='presentation'>                  <a href='' data-target='releaselog'>Release log</a></li>";
 }
 
 if ($version_delta > 0) {
-    print "<li role='presentation'>				  <a href='' data-target='gitlog'>Commit log (local)</a></li>";
+    print "<li role='presentation'>                  <a href='' data-target='gitlog'>Commit log (local)</a></li>";
 }
 
 print '</ul>';
@@ -59,10 +59,10 @@ print '</ul>';
 print "<div class='log-print changelog'>";
 // title
 print "<h4 style='margin-top:40px;'>Changelog</h4><hr>";
-print '	<pre>';
+print '    <pre>';
 $handle = fopen(__DIR__.'/../../../../misc/CHANGELOG', 'r');
 print fread($handle, 102400);
-print '	</pre>';
+print '    </pre>';
 print '</div>';
 
 // release log

@@ -36,8 +36,8 @@ if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
         // change spaces to "___" so it can be used as element id
         $myField['nameTemp'] = str_replace(' ', '___', (string) $myField['name']);
-        $custom_fields_names .= "	<th>$myField[name]</th>";
-        $custom_fields_boxes .= "	<td><input type='checkbox' name='$myField[nameTemp]' checked> </td>";
+        $custom_fields_names .= "    <th>$myField[name]</th>";
+        $custom_fields_boxes .= "    <td><input type='checkbox' name='$myField[nameTemp]' checked> </td>";
     }
 }
 
@@ -55,35 +55,35 @@ if (is_array($custom_fields)) {
 print '<form id="selectExportFields">';
 print '<h4>Fields</h4>';
 // table
-print "	<table class='table table-striped table-condensed'>";
+print "    <table class='table table-striped table-condensed'>";
 
-print '	<tr>';
-print '	<th>'._('id').'</th>';
-print '	<th>'._('hostname').'</th>';
-print '	<th>'._('ip_addr').'</th>';
-print '	<th>'._('type').'</th>';
-print '	<th>'._('description').'</th>';
-print '	<th>'._('sections').'</th>';
-print '	<th>'._('rack').'</th>';
-print '	<th>'._('rack_start').'</th>';
-print '	<th>'._('rack_size').'</th>';
-print '	<th>'._('location').'</th>';
+print '    <tr>';
+print '    <th>'._('id').'</th>';
+print '    <th>'._('hostname').'</th>';
+print '    <th>'._('ip_addr').'</th>';
+print '    <th>'._('type').'</th>';
+print '    <th>'._('description').'</th>';
+print '    <th>'._('sections').'</th>';
+print '    <th>'._('rack').'</th>';
+print '    <th>'._('rack_start').'</th>';
+print '    <th>'._('rack_size').'</th>';
+print '    <th>'._('location').'</th>';
 print $custom_fields_names;
-print '	</tr>';
+print '    </tr>';
 
-print '	<tr>';
-print "	<td><input type='checkbox' name='id' checked></td>";
-print "	<td><input type='checkbox' name='hostname' checked title='"._('Mandatory')."'> </td>";
-print "	<td><input type='checkbox' name='ip_addr' checked > </td>";
-print "	<td><input type='checkbox' name='type' checked> </td>";
-print "	<td><input type='checkbox' name='description' checked></td>";
-print "	<td><input type='checkbox' name='sections' checked></td>";
-print "	<td><input type='checkbox' name='rack'> </td>";
-print "	<td><input type='checkbox' name='rack_start'> </td>";
-print "	<td><input type='checkbox' name='rack_size'> </td>";
-print "	<td><input type='checkbox' name='location'> </td>";
+print '    <tr>';
+print "    <td><input type='checkbox' name='id' checked></td>";
+print "    <td><input type='checkbox' name='hostname' checked title='"._('Mandatory')."'> </td>";
+print "    <td><input type='checkbox' name='ip_addr' checked > </td>";
+print "    <td><input type='checkbox' name='type' checked> </td>";
+print "    <td><input type='checkbox' name='description' checked></td>";
+print "    <td><input type='checkbox' name='sections' checked></td>";
+print "    <td><input type='checkbox' name='rack'> </td>";
+print "    <td><input type='checkbox' name='rack_start'> </td>";
+print "    <td><input type='checkbox' name='rack_size'> </td>";
+print "    <td><input type='checkbox' name='location'> </td>";
 print $custom_fields_boxes;
-print '	</tr>';
+print '    </tr>';
 
 print '</table>';
 print '</form>';

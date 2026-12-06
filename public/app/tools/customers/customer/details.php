@@ -25,36 +25,36 @@ print "<table class='ipaddress_subnet table-condensed table-auto'>";
 
 // title
 print '<tr>';
-print "	<td colspan='2' style='font-size:18px'><strong>$customer->title</strong></td>";
+print "    <td colspan='2' style='font-size:18px'><strong>$customer->title</strong></td>";
 print '</tr>';
 
 // address
 print '<tr>';
-print "	<td colspan='2'><hr></td>";
+print "    <td colspan='2'><hr></td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Address').'</th>';
-print "	<td>$customer->address<br>$customer->postcode<br>$customer->city <br>$customer->state</td>";
+print '    <th>'._('Address').'</th>';
+print "    <td>$customer->address<br>$customer->postcode<br>$customer->city <br>$customer->state</td>";
 print '</tr>';
 
 // contact
 print '<tr>';
-print "	<td colspan='2'><hr></td>";
+print "    <td colspan='2'><hr></td>";
 print '</tr>';
 
 print '<tr>';
-print '	<td></td>';
+print '    <td></td>';
 print '</tr>';
 
 print '<tr>';
-print "	<th class='text-right'>";
+print "    <th class='text-right'>";
 print _('Contact details').'<br>';
-print "		<i class='fa fa-user'></i><br>";
-print "		<i class='fa fa-at'></i><br>";
-print "		<i class='fa fa-phone'></i>";
+print "        <i class='fa fa-user'></i><br>";
+print "        <i class='fa fa-at'></i><br>";
+print "        <i class='fa fa-phone'></i>";
 print ' </th>';
-print '	<td><br>';
+print '    <td><br>';
 
 if (! is_blank($customer->contact_person)) {
     print $customer->contact_person.'<br>';
@@ -79,7 +79,7 @@ print '</tr>';
 
 if (count($custom_fields) > 0) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     foreach ($custom_fields as $field) {
@@ -107,11 +107,11 @@ if (count($custom_fields) > 0) {
 // edit, delete
 if ($User->get_module_permissions('customers') >= User::ACCESS_RW) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<td></td>';
+    print '    <td></td>';
 
     // actions
     print "<td class='actions'>";

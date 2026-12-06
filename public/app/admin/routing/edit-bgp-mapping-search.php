@@ -58,8 +58,8 @@ if (is_array($subnets) && $subnets != []) {
             print "<td><btn class='btn btn-xs btn-success add_bgp_mapping' data-subnetId='$s->id' data-bgp_id='$bgp_id' data-curr_id='$cnt'><i class='fa fa-plus'></i></btn></td>";
             print '<td>';
             print "<select name='select-$cnt' class='select-$cnt form-control input-w-auto input-sm'>";
-            print "	<option value='advertised'>"._('Advertised').'</option>';
-            print "	<option value='received'>"._('Received').'</option>';
+            print "    <option value='advertised'>"._('Advertised').'</option>';
+            print "    <option value='received'>"._('Received').'</option>';
             print '</select>';
             print '</td>';
             print "<td> $s->subnet/$s->mask ($s->description)</td>";

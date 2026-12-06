@@ -62,8 +62,8 @@ unset(
         $field_print = $field == 'switch' ? 'device' : $field;
 
         print '<tr>'."\n";
-        print '	<td style="width:10px;padding-left:10px;"><input type="checkbox" class="input-switch" name="'.$field.'" value="'.$field.'" '.$checked.'></td>';
-        print '	<td>'.ucfirst((string) $field_print).'</td>';
+        print '    <td style="width:10px;padding-left:10px;"><input type="checkbox" class="input-switch" name="'.$field.'" value="'.$field.'" '.$checked.'></td>';
+        print '    <td>'.ucfirst((string) $field_print).'</td>';
         print '</tr>';
     }
 ?>

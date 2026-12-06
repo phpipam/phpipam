@@ -35,16 +35,16 @@ print "<table id='switchMainTable' class='devices table sorted table-striped tab
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('IP address').'</th>';
+print '    <th data-sortable="true">'._('IP address').'</th>';
 if (in_array('port', $selected_ip_fields)) {
-    print '	<th data-sortable="true">'._('Port').'</th>';
+    print '    <th data-sortable="true">'._('Port').'</th>';
 }
 
-print '	<th data-sortable="true">'._('Subnet').'</th>';
-print '	<th data-sortable="true">'._('Description').'</th>';
-print '	<th data-sortable="false" data-switchable="false"></th>';
-print "	<th data-sortable='true' class='hidden-xs'>"._('Hostname').'</th>';
-print "	<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
+print '    <th data-sortable="true">'._('Subnet').'</th>';
+print '    <th data-sortable="true">'._('Description').'</th>';
+print '    <th data-sortable="false" data-switchable="false"></th>';
+print "    <th data-sortable='true' class='hidden-xs'>"._('Hostname').'</th>';
+print "    <th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
 print '</tr>';
 print '</thead>';
 
@@ -66,25 +66,25 @@ if (is_array($addresses)) {
 
             // print
             print '<tr>';
-            print "	<td class='ip'><a href='".create_link('subnets', $section['id'], $subnet['id'], 'address-details', $ip['id'])."'>".$Subnets->transform_to_dotted($ip['ip_addr']).'</a></td>';
+            print "    <td class='ip'><a href='".create_link('subnets', $section['id'], $subnet['id'], 'address-details', $ip['id'])."'>".$Subnets->transform_to_dotted($ip['ip_addr']).'</a></td>';
             if (in_array('port', $selected_ip_fields)) {
-                print "	<td class='port'>$ip[port]</td>";
+                print "    <td class='port'>$ip[port]</td>";
             }
 
-            print "	<td class='subnet'><a href='".create_link('subnets', $section['id'], $subnet['id'])."'>$subnet[ip]/$subnet[mask]</a> <span class='text-muted'>($subnet[description])</span></td>";
-            print "	<td class='description'>$ip[description]</td>";
+            print "    <td class='subnet'><a href='".create_link('subnets', $section['id'], $subnet['id'])."'>$subnet[ip]/$subnet[mask]</a> <span class='text-muted'>($subnet[description])</span></td>";
+            print "    <td class='description'>$ip[description]</td>";
 
             // print info button for hover
             print "<td class='note'>";
             if (! empty($ip['note'])) {
                 $ip['note'] = str_replace("\n", '<br>', (string) $ip['note']);
-                print "	<i class='fa fa-comment-o' rel='tooltip' title='$ip[note]'></i>";
+                print "    <i class='fa fa-comment-o' rel='tooltip' title='$ip[note]'></i>";
             }
 
             print '</td>';
 
-            print "	<td class='dns hidden-xs'>$ip[hostname]</td>";
-            print "	<td class='owner hidden-xs hidden-sm'>$ip[owner]</td>";
+            print "    <td class='dns hidden-xs'>$ip[hostname]</td>";
+            print "    <td class='owner hidden-xs hidden-sm'>$ip[owner]</td>";
             print '</tr>';
 
             $ipcnt++;

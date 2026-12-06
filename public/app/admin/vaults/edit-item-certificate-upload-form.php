@@ -34,7 +34,7 @@ if ($POST->type == 'public' || $POST->type == 'pkcs12') {
     $html[] = '<td>';
     $html[] = '<form id="csvimport" method="post" data-type="'.$POST->type.'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
     $html[] = '<div id="drop">';
-    $html[] = '	<input type="file" name="file" id="csvfile" style="display:none;">';
+    $html[] = '    <input type="file" name="file" id="csvfile" style="display:none;">';
     $html[] = '<a class="btn btn-sm btn-default">'._('Select certificate').'</a>';
     $html[] = '</div>';
     $html[] = '<span class="fname" style="display:none"></span>';
@@ -67,10 +67,10 @@ elseif ($POST->type == 'website') {
     $html[] = '<td></td><td>';
     $html[] = "<div class='row'>";
     $html[] = "<div class='input-group'>";
-    $html[] = "	<input class='form-control input-sm' name='website' value='https://'>";
-    $html[] = "	<span class='input-group-btn'>";
-    $html[] = "	<button class='btn btn-sm btn-success fetch_certificate' type='button'>"._('Fetch').'</button>';
-    $html[] = '	</span>';
+    $html[] = "    <input class='form-control input-sm' name='website' value='https://'>";
+    $html[] = "    <span class='input-group-btn'>";
+    $html[] = "    <button class='btn btn-sm btn-success fetch_certificate' type='button'>"._('Fetch').'</button>';
+    $html[] = '    </span>';
     $html[] = '</div>';
     $html[] = '</div>';
     $html[] = '</td>';

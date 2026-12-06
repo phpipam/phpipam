@@ -57,7 +57,7 @@ $res = $Subnets->resolve_ripe_arin($POST->subnet);
 
                 print '<tr>';
                 print '<td>';
-                print "	<span class='text-muted'>$k</span>:  $d";
+                print "    <span class='text-muted'>$k</span>:  $d";
                 print '</td>';
 
                 print '<td>';

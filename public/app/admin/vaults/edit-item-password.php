@@ -114,7 +114,7 @@ $custom = $Tools->fetch_custom_fields('vaultItems');
         <?php
         if (count($custom) > 0) {
             print '<tr>';
-            print '	<td colspan="3"><hr></td>';
+            print '    <td colspan="3"><hr></td>';
             print '</tr>';
 
             // count datepickers
@@ -130,14 +130,14 @@ $custom = $Tools->fetch_custom_fields('vaultItems');
                 $timepicker_index++;
                 // print
                 print '<tr>';
-                print '	<td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
-                print '	<td>'.$custom_input['field'].'</td>';
-                print "	<td class='info2'>".$field['Comment'].'</td>';
+                print '    <td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
+                print '    <td>'.$custom_input['field'].'</td>';
+                print "    <td class='info2'>".$field['Comment'].'</td>';
                 print '</tr>';
             }
 
             print '<tr>';
-            print '	<td colspan="2"><hr></td>';
+            print '    <td colspan="2"><hr></td>';
             print '</tr>';
         }
         ?>

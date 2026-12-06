@@ -151,7 +151,7 @@ if (@$_REQUEST['devices'] == 'on' && $User->get_module_permissions('devices') >=
 }
 
 /*
- *	Write xls
+ *  Write xls
  *********************/
 
 // Create a workbook

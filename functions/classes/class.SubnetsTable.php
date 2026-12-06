@@ -217,7 +217,7 @@ class SubnetsTable
             $html[] = "<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
         }
 
-        $html[] = '	</div>';
+        $html[] = '    </div>';
 
         $tr['buttons'] = implode("\n", $html);
 

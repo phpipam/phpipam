@@ -94,12 +94,12 @@ if ($groups) {
         $g = (array) $g;
 
         print '<tr>';
-        print "	<td>$g[g_name]</td>";
-        print '	<td>';
+        print "    <td>$g[g_name]</td>";
+        print '    <td>';
 
         print "<span class='checkbox inline noborder'>";
 
-        print "	<input type='radio' name='group$g[g_id]' value='0' checked> na";
+        print "    <input type='radio' name='group$g[g_id]' value='0' checked> na";
         if (@$permissons[$g['g_id']] == 1) {
             print " <input type='radio' name='group$g[g_id]' value='1' checked> ro";
         } else {
@@ -120,12 +120,12 @@ if ($groups) {
         // hidden
         print "<input type='hidden' name='subnetId' value='".escape_input($POST->subnetId)."'>";
 
-        print '	</td>';
+        print '    </td>';
         print '</tr>';
     }
 } else {
     print '<tr>';
-    print "	<td colspan='2'><span class='alert alert-info'>"._('No groups available').'</span></td>';
+    print "    <td colspan='2'><span class='alert alert-info'>"._('No groups available').'</span></td>';
     print '</tr>';
 }
 ?>

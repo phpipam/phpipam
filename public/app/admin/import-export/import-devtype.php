@@ -59,9 +59,9 @@ foreach ($data as &$cdata) {
             $msg = 'DeviceTypes '.$cdata['action'].' failed.';
         }
         $rows .= "<tr class='".$trc."'><td><i class='fa ".$icons[$cdata['action']]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>
-			<td>".$cdata['tname'].'</td>
-			<td>'.$cdata['tdescription'].'</td>
-			<td>'._($msg).'</td></tr>';
+            <td>".$cdata['tname'].'</td>
+            <td>'.$cdata['tdescription'].'</td>
+            <td>'._($msg).'</td></tr>';
     }
 }
 

@@ -84,8 +84,8 @@ elseif (! is_numeric($GET->subnetId)) {
 
             // prefix
             print '<tr>';
-            print '	<th>'._('Prefix').'</th>';
-            print "	<td>$prefix->prefix</td>";
+            print '    <th>'._('Prefix').'</th>';
+            print "    <td>$prefix->prefix</td>";
             print '</tr>';
 
             // hierarchy
@@ -98,51 +98,51 @@ elseif (! is_numeric($GET->subnetId)) {
 
             // description
             print '<tr>';
-            print '	<th>'._('Description').'</th>';
-            print "	<td>$prefix->description</td>";
+            print '    <th>'._('Description').'</th>';
+            print "    <td>$prefix->description</td>";
             print '</tr>';
 
             if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
                 // device
                 print '<tr>';
-                print '	<th>'._('Device').'</th>';
+                print '    <th>'._('Device').'</th>';
                 $device = $Tools->fetch_object('devices', 'id', $prefix->deviceId);
                 if ($device === false) {
                     print '<td>/</td>';
                 } else {
-                    print "	<td><a href='".create_link('tools', 'devices', $device->id)."'>$device->hostname</a></td>";
+                    print "    <td><a href='".create_link('tools', 'devices', $device->id)."'>$device->hostname</a></td>";
                 }
                 print '</tr>';
             }
 
             // divider
             print '<tr>';
-            print "	<td colspan='2'><hr></td>";
+            print "    <td colspan='2'><hr></td>";
             print '</tr>';
 
             print '<tr>';
-            print '	<th>'._('Range').':</th>';
-            print '	<td></td>';
+            print '    <th>'._('Range').':</th>';
+            print '    <td></td>';
             print '</tr>';
 
             print '<tr>';
-            print "	<th style='font-weight:normal;'>"._('Start').'</th>';
-            print "	<td>$prefix->prefix$prefix->start</td>";
+            print "    <th style='font-weight:normal;'>"._('Start').'</th>';
+            print "    <td>$prefix->prefix$prefix->start</td>";
             print '</tr>';
 
             print '<tr>';
-            print "	<th style='font-weight:normal;'>"._('Stop').'</th>';
-            print "	<td>$prefix->prefix$prefix->stop</td>";
+            print "    <th style='font-weight:normal;'>"._('Stop').'</th>';
+            print "    <td>$prefix->prefix$prefix->stop</td>";
             print '</tr>';
 
             // divider
             print '<tr>';
-            print "	<td colspan='2'><hr></td>";
+            print "    <td colspan='2'><hr></td>";
             print '</tr>';
 
             print '<tr>';
-            print '	<th>'._('Utilization').'</th>';
-            print '	<td>'.($details['maxhosts'] - $details['freehosts']).' / '.$details['maxhosts'].' '._('Used').' ('.$details['freehosts_percent'].'% '._('Free').')</td>';
+            print '    <th>'._('Utilization').'</th>';
+            print '    <td>'.($details['maxhosts'] - $details['freehosts']).' / '.$details['maxhosts'].' '._('Used').' ('.$details['freehosts_percent'].'% '._('Free').')</td>';
             print '</tr>';
 
             // print custom subnet fields if any
@@ -155,16 +155,16 @@ elseif (! is_numeric($GET->subnetId)) {
                     // create links
                     $prefix->{$key} = $Tools->create_links($prefix->{$key});
                     print '<tr>';
-                    print '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-                    print "	<td style='vertical-align:top;align-content:left;'>".$prefix->{$key}.'</td>';
+                    print '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+                    print "    <td style='vertical-align:top;align-content:left;'>".$prefix->{$key}.'</td>';
                     print '</tr>';
                 }
             }
 
             // actions
             print '<tr>';
-            print '	<th></th>';
-            print '	<td>';
+            print '    <th></th>';
+            print '    <td>';
             print " <div class='btn-group'>";
 
             $links = [];
@@ -184,7 +184,7 @@ elseif (! is_numeric($GET->subnetId)) {
             }
             print $User->print_actions($User->user->compress_actions, $links, true);
 
-            print '	</div>';
+            print '    </div>';
 
             print ' </td>';
             print '</tr>';

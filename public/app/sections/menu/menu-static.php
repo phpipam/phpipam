@@ -33,27 +33,27 @@ if ($sections !== false) {
                     print "<li class='dropdown'>";
 
                     print " <a class='dropdown-toggle' data-toggle='dropdown'>$section->name<b class='caret' style='margin-top:0px;margin-left:5px;'></b></a>";
-                    print "	<ul class='dropdown-menu tools'>";
+                    print "    <ul class='dropdown-menu tools'>";
 
                     // section
                     if ($GET->section == $section->id) {
                         print "<li class='active'><a href='".create_link('subnets', $section->id)."'>$section->name</a></li>";
                     } else {
-                        print "<li>				<a href='".create_link('subnets', $section->id)."'>$section->name</a></li>";
+                        print "<li>                <a href='".create_link('subnets', $section->id)."'>$section->name</a></li>";
                     }
 
-                    print "	<li class='divider'></li>";
+                    print "    <li class='divider'></li>";
 
                     // subsections
                     foreach ($sves as $sl) {
                         if ($GET->section == $sl->id) {
                             print "<li class='active'><a href='".create_link('subnets', $sl->id)."'><i class='fa fa-angle-right'></i> $sl->name</a></li>";
                         } else {
-                            print "<li>				<a href='".create_link('subnets', $sl->id)."'><i class='fa fa-angle-right'></i> $sl->name</a></li>";
+                            print "<li>                <a href='".create_link('subnets', $sl->id)."'><i class='fa fa-angle-right'></i> $sl->name</a></li>";
                         }
                     }
 
-                    print '	</ul>';
+                    print '    </ul>';
                     print '</li>';
                 }
                 // no slaves
@@ -64,7 +64,7 @@ if ($sections !== false) {
                         print '<li>';
                     }
 
-                    print "	<a href='".create_link('subnets', $section->id)."' rel='tooltip' data-placement='bottom' title='$section->description'>$section->name</a>";
+                    print "    <a href='".create_link('subnets', $section->id)."' rel='tooltip' data-placement='bottom' title='$section->description'>$section->name</a>";
                     print '</li>';
                 }
             }

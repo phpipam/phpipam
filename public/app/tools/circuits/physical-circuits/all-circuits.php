@@ -43,17 +43,17 @@ print '<table id="circuitManagement" class="table sortable sorted table-striped 
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('Circuit ID').'</th>';
-print '	<th data-sortable="true">'._('Provider').'</th>';
+print '    <th data-sortable="true">'._('Circuit ID').'</th>';
+print '    <th data-sortable="true">'._('Provider').'</th>';
 if ($User->settings->enableCustomers == '1') {
-    print '	<th data-sortable="true">'._('Customer').'</th>';
+    print '    <th data-sortable="true">'._('Customer').'</th>';
 }
-print '	<th data-sortable="true">'._('Type').'</th>';
-print "	<th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Capacity').'</span></th>';
-print "	<th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Status').'</span></th>';
-print "	<th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Point A').'</span></th>';
-print "	<th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Point B').'</span></th>';
-print "	<th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Comment').'</span></th>';
+print '    <th data-sortable="true">'._('Type').'</th>';
+print "    <th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Capacity').'</span></th>';
+print "    <th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Status').'</span></th>';
+print "    <th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Point A').'</span></th>';
+print "    <th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Point B').'</span></th>';
+print "    <th data-sortable='true'><span class='hidden-sm hidden-xs'>"._('Comment').'</span></th>';
 $colspanCustom = 0;
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
@@ -63,7 +63,7 @@ if (is_array(@$custom_fields)) {
         }
     }
 }
-print '	<th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
@@ -86,18 +86,18 @@ if ($circuits !== false) {
 
         // print details
         print '<tr>'."\n";
-        print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
-        print "	<td class='description'><a href='".create_link($GET->page, 'circuits', 'providers', $circuit->pid)."'>$circuit->name</a></td>";
+        print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
+        print "    <td class='description'><a href='".create_link($GET->page, 'circuits', 'providers', $circuit->pid)."'>$circuit->name</a></td>";
         // customers
         if ($User->settings->enableCustomers == '1') {
             $customer = $Tools->fetch_object('customers', 'id', $circuit->customer_id);
             print $customer === false ? '<td></td>' : '<td>'.$customer->title." <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></td>";
         }
-        print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
+        print '    <td>'.($type_hash[$circuit->type] ?? '').'</td>';
         print " <td class='hidden-xs hidden-sm'>$circuit->capacity</td>";
         print " <td class='hidden-xs hidden-sm'>$circuit->status</td>";
-        print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";
-        print "	<td class='hidden-xs hidden-sm'>$locationB_html</td>";
+        print "    <td class='hidden-xs hidden-sm'>$locationA_html</td>";
+        print "    <td class='hidden-xs hidden-sm'>$locationB_html</td>";
         print " <td class='hidden-xs hidden-sm'>$circuit->comment</td>";
         // custom
         if (is_array(@$custom_fields)) {

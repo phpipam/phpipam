@@ -85,11 +85,11 @@ if (is_array($groups)) {
         $g = (array) $g;
 
         print '<tr>'."\n";
-        print '	<td>';
-        print '		<span class="badge badge1 badge-white">'.$g['g_name'].'</span><br>'."\n";
-        print '		<span class="muted">'.$g['g_desc'].'</span></td>'."\n";
+        print '    <td>';
+        print '        <span class="badge badge1 badge-white">'.$g['g_name'].'</span><br>'."\n";
+        print '        <span class="muted">'.$g['g_desc'].'</span></td>'."\n";
         // users in group
-        print '	<td>';
+        print '    <td>';
         $u = $Admin->group_fetch_users($g['g_id']);
         if (is_array($u) && $u != []) {
             foreach ($u as $name) {
@@ -103,7 +103,7 @@ if (is_array($groups)) {
         print '</td>';
 
         // section permissions
-        print '	<td>';
+        print '    <td>';
         $permissions = $Sections->get_group_section_permissions($g['g_id']);
         if (is_array($permissions)) {
             foreach ($permissions as $sec => $perm) {
@@ -126,19 +126,19 @@ if (is_array($groups)) {
         }
 
         // add/remove users
-        print "	<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/add-users.php' data-class='700' data-action='add' data-g_id='$g[g_id]' rel='tooltip' data-container='body'  title='"._('add users to this group')."'><i class='fa fa-plus'></i></a>";
-        print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/remove-users.php' data-class='700' data-action='remove' data-g_id='$g[g_id]' rel='tooltip' data-container='body'  title='"._('remove users from this group')."'><i class='fa fa-minus'></i></a>";
-        print '	</div>';
+        print "    <td class='actions'>";
+        print "    <div class='btn-group'>";
+        print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/add-users.php' data-class='700' data-action='add' data-g_id='$g[g_id]' rel='tooltip' data-container='body'  title='"._('add users to this group')."'><i class='fa fa-plus'></i></a>";
+        print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/remove-users.php' data-class='700' data-action='remove' data-g_id='$g[g_id]' rel='tooltip' data-container='body'  title='"._('remove users from this group')."'><i class='fa fa-minus'></i></a>";
+        print '    </div>';
         print '</td>';
 
         // edit, delete
         print "<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/edit-group.php' data-class='700' data-action='edit' data-id='$g[g_id]'><i class='fa fa-pencil'></i></a>";
-        print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/edit-group.php' data-class='700' data-action='delete' data-id='$g[g_id]'><i class='fa fa-times'></i></a>";
-        print '	</div>';
+        print "    <div class='btn-group'>";
+        print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/edit-group.php' data-class='700' data-action='edit' data-id='$g[g_id]'><i class='fa fa-pencil'></i></a>";
+        print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/groups/edit-group.php' data-class='700' data-action='delete' data-id='$g[g_id]'><i class='fa fa-times'></i></a>";
+        print '    </div>';
         print '</td>';
 
         print '</tr>'."\n";

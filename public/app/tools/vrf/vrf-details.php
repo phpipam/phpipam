@@ -84,14 +84,14 @@ print $sections;
         $customer = $Tools->fetch_object('customers', 'id', $vrf->customer_id);
 
         print '<tr>';
-        print '	<th>'._('Customer').'</th>';
-        print '	<td>';
+        print '    <th>'._('Customer').'</th>';
+        print '    <td>';
         if ($customer === false) {
             print "<span class='text-muted'>/</span>";
         } else {
             print '<span>'.$customer->title." <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></span>";
         }
-        print '	</td>';
+        print '    </td>';
         print '</tr>';
     }
 ?>
@@ -108,8 +108,8 @@ if (count($cfields) > 0) {
         // create links
         $vrf->{$key} = $Tools->create_links($vrf->{$key});
         print '<tr>';
-        print "	<th>$key</th>";
-        print "	<td style='vertical-align:top;align-content:left;'>".$vrf->{$key}.'</td>';
+        print "    <th>$key</th>";
+        print "    <td style='vertical-align:top;align-content:left;'>".$vrf->{$key}.'</td>';
         print '</tr>';
     }
     // divider
@@ -120,8 +120,8 @@ if (count($cfields) > 0) {
 if ($User->get_module_permissions('vrf') >= User::ACCESS_RW) {
     // action button groups
     print '<tr>';
-    print "	<th style='vertical-align:bottom;align-content:left;'>"._('Actions').'</th>';
-    print "	<td style='vertical-align:bottom;align-content:left;'>";
+    print "    <th style='vertical-align:bottom;align-content:left;'>"._('Actions').'</th>';
+    print "    <td style='vertical-align:bottom;align-content:left;'>";
 
     // actions
     $links = [];
@@ -134,7 +134,7 @@ if ($User->get_module_permissions('vrf') >= User::ACCESS_RW) {
     }
     // print links
     print $User->print_actions($User->user->compress_actions, $links, true, true);
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 }
 ?>

@@ -205,7 +205,7 @@ if ($subnets !== false) {
                         $hTooltip = '';
                     }
 
-                    print "	<td class='ipaddress'><span class='status status-$hStatus' $hTooltip></span><a href='".create_link('subnets', $subnet->sectionId, $subnet->id, 'address-details', $address->id)."'>".$Subnets->transform_to_dotted($address->ip_addr).'</a>';
+                    print "    <td class='ipaddress'><span class='status status-$hStatus' $hTooltip></span><a href='".create_link('subnets', $subnet->sectionId, $subnet->id, 'address-details', $address->id)."'>".$Subnets->transform_to_dotted($address->ip_addr).'</a>';
                     print $Addresses->address_type_format_tag($address->state);
                     print '</td>';
 
@@ -315,42 +315,42 @@ if ($subnets !== false) {
 
                     // print action links if user can edit
                     print "<td class='btn-actions'>";
-                    print "	<div class='btn-group'>";
+                    print "    <div class='btn-group'>";
                     // write permitted
                     if ($permission > 1) {
-                        print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' >															<i class='fa fa-gray fa-pencil'></i></a>";
-                        print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$address->subnetId."' data-id='".$address->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
+                        print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' >                                                            <i class='fa fa-gray fa-pencil'></i></a>";
+                        print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$address->subnetId."' data-id='".$address->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>                  <i class='fa fa-gray fa-cogs'></i></a>";
                         print "<a class='search_ipaddress btn btn-xs btn-default         ";
                         if (is_blank($address->hostname)) {
                             print 'disabled';
                         } print "' href='".create_link('tools', 'search', $address->hostname)."' ";
                         if (! is_blank($address->hostname)) {
                             print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
-                        } print ">	<i class='fa fa-gray fa-search'></i></a>";
-                        print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>																																		<i class='fa fa-gray fa-envelope-o'></i></a>";
+                        } print ">   <i class='fa fa-gray fa-search'></i></a>";
+                        print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>                                                                                                                                      <i class='fa fa-gray fa-envelope-o'></i></a>";
                         if (in_array('firewallAddressObject', $selected_ip_fields)) {
                             if ($zone) {
-                                print "<a class='fw_autogen	   	  btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$address->subnetId."' data-action='adr' data-ipid='".$address->id."' data-dnsname='".$address->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
+                                print "<a class='fw_autogen          btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$address->subnetId."' data-action='adr' data-ipid='".$address->id."' data-dnsname='".$address->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
                             }
                         }
-                        print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' id2='".$Subnets->transform_to_dotted($address->ip_addr)."'>		<i class='fa fa-gray fa-times'>  </i></a>";
+                        print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$address->subnetId."' data-id='".$address->id."' href='#' id2='".$Subnets->transform_to_dotted($address->ip_addr)."'>      <i class='fa fa-gray fa-times'>  </i></a>";
                     }
                     // write not permitted
                     else {
-                        print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>													<i class='fa fa-gray fa-pencil'></i></a>";
-                        print "<a class='				   btn btn-xs btn-default disabled'  data-id='".$address->id."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
+                        print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>                                                  <i class='fa fa-gray fa-pencil'></i></a>";
+                        print "<a class='                 btn btn-xs btn-default disabled'  data-id='".$address->id."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>                  <i class='fa fa-gray fa-cogs'></i></a>";
                         print "<a class='search_ipaddress btn btn-xs btn-default         ";
                         if (is_blank($address->hostname)) {
                             print 'disabled';
                         } print "' href='".create_link('tools', 'search', $address->hostname)."' ";
                         if (! is_blank($address->hostname)) {
                             print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
-                        } print ">	<i class='fa fa-gray fa-search'></i></a>";
-                        print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>				<i class='fa fa-gray fa-envelope-o'></i></a>";
-                        print "<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>														<i class='fa fa-gray fa-times'></i></a>";
+                        } print ">   <i class='fa fa-gray fa-search'></i></a>";
+                        print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$address->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>              <i class='fa fa-gray fa-envelope-o'></i></a>";
+                        print "<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>                                                      <i class='fa fa-gray fa-times'></i></a>";
                     }
 
-                    print '	</div>';
+                    print '    </div>';
                     print '</td>';
 
                     print '</tr>'."\n";

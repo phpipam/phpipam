@@ -83,32 +83,32 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
     print "<table class='ipaddress_subnet table-condensed'>";
     // name
     print '<tr>';
-    print '	<th>'._('Name').'</th>';
-    print "	<td><strong>$n->name</strong></td>";
+    print '    <th>'._('Name').'</th>';
+    print "    <td><strong>$n->name</strong></td>";
     print '</tr>';
     // type
     print '<tr>';
-    print '	<th>'._('Type').'</th>';
+    print '    <th>'._('Type').'</th>';
     print " <td><span class='badge badge1 badge5'>".ucwords((string) $n->type).' NAT</span></td>';
     print '</tr>';
     // policy
     print '<tr>';
-    print '	<th>'._('Policy').' NAT</th>';
+    print '    <th>'._('Policy').' NAT</th>';
     print ' <td>'.$n->policy.'</td>';
     print '</tr>';
     // description
     print '<tr>';
-    print '	<th>'._('Description').'</th>';
+    print '    <th>'._('Description').'</th>';
     print " <td>$n->description</td>";
     print '</tr>';
 
     // sources
     print '<tr>';
-    print "	<td colspan='4'><hr></th>";
+    print "    <td colspan='4'><hr></th>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('NAT').'</th>';
-    print '	<td>';
+    print '    <th>'._('NAT').'</th>';
+    print '    <td>';
 
     print "<table class='ipaddress_subnet table-condensed'>";
     print '<tr>';
@@ -129,26 +129,26 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
 
     // device
     print '<tr>';
-    print "	<td colspan='4'><hr></th>";
+    print "    <td colspan='4'><hr></th>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('Device').'</th>';
+    print '    <th>'._('Device').'</th>';
     print " <td>$n->device</td>";
     print '</tr>';
     // ports
     print '<tr>';
-    print '	<th>'._('Src port').'</th>';
+    print '    <th>'._('Src port').'</th>';
     print " <td>$n->src_port</td>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('Dst port').'</th>';
+    print '    <th>'._('Dst port').'</th>';
     print " <td>$n->dst_port</td>";
     print '</tr>';
 
     // custom fields
     if (count($custom_fields) > 0) {
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         foreach ($custom_fields as $field) {
@@ -176,10 +176,10 @@ elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) ===
     // actions
     if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
         print '<tr>';
-        print "	<td colspan='4'><hr></th>";
+        print "    <td colspan='4'><hr></th>";
         print '</tr>';
         print '<tr>';
-        print '	<th>'._('Actions').'</th>';
+        print '    <th>'._('Actions').'</th>';
         $links = [];
         $links[] = ['type' => 'header', 'text' => _('Manage NAT')];
         $links[] = ['type' => 'link', 'text' => _('Edit NAT'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/nat/edit.php' data-class='700' data-action='edit' data-id='$n->id'", 'icon' => 'pencil'];

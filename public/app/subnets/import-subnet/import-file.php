@@ -1,7 +1,7 @@
 <?php
 
 /*
- *	Script to inserte imported file to database!
+ *  Script to inserte imported file to database!
  **********************************************/
 
 /* functions */

@@ -93,9 +93,9 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('IP').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('Hostname').'</th>';
+    print '    <th>'._('IP').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('Hostname').'</th>';
     // custom
     if (isset($required_fields)) {
         foreach ($required_fields as $field) {
@@ -103,7 +103,7 @@ else {
         }
     }
 
-    print '	<th></th>';
+    print '    <th></th>';
     print '</tr>';
 
     // alive
@@ -117,12 +117,12 @@ else {
         print '<td>'.$Subnets->transform_to_dotted($ip).'</td>';
         // description
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='description$m'>";
-        print "	<input type='hidden' name='ip$m' value=".$Subnets->transform_to_dotted($ip).'>';
+        print "    <input type='text' class='form-control input-sm' name='description$m'>";
+        print "    <input type='hidden' name='ip$m' value=".$Subnets->transform_to_dotted($ip).'>';
         print '</td>';
         // hostname
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='hostname$m' value='".@$hostname['name']."'>";
+        print "    <input type='text' class='form-control input-sm' name='hostname$m' value='".@$hostname['name']."'>";
         print '</td>';
         // custom
         if (isset($required_fields)) {
@@ -147,16 +147,16 @@ else {
 
     // result
     print '<tr>';
-    print "	<td colspan='$colspan'>";
+    print "    <td colspan='$colspan'>";
     print "<div id='subnetScanAddResult'></div>";
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 
     // submit
     print '<tr>';
-    print "	<td colspan='$colspan'>";
-    print "		<a href='' class='btn btn-sm btn-success pull-right' id='saveScanResults' data-script='".escape_input($POST->type)."' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered hosts').'</a>';
-    print '	</td>';
+    print "    <td colspan='$colspan'>";
+    print "        <a href='' class='btn btn-sm btn-success pull-right' id='saveScanResults' data-script='".escape_input($POST->type)."' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered hosts').'</a>';
+    print '    </td>';
     print '</tr>';
 
     print '</table>';

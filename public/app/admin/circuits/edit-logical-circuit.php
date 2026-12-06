@@ -234,7 +234,7 @@ function update_hidden_input(){
         <?php
         if (count($custom) > 0) {
             print '<tr>';
-            print '	<td colspan="2"><hr></td>';
+            print '    <td colspan="2"><hr></td>';
             print '</tr>';
 
             // count datepickers
@@ -249,8 +249,8 @@ function update_hidden_input(){
                 $timepicker_index = $custom_input['timepicker_index'];
                 // print
                 print '<tr>';
-                print '	<td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
-                print '	<td>'.$custom_input['field'].'</td>';
+                print '    <td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
+                print '    <td>'.$custom_input['field'].'</td>';
                 print '</tr>';
             }
         }
@@ -302,19 +302,19 @@ function update_hidden_input(){
                 }
 
                 print '<tr>';
-                print "	<td><a name='rembtn' class='btn btn-xs btn-default btn-danger' rel='tooltip' title="._('Remove')."><i class='fa fa-times'></i></a></td>";
-                print "	<td><a class='btn btn-xs btn-default' href='".create_link('tools', 'circuits', $circuit->id)."' target='_blank'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
-                print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
-                print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";
-                print "	<td class='hidden-xs hidden-sm'>$locationB_html</td>";
+                print "    <td><a name='rembtn' class='btn btn-xs btn-default btn-danger' rel='tooltip' title="._('Remove')."><i class='fa fa-times'></i></a></td>";
+                print "    <td><a class='btn btn-xs btn-default' href='".create_link('tools', 'circuits', $circuit->id)."' target='_blank'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
+                print '    <td>'.($type_hash[$circuit->type] ?? '').'</td>';
+                print "    <td class='hidden-xs hidden-sm'>$locationA_html</td>";
+                print "    <td class='hidden-xs hidden-sm'>$locationB_html</td>";
                 if ($POST->action != 'delete') {
-                    print "	<td class='text-right'>";
-                    print "		<input class='id' type='hidden' value='$circuit->id'>";
-                    print "		<div class='input-group pull-right'>";
-                    print "		<a name='mvdnbtn' class='btn btn-xs btn-default' rel='tooltip' title="._('Move down')."><i class='fa fa-angle-down'></i></a>";
-                    print "		<a name='mvupbtn' class='btn btn-xs btn-default' rel='tooltip' title="._('Move up')."><i class='fa fa-angle-up'></i></a>";
-                    print '		</div>';
-                    print '	</td>';
+                    print "    <td class='text-right'>";
+                    print "        <input class='id' type='hidden' value='$circuit->id'>";
+                    print "        <div class='input-group pull-right'>";
+                    print "        <a name='mvdnbtn' class='btn btn-xs btn-default' rel='tooltip' title="._('Move down')."><i class='fa fa-angle-down'></i></a>";
+                    print "        <a name='mvupbtn' class='btn btn-xs btn-default' rel='tooltip' title="._('Move up')."><i class='fa fa-angle-up'></i></a>";
+                    print '        </div>';
+                    print '    </td>';
                 } else {
                     print '<tr>';
                 }
@@ -363,10 +363,10 @@ function update_hidden_input(){
 
                 print '<tr>'."\n";
                 print " <td><input class='id' type='hidden' value='$circuit->id'><a name='addbtn' class='btn btn-xs btn-success' rel='tooltip' title="._('Add to logical circuit')."><i class='fa fa-plus'></i></a></td>";
-                print "	<td><a class='btn btn-xs btn-default' href='".create_link('tools', 'circuits', $circuit->id)."' target='_blank'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
-                print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
-                print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";
-                print "	<td class='hidden-xs hidden-sm'>$locationB_html</td>";
+                print "    <td><a class='btn btn-xs btn-default' href='".create_link('tools', 'circuits', $circuit->id)."' target='_blank'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
+                print '    <td>'.($type_hash[$circuit->type] ?? '').'</td>';
+                print "    <td class='hidden-xs hidden-sm'>$locationA_html</td>";
+                print "    <td class='hidden-xs hidden-sm'>$locationB_html</td>";
                 print '</tr>'."\n";
             }
         }

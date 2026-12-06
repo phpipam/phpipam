@@ -50,36 +50,36 @@ if (! is_numeric($GET->subnetId)) {
 
             // name
             print '<tr>';
-            print '	<th>'._('Name').'</th>';
-            print '	<td><strong>'.$location->name.'</strong></td>';
+            print '    <th>'._('Name').'</th>';
+            print '    <td><strong>'.$location->name.'</strong></td>';
             print '</tr>';
 
             // address
             print '<tr>';
-            print '	<th>'._('Address').'</th>';
-            print '	<td>';
+            print '    <th>'._('Address').'</th>';
+            print '    <td>';
             print ! is_blank($location->address) ? $location->address : '/';
             print '</td>';
             print '</tr>';
 
             print '<tr>';
-            print '	<th>'._('Coordinates').'</th>';
-            print '	<td>';
+            print '    <th>'._('Coordinates').'</th>';
+            print '    <td>';
             print ! is_blank($location->lat) && ! is_blank($location->long) ? "<span class='text-muted'>".$location->lat.' / '.$location->long."</span> <a href='https://www.google.com/maps/@?api=1&map_action=map&center=".$location->lat.'%2C'.$location->long."&zoom=20&basemap=satellite' target='_blank'><i class='fa fa-gray fa-google' rel='tooltip' title='"._('Google Maps Satellite View')."'></i></a>" : '/';
             print '</td>';
             print '</tr>';
 
             if (is_blank($location->lat) || is_blank($location->long)) {
                 print '<tr>';
-                print '	<th></th>';
-                print '	<td>'.$Result->warn('warning', _('Location not set'), false, true).'</td>';
+                print '    <th></th>';
+                print '    <td>'.$Result->warn('warning', _('Location not set'), false, true).'</td>';
                 print '</tr>';
             }
 
             // description
             print '<tr>';
-            print '	<th>'._('Description').'</th>';
-            print '	<td>'.$location->description.'</td>';
+            print '    <th>'._('Description').'</th>';
+            print '    <td>'.$location->description.'</td>';
             print '</tr>';
 
             // print custom subnet fields if any
@@ -92,8 +92,8 @@ if (! is_numeric($GET->subnetId)) {
                     // create links
                     $location->{$key} = $Tools->create_links($location->{$key});
                     print '<tr>';
-                    print '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-                    print "	<td style='vertical-align:top;align-content:left;'>".$location->{$key}.'</td>';
+                    print '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+                    print "    <td style='vertical-align:top;align-content:left;'>".$location->{$key}.'</td>';
                     print '</tr>';
                 }
             }
@@ -105,8 +105,8 @@ if (! is_numeric($GET->subnetId)) {
                 print '</tr>';
 
                 print '<tr>';
-                print '	<th></th>';
-                print '	<td>';
+                print '    <th></th>';
+                print '    <td>';
                 $links = [];
                 $links[] = ['type' => 'header', 'text' => _('Manage')];
                 $links[] = ['type' => 'link', 'text' => _('Edit location'), 'href' => '', 'class' => 'open_popup', 'dataparams' => "data-script='app/admin/locations/edit.php' data-action='edit'  data-id='$location->id'", 'icon' => 'pencil'];
@@ -126,7 +126,7 @@ if (! is_numeric($GET->subnetId)) {
             $objects = $Tools->fetch_location_objects($location->id);
 
             print '<tr>';
-            print "	<td colspan='2'><h4 style='margin-top:50px;'>"._('Belonging objects').'</h4><hr></td>';
+            print "    <td colspan='2'><h4 style='margin-top:50px;'>"._('Belonging objects').'</h4><hr></td>';
             print '</tr>';
 
             // print belonging objects
@@ -155,7 +155,7 @@ if (! is_numeric($GET->subnetId)) {
                 // loop
                 foreach ($object_groups as $t => $ob) {
                     print '<tr>';
-                    print '	<th>'._(ucwords((string) $t)).'</th>';
+                    print '    <th>'._(ucwords((string) $t)).'</th>';
                     print "<td style='line-height:20px;'>";
                     // print objects
                     if (is_array($ob) && $ob != []) {

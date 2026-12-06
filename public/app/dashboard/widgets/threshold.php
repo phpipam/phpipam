@@ -3,7 +3,7 @@
 /*
  * Print top 5 threshold subnets
  *
- * 		Inout must be IPv4 or IPv6!
+ *      Inout must be IPv4 or IPv6!
  **********************************************/
 
 // required functions

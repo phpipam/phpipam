@@ -39,7 +39,7 @@ if (isset($objects['vrf'])) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -53,8 +53,8 @@ if (isset($objects['vrf'])) {
     foreach ($vrfs as $vrf) {
         // start - VLAN details
         print "<tr class='$class change'>";
-        print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'vrf', $vrf->vrfId)."'><i class='fa fa-cloud prefix'></i> ".$vrf->name.'</a></td>';
-        print '	<td>'.$vrf->description.'</td>';
+        print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'vrf', $vrf->vrfId)."'><i class='fa fa-cloud prefix'></i> ".$vrf->name.'</a></td>';
+        print '    <td>'.$vrf->description.'</td>';
         // custom fields - no subnets
         if (is_array(@$custom_fields)) {
             foreach ($custom_fields as $field) {

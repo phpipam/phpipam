@@ -27,7 +27,7 @@ $devices = $Admin->fetch_all_objects('deviceTypes', 'tid');
 <?php
 /* first check if they exist! */
 if (count($devices) == 0) {
-    print '	<div class="alert alert-warn alert-absolute">'._('No devices configured').'!</div>'."\n";
+    print '    <div class="alert alert-warn alert-absolute">'._('No devices configured').'!</div>'."\n";
 }
 /* Print them out */
 else {
@@ -36,11 +36,11 @@ else {
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th>'._('Name').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('BG color').'</th>';
-    print '	<th>'._('FG color').'</th>';
-    print '	<th class="actions"></th>';
+    print '    <th>'._('Name').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('BG color').'</th>';
+    print '    <th>'._('FG color').'</th>';
+    print '    <th class="actions"></th>';
     print '</tr>';
     print '</thead>';
 
@@ -48,17 +48,17 @@ else {
         // print details
         print '<tr>'."\n";
 
-        print '	<td>'._((string) $type->tname).'</td>'."\n";
-        print '	<td>'._((string) $type->tdescription).'</td>'."\n";
-        print '	<td style="background-color:'.$type->bgcolor.' !important">'.$type->bgcolor.'</td>'."\n";
-        print '	<td style="background-color:'.$type->fgcolor.' !important">'.$type->fgcolor.'</td>'."\n";
+        print '    <td>'._((string) $type->tname).'</td>'."\n";
+        print '    <td>'._((string) $type->tdescription).'</td>'."\n";
+        print '    <td style="background-color:'.$type->bgcolor.' !important">'.$type->bgcolor.'</td>'."\n";
+        print '    <td style="background-color:'.$type->fgcolor.' !important">'.$type->fgcolor.'</td>'."\n";
 
-        print '	<td class="actions">'."\n";
-        print "	<div class='btn-group'>";
-        print "		<button class='btn btn-xs btn-default editDevType' data-action='edit'   data-tid='{$type->tid}'><i class='fa fa-pencil'></i></button>";
-        print "		<button class='btn btn-xs btn-default editDevType' data-action='delete' data-tid='{$type->tid}'><i class='fa fa-times'></i></button>";
-        print '	</div>';
-        print '	</td>'."\n";
+        print '    <td class="actions">'."\n";
+        print "    <div class='btn-group'>";
+        print "        <button class='btn btn-xs btn-default editDevType' data-action='edit'   data-tid='{$type->tid}'><i class='fa fa-pencil'></i></button>";
+        print "        <button class='btn btn-xs btn-default editDevType' data-action='delete' data-tid='{$type->tid}'><i class='fa fa-times'></i></button>";
+        print '    </div>';
+        print '    </td>'."\n";
 
         print '</tr>'."\n";
     }

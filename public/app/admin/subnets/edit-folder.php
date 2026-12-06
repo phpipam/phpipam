@@ -140,7 +140,7 @@ $readonly = $POST->action == 'edit' || $POST->action == 'delete';
         $timepicker_index = 0;
 
         print '<tr>';
-        print "	<td colspan='3' class='hr'><hr></td>";
+        print "    <td colspan='3' class='hr'><hr></td>";
         print '</tr>';
         foreach ($custom_fields as $field) {
             // retain newlines
@@ -165,7 +165,7 @@ $readonly = $POST->action == 'edit' || $POST->action == 'delete';
 
 // divider
 print '<tr>';
-print "	<td colspan='3' class='hr'><hr></td>";
+print "    <td colspan='3' class='hr'><hr></td>";
 print '</tr>';
 ?>
 

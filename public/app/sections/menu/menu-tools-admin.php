@@ -10,16 +10,16 @@ if ($User->is_admin(false)) {
     }
 
     print "<ul class='nav navbar-nav navbar-right'>";
-    print "	<li class='dropdown administration'>";
+    print "    <li class='dropdown administration'>";
     // title
-    print "	<a class='dropdown-toggle btn-danger' data-toggle='dropdown' href='".create_link('administration')."' id='admin' rel='tooltip' data-placement='bottom' title='"._('Show Administration menu')."'><i class='fa fa-cog'></i> "._('Administration')." <b class='caret'></b></a>";
+    print "    <a class='dropdown-toggle btn-danger' data-toggle='dropdown' href='".create_link('administration')."' id='admin' rel='tooltip' data-placement='bottom' title='"._('Show Administration menu')."'><i class='fa fa-cog'></i> "._('Administration')." <b class='caret'></b></a>";
     // dropdown
-    print "		<ul class='dropdown-menu admin'>";
+    print "        <ul class='dropdown-menu admin'>";
 
     // all items
-    print "		<li class='nav-header'>"._('Available IPAM tools').'</li>';
-    print "		<li><a href='".create_link('administration')."'>"._('Show all settings').'</a></li>';
-    print "		<li class='divider'></li>";
+    print "        <li class='nav-header'>"._('Available IPAM tools').'</li>';
+    print "        <li><a href='".create_link('administration')."'>"._('Show all settings').'</a></li>';
+    print "        <li class='divider'></li>";
     // print admin items
     foreach ($admin_menu as $k => $item) {
         // header
@@ -39,8 +39,8 @@ if ($User->is_admin(false)) {
         }
     }
 
-    print '		</ul>';
-    print '	</li>';
+    print '        </ul>';
+    print '    </li>';
     print '</ul>';
 }
 ?>
@@ -53,8 +53,8 @@ if ($User->is_admin(false)) {
         <ul class="dropdown-menu">
             <?php
             // all tools
-            print "	<li><a href='".create_link('tools')."'>"._('Show all tools').'</a></li>';
-print "	<li class='divider'></li>";
+            print "    <li><a href='".create_link('tools')."'>"._('Show all tools').'</a></li>';
+print "    <li class='divider'></li>";
 
 // print tools items
 $m = 0;
@@ -126,8 +126,8 @@ foreach ($tools_menu as $k => $item) {
             <!-- private -->
             <?php
             // all tools
-            print "	<li><a href='".create_link('tools')."'>"._('Show all tools').'</a></li>';
-print "	<li class='divider'></li>";
+            print "    <li><a href='".create_link('tools')."'>"._('Show all tools').'</a></li>';
+print "    <li class='divider'></li>";
 
 // print tools items
 foreach ($tools_menu as $k => $item) {
@@ -159,11 +159,11 @@ foreach ($tools_menu as $k => $item) {
             $esize = isset($dberrsize['tableError']) ? count($dberrsize['tableError']) : 0;
             $esize += isset($dberrsize['fieldError']) ? count($dberrsize['fieldError']) : 0;
             print '<li>';
-            print "	<a href='".create_link('administration', 'verify-database')."' class='icon-li btn-danger' rel='tooltip' data-placement='bottom' title='"._('Database errors detected')."'><i class='fa fa-exclamation-triangle'></i><sup>$esize</sup></a>";
+            print "    <a href='".create_link('administration', 'verify-database')."' class='icon-li btn-danger' rel='tooltip' data-placement='bottom' title='"._('Database errors detected')."'><i class='fa fa-exclamation-triangle'></i><sup>$esize</sup></a>";
             print '</li>';
         } else {
             print '<li>';
-            print "	<a class='icon-li btn-success' rel='tooltip' data-placement='bottom' title='"._('Database verified')."'><i class='fa fa-check'></i></a>";
+            print "    <a class='icon-li btn-success' rel='tooltip' data-placement='bottom' title='"._('Database verified')."'><i class='fa fa-check'></i></a>";
             print '</li>';
         }
     }
@@ -189,7 +189,7 @@ if ($User->is_admin(false) && (strtotime(date('Y-m-d H:i:s')) - strtotime((strin
         // new version available
         if ($Tools->cmp_version_strings(VERSION_VISIBLE, $version) < 0) {
             print '<li>';
-            print "	<a href='".create_link('administration', 'version-check')."' class='icon-li btn-warning' rel='tooltip' data-placement='bottom' title='"._('New version available')."'><i class='fa fa-bullhorn'></i><sup>$version</sup></a>";
+            print "    <a href='".create_link('administration', 'version-check')."' class='icon-li btn-warning' rel='tooltip' data-placement='bottom' title='"._('New version available')."'><i class='fa fa-bullhorn'></i><sup>$version</sup></a>";
             print '</li>';
         } else {
             // version ok
@@ -200,7 +200,7 @@ if ($User->is_admin(false) && (strtotime(date('Y-m-d H:i:s')) - strtotime((strin
 
 if ($User->is_admin(false) && $Tools->cmp_version_strings(VERSION, $User->settings->version) != 0) {
     print '<li>';
-    print "	<a href='".create_link('administration', 'version-check')."' class='icon-li btn-danger' rel='tooltip' data-placement='bottom' title='"._('Incompatible php and database schema versions')."'><i class='fa fa-bullhorn'></i><sup>".$User->settings->version.'</sup></a>';
+    print "    <a href='".create_link('administration', 'version-check')."' class='icon-li btn-danger' rel='tooltip' data-placement='bottom' title='"._('Incompatible php and database schema versions')."'><i class='fa fa-bullhorn'></i><sup>".$User->settings->version.'</sup></a>';
     print '</li>';
 }
 ?>

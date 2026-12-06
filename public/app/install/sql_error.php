@@ -27,9 +27,9 @@ try {
     print '<div class="text-muted" style="margin:10px;margin-bottom:20px;">';
     print _('Troubleshooting:');
     print '<ul>';
-    print '	<li>'._('Make sure all settings in config.php are correct.').'</li>';
-    print '	<li>'._('Make sure database is running and accepting connections.').'</li>';
-    print '	<li>'._('Make sure user defined in config.php has access to database.').'</li>';
+    print '    <li>'._('Make sure all settings in config.php are correct.').'</li>';
+    print '    <li>'._('Make sure database is running and accepting connections.').'</li>';
+    print '    <li>'._('Make sure user defined in config.php has access to database.').'</li>';
     print '</ul>';
     print '</div>';
 }

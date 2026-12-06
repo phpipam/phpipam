@@ -37,21 +37,21 @@ $upgrade_queries['1.4.2'][] = "INSERT INTO `circuitTypes` (`ctname`) VALUES ('De
 $upgrade_queries['1.4.2'][] = '-- Create table for logical circuit mapping.';
 $upgrade_queries['1.4.2'][] = '
 CREATE TABLE `circuitsLogicalMapping` (
-	  `logicalCircuit_id` int(11) unsigned NOT NULL,
-	  `circuit_id` int(11) unsigned NOT NULL,
-	  `order` int(10) unsigned DEFAULT NULL
+      `logicalCircuit_id` int(11) unsigned NOT NULL,
+      `circuit_id` int(11) unsigned NOT NULL,
+      `order` int(10) unsigned DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;';
 // Create table to hold logical circuit information
 $upgrade_queries['1.4.2'][] = '-- Create table to hold logical circuit information';
 $upgrade_queries['1.4.2'][] = "
 CREATE TABLE `circuitsLogical` (
-	  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-	  `logical_cid` varchar(128) NOT NULL,
-	  `purpose` varchar(64) DEFAULT NULL,
-	  `comments` text,
-	  `member_count` int(4) unsigned NOT NULL DEFAULT '0',
-	  PRIMARY KEY (`id`),
-	  UNIQUE KEY `circuitsLogical_UN` (`logical_cid`)
+      `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+      `logical_cid` varchar(128) NOT NULL,
+      `purpose` varchar(64) DEFAULT NULL,
+      `comments` text,
+      `member_count` int(4) unsigned NOT NULL DEFAULT '0',
+      PRIMARY KEY (`id`),
+      UNIQUE KEY `circuitsLogical_UN` (`logical_cid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
 //  migration procedures for circuits.
 $upgrade_queries['1.4.2'][] = '-- Migration procedure for circuits';
@@ -59,21 +59,21 @@ $upgrade_queries['1.4.2'][] = "
 DELIMITER $$
 CREATE PROCEDURE `convertTypesToTable`()
 BEGIN
-	DECLARE v_type varchar(100);
-	DECLARE done INT DEFAULT 0;
-	DECLARE curs CURSOR FOR select distinct `type` from circuits;
-	DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
-	OPEN curs;
-	insert_type: LOOP
-		FETCH curs INTO  v_type;
-		IF done = 1 THEN
-			LEAVE insert_type;
-		END IF;
-		IF v_type != 'Default' THEN
-			INSERT INTO `circuitTypes` (`ctname`) VALUES (v_type);
-		END IF;
-	END LOOP insert_type;
-	CLOSE curs;
+    DECLARE v_type varchar(100);
+    DECLARE done INT DEFAULT 0;
+    DECLARE curs CURSOR FOR select distinct `type` from circuits;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+    OPEN curs;
+    insert_type: LOOP
+        FETCH curs INTO  v_type;
+        IF done = 1 THEN
+            LEAVE insert_type;
+        END IF;
+        IF v_type != 'Default' THEN
+            INSERT INTO `circuitTypes` (`ctname`) VALUES (v_type);
+        END IF;
+    END LOOP insert_type;
+    CLOSE curs;
 END $$
 DELIMITER ;";
 //  migration procedures for circuits.
@@ -81,24 +81,24 @@ $upgrade_queries['1.4.2'][] = "
 DELIMITER $$
 CREATE PROCEDURE `updateEnumsToIds`()
 BEGIN
-	DECLARE v_type varchar(100);
-	DECLARE v_id integer;
-	DECLARE done INT DEFAULT 0;
-	DECLARE curs CURSOR FOR select CAST(id as CHAR(100)) as id,`ctname` from circuitTypes;
-	DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
-	OPEN curs;
-	update_type: LOOP
-		FETCH curs INTO  v_id,v_type;
-		IF done = 1 THEN
-			LEAVE update_type;
-		END IF;
-		if v_type = 'Default' THEN
-        		UPDATE `circuits` SET `type` = 1 WHERE `type` = v_type;
-		ELSE
-        		UPDATE `circuits` SET `type` = v_id WHERE `type` = v_type;
-		END IF;
+    DECLARE v_type varchar(100);
+    DECLARE v_id integer;
+    DECLARE done INT DEFAULT 0;
+    DECLARE curs CURSOR FOR select CAST(id as CHAR(100)) as id,`ctname` from circuitTypes;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+    OPEN curs;
+    update_type: LOOP
+        FETCH curs INTO  v_id,v_type;
+        IF done = 1 THEN
+            LEAVE update_type;
+        END IF;
+        if v_type = 'Default' THEN
+                UPDATE `circuits` SET `type` = 1 WHERE `type` = v_type;
+        ELSE
+                UPDATE `circuits` SET `type` = v_id WHERE `type` = v_type;
+        END IF;
         END LOOP update_type;
-	CLOSE curs;
+    CLOSE curs;
 END $$
 DELIMITER ;";
 

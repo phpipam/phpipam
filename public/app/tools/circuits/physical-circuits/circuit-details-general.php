@@ -23,33 +23,33 @@ foreach ($circuit_types as $t) {
 }
 
 print '<tr>';
-print '	<th>'._('Circuit ID').'</th>';
-print "	<td><strong>$circuit->cid</strong></td>";
+print '    <th>'._('Circuit ID').'</th>';
+print "    <td><strong>$circuit->cid</strong></td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Provider').'</th>';
-print "	<td><a href='".create_link('tools', 'circuits', 'providers', $provider->id)."'>$provider->name</a></td>";
+print '    <th>'._('Provider').'</th>';
+print "    <td><a href='".create_link('tools', 'circuits', 'providers', $provider->id)."'>$provider->name</a></td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Status').'</th>';
-print "	<td>$circuit->status</td>";
+print '    <th>'._('Status').'</th>';
+print "    <td>$circuit->status</td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Type').'</th>';
-print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
+print '    <th>'._('Type').'</th>';
+print '    <td>'.($type_hash[$circuit->type] ?? '').'</td>';
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Capacity').'</th>';
-print "	<td>$circuit->capacity</td>";
+print '    <th>'._('Capacity').'</th>';
+print "    <td>$circuit->capacity</td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Comment').'</th>';
-print "	<td>$circuit->comment</td>";
+print '    <th>'._('Comment').'</th>';
+print "    <td>$circuit->comment</td>";
 print '</tr>';
 
 if ($User->settings->enableCustomers == '1') {
@@ -59,14 +59,14 @@ if ($User->settings->enableCustomers == '1') {
         $customer->title = '/';
     }
 
-    print '	<th>'._('Customer').'</th>';
-    print "	<td>$customer->title <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></td>";
+    print '    <th>'._('Customer').'</th>';
+    print "    <td>$customer->title <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></td>";
     print '</tr>';
 }
 
 if (count($custom_fields) > 0) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     foreach ($custom_fields as $field) {
@@ -94,12 +94,12 @@ if (count($custom_fields) > 0) {
 // edit, delete
 if ($User->get_module_permissions('circuits') >= User::ACCESS_RW) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<td></td>';
-    print "	<td class='actions'>";
+    print '    <td></td>';
+    print "    <td class='actions'>";
 
     $links = [];
     $links[] = ['type' => 'header', 'text' => _('Manage circuit')];

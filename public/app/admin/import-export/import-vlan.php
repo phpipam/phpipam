@@ -69,12 +69,12 @@ foreach ($data as &$cdata) {
             $msg = 'VLAN '.$cdata['action'].' failed.';
         }
         $rows .= "<tr class='".$trc."'><td><i class='fa ".$icons[$cdata['action']]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>
-			<td>".$cdata['name'].'</td>
-			<td>'.$cdata['number'].'</td>
-			<td>'.$cdata['description'].'</td>
-			<td>'.$cdata['domain'].'</td>
-			'.$cfieldtds.'
-			<td>'._($msg).'</td></tr>';
+            <td>".$cdata['name'].'</td>
+            <td>'.$cdata['number'].'</td>
+            <td>'.$cdata['description'].'</td>
+            <td>'.$cdata['domain'].'</td>
+            '.$cfieldtds.'
+            <td>'._($msg).'</td></tr>';
     }
 }
 

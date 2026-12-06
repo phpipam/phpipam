@@ -150,14 +150,14 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('VLAN').'</th>';
+    print '    <th>'._('Subnet').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('VLAN').'</th>';
     if ($User->settings->enableVRF == 1) {
-        print '	<th>'._('VRF').'</th>';
+        print '    <th>'._('VRF').'</th>';
     }
-    print '	<th>'._('Nameservers').'</th>';
-    print "	<th style='width:5px;'></th>";
+    print '    <th>'._('Nameservers').'</th>';
+    print "    <th style='width:5px;'></th>";
     print '</tr>';
 
     // set colspan
@@ -261,8 +261,8 @@ else {
                         print '</td>';
 
                         // vrf
-                        print '	<td>'."\n";
-                        print '	<select name="vrfId-'.$m.'" class="form-control input-sm input-w-100">'."\n";
+                        print '    <td>'."\n";
+                        print '    <select name="vrfId-'.$m.'" class="form-control input-sm input-w-100">'."\n";
                         // blank
                         print '<option disabled="disabled">'._('Select VRF').'</option>';
                         print '<option value="0">'._('None').'</option>';
@@ -281,7 +281,7 @@ else {
                             }
                         }
                         print ' </select>'."\n";
-                        print '	</td>'."\n";
+                        print '    </td>'."\n";
 
                         // nameserver
                         print '<td>';

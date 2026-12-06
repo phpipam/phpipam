@@ -281,7 +281,7 @@ if ($all_locations !== false) {
     <?php
     if (count($custom) > 0) {
         print '<tr>';
-        print '	<td colspan="2"><hr></td>';
+        print '    <td colspan="2"><hr></td>';
         print '</tr>';
 
         // count datepickers
@@ -296,8 +296,8 @@ if ($all_locations !== false) {
             $timepicker_index = $custom_input['timepicker_index'];
             // print
             print '<tr>';
-            print '	<td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
-            print '	<td>'.$custom_input['field'].'</td>';
+            print '    <td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
+            print '    <td>'.$custom_input['field'].'</td>';
             print '</tr>';
         }
     }

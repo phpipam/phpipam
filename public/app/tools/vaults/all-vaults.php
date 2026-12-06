@@ -44,7 +44,7 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
         // custom
         if (is_array(@$custom_fields_v)) {
             foreach ($custom_fields_v as $field) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
 
@@ -76,9 +76,9 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
                 }
 
                 print '<tr class="text-top">';
-                print '	<td><i class="'.$icon.'"></i> '.$href.'</td>';
-                print '	<td>'._($status).'</td>';
-                print '	<td class="text-muted">'.$a->description.'</td>'."\n";
+                print '    <td><i class="'.$icon.'"></i> '.$href.'</td>';
+                print '    <td>'._($status).'</td>';
+                print '    <td class="text-muted">'.$a->description.'</td>'."\n";
 
                 // custom fields
                 if (is_array(@$custom_fields_v)) {
@@ -101,17 +101,17 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
                 }
 
                 // add/remove vaults
-                print "	<td class='actions'>";
-                print "	<div class='btn-group'>";
+                print "    <td class='actions'>";
+                print "    <div class='btn-group'>";
                 if (isset($_SESSION['vault'.$a->id]) && $User->Crypto->decrypt($a->test, $_SESSION['vault'.$a->id]) !== false) {
-                    print "		<button class='btn btn-xs btn-success open_popup' data-script='app/admin/vaults/lock.php' data-class='500' data-id='{$a->id}' rel='tooltip' title='"._('Lock Vault')."'><i class='fa fa-lock'></i></button>";
+                    print "        <button class='btn btn-xs btn-success open_popup' data-script='app/admin/vaults/lock.php' data-class='500' data-id='{$a->id}' rel='tooltip' title='"._('Lock Vault')."'><i class='fa fa-lock'></i></button>";
                 } else {
-                    print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/unlock.php' data-class='500' data-id='{$a->id}' rel='tooltip' title='"._('Unlock Vault')."'><i class='fa fa-unlock'></i></button>";
+                    print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/unlock.php' data-class='500' data-id='{$a->id}' rel='tooltip' title='"._('Unlock Vault')."'><i class='fa fa-unlock'></i></button>";
                 }
 
-                print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='edit' data-id='{$a->id}' rel='tooltip' title='"._('Edit Vault details')."'><i class='fa fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='delete' data-id='{$a->id}' rel='tooltip' title='"._('Remove Vault')."'><i class='fa fa-times'></i></button>";
-                print '	</div>';
+                print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='edit' data-id='{$a->id}' rel='tooltip' title='"._('Edit Vault details')."'><i class='fa fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='delete' data-id='{$a->id}' rel='tooltip' title='"._('Remove Vault')."'><i class='fa fa-times'></i></button>";
+                print '    </div>';
                 print '</td>';
 
                 print '</tr>'."\n";

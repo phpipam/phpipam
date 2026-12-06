@@ -93,7 +93,7 @@ $(".datetimepicker").datetimepicker( { pickDate: true, pickTime: true } );
             print '<h4>'._('Share details').'</h4><hr>';
 print "<div style='padding:20px;font-size:14px;' class='text-muted'>";
 print $share->details;
-print "	<hr style='margin-top:15px;margin-bottom:15px;'>";
+print "    <hr style='margin-top:15px;margin-bottom:15px;'>";
 print "URL: <xmp>$url</xmp>";
 print '</div>';
 print '<hr>';

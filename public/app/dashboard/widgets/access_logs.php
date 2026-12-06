@@ -41,10 +41,10 @@ if ($User->settings->log == 'syslog') {
 
     // headers
     print '<tr>';
-    print '	<th>'._('Severity').'</th>';
-    print '	<th>'._('Command').'</th>';
-    print '	<th>'._('Date').'</th>';
-    print '	<th>'._('Username').'</th>';
+    print '    <th>'._('Severity').'</th>';
+    print '    <th>'._('Command').'</th>';
+    print '    <th>'._('Date').'</th>';
+    print '    <th>'._('Username').'</th>';
     print '</tr>';
 
     // logs
@@ -61,10 +61,10 @@ if ($User->settings->log == 'syslog') {
         }
 
         print '<tr>';
-        print "	<td><span class='severity$log[severity]'>$log[severityText]</span></td>";
-        print "	<td><a class='openLogDetail' data-logid='$log[id]'>$log[command]</a></td>";
-        print "	<td>$log[date]</td>";
-        print "	<td>$log[username]</td>";
+        print "    <td><span class='severity$log[severity]'>$log[severityText]</span></td>";
+        print "    <td><a class='openLogDetail' data-logid='$log[id]'>$log[command]</a></td>";
+        print "    <td>$log[date]</td>";
+        print "    <td>$log[username]</td>";
 
         print '</tr>';
     }

@@ -71,13 +71,13 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
         foreach ($subprefixes as $sp) {
             print '<tr>';
             // prefix, name
-            print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'pstn-prefixes', $sp->id)."'>  ".$sp->prefix.'</a></td>';
-            print "	<td><strong>$sp->name</strong></td>";
+            print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'pstn-prefixes', $sp->id)."'>  ".$sp->prefix.'</a></td>';
+            print "    <td><strong>$sp->name</strong></td>";
             // range
             print ' <td>'.$sp->prefix.$sp->start.'<br>'.$sp->prefix.$sp->stop.'</td>';
             // start/stop
-            print '	<td>'.$sp->start.'</td>';
-            print '	<td>'.$sp->stop.'</td>';
+            print '    <td>'.$sp->start.'</td>';
+            print '    <td>'.$sp->stop.'</td>';
             // count slaves
             $cnt_sl = $Tools->count_database_objects('pstnPrefixes', 'master', $sp->id);
             if ($cnt_sl != 0) {
@@ -86,7 +86,7 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
                 $cnt = $Tools->count_database_objects('pstnNumbers', 'prefix', $sp->id).' Addresses';
             }
 
-            print "	<td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
+            print "    <td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
 
             // custom
             if (is_array($custom_fields)) {
@@ -100,19 +100,19 @@ elseif ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
                 }
             }
 
-            print "	<td class='actions' style='padding:0px;'>";
-            print "	<div class='btn-group'>";
+            print "    <td class='actions' style='padding:0px;'>";
+            print "    <div class='btn-group'>";
 
             if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
-                print "		<button class='btn btn-xs btn-default editPSTN' data-action='edit'   data-id='".$sp->id."'><i class='fa fa-gray fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default editPSTN' data-action='delete' data-id='".$sp->id."'><i class='fa fa-gray fa-times'></i></button>";
+                print "        <button class='btn btn-xs btn-default editPSTN' data-action='edit'   data-id='".$sp->id."'><i class='fa fa-gray fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default editPSTN' data-action='delete' data-id='".$sp->id."'><i class='fa fa-gray fa-times'></i></button>";
             } else {
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
             }
 
-            print '	</div>';
-            print '	</td>';
+            print '    </div>';
+            print '    </td>';
 
             print '</tr>';
         }

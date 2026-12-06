@@ -12,25 +12,25 @@ print '<hr>';
 print "<table class='ipaddress_subnet table-condensed table-auto'>";
 
 print '<tr>';
-print '	<th>'._('Logical Circuit ID').'</th>';
-print "	<td><strong>$logical_circuit->logical_cid</strong></td>";
+print '    <th>'._('Logical Circuit ID').'</th>';
+print "    <td><strong>$logical_circuit->logical_cid</strong></td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Purpose').'</th>';
-print "	<td>$logical_circuit->purpose</td>";
+print '    <th>'._('Purpose').'</th>';
+print "    <td>$logical_circuit->purpose</td>";
 print '</tr>';
 
 print '<tr>';
-print '	<th>'._('Comment').'</th>';
-print "	<td>$logical_circuit->comments</td>";
+print '    <th>'._('Comment').'</th>';
+print "    <td>$logical_circuit->comments</td>";
 print '</tr>';
 
 /* Maybe put in a calculated cost value here */
 
 if (count($custom_fields) > 0) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     foreach ($custom_fields as $field) {
@@ -58,11 +58,11 @@ if (count($custom_fields) > 0) {
 // edit, delete
 if ($User->get_module_permissions('circuits') >= User::ACCESS_RW) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<td></td>';
+    print '    <td></td>';
     // actions
     print "<td class='actions'>";
     $links = [];

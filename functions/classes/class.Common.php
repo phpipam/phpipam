@@ -1680,9 +1680,9 @@ class Common_functions
             $html[] = '<script>';
             $html[] = '$(document).ready(function() {';
             // date only
-            $html[] = '	$(".datepicker").datetimepicker( {pickDate: true, pickTime: false, pickSeconds: false });';
+            $html[] = '    $(".datepicker").datetimepicker( {pickDate: true, pickTime: false, pickSeconds: false });';
             // date + time
-            $html[] = '	$(".datetimepicker").datetimepicker( { pickDate: true, pickTime: true } );';
+            $html[] = '    $(".datetimepicker").datetimepicker( { pickDate: true, pickTime: true } );';
             $html[] = '})';
             $html[] = '</script>';
         }
@@ -2055,15 +2055,15 @@ class Common_functions
             $section = (array) $this->fetch_object('sections', 'id', $req['section']);
 
             // section name
-            print "	<li><a href='".create_link('subnets', $section['id'])."'>$section[name]</a> <span class='divider'></span></li>";
+            print "    <li><a href='".create_link('subnets', $section['id'])."'>$section[name]</a> <span class='divider'></span></li>";
 
             // all parents
             foreach ($parents as $parent) {
                 $subnet = (array) $Subnet->fetch_subnet('id', $parent);
                 if ($subnet['isFolder'] == 1) {
-                    print "	<li><a href='".create_link('folder', $section['id'], $parent)."'><i class='icon-folder-open icon-gray'></i> $subnet[description]</a> <span class='divider'></span></li>";
+                    print "    <li><a href='".create_link('folder', $section['id'], $parent)."'><i class='icon-folder-open icon-gray'></i> $subnet[description]</a> <span class='divider'></span></li>";
                 } else {
-                    print "	<li><a href='".create_link('subnets', $section['id'], $parent)."'>$subnet[description] ($subnet[ip]/$subnet[mask])</a> <span class='divider'></span></li>";
+                    print "    <li><a href='".create_link('subnets', $section['id'], $parent)."'>$subnet[description] ($subnet[ip]/$subnet[mask])</a> <span class='divider'></span></li>";
                 }
             }
 
@@ -2072,10 +2072,10 @@ class Common_functions
             // ip set
             if (isset($req['ipaddrid'])) {
                 $ip = (array) $Address->fetch_address('id', $req['ipaddrid']);
-                print "	<li><a href='".create_link('subnets', $section['id'], $subnet['id'])."'>$subnet[description] ($subnet[ip]/$subnet[mask])</a> <span class='divider'></span></li>";
-                print "	<li class='active'>$ip[ip]</li>";           // IP address
+                print "    <li><a href='".create_link('subnets', $section['id'], $subnet['id'])."'>$subnet[description] ($subnet[ip]/$subnet[mask])</a> <span class='divider'></span></li>";
+                print "    <li class='active'>$ip[ip]</li>";           // IP address
             } else {
-                print "	<li class='active'>$subnet[description] ($subnet[ip]/$subnet[mask])</li>";      // active subnet
+                print "    <li class='active'>$subnet[description] ($subnet[ip]/$subnet[mask])</li>";      // active subnet
             }
 
             print '</ul>';
@@ -2103,22 +2103,22 @@ class Common_functions
             $section = (array) $Section->fetch_section(null, $req['section']);
 
             // section name
-            print "	<li><a href='".create_link('subnets', $section['id'])."'>$section[name]</a> <span class='divider'></span></li>";
+            print "    <li><a href='".create_link('subnets', $section['id'])."'>$section[name]</a> <span class='divider'></span></li>";
 
             // all parents
             foreach ($parents as $parent) {
                 $parent = (array) $parent;
                 $subnet = (array) $Subnet->fetch_subnet(null, $parent[0]);
                 if ($subnet['isFolder'] == '1') {
-                    print "	<li><a href='".create_link('folder', $section['id'], $parent[0])."'><i class='icon-folder-open icon-gray'></i> $subnet[description]</a> <span class='divider'></span></li>";
+                    print "    <li><a href='".create_link('folder', $section['id'], $parent[0])."'><i class='icon-folder-open icon-gray'></i> $subnet[description]</a> <span class='divider'></span></li>";
                 } else {
-                    print "	<li><a href='".create_link('subnets', $section['id'], $parent[0])."'><i class='icon-folder-open icon-gray'></i> $subnet[description]</a> <span class='divider'></span></li>";
+                    print "    <li><a href='".create_link('subnets', $section['id'], $parent[0])."'><i class='icon-folder-open icon-gray'></i> $subnet[description]</a> <span class='divider'></span></li>";
                 }
             }
 
             // parent subnet
             $subnet = (array) $Subnet->fetch_subnet(null, $req['subnetId']);
-            print "	<li>$subnet[description]</li>";                                                                     // active subnet
+            print "    <li>$subnet[description]</li>";                                                                     // active subnet
             print '</ul>';
         }
     }
@@ -2132,11 +2132,11 @@ class Common_functions
     private function print_tools_breadcrumbs($req)
     {
         print "<ul class='breadcrumb'>";
-        print "	<li><a href='".create_link('tools')."'>"._('Tools')."</a> <span class='divider'></span></li>";
+        print "    <li><a href='".create_link('tools')."'>"._('Tools')."</a> <span class='divider'></span></li>";
         if (! isset($req['subnetId'])) {
-            print "	<li class='active'>$req[section]</li>";
+            print "    <li class='active'>$req[section]</li>";
         } else {
-            print "	<li class='active'><a href='".create_link('tools', $req['section'])."'>$req[section]</a> <span class='divider'></span></li>";
+            print "    <li class='active'><a href='".create_link('tools', $req['section'])."'>$req[section]</a> <span class='divider'></span></li>";
 
             // pstn
             if ($_GET['section'] == 'pstn-prefixes') {
@@ -2146,11 +2146,11 @@ class Common_functions
                 // all parents
                 foreach ($parents as $parent) {
                     $prefix = $this->fetch_object('pstnPrefixes', 'id', $parent);
-                    print "	<li><a href='".create_link('tools', $req['section'], $parent)."'><i class='icon-folder-open icon-gray'></i> $prefix->name</a> <span class='divider'></span></li>";
+                    print "    <li><a href='".create_link('tools', $req['section'], $parent)."'><i class='icon-folder-open icon-gray'></i> $prefix->name</a> <span class='divider'></span></li>";
                 }
 
                 $prefix = $this->fetch_object('pstnPrefixes', 'id', $req['subnetId']);
-                print "	<li class='active'>$prefix->name</li>";
+                print "    <li class='active'>$prefix->name</li>";
             }
         }
 

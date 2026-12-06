@@ -52,9 +52,9 @@ foreach ($recent_logins as $login) {
     //   $subnet = $Subnets->fetch_subnet ("id", $request['subnetId']);
 
     print '<tr>'."\n";
-    print '	<td>'.$login['username'].'</td>'."\n";
-    print '	<td>'.$login['lastLogin'].'</td>'."\n";
-    print '	<td>'.$login['lastActivity'].'</td>'."\n";
+    print '    <td>'.$login['username'].'</td>'."\n";
+    print '    <td>'.$login['lastLogin'].'</td>'."\n";
+    print '    <td>'.$login['lastActivity'].'</td>'."\n";
     print '</tr>'."\n";
 }
 

@@ -60,8 +60,8 @@ $app_perms_text = ['SSL with User token' => 'ssl_token', 'SSL with App code toke
 
             print '<tr class="'.$class.'">'."\n";
 
-            print '	<td>'.$a['app_id'].'</td>'."\n";
-            print '	<td>'.$a['app_code'].'</td>'."\n";
+            print '    <td>'.$a['app_id'].'</td>'."\n";
+            print '    <td>'.$a['app_code'].'</td>'."\n";
 
             // reformat permissions
             if ($a['app_permissions'] == 0) {
@@ -83,21 +83,21 @@ $app_perms_text = ['SSL with User token' => 'ssl_token', 'SSL with App code toke
 
             $a['app_last_access'] = strlen((string) $a['app_last_access']) == 0 ? 'Never' : $a['app_last_access'];
 
-            print '	<td>'.$a['app_permissions'].'</td>'."\n";
-            print '	<td>'.$a['app_security'].'</td>'."\n";
-            print '	<td>'.$a['app_lock_type'].'</td>'."\n";
-            print '	<td>'.$a['app_lock_wait'].'</td>'."\n";
-            print '	<td>'.$a['app_nest_custom_fields'].'</td>'."\n";
-            print '	<td>'.$a['app_show_links'].'</td>'."\n";
-            print '	<td>'.$a['app_comment'].'</td>'."\n";
-            print '	<td>'.$a['app_last_access'].'</td>'."\n";
+            print '    <td>'.$a['app_permissions'].'</td>'."\n";
+            print '    <td>'.$a['app_security'].'</td>'."\n";
+            print '    <td>'.$a['app_lock_type'].'</td>'."\n";
+            print '    <td>'.$a['app_lock_wait'].'</td>'."\n";
+            print '    <td>'.$a['app_nest_custom_fields'].'</td>'."\n";
+            print '    <td>'.$a['app_show_links'].'</td>'."\n";
+            print '    <td>'.$a['app_comment'].'</td>'."\n";
+            print '    <td>'.$a['app_last_access'].'</td>'."\n";
 
             // add/remove APIs
-            print "	<td class='actions'>";
-            print "	<div class='btn-group'>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/api/edit.php' data-class='700' data-action='edit' data-appid='$a[id]' rel='tooltip' title='"._('edit app details')."'><i class='fa fa-pencil'></i></button>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/api/edit.php' data-class='700' data-action='delete' data-appid='$a[id]' rel='tooltip' title='"._('remove app')."'><i class='fa fa-times'></i></button>";
-            print '	</div>';
+            print "    <td class='actions'>";
+            print "    <div class='btn-group'>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/api/edit.php' data-class='700' data-action='edit' data-appid='$a[id]' rel='tooltip' title='"._('edit app details')."'><i class='fa fa-pencil'></i></button>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/api/edit.php' data-class='700' data-action='delete' data-appid='$a[id]' rel='tooltip' title='"._('remove app')."'><i class='fa fa-times'></i></button>";
+            print '    </div>';
             print '</td>';
 
             print '</tr>'."\n";

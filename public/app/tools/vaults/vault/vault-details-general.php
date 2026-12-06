@@ -22,26 +22,26 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
 
     // name
     print '<tr>';
-    print '	<th>'._('Name').'</th>';
-    print '	<td><strong>'.$vault->name.'</strong></td>';
+    print '    <th>'._('Name').'</th>';
+    print '    <td><strong>'.$vault->name.'</strong></td>';
     print '</tr>';
 
     // description
     print '<tr>';
-    print '	<th>'._('Description').'</th>';
-    print '	<td>'.$vault->description.'</td>';
+    print '    <th>'._('Description').'</th>';
+    print '    <td>'.$vault->description.'</td>';
     print '</tr>';
 
     // type
     print '<tr>';
-    print '	<th>'._('Type').'</th>';
-    print '	<td>'.$vault->type.'</td>';
+    print '    <th>'._('Type').'</th>';
+    print '    <td>'.$vault->type.'</td>';
     print '</tr>';
 
     // print custom fields
     if (count($custom_fields_v) > 0) {
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         foreach ($custom_fields_v as $key => $field) {
@@ -62,19 +62,19 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
             $vault->{$key} = $Tools->create_links($vault->{$key});
 
             print '<tr>';
-            print '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-            print "	<td style='vertical-align:top;align-content:left;'>".$vault->{$key}.'</td>';
+            print '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+            print "    <td style='vertical-align:top;align-content:left;'>".$vault->{$key}.'</td>';
             print '</tr>';
         }
     }
 
     // status
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('Status').'</th>';
-    print '	<td>';
+    print '    <th>'._('Status').'</th>';
+    print '    <td>';
     if (isset($_SESSION[$vault_id])) {
         if (isset($_SESSION[$vault_id]) && $User->Crypto->decrypt($vault->test, $_SESSION[$vault_id]) !== false) {
             print "<span class='text-success'>"._('Unlocked').'</span>';
@@ -90,12 +90,12 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
 
     // divider
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     if (isset($_SESSION[$vault_id]) && $User->Crypto->decrypt($vault->test, $_SESSION[$vault_id]) !== false) {
         print '<tr>';
-        print '	<td></td>';
+        print '    <td></td>';
         // actions
         print "<td class='actions'>";
         $links = [];
@@ -117,7 +117,7 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
         print '</tr>';
     } else {
         print '<tr>';
-        print '	<td></td>';
+        print '    <td></td>';
         // actions
         print "<td class='actions'>";
         $links = [];

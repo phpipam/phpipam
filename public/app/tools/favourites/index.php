@@ -33,15 +33,15 @@ if ($favourite_subnets === []) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th data-sortable="true">'._('Object').'</th>';
-    print '	<th data-sortable="true">'._('Description').'</th>';
-    print '	<th data-sortable="true">'._('Section').'</th>';
+    print '    <th data-sortable="true">'._('Object').'</th>';
+    print '    <th data-sortable="true">'._('Description').'</th>';
+    print '    <th data-sortable="true">'._('Section').'</th>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "	<th data-sortable='true' class='hidden-xs hidden-sm'>"._('VLAN').'</th>';
+        print "    <th data-sortable='true' class='hidden-xs hidden-sm'>"._('VLAN').'</th>';
     }
 
-    print "	<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Used').'</th>';
-    print '	<th data-switchable="false"></th>';
+    print "    <th data-sortable='true' class='hidden-xs hidden-sm'>"._('Used').'</th>';
+    print '    <th data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 
@@ -57,27 +57,27 @@ if ($favourite_subnets === []) {
 
             if ($f['isFolder'] == 1) {
                 $master = true;
-                print "	<td><a href='".create_link('folder', $f['sectionId'], $f['subnetId'])."'><i class='fa fa-folder fa-sfolder'></i> $f[description]</a></td>";
+                print "    <td><a href='".create_link('folder', $f['sectionId'], $f['subnetId'])."'><i class='fa fa-folder fa-sfolder'></i> $f[description]</a></td>";
             } else {
                 // master?
                 if ($Subnets->has_slaves($f['subnetId'])) {
                     $master = true;
-                    print "	<td><a class='btn btn-xs btn-default' href='".create_link('subnets', $f['sectionId'], $f['subnetId'])."'><i class='fa fa-sfolder fa-folder-o prefix'></i> ".$Subnets->transform_to_dotted($f['subnet'])."/$f[mask]</a>$fullinfo</td>";
+                    print "    <td><a class='btn btn-xs btn-default' href='".create_link('subnets', $f['sectionId'], $f['subnetId'])."'><i class='fa fa-sfolder fa-folder-o prefix'></i> ".$Subnets->transform_to_dotted($f['subnet'])."/$f[mask]</a>$fullinfo</td>";
                 } else {
                     $master = false;
-                    print "	<td><a class='btn btn-xs btn-default' href='".create_link('subnets', $f['sectionId'], $f['subnetId'])."'><i class='fa fa-sfolder fa-sitemap prefix' ></i> ".$Subnets->transform_to_dotted($f['subnet'])."/$f[mask]</a>$fullinfo</td>";
+                    print "    <td><a class='btn btn-xs btn-default' href='".create_link('subnets', $f['sectionId'], $f['subnetId'])."'><i class='fa fa-sfolder fa-sitemap prefix' ></i> ".$Subnets->transform_to_dotted($f['subnet'])."/$f[mask]</a>$fullinfo</td>";
                 }
             }
 
-            print "	<td>$f[description]</td>";
-            print "	<td><a href='".create_link('subnets', $f['sectionId'])."'>$f[section]</a></td>";
+            print "    <td>$f[description]</td>";
+            print "    <td><a href='".create_link('subnets', $f['sectionId'])."'>$f[section]</a></td>";
 
             // vlan
             $vlan = $Tools->fetch_object('vlans', 'vlanId', $f['vlanId']);
             $vlan = $vlan === false ? '' : $vlan->number;
 
             if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-                print "	<td class='hidden-xs hidden-sm'>$vlan</td>";
+                print "    <td class='hidden-xs hidden-sm'>$vlan</td>";
             }
 
             // usage
@@ -99,11 +99,11 @@ if ($favourite_subnets === []) {
             }
 
             // remove
-            print "	<td class='actions'>";
-            print "	<div class='btn-group'>";
-            print "	<a class='btn btn-xs btn-default modIPaddr btn-success $disabled' href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."' data-subnetId='$f[subnetId]' data-action='add' data-id=''><i class='fa fa-plus'></i></a>";
-            print "	<a class='btn btn-xs btn-default editFavourite' data-subnetId='$f[subnetId]' data-action='remove' data-from='widget' csrf='$csrf'><i class='fa fa-star favourite-$f[subnetId]' rel='tooltip' title='"._('Click to remove from favourites')."'></i></a>";
-            print '	</div>';
+            print "    <td class='actions'>";
+            print "    <div class='btn-group'>";
+            print "    <a class='btn btn-xs btn-default modIPaddr btn-success $disabled' href='' data-container='body' rel='tooltip' title='"._('Add new IP address')."' data-subnetId='$f[subnetId]' data-action='add' data-id=''><i class='fa fa-plus'></i></a>";
+            print "    <a class='btn btn-xs btn-default editFavourite' data-subnetId='$f[subnetId]' data-action='remove' data-from='widget' csrf='$csrf'><i class='fa fa-star favourite-$f[subnetId]' rel='tooltip' title='"._('Click to remove from favourites')."'></i></a>";
+            print '    </div>';
             print ' </td>';
 
             print '</tr>';

@@ -21,17 +21,17 @@ print "<table class='table sortable sorted table-striped table-passwords' data-c
 
 // headers
 print '<thead>';
-print '	<th data-sortable="true">'._('Name').'</th>';
-print '	<th data-sortable="true">'._('Username').'</th>';
-print "	<th data-sortable='true' data-width='300' data-width-unit='px'>"._('Password').'</th>';
-print "	<th data-sortable='true' class='hidden-sm'>"._('Description').'</th>';
+print '    <th data-sortable="true">'._('Name').'</th>';
+print '    <th data-sortable="true">'._('Username').'</th>';
+print "    <th data-sortable='true' data-width='300' data-width-unit='px'>"._('Password').'</th>';
+print "    <th data-sortable='true' class='hidden-sm'>"._('Description').'</th>';
 // custom
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
-        print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
 }
-print "	<th data-switchable='false' style='width:50px;'></th>";
+print "    <th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 $notice = [];
@@ -53,14 +53,14 @@ if ($passwords !== false) {
 
         // print
         print "<tr class='$trclass'>";
-        print '	<td><strong>'.escape_input($values['name']).'</strong></td>';
-        print '	<td>'.escape_input($values['username']).'</td>';
+        print '    <td><strong>'.escape_input($values['name']).'</strong></td>';
+        print '    <td>'.escape_input($values['username']).'</td>';
         if ($trclass == 'alert-danger') {
-            print "	<td><i class='fa fa-warning' style='width:20px;'></i> <span>********</span></td>";
+            print "    <td><i class='fa fa-warning' style='width:20px;'></i> <span>********</span></td>";
         } else {
-            print "	<td><i class='fa fa-eye passShow' style='width:20px;' rel='tooltip' title='"._('Show password')."' data-pass='".escape_input($values['password'])."'></i> <span>********</span></td>";
+            print "    <td><i class='fa fa-eye passShow' style='width:20px;' rel='tooltip' title='"._('Show password')."' data-pass='".escape_input($values['password'])."'></i> <span>********</span></td>";
         }
-        print "	<td class='hidden-sm'>".escape_input($values['description']).'</td>';
+        print "    <td class='hidden-sm'>".escape_input($values['description']).'</td>';
 
         // custom fields
         if (is_array(@$custom_fields)) {
@@ -83,7 +83,7 @@ if ($passwords !== false) {
         print $User->print_actions($User->user->compress_actions, $links, false, true);
         print '</td>';
 
-        print '	</tr>';
+        print '    </tr>';
     }
 } else {
     $notice[] = $Result->warn('info', _('No items'), false, true);

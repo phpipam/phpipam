@@ -206,7 +206,7 @@ if (! is_blank(strstr((string) $POST->ip_addr, '-'))) {
         print '<strong>'._('Warning').'</strong>: '._('Are you sure you want to delete IP address range').'?';
         print '<hr>'.escape_input($range)."<div style='text-align:right'>";
         print "<div class='btn-group'>";
-        print "	<a class='btn btn-sm btn-danger editIPSubmitDelete' id='editIPSubmitDelete'>"._('Confirm').'</a>';
+        print "    <a class='btn btn-sm btn-danger editIPSubmitDelete' id='editIPSubmitDelete'>"._('Confirm').'</a>';
         print '</div>';
         print '</div>';
         print '</div>';
@@ -377,7 +377,7 @@ else {
             print '<strong>'._('Warning').'</strong>: '._('Are you sure you want to delete IP address').'?';
             print "<hr><div style='text-align:right'>";
             print "<div class='btn-group'>";
-            print "	<a class='btn btn-sm btn-danger editIPSubmitDelete' id='editIPSubmitDelete'>"._('Confirm').'</a>';
+            print "    <a class='btn btn-sm btn-danger editIPSubmitDelete' id='editIPSubmitDelete'>"._('Confirm').'</a>';
             print '</div>';
             print '</div>';
             print '</div>';

@@ -37,7 +37,7 @@ $result_pstnn = $Tools->search_pstn_numbers($searchTerm, $custom_pstnn_fields);
     if (is_array($custom_pstn_fields)) {
         foreach ($custom_pstn_fields as $field) {
             if (! in_array($field['name'], $hidden_pstn_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -70,7 +70,7 @@ if (count($result_pstn) > 0) {
             foreach ($custom_pstn_fields as $field) {
                 if (! in_array($field['name'], $hidden_pstn_fields)) {
                     $pstn->{$field['name']} = $Tools->create_links($pstn->{$field['name']}, $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>".$pstn->{$field['name']}.'</td>';
+                    print "    <td class='hidden-xs hidden-sm'>".$pstn->{$field['name']}.'</td>';
                 }
             }
         }
@@ -78,8 +78,8 @@ if (count($result_pstn) > 0) {
         print " <td class='actions'>";
         if ($User->is_admin(false)) {
             print '<div class="btn-group">';
-            print '	<a class="btn btn-xs btn-default editPSTN" data-action="edit"   data-id="'.$pstn->id.'"><i class="fa fa-gray fa-pencil"></i></a>';
-            print '	<a class="btn btn-xs btn-default editPSTN" data-action="delete" data-id="'.$pstn->id.'"><i class="fa fa-gray fa-times"></i></a>';
+            print '    <a class="btn btn-xs btn-default editPSTN" data-action="edit"   data-id="'.$pstn->id.'"><i class="fa fa-gray fa-pencil"></i></a>';
+            print '    <a class="btn btn-xs btn-default editPSTN" data-action="delete" data-id="'.$pstn->id.'"><i class="fa fa-gray fa-times"></i></a>';
             print '</div>';
         }
         print '</td>';
@@ -116,7 +116,7 @@ if (count($result_pstn) == 0) {
     if (is_array($custom_pstnn_fields)) {
         foreach ($custom_pstnn_fields as $field) {
             if (! in_array($field['name'], $hidden_pstnn_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -148,7 +148,7 @@ if (count($result_pstnn) > 0) {
             foreach ($custom_pstnn_fields as $field) {
                 if (! in_array($field['name'], $hidden_pstnn_fields)) {
                     $pstnn->{$field['name']} = $Tools->create_links($pstnn->{$field['name']}, $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>".$pstnn->{$field['name']}.'</td>';
+                    print "    <td class='hidden-xs hidden-sm'>".$pstnn->{$field['name']}.'</td>';
                 }
             }
         }
@@ -156,8 +156,8 @@ if (count($result_pstnn) > 0) {
         print " <td class='actions'>";
         if ($User->is_admin(false)) {
             print '<div class="btn-group">';
-            print '	<a class="btn btn-xs btn-default editPSTNnumber" data-action="edit"   data-id="'.$pstnn->id.'"><i class="fa fa-gray fa-pencil"></i></a>';
-            print '	<a class="btn btn-xs btn-default editPSTNnumber" data-action="delete" data-id="'.$pstnn->id.'"><i class="fa fa-gray fa-times"></i></a>';
+            print '    <a class="btn btn-xs btn-default editPSTNnumber" data-action="edit"   data-id="'.$pstnn->id.'"><i class="fa fa-gray fa-pencil"></i></a>';
+            print '    <a class="btn btn-xs btn-default editPSTNnumber" data-action="delete" data-id="'.$pstnn->id.'"><i class="fa fa-gray fa-times"></i></a>';
             print '</div>';
         }
         print '</td>';

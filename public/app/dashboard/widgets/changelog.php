@@ -51,11 +51,11 @@ else {
 
     // headers
     print '<tr>';
-    print '	<th>'._('User').'</th>';
-    print '	<th>'._('Type').'</th>';
-    print '	<th>'._('Object').'</th>';
-    print '	<th>'._('Date').'</th>';
-    print "	<th class='hidden-xs'>"._('Change').'</th>';
+    print '    <th>'._('User').'</th>';
+    print '    <th>'._('Type').'</th>';
+    print '    <th>'._('Object').'</th>';
+    print '    <th>'._('Date').'</th>';
+    print "    <th class='hidden-xs'>"._('Change').'</th>';
     print '</tr>';
 
     // logs
@@ -139,8 +139,8 @@ else {
                 }
 
                 print '<tr>';
-                print "	<td>$l[real_name]</td>";
-                print "	<td>$l[ctype] / $l[caction] $l[cresult]</td>";
+                print "    <td>$l[real_name]</td>";
+                print "    <td>$l[ctype] / $l[caction] $l[cresult]</td>";
 
                 // subnet, section or ip address
                 if (is_blank($l['tid'])) {
@@ -155,8 +155,8 @@ else {
                     print " <td><a href='".create_link('subnets', $l['tid'])."'>$l[sDescription]</a></td>";
                 }
 
-                print "	<td>$l[cdate]</td>";
-                print "	<td class='hidden-xs'><btn class='btn btn-xs btn-default openChangelogDetail' data-cid='$l[cid]' rel='tooltip' data-html='true' title='".implode('<br>', $diff)."'>View</a></td>";
+                print "    <td>$l[cdate]</td>";
+                print "    <td class='hidden-xs'><btn class='btn btn-xs btn-default openChangelogDetail' data-cid='$l[cid]' rel='tooltip' data-html='true' title='".implode('<br>', $diff)."'>View</a></td>";
                 print '</tr>';
 
                 // next item

@@ -82,30 +82,30 @@ $colspan = 8;
 
                 print '<tr class="'.$section['class'].'">'."\n";
 
-                print '	<td><a class="btn btn-xs btn-default" href="'.create_link('subnets', $section['id']).'">'.str_replace('_', ' ', (string) $section['name']).'</a></td>'."\n";
-                print '	<td>'.$section['description'].'</td>'."\n";
+                print '    <td><a class="btn btn-xs btn-default" href="'.create_link('subnets', $section['id']).'">'.str_replace('_', ' ', (string) $section['name']).'</a></td>'."\n";
+                print '    <td>'.$section['description'].'</td>'."\n";
                 // master Section
                 if ($section['masterSection'] != 0) {
                     // get section details
                     $ssec = $Tools->fetch_object('sections', 'id', $section['masterSection']);
-                    print "	<td>$ssec->name</td>";
+                    print "    <td>$ssec->name</td>";
                 } else {
-                    print '	<td>'._('Root').'</td>';
+                    print '    <td>'._('Root').'</td>';
                 }
                 // strictMode
                 $mode = $section['strictMode'] == 0 ? "<span class='badge badge1 badge5 alert-danger'>"._('No') : "<span class='badge badge1 badge5 alert-success'>"._('Yes');
-                print '	<td>'.$mode.'</span></td>'."\n";
+                print '    <td>'.$mode.'</span></td>'."\n";
                 // Show VLANs
                 if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
                     print ' <td>';
                     print @$section['showVLAN'] == 1 ? "<span class='badge badge1 badge5 alert-success'>"._('Yes') : "<span class='badge badge1 badge5 alert-danger'>"._('No');
-                    print '	</span></td>';
+                    print '    </span></td>';
                 }
                 // Show VRFs
                 if ($User->get_module_permissions('vrf') >= User::ACCESS_R) {
                     print ' <td>';
                     print @$section['showVRF'] == 1 ? "<span class='badge badge1 badge5 alert-success'>"._('Yes') : "<span class='badge badge1 badge5 alert-danger'>"._('No');
-                    print '	</span></td>';
+                    print '    </span></td>';
                 }
                 // subnets
                 $cnt = $Tools->count_database_objects('subnets', 'sectionId', $section['id']);
@@ -133,7 +133,7 @@ $colspan = 8;
                     }
                     print '</td>';
 
-                    print '	<td class="actions">'."\n";
+                    print '    <td class="actions">'."\n";
 
                     // links
                     $links = [];
@@ -146,7 +146,7 @@ $colspan = 8;
                     // print links
                     print $User->print_actions($User->user->compress_actions, $links);
 
-                    print '	</td>'."\n";
+                    print '    </td>'."\n";
                 }
                 print '</tr>'."\n";
             }

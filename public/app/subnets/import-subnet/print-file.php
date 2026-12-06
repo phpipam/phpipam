@@ -1,7 +1,7 @@
 <?php
 
 /*
- *	Script to parse imported file!
+ *  Script to parse imported file!
  ********************************/
 
 /* functions */
@@ -41,27 +41,27 @@ if ($subnet === false || $Subnets->check_permission($User->user, $POST->subnetId
 $outFile = $Tools->parse_import_file($filetype, $subnet, $custom_address_fields);
 
 /*
- *	print table
+ *  print table
  *********************/
 print '<table class="table table-condensed">';
 
 // headers
 print '<tr>';
-print '	<th>'._('IP').'</th>';
-print '	<th>'._('Status').'</th>';
-print '	<th>'._('Description').'</th>';
-print '	<th>'._('Hostname').'</th>';
-print '	<th>'._('FW object').'</th>';
-print '	<th>'._('MAC').'</th>';
-print '	<th>'._('Owner').'</th>';
-print '	<th>'._('Device').'</th>';
-print '	<th>'._('Port').'</th>';
-print '	<th>'._('Note').'</th>';
-print '	<th>'._('Location').'</th>';
+print '    <th>'._('IP').'</th>';
+print '    <th>'._('Status').'</th>';
+print '    <th>'._('Description').'</th>';
+print '    <th>'._('Hostname').'</th>';
+print '    <th>'._('FW object').'</th>';
+print '    <th>'._('MAC').'</th>';
+print '    <th>'._('Owner').'</th>';
+print '    <th>'._('Device').'</th>';
+print '    <th>'._('Port').'</th>';
+print '    <th>'._('Note').'</th>';
+print '    <th>'._('Location').'</th>';
 // Add custom fields
 if (is_array($custom_address_fields)) {
     foreach ($custom_address_fields as $field) {
-        print "	<th>$field[name]</th>";
+        print "    <th>$field[name]</th>";
     }
 }
 print '</tr>';

@@ -354,9 +354,9 @@ if (empty($subnet_old_details['allowRequests'])) {
 /* if vlan support is enabled print available vlans */
 if ($User->settings->enableVRF == 1 && $User->get_module_permissions('vrf') >= User::ACCESS_R) {
     print '<tr>'."\n";
-    print '	<td class="middle">'._('VRF').'</td>'."\n";
-    print '	<td>'."\n";
-    print '	<select name="vrfId" class="form-control input-sm input-w-auto">'."\n";
+    print '    <td class="middle">'._('VRF').'</td>'."\n";
+    print '    <td>'."\n";
+    print '    <select name="vrfId" class="form-control input-sm input-w-auto">'."\n";
 
     // blank
     print '<option disabled="disabled">'._('Select VRF').'</option>';
@@ -383,8 +383,8 @@ if ($User->settings->enableVRF == 1 && $User->get_module_permissions('vrf') >= U
     }
 
     print ' </select>'."\n";
-    print '	</td>'."\n";
-    print '	<td class="info2">'._('Add this subnet to VRF').'</td>'."\n";
+    print '    </td>'."\n";
+    print '    <td class="info2">'._('Add this subnet to VRF').'</td>'."\n";
     print '</tr>'."\n";
 } else {
     print '<tr style="display:none"><td colspan="8"><input type="hidden" name="vrfId" value="'.$subnet_old_details['vrfId'].'"></td></tr>'."\n";
@@ -528,28 +528,28 @@ if ($agents !== false) {
     }
     print '</select>';
     print '</td>';
-    print '	<td class="info2">'._('Select which scanagent to use').'</td>'."\n";
+    print '    <td class="info2">'._('Select which scanagent to use').'</td>'."\n";
     print '</tr>';
 }
 
 // check host status
 $checked = @$subnet_old_details['pingSubnet'] == 1 ? 'checked' : '';
 print '<tr>'."\n";
-print '	<td>'._('Check hosts status').'</td>'."\n";
-print '	<td>'."\n";
-print '		<input type="checkbox" name="pingSubnet" class="input-switch-agents-ping" value="1" '.$checked.'>'."\n";
-print '	</td>'."\n";
-print '	<td class="info2">'._('Ping hosts inside subnet to check availability').'</td>'."\n";
+print '    <td>'._('Check hosts status').'</td>'."\n";
+print '    <td>'."\n";
+print '        <input type="checkbox" name="pingSubnet" class="input-switch-agents-ping" value="1" '.$checked.'>'."\n";
+print '    </td>'."\n";
+print '    <td class="info2">'._('Ping hosts inside subnet to check availability').'</td>'."\n";
 print '</tr>';
 
 // Discover new hosts
 $checked = @$subnet_old_details['discoverSubnet'] == 1 ? 'checked' : '';
 print '<tr>'."\n";
-print '	<td>'._('Discover new hosts').'</td>'."\n";
-print '	<td>'."\n";
-print '		<input type="checkbox" name="discoverSubnet" class="input-switch-agents-scan" value="1" '.$checked.'>'."\n";
-print '	</td>'."\n";
-print '	<td class="info2">'._('Discover new hosts in this subnet').'</td>'."\n";
+print '    <td>'._('Discover new hosts').'</td>'."\n";
+print '    <td>'."\n";
+print '        <input type="checkbox" name="discoverSubnet" class="input-switch-agents-scan" value="1" '.$checked.'>'."\n";
+print '    </td>'."\n";
+print '    <td class="info2">'._('Discover new hosts in this subnet').'</td>'."\n";
 print '</tr>';
 
 // resolve hostname
@@ -574,11 +574,11 @@ if ($User->settings->enableIPrequests == 1) {
     $checked = @$subnet_old_details['allowRequests'] == 1 ? 'checked' : '';
 
     print '<tr>'."\n";
-    print '	<td>'._('IP Requests').'</td>'."\n";
-    print '	<td>'."\n";
-    print '		<input type="checkbox" name="allowRequests" class="input-switch" value="1" '.$checked.'>'."\n";
-    print '	</td>'."\n";
-    print '	<td class="info2">'._('Allow or deny IP requests for this subnet').'</td>'."\n";
+    print '    <td>'._('IP Requests').'</td>'."\n";
+    print '    <td>'."\n";
+    print '        <input type="checkbox" name="allowRequests" class="input-switch" value="1" '.$checked.'>'."\n";
+    print '    </td>'."\n";
+    print '    <td class="info2">'._('Allow or deny IP requests for this subnet').'</td>'."\n";
     print '</tr>'."\n";
 } else {
     print '<tr style="display:none"><td colspan="8"><input type="hidden" name="allowRequests" value="'.$subnet_old_details['allowRequests'].'"></td></tr>'."\n";
@@ -586,9 +586,9 @@ if ($User->settings->enableIPrequests == 1) {
 
 // show names instead of ip address
 print '<tr>'."\n";
-print '	<td>'._('Show as name').'</td>'."\n";
-print '	<td>'."\n";
-print '		<input type="checkbox" name="showName" class="input-switch" value="1" '."\n";
+print '    <td>'._('Show as name').'</td>'."\n";
+print '    <td>'."\n";
+print '        <input type="checkbox" name="showName" class="input-switch" value="1" '."\n";
 if (@$subnet_old_details['showName'] == 1) {
     print 'checked';
 }
@@ -607,29 +607,29 @@ print ' >'."\n";
             <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
 
         <?php
-    print '	</td>'."\n";
-print '	<td class="info2">'._('Show Subnet name instead of subnet IP address').'</td>'."\n";
+    print '    </td>'."\n";
+print '    <td class="info2">'._('Show Subnet name instead of subnet IP address').'</td>'."\n";
 print '</tr>'."\n";
 
 // autocreate reverse records
 if ($User->settings->enablePowerDNS == 1) {
     $checked = @$subnet_old_details['DNSrecursive'] == 1 ? 'checked' : '';
     print '<tr>'."\n";
-    print '	<td>'._('Autocreate reverse records').'</td>'."\n";
-    print '	<td>'."\n";
-    print '		<input type="checkbox" name="DNSrecursive" class="input-switch" value="1" '.$checked.'>'."\n";
-    print '	</td>'."\n";
-    print '	<td class="info2">'._('Auto create reverse (PTR) records for this subnet').'</td>'."\n";
+    print '    <td>'._('Autocreate reverse records').'</td>'."\n";
+    print '    <td>'."\n";
+    print '        <input type="checkbox" name="DNSrecursive" class="input-switch" value="1" '.$checked.'>'."\n";
+    print '    </td>'."\n";
+    print '    <td class="info2">'._('Auto create reverse (PTR) records for this subnet').'</td>'."\n";
     print '</tr>';
 
     // show records
     $checked = @$subnet_old_details['DNSrecords'] == 1 ? 'checked' : '';
     print '<tr>'."\n";
-    print '	<td>'._('Show DNS records').'</td>'."\n";
-    print '	<td>'."\n";
-    print '		<input type="checkbox" name="DNSrecords" class="input-switch" value="1" '.$checked.'>'."\n";
-    print '	</td>'."\n";
-    print '	<td class="info2">'._('Show DNS records for hosts').'</td>'."\n";
+    print '    <td>'._('Show DNS records').'</td>'."\n";
+    print '    <td>'."\n";
+    print '        <input type="checkbox" name="DNSrecords" class="input-switch" value="1" '.$checked.'>'."\n";
+    print '    </td>'."\n";
+    print '    <td class="info2">'._('Show DNS records for hosts').'</td>'."\n";
     print '</tr>';
 }
 
@@ -639,7 +639,7 @@ if (! empty($custom_fields)) {
     $timepicker_index = 0;
 
     print '<tr>';
-    print "	<td colspan='3' class='hr'><hr></td>";
+    print "    <td colspan='3' class='hr'><hr></td>";
     print '</tr>';
 
     foreach ($custom_fields as $field) {
@@ -662,7 +662,7 @@ if (! empty($custom_fields)) {
 
 // divider
 print '<tr>';
-print "	<td colspan='3' class='hr'><hr></td>";
+print "    <td colspan='3' class='hr'><hr></td>";
 print '</tr>';
 ?>
 

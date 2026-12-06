@@ -201,23 +201,23 @@ class FirewallZones extends Common_functions
         // try to fetch all zone mappings
         try {
             $mappings = $this->Database->getObjectsQuery('firewallZoneMapping', 'SELECT
-						firewallZones.id AS id,
-						firewallZones.generator AS generator,
-						firewallZones.length AS length,
-						firewallZones.padding AS padding,
-						firewallZoneMapping.id AS mappingId,
-						firewallZones.zone AS zone,
-						firewallZones.indicator AS indicator,
-						firewallZoneMapping.alias AS alias,
-						firewallZones.description AS description,
-						firewallZoneMapping.deviceId AS deviceId,
-						devices.hostname AS deviceName,
-						devices.description AS deviceDescription,
-						firewallZoneMapping.interface AS interface
-						FROM firewallZoneMapping
-						RIGHT JOIN firewallZones ON zoneId = firewallZones.id
-						LEFT JOIN devices ON deviceId = devices.id
-						having  deviceId is not NULL order by firewallZones.id ASC;');
+                        firewallZones.id AS id,
+                        firewallZones.generator AS generator,
+                        firewallZones.length AS length,
+                        firewallZones.padding AS padding,
+                        firewallZoneMapping.id AS mappingId,
+                        firewallZones.zone AS zone,
+                        firewallZones.indicator AS indicator,
+                        firewallZoneMapping.alias AS alias,
+                        firewallZones.description AS description,
+                        firewallZoneMapping.deviceId AS deviceId,
+                        devices.hostname AS deviceName,
+                        devices.description AS deviceDescription,
+                        firewallZoneMapping.interface AS interface
+                        FROM firewallZoneMapping
+                        RIGHT JOIN firewallZones ON zoneId = firewallZones.id
+                        LEFT JOIN devices ON deviceId = devices.id
+                        having  deviceId is not NULL order by firewallZones.id ASC;');
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -225,21 +225,21 @@ class FirewallZones extends Common_functions
         // try to fetch all subnet and vlan informations for all zones
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT
-						firewallZoneSubnet.zoneId AS zoneId,
-						firewallZoneSubnet.subnetId AS subnetId,
-						subnets.sectionId AS sectionId,
-						subnets.subnet AS subnet,
-						subnets.mask AS subnetMask,
-						subnets.description AS subnetDescription,
-						subnets.isFolder AS subnetIsFolder,
-						vlans.vlanId AS vlanId,
-						vlans.domainId AS domainId,
-						vlans.number AS vlan,
-						vlans.name AS vlanName,
-						case when subnets.id is null then 1 else 0 end as staleBinding
-						FROM firewallZoneSubnet
-						LEFT JOIN subnets ON subnetId = subnets.id
-						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId ORDER BY subnet ASC;');
+                        firewallZoneSubnet.zoneId AS zoneId,
+                        firewallZoneSubnet.subnetId AS subnetId,
+                        subnets.sectionId AS sectionId,
+                        subnets.subnet AS subnet,
+                        subnets.mask AS subnetMask,
+                        subnets.description AS subnetDescription,
+                        subnets.isFolder AS subnetIsFolder,
+                        vlans.vlanId AS vlanId,
+                        vlans.domainId AS domainId,
+                        vlans.number AS vlan,
+                        vlans.name AS vlanName,
+                        case when subnets.id is null then 1 else 0 end as staleBinding
+                        FROM firewallZoneSubnet
+                        LEFT JOIN subnets ON subnetId = subnets.id
+                        LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId ORDER BY subnet ASC;');
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -288,22 +288,22 @@ class FirewallZones extends Common_functions
         // try to fetch id specific zone mapping
         try {
             $mapping = $this->Database->getObjectsQuery('firewallZoneMapping', 'SELECT
-						firewallZones.id AS id,
-						firewallZones.generator AS generator,
-						firewallZones.length AS length,
-						firewallZones.padding AS padding,
-						firewallZoneMapping.id AS mappingId,
-						firewallZones.zone AS zone,
-						firewallZones.indicator AS indicator,
-						firewallZoneMapping.alias AS alias,
-						firewallZones.description AS description,
-						firewallZoneMapping.deviceId AS deviceId,
-						devices.hostname AS deviceName,
-						firewallZoneMapping.interface AS interface
-						FROM firewallZoneMapping
-						RIGHT JOIN firewallZones ON zoneId = firewallZones.id
-						LEFT JOIN devices ON deviceId = devices.id
-						having  deviceId is not NULL AND mappingId = ?;', $id);
+                        firewallZones.id AS id,
+                        firewallZones.generator AS generator,
+                        firewallZones.length AS length,
+                        firewallZones.padding AS padding,
+                        firewallZoneMapping.id AS mappingId,
+                        firewallZones.zone AS zone,
+                        firewallZones.indicator AS indicator,
+                        firewallZoneMapping.alias AS alias,
+                        firewallZones.description AS description,
+                        firewallZoneMapping.deviceId AS deviceId,
+                        devices.hostname AS deviceName,
+                        firewallZoneMapping.interface AS interface
+                        FROM firewallZoneMapping
+                        RIGHT JOIN firewallZones ON zoneId = firewallZones.id
+                        LEFT JOIN devices ON deviceId = devices.id
+                        having  deviceId is not NULL AND mappingId = ?;', $id);
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -311,22 +311,22 @@ class FirewallZones extends Common_functions
         // try to fetch all subnet and vlan informations for all zones
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT
-						firewallZoneSubnet.zoneId AS zoneId,
-						firewallZoneSubnet.subnetId AS subnetId,
-						subnets.sectionId AS sectionId,
-						subnets.subnet AS subnet,
-						subnets.mask AS subnetMask,
-						subnets.description AS subnetDescription,
-						subnets.isFolder AS subnetIsFolder,
-						vlans.vlanId AS vlanId,
-						vlans.domainId AS domainId,
-						vlans.number AS vlan,
-						vlans.name AS vlanName,
-						case when subnets.id is null then 1 else 0 end as staleBinding
-						FROM firewallZoneSubnet
-						LEFT JOIN subnets ON subnetId = subnets.id
-						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId
-						HAVING zoneId = ? ORDER BY subnet ASC;', $mapping[0]->id);
+                        firewallZoneSubnet.zoneId AS zoneId,
+                        firewallZoneSubnet.subnetId AS subnetId,
+                        subnets.sectionId AS sectionId,
+                        subnets.subnet AS subnet,
+                        subnets.mask AS subnetMask,
+                        subnets.description AS subnetDescription,
+                        subnets.isFolder AS subnetIsFolder,
+                        vlans.vlanId AS vlanId,
+                        vlans.domainId AS domainId,
+                        vlans.number AS vlan,
+                        vlans.name AS vlanName,
+                        case when subnets.id is null then 1 else 0 end as staleBinding
+                        FROM firewallZoneSubnet
+                        LEFT JOIN subnets ON subnetId = subnets.id
+                        LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId
+                        HAVING zoneId = ? ORDER BY subnet ASC;', $mapping[0]->id);
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -396,26 +396,26 @@ class FirewallZones extends Common_functions
         // try to fetch id specific zone information
         try {
             $info = $this->Database->getObjectsQuery('firewallZoneMapping', 'SELECT
-						firewallZones.zone as zone,
-						firewallZones.padding as padding,
-						firewallZones.length as length,
-						firewallZones.indicator as indicator,
-						firewallZones.generator as generator,
-						firewallZoneMapping.alias as alias,
-						firewallZones.description as description,
-						firewallZoneSubnet.subnetId as subnetId,
-						subnets.subnet as subnet,
-						subnets.mask as mask,
-						subnets.description as subnetDescription,
-						subnets.firewallAddressObject as firewallAddressObject,
-						firewallZoneMapping.interface as interface,
-						devices.hostname as deviceName
-						FROM firewallZoneMapping
-						RIGHT JOIN firewallZones on firewallZoneMapping.zoneId = firewallZones.id
-						LEFT JOIN firewallZoneSubnet on firewallZoneMapping.zoneId = firewallZoneSubnet.zoneId
-						LEFT JOIN devices ON firewallZoneMapping.deviceId = devices.id
-						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
-						HAVING firewallZoneSubnet.subnetId = ?;', $id);
+                        firewallZones.zone as zone,
+                        firewallZones.padding as padding,
+                        firewallZones.length as length,
+                        firewallZones.indicator as indicator,
+                        firewallZones.generator as generator,
+                        firewallZoneMapping.alias as alias,
+                        firewallZones.description as description,
+                        firewallZoneSubnet.subnetId as subnetId,
+                        subnets.subnet as subnet,
+                        subnets.mask as mask,
+                        subnets.description as subnetDescription,
+                        subnets.firewallAddressObject as firewallAddressObject,
+                        firewallZoneMapping.interface as interface,
+                        devices.hostname as deviceName
+                        FROM firewallZoneMapping
+                        RIGHT JOIN firewallZones on firewallZoneMapping.zoneId = firewallZones.id
+                        LEFT JOIN firewallZoneSubnet on firewallZoneMapping.zoneId = firewallZoneSubnet.zoneId
+                        LEFT JOIN devices ON firewallZoneMapping.deviceId = devices.id
+                        LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
+                        HAVING firewallZoneSubnet.subnetId = ?;', $id);
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -458,21 +458,21 @@ class FirewallZones extends Common_functions
         // try to fetch all subnet and vlan informations for all zones
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT
-						firewallZoneSubnet.zoneId AS zoneId,
-						firewallZoneSubnet.subnetId AS subnetId,
-						subnets.sectionId AS sectionId,
-						subnets.subnet AS subnet,
-						subnets.mask AS subnetMask,
-						subnets.description AS subnetDescription,
-						subnets.isFolder AS subnetIsFolder,
-						vlans.vlanId AS vlanId,
-						vlans.domainId AS domainId,
-						vlans.number AS vlan,
-						vlans.name AS vlanName,
-						case when subnets.id is null then 1 else 0 end as staleBinding
-						FROM firewallZoneSubnet
-						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
-						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId ORDER BY subnet ASC;');
+                        firewallZoneSubnet.zoneId AS zoneId,
+                        firewallZoneSubnet.subnetId AS subnetId,
+                        subnets.sectionId AS sectionId,
+                        subnets.subnet AS subnet,
+                        subnets.mask AS subnetMask,
+                        subnets.description AS subnetDescription,
+                        subnets.isFolder AS subnetIsFolder,
+                        vlans.vlanId AS vlanId,
+                        vlans.domainId AS domainId,
+                        vlans.number AS vlan,
+                        vlans.name AS vlanName,
+                        case when subnets.id is null then 1 else 0 end as staleBinding
+                        FROM firewallZoneSubnet
+                        LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
+                        LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId ORDER BY subnet ASC;');
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -530,21 +530,21 @@ class FirewallZones extends Common_functions
         // try to fetch all subnet and vlan informations for this zone
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT
-						firewallZoneSubnet.zoneId AS zoneId,
-						firewallZoneSubnet.subnetId AS subnetId,
-						subnets.sectionId AS sectionId,
-						subnets.subnet AS subnet,
-						subnets.mask AS subnetMask,
-						subnets.description AS subnetDescription,
-						subnets.isFolder AS subnetIsFolder,
-						vlans.vlanId AS vlanId,
-						vlans.domainId AS domainId,
-						vlans.number AS vlan,
-						vlans.name AS vlanName,
-						case when subnets.id is null then 1 else 0 end as staleBinding
-						FROM firewallZoneSubnet
-						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
-						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId HAVING zoneId = ? ORDER BY subnet ASC;', $id);
+                        firewallZoneSubnet.zoneId AS zoneId,
+                        firewallZoneSubnet.subnetId AS subnetId,
+                        subnets.sectionId AS sectionId,
+                        subnets.subnet AS subnet,
+                        subnets.mask AS subnetMask,
+                        subnets.description AS subnetDescription,
+                        subnets.isFolder AS subnetIsFolder,
+                        vlans.vlanId AS vlanId,
+                        vlans.domainId AS domainId,
+                        vlans.number AS vlan,
+                        vlans.name AS vlanName,
+                        case when subnets.id is null then 1 else 0 end as staleBinding
+                        FROM firewallZoneSubnet
+                        LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
+                        LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId HAVING zoneId = ? ORDER BY subnet ASC;', $id);
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }
@@ -685,21 +685,21 @@ class FirewallZones extends Common_functions
         // try to fetch all subnet and vlan informations for this zone
         try {
             $networkInformation = $this->Database->getObjectsQuery('firewallZoneSubnet', 'SELECT
-						firewallZoneSubnet.zoneId AS zoneId,
-						firewallZoneSubnet.subnetId AS subnetId,
-						subnets.sectionId AS sectionId,
-						subnets.subnet AS subnet,
-						subnets.mask AS subnetMask,
-						subnets.description AS subnetDescription,
-						subnets.isFolder AS subnetIsFolder,
-						vlans.vlanId AS vlanId,
-						vlans.domainId AS domainId,
-						vlans.number AS vlan,
-						vlans.name AS vlanName,
-						case when subnets.id is null then 1 else 0 end as staleBinding
-						FROM firewallZoneSubnet
-						LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
-						LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId HAVING zoneId = ? ORDER BY subnet ASC;', $id);
+                        firewallZoneSubnet.zoneId AS zoneId,
+                        firewallZoneSubnet.subnetId AS subnetId,
+                        subnets.sectionId AS sectionId,
+                        subnets.subnet AS subnet,
+                        subnets.mask AS subnetMask,
+                        subnets.description AS subnetDescription,
+                        subnets.isFolder AS subnetIsFolder,
+                        vlans.vlanId AS vlanId,
+                        vlans.domainId AS domainId,
+                        vlans.number AS vlan,
+                        vlans.name AS vlanName,
+                        case when subnets.id is null then 1 else 0 end as staleBinding
+                        FROM firewallZoneSubnet
+                        LEFT JOIN subnets ON firewallZoneSubnet.subnetId = subnets.id
+                        LEFT JOIN vlans ON subnets.vlanId = vlans.vlanId HAVING zoneId = ? ORDER BY subnet ASC;', $id);
         } catch (Exception $exception) {
             $this->Result->die('danger', _('Database error: '));
         }

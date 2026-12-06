@@ -105,9 +105,9 @@ if ($POST->action == 'delete' && ! isset($POST->deleteconfirm)) {
     $ipcnt = $Addresses->count_addresses_in_multiple_subnets($slave_array);
 
     print '<strong>'._('Warning').'</strong>: '._('I will delete').':<ul>';
-    print "	<li>$subcnt "._('subnets').'</li>';
+    print "    <li>$subcnt "._('subnets').'</li>';
     if ($ipcnt > 0) {
-        print "	<li>$ipcnt "._('IP addresses').'</li>';
+        print "    <li>$ipcnt "._('IP addresses').'</li>';
     }
 
     print '</ul>';
@@ -115,7 +115,7 @@ if ($POST->action == 'delete' && ! isset($POST->deleteconfirm)) {
     print "<hr><div style='text-align:right'>";
     print _('Are you sure you want to delete above items?').' ';
     print "<div class='btn-group'>";
-    print "	<a class='btn btn-sm btn-danger editFolderSubmitDelete' id='editFolderSubmitDelete' data-subnetId='".escape_input($POST->subnetId)."'>"._('Confirm').'</a>';
+    print "    <a class='btn btn-sm btn-danger editFolderSubmitDelete' id='editFolderSubmitDelete' data-subnetId='".escape_input($POST->subnetId)."'>"._('Confirm').'</a>';
     print '</div>';
     print '</div>';
     print '</div>';

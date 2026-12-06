@@ -28,12 +28,12 @@ if (! $slaves) {
 
     // headers
     print '<tr>';
-    print "	<th class='small description'>"._('Subnet description').'</th>';
-    print '	<th>'._('Subnet').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>"._('Hosts check').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>"._('Used').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>% "._('Free').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>"._('Requests').'</th>';
+    print "    <th class='small description'>"._('Subnet description').'</th>';
+    print '    <th>'._('Subnet').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>"._('Hosts check').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>"._('Used').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>% "._('Free').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>"._('Requests').'</th>';
     print " <th class='actions'></th>";
     print '</tr>';
 
@@ -50,8 +50,8 @@ if (! $slaves) {
             $fullinfo = $subnet['isFull'] == 1 ? " <span class='badge badge1 badge2 badge4'>"._('Full').'</span>' : '';
 
             print '<tr>';
-            print "	<td class='small description'><a href='".create_link('subnets', $GET->section, $subnet['id'])."'>$subnet[description]</a></td>";
-            print "	<td><a href='".create_link('subnets', $GET->section, $subnet['id'])."'>".$Subnets->transform_address($subnet['subnet'], 'dotted')."/$subnet[mask] $fullinfo</a></td>";
+            print "    <td class='small description'><a href='".create_link('subnets', $GET->section, $subnet['id'])."'>$subnet[description]</a></td>";
+            print "    <td><a href='".create_link('subnets', $GET->section, $subnet['id'])."'>".$Subnets->transform_address($subnet['subnet'], 'dotted')."/$subnet[mask] $fullinfo</a></td>";
 
             // host check
             if ($subnet['pingSubnet'] == 1) {
@@ -63,7 +63,7 @@ if (! $slaves) {
             // print usage
             $calculate = $Subnets->calculate_subnet_usage($subnet);
             print ' <td class="small hidden-xs hidden-sm">'.$calculate['used'].'/'.$calculate['maxhosts'].'</td>'."\n";
-            print '	<td class="small hidden-xs hidden-sm">'.$calculate['freehosts_percent'].'</td>';
+            print '    <td class="small hidden-xs hidden-sm">'.$calculate['freehosts_percent'].'</td>';
 
             // allow requests
             if ($subnet['allowRequests'] == 1) {
@@ -74,20 +74,20 @@ if (! $slaves) {
 
             // edit
             if ($permission == 3) {
-                print "	<td class='actions'>";
-                print "	<div class='btn-group'>";
-                print "		<button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
-                print "		<button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
-                print '	</div>';
+                print "    <td class='actions'>";
+                print "    <div class='btn-group'>";
+                print "        <button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
+                print "        <button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
+                print '    </div>';
                 print ' </td>';
             } else {
-                print "	<td class='actions'>";
-                print "	<div class='btn-group'>";
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
-                print '	</div>';
+                print "    <td class='actions'>";
+                print "    <div class='btn-group'>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
+                print '    </div>';
                 print ' </td>';
             }
 

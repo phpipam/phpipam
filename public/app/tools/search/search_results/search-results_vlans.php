@@ -31,7 +31,7 @@ $result_vlans = $Tools->search_vlans($searchTerm, $custom_vlan_fields);
     if (is_array($custom_vlan_fields)) {
         foreach ($custom_vlan_fields as $field) {
             if (! in_array($field['name'], $hidden_vlan_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -57,7 +57,7 @@ if (count($result_vlans) > 0) {
             foreach ($custom_vlan_fields as $field) {
                 if (! in_array($field['name'], $hidden_vlan_fields)) {
                     $vlan[$field['name']] = $Tools->create_links($vlan[$field['name']], $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>";
+                    print "    <td class='hidden-xs hidden-sm'>";
                     $Tools->print_custom_field($field['type'], $vlan[$field['name']]);
                     print '</td>';
                 }

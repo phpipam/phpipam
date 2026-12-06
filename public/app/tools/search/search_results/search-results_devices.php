@@ -38,7 +38,7 @@ foreach ($device_types as $t) {
     if (is_array($custom_device_fields)) {
         foreach ($custom_device_fields as $field) {
             if (! in_array($field['name'], $hidden_device_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -66,7 +66,7 @@ if (count($result_devices) > 0) {
                 if (! in_array($field['name'], $hidden_device_fields)) {
                     // what are we creating links to??
                     $device[$field['name']] = $Tools->create_links($device[$field['name']], $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>";
+                    print "    <td class='hidden-xs hidden-sm'>";
                     $Tools->print_custom_field($field['type'], $device[$field['name']]);
                     print '</td>';
                 }

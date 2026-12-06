@@ -48,12 +48,12 @@ else {
 
     // headers
     print '<tr>';
-    print '	<th>'._('User').'</th>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Action').'</th>';
-    print '	<th>'._('Result').'</th>';
-    print '	<th>'._('Date').'</th>';
-    print '	<th>'._('Change').'</th>';
+    print '    <th>'._('User').'</th>';
+    print '    <th>'._('Subnet').'</th>';
+    print '    <th>'._('Action').'</th>';
+    print '    <th>'._('Result').'</th>';
+    print '    <th>'._('Date').'</th>';
+    print '    <th>'._('Change').'</th>';
     print '</tr>';
 
     // logs
@@ -70,18 +70,18 @@ else {
         }
 
         print '<tr>';
-        print "	<td>$l[real_name]</td>";
+        print "    <td>$l[real_name]</td>";
         // folder?
         if ($subnet['isFolder'] == 1) {
-            print "	<td><a href='".create_link('subnets', $GET->section, $GET->subnetId)."'>$subnet[description]</a></td>";
+            print "    <td><a href='".create_link('subnets', $GET->section, $GET->subnetId)."'>$subnet[description]</a></td>";
         } else {
-            print "	<td><a href='".create_link('subnets', $GET->section, $GET->subnetId)."'>$subnet[ip]/$subnet[mask]</a></td>";
+            print "    <td><a href='".create_link('subnets', $GET->section, $GET->subnetId)."'>$subnet[ip]/$subnet[mask]</a></td>";
         }
 
-        print "	<td><span class='badge badge1 badge5'>"._(ucwords((string) $l['caction'])).'</span></td>';
-        print "	<td><span class='badge badge1 badge5 $bclass'>"._(ucwords("$l[cresult]")).'</span></td>';
-        print "	<td class='text-muted'>$l[cdate]</td>";
-        print "	<td><p style='background: rgba(0,0,0,0.1); padding:10px 20px;border-radius:4px;margin-bottom:0px;'>$l[cdiff]</p></td>";
+        print "    <td><span class='badge badge1 badge5'>"._(ucwords((string) $l['caction'])).'</span></td>';
+        print "    <td><span class='badge badge1 badge5 $bclass'>"._(ucwords("$l[cresult]")).'</span></td>';
+        print "    <td class='text-muted'>$l[cdate]</td>";
+        print "    <td><p style='background: rgba(0,0,0,0.1); padding:10px 20px;border-radius:4px;margin-bottom:0px;'>$l[cdiff]</p></td>";
         print '</tr>';
     }
 
@@ -100,13 +100,13 @@ if ($clogsSlaves) {
 
     // headers
     print '<tr>';
-    print '	<th>'._('User').'</th>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('Action').'</th>';
-    print '	<th>'._('Result').'</th>';
-    print '	<th>'._('Date').'</th>';
-    print '	<th>'._('Change').'</th>';
+    print '    <th>'._('User').'</th>';
+    print '    <th>'._('Subnet').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('Action').'</th>';
+    print '    <th>'._('Result').'</th>';
+    print '    <th>'._('Date').'</th>';
+    print '    <th>'._('Change').'</th>';
     print '</tr>';
 
     // logs
@@ -116,19 +116,19 @@ if ($clogsSlaves) {
         $l['cdiff'] = str_replace("\n", '<br>', (string) $l['cdiff']);
 
         print '<tr>';
-        print "	<td>$l[real_name]</td>";
+        print "    <td>$l[real_name]</td>";
         // folder?
         if ($l['isFolder'] == 1) {
-            print "	<td><a href='".create_link('subnets', $l['sectionId'], $l['id'])."'>$l[description]</a></td>";
+            print "    <td><a href='".create_link('subnets', $l['sectionId'], $l['id'])."'>$l[description]</a></td>";
         } else {
-            print "	<td><a href='".create_link('subnets', $l['sectionId'], $l['id'])."'>".$Subnets->transform_to_dotted($l['subnet'])."/$l[mask]</a></td>";
+            print "    <td><a href='".create_link('subnets', $l['sectionId'], $l['id'])."'>".$Subnets->transform_to_dotted($l['subnet'])."/$l[mask]</a></td>";
         }
 
-        print "	<td>$l[description]</td>";
-        print '	<td>'._("$l[caction]").'</td>';
-        print '	<td>'._("$l[cresult]").'</td>';
-        print "	<td>$l[cdate]</td>";
-        print "	<td>$l[cdiff]</td>";
+        print "    <td>$l[description]</td>";
+        print '    <td>'._("$l[caction]").'</td>';
+        print '    <td>'._("$l[cresult]").'</td>';
+        print "    <td>$l[cdate]</td>";
+        print "    <td>$l[cdiff]</td>";
         print '</tr>';
     }
 
@@ -146,12 +146,12 @@ if ($clogsAddresses) {
 
     // headers
     print '<tr>';
-    print '	<th>'._('User').'</th>';
-    print '	<th>'._('IP').'</th>';
-    print '	<th>'._('Action').'</th>';
-    print '	<th>'._('Result').'</th>';
-    print '	<th>'._('Date').'</th>';
-    print '	<th>'._('Change').'</th>';
+    print '    <th>'._('User').'</th>';
+    print '    <th>'._('IP').'</th>';
+    print '    <th>'._('Action').'</th>';
+    print '    <th>'._('Result').'</th>';
+    print '    <th>'._('Date').'</th>';
+    print '    <th>'._('Change').'</th>';
     print '</tr>';
 
     // logs
@@ -163,12 +163,12 @@ if ($clogsAddresses) {
         }
 
         print '<tr>';
-        print "	<td>$l[real_name]</td>";
-        print "	<td><a href='".create_link('subnets', $GET->section, $GET->subnetId, 'address-details', $l['id'])."'>".$Subnets->transform_to_dotted($l['ip_addr']).'</a></td>';
-        print '	<td>'._("$l[caction]").'</td>';
-        print '	<td>'._("$l[cresult]").'</td>';
-        print "	<td>$l[cdate]</td>";
-        print "	<td>$l[cdiff]</td>";
+        print "    <td>$l[real_name]</td>";
+        print "    <td><a href='".create_link('subnets', $GET->section, $GET->subnetId, 'address-details', $l['id'])."'>".$Subnets->transform_to_dotted($l['ip_addr']).'</a></td>';
+        print '    <td>'._("$l[caction]").'</td>';
+        print '    <td>'._("$l[cresult]").'</td>';
+        print "    <td>$l[cdate]</td>";
+        print "    <td>$l[cdiff]</td>";
         print '</tr>';
     }
 

@@ -69,11 +69,11 @@ $nameservers->namesrv1 = ! is_string($nameservers->namesrv1) ? [' '] : explode('
     $m = 1;
 foreach ($nameservers->namesrv1 as $ns) {
     print "<tr id='namesrv-$m'>";
-    print '	<td>'._('Nameserver')." $m</td>";
-    print '	<td>';
-    print "	<input type='text' class='rd form-control input-sm' name='namesrv-$m' value='$ns' $readonly>";
-    print '	</td>';
-    print "	<td><button class='btn btn-sm btn-default' id='remove_nameserver' data-id='namesrv-".$m."'><i class='fa fa-trash-o'></i></button></td>";
+    print '    <td>'._('Nameserver')." $m</td>";
+    print '    <td>';
+    print "    <input type='text' class='rd form-control input-sm' name='namesrv-$m' value='$ns' $readonly>";
+    print '    </td>';
+    print "    <td><button class='btn btn-sm btn-default' id='remove_nameserver' data-id='namesrv-".$m."'><i class='fa fa-trash-o'></i></button></td>";
     print '</tr>';
     // next
     $m++;
