@@ -62,8 +62,14 @@ if ($User->get_module_permissions('locations') < User::ACCESS_R) {
     unset($GET->location);
 }
 
+// firewall address objects only exist when the module is enabled
+if ($User->settings->enableFirewallZones != 1) {
+    unset($GET->firewallAddressObject);
+}
+
 // Create a workbook
-$filename = isset($GET->filename) && ! is_blank($GET->filename) ? $GET->filename : 'phpipam_subnet_export.xls';
+// strip newline and quote characters, they would break the Content-Disposition header
+$filename = isset($GET->filename) && ! is_blank($GET->filename) ? preg_replace('/[\r\n"\']/', '', $GET->filename) : 'phpipam_subnet_export.xls';
 $workbook = new Spreadsheet_Excel_Writer;
 $workbook->setVersion(8);
 

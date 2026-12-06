@@ -44,7 +44,7 @@ elseif (is_blank($GET->ip)) {
 // ok, search results print
 else {
     // export button
-    print '<a href="'.create_link().'" id="exportSearch" rel="tooltip" data-post="'.escape_input($searchTerm).'" title="'._('Export All results to XLS').'">';
+    print '<a href="'.create_link().'" id="exportSearch" rel="tooltip" data-post="'.escape_input($searchTerm).'" data-csrf="'.$User->Crypto->csrf_session_token().'" title="'._('Export All results to XLS').'">';
     print '	<button class="btn btn-xs btn-default"><i class="fa fa-download"></i> '._('Export All results to XLS').'</button>';
     print '</a>';
 

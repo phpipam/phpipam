@@ -1154,8 +1154,9 @@ $(document).on("mouseleave", '#user_menu', function(event){
 //search export
 $(document).on("click", "#exportSearch", function(event){
     var searchTerm = $(this).attr('data-post');
+    var csrf = $(this).attr('data-csrf');
     $("div.dl").remove();                                                //remove old innerDiv
-    $('div.exportDIVSearch').append("<div style='display:none' class='dl'><iframe src='app/tools/search/search-results-export.php?ip=" + searchTerm + "'></iframe></div>");
+    $('div.exportDIVSearch').append("<div style='display:none' class='dl'><iframe src='app/tools/search/search-results-export.php?ip=" + searchTerm + "&csrf=" + csrf + "'></iframe></div>");
     return false;
 });
 

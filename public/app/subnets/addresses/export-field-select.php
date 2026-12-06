@@ -72,11 +72,13 @@ print '	<td>'._('Hostname').'</td>';
 print "	<td><input type='checkbox' name='hostname' checked> </td>";
 print '	</tr>';
 
-// firewallAddressObject - mandatory
-print '	<tr>';
-print '	<td>'._('FW Object').'</td>';
-print "	<td><input type='checkbox' name='firewallAddressObject' checked> </td>";
-print '	</tr>';
+// firewallAddressObject - only when firewall zones are enabled
+if ($User->settings->enableFirewallZones == 1) {
+    print '	<tr>';
+    print '	<td>'._('FW Object').'</td>';
+    print "	<td><input type='checkbox' name='firewallAddressObject' checked> </td>";
+    print '	</tr>';
+}
 
 // mac
 print '	<tr>';
