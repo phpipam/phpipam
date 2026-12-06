@@ -19,6 +19,8 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// log files are only visible to administrators
+$User->is_admin();
 
 // Create a workbook
 $filename = 'phpipam_logs_export_'.date('Y-m-d').'.xls';

@@ -247,11 +247,14 @@ if ($all_sections !== false) {
                     }
 
                     if ($GET->vrf == 'on') {
-                        if (! isset($vrfs[$subnet['vrfId']])) {
-                            $vrfs[$subnet['vrfId']] = '';
+                        // subnets without VRF have null vrfId, which maps to index 0 ('default')
+                        $subnet_vrfId = $subnet['vrfId'] ?? 0;
+
+                        if (! isset($vrfs[$subnet_vrfId])) {
+                            $vrfs[$subnet_vrfId] = '';
                         }
 
-                        $worksheet->write($curRow, $curColumn, $vrfs[$subnet['vrfId']], $format_text);
+                        $worksheet->write($curRow, $curColumn, $vrfs[$subnet_vrfId], $format_text);
                         $curColumn++;
                     }
 
