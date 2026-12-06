@@ -23,6 +23,20 @@ $Addresses = new Addresses($Database);
 // verify that user is logged in
 $User->check_user_session();
 
+// validate csrf cookie
+if ($User->Crypto->csrf_validate($GET->csrf) === false) {
+    $content = _('Invalid CSRF cookie');
+
+    header('Cache-Control: private');
+    header('Content-Description: File Transfer');
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename="'.'error_message.txt'.'"');
+    header('Content-Length: '.strlen($content));
+
+    print $content;
+    exit();
+}
+
 // get requested params
 if (isset($GET->ip)) {
     // remove chars
@@ -48,6 +62,7 @@ if (isset($_COOKIE['search_parameters'])) {
 }
 
 // IP address low/high reformat
+$search_term_edited = ['high' => '', 'low' => ''];
 if ($Tools->validate_mac($search_term) === false) {
     // identify
     $type = $Addresses->identify_address($search_term); // identify address type
@@ -62,14 +77,14 @@ if ($Tools->validate_mac($search_term) === false) {
 }
 
 // get all custom fields
-$custom_address_fields = $_REQUEST['addresses'] == 'on' ? $Tools->fetch_custom_fields('ipaddresses') : [];
-$custom_subnet_fields = $_REQUEST['subnets'] == 'on' ? $Tools->fetch_custom_fields('subnets') : [];
-$custom_vlan_fields = $_REQUEST['vlans'] == 'on' ? $Tools->fetch_custom_fields('vlans') : [];
-$custom_vrf_fields = $_REQUEST['vrf'] == 'on' ? $Tools->fetch_custom_fields('vrf') : [];
-$custom_circuit_fields = $_REQUEST['circuits'] == 'on' ? $Tools->fetch_custom_fields('circuits') : [];
-$custom_circuit_p_fields = $_REQUEST['circuits'] == 'on' ? $Tools->fetch_custom_fields('circuitProviders') : [];
-$custom_customer_fields = $_REQUEST['customers'] == 'on' ? $Tools->fetch_custom_fields('customers') : [];
-$custom_device_fields = $_REQUEST['devices'] == 'on' ? $Tools->fetch_custom_fields('devices') : [];
+$custom_address_fields = ($_REQUEST['addresses'] ?? '') == 'on' ? $Tools->fetch_custom_fields('ipaddresses') : [];
+$custom_subnet_fields = ($_REQUEST['subnets'] ?? '') == 'on' ? $Tools->fetch_custom_fields('subnets') : [];
+$custom_vlan_fields = ($_REQUEST['vlans'] ?? '') == 'on' ? $Tools->fetch_custom_fields('vlans') : [];
+$custom_vrf_fields = ($_REQUEST['vrf'] ?? '') == 'on' ? $Tools->fetch_custom_fields('vrf') : [];
+$custom_circuit_fields = ($_REQUEST['circuits'] ?? '') == 'on' ? $Tools->fetch_custom_fields('circuits') : [];
+$custom_circuit_p_fields = ($_REQUEST['circuits'] ?? '') == 'on' ? $Tools->fetch_custom_fields('circuitProviders') : [];
+$custom_customer_fields = ($_REQUEST['customers'] ?? '') == 'on' ? $Tools->fetch_custom_fields('customers') : [];
+$custom_device_fields = ($_REQUEST['devices'] ?? '') == 'on' ? $Tools->fetch_custom_fields('devices') : [];
 
 // set selected address fields array
 $selected_ip_fields = $User->settings->IPfilter;
@@ -249,111 +264,106 @@ if (is_array($result_addresses) && $result_addresses != []) {
         // cast
         $ip = (array) $ip;
 
-        // check permission
-        $subnet_permission = $Subnets->check_permission($User->user, $ip['subnetId']);
-        if ($subnet_permission > 0) {
-            // get the Subnet details
-            $subnet = (array) $Subnets->fetch_subnet(null, $ip['subnetId']);
-            // get section
-            $section = (array) $Sections->fetch_section(null, $subnet['sectionId']);
-            // get VLAN for subnet
-            $vlan = (array) $Tools->fetch_object('vlans', 'vlanId', $subnet['vlanId']);
-            // format vlan
-            if (count($vlan) > 0) {
-                if (! is_blank($vlan['number'])) {
-                    $vlanText = ' (vlan: '.$vlan['number'];
-                    if (! is_blank($vlan['name'])) {
-                        $vlanText .= ' - '.$vlan['name'].')';
-                    } else {
-                        $vlanText .= ')';
-                    }
-                }
+        // All addresses are writable: search_addresses() filters results.
+
+        // get the Subnet details
+        $subnet = (array) $Subnets->fetch_subnet(null, $ip['subnetId']);
+        // get section
+        $section = (array) $Sections->fetch_section(null, $subnet['sectionId']);
+        // get VLAN for subnet
+        $vlan = (array) $Tools->fetch_object('vlans', 'vlanId', $subnet['vlanId']);
+        // format vlan
+        $vlanText = '';
+        if (! is_blank($vlan['number'] ?? '')) {
+            $vlanText = ' (vlan: '.$vlan['number'];
+            if (! is_blank($vlan['name'] ?? '')) {
+                $vlanText .= ' - '.$vlan['name'].')';
             } else {
-                $vlanText = '';
+                $vlanText .= ')';
             }
+        }
 
-            // section change
-            if (@$result_addresses[$m]->subnetId != @$result_addresses[$m - 1]->subnetId) {
-                // new line
-                $lineCount++;
+        // section change
+        if (@$result_addresses[$m]->subnetId != @$result_addresses[$m - 1]->subnetId) {
+            // new line
+            $lineCount++;
 
-                // subnet details
-                $worksheet->mergeCells($lineCount, 0, $lineCount, $colSpan - 1);
-                $worksheet->write($lineCount, 0, $Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].' - '.$subnet['description'].$vlanText, $format_title);
-
-                // new line
-                $lineCount++;
-            }
-
-            $m++;
-
-            $x = 0;
-            $worksheet->write($lineCount, $x, $Subnets->transform_to_dotted($ip['ip_addr']), $format_left);
-            $x++;
-            // state
-            if (in_array('state', $selected_ip_fields)) {
-                $worksheet->write($lineCount, $x, _((string) $Addresses->address_type_index_to_type($ip['state'])));
-                $x++;
-            }
-
-            $worksheet->write($lineCount, $x, $ip['description']);
-            $x++;
-            $worksheet->write($lineCount, $x, $ip['hostname']);
-            $x++;
-            // switch
-            if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('devices') >= User::ACCESS_R) {
-                if (! is_blank($ip['switch']) && $ip['switch'] != 0) {
-                    $device = (array) $Tools->fetch_object('devices', 'id', $ip['switch']);
-                    $ip['switch'] = $device != 0 ? $device['hostname'] : '';
-                } else {
-                    $ip['switch'] = '';
-                }
-
-                $worksheet->write($lineCount, $x, $ip['switch']);
-                $x++;
-            }
-
-            // port
-            if (in_array('port', $selected_ip_fields)) {
-                $worksheet->write($lineCount, $x, $ip['port']);
-                $x++;
-            }
-
-            // location
-            if (in_array('location', $selected_ip_fields) && $User->get_module_permissions('locations') >= User::ACCESS_R) {
-                $worksheet->write($lineCount, $x, $ip['location']);
-                $x++;
-            }
-
-            // owner
-            if (in_array('owner', $selected_ip_fields)) {
-                $worksheet->write($lineCount, $x, $ip['owner']);
-                $x++;
-            }
-
-            // mac
-            if (in_array('mac', $selected_ip_fields)) {
-                $worksheet->write($lineCount, $x, $ip['mac']);
-                $x++;
-            }
-
-            // note
-            if (in_array('note', $selected_ip_fields)) {
-                $worksheet->write($lineCount, $x, $ip['note']);
-                $x++;
-            }
-
-            // custom
-            if (is_array($custom_address_fields)) {
-                foreach ($custom_address_fields as $myField) {
-                    $worksheet->write($lineCount, $x, $ip[$myField['name']]);
-                    $x++;
-                }
-            }
+            // subnet details
+            $worksheet->mergeCells($lineCount, 0, $lineCount, $colSpan - 1);
+            $worksheet->write($lineCount, 0, $Subnets->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].' - '.$subnet['description'].$vlanText, $format_title);
 
             // new line
             $lineCount++;
         }
+
+        $m++;
+
+        $x = 0;
+        $worksheet->write($lineCount, $x, $Subnets->transform_to_dotted($ip['ip_addr']), $format_left);
+        $x++;
+        // state
+        if (in_array('state', $selected_ip_fields)) {
+            $worksheet->write($lineCount, $x, _((string) $Addresses->address_type_index_to_type($ip['state'])));
+            $x++;
+        }
+
+        $worksheet->write($lineCount, $x, $ip['description']);
+        $x++;
+        $worksheet->write($lineCount, $x, $ip['hostname']);
+        $x++;
+        // switch
+        if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('devices') >= User::ACCESS_R) {
+            if (! is_blank($ip['switch']) && $ip['switch'] != 0) {
+                $device = (array) $Tools->fetch_object('devices', 'id', $ip['switch']);
+                $ip['switch'] = $device != 0 ? $device['hostname'] : '';
+            } else {
+                $ip['switch'] = '';
+            }
+
+            $worksheet->write($lineCount, $x, $ip['switch']);
+            $x++;
+        }
+
+        // port
+        if (in_array('port', $selected_ip_fields)) {
+            $worksheet->write($lineCount, $x, $ip['port']);
+            $x++;
+        }
+
+        // location
+        if (in_array('location', $selected_ip_fields) && $User->get_module_permissions('locations') >= User::ACCESS_R) {
+            $worksheet->write($lineCount, $x, $ip['location']);
+            $x++;
+        }
+
+        // owner
+        if (in_array('owner', $selected_ip_fields)) {
+            $worksheet->write($lineCount, $x, $ip['owner']);
+            $x++;
+        }
+
+        // mac
+        if (in_array('mac', $selected_ip_fields)) {
+            $worksheet->write($lineCount, $x, $ip['mac']);
+            $x++;
+        }
+
+        // note
+        if (in_array('note', $selected_ip_fields)) {
+            $worksheet->write($lineCount, $x, $ip['note']);
+            $x++;
+        }
+
+        // custom
+        if (is_array($custom_address_fields)) {
+            foreach ($custom_address_fields as $myField) {
+                $worksheet->write($lineCount, $x, $ip[$myField['name']]);
+                $x++;
+            }
+        }
+
+        // new line
+        $lineCount++;
     }
 }
 
@@ -426,7 +436,7 @@ if (is_array($result_subnets) && $result_subnets != []) {
         // get VLAN for subnet
         $vlan = (array) $Tools->fetch_object('vlans', 'vlanId', $line['vlanId']);
         // format vlan
-        $line['vlanId'] = is_numeric($vlan['number']) ? $vlan['number'] : '';
+        $line['vlanId'] = is_numeric($vlan['number'] ?? '') ? $vlan['number'] : '';
 
         // print subnet
         $worksheet->write($lineCount, $rc, $section['name']);
@@ -500,7 +510,7 @@ if (is_array($result_vlans) && $result_vlans != []) {
         // custom
         $c = 3;
         if (is_array($custom_vlan_fields)) {
-            foreach ($custom_subnet_fields as $field) {
+            foreach ($custom_vlan_fields as $field) {
                 $worksheet->write($lineCount, $c, $line[$field['name']]);
                 $c++;
             }
@@ -589,7 +599,7 @@ if (is_array($result_circuits) && $result_circuits != []) {
         $worksheet->write($lineCount, 0, $line['cid'], $format_left);
         $worksheet->write($lineCount, 1, $line['name']);
         $worksheet->write($lineCount, 2, $line['type']);
-        $worksheet->write($lineCount, 3, $line['Capacity']);
+        $worksheet->write($lineCount, 3, $line['capacity']);
         $worksheet->write($lineCount, 4, $line['status']);
         $worksheet->write($lineCount, 5, $line['comment']);
 

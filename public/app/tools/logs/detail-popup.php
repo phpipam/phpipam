@@ -15,6 +15,8 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// log files are only visible to administrators
+$User->is_admin();
 
 // fetch log
 $log = $Admin->fetch_object('logs', 'id', $POST->id);

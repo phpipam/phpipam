@@ -57,6 +57,10 @@ if (is_array($custom_fields)) {
 }
 
 // reindex
+$vrf_ids = [];
+$circuit_ids = [];
+$customer_ids = [];
+
 if ($all_vrf_entries !== false) {
     foreach ($all_vrf_entries as $d) {
         $d = (array) $d;
@@ -114,9 +118,10 @@ foreach ($all_bgp_entries as $d) {
     // cast
     $d = (array) $d;
     // replace ids
-    $d['vrf'] = $vrf_ids[$d['vrf_id']]['name'];
-    $d['circuit'] = $circuit_ids[$d['circuit_id']]['cid'];
-    $d['customer'] = $customer_ids[$d['customer_id']]['title'];
+    // referenced objects can be missing, and the references themselves can be null
+    $d['vrf'] = $vrf_ids[$d['vrf_id'] ?? 0]['name'] ?? '';
+    $d['circuit'] = $circuit_ids[$d['circuit_id'] ?? 0]['cid'] ?? '';
+    $d['customer'] = $customer_ids[$d['customer_id'] ?? 0]['title'] ?? '';
 
     foreach ($fields as $k) {
         $worksheet->write($curRow, $curColumn, $d[$k], $format_text);

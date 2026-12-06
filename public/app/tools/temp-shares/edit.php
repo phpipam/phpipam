@@ -59,7 +59,7 @@ if ($POST->type == 'subnets') {
 $share->details = implode('<br>', $tmp);
 
 // set code and timeframe
-$share->code = $User->Crypto->generate_html_safe_token(32);
+$share->code = $User->Crypto->generate_html_safe_token(Crypto::TEMP_SHARE_TOKEN_LEN);
 $share->validity = date('Y-m-d H:i:s', strtotime('+1 day'));
 
 // set url for printing

@@ -94,9 +94,10 @@ if (is_array($result_addresses)) {
         // cast
         $line = (array) $line;
 
-        // check permission
+        // permission - search_addresses() already dropped addresses the user cannot access,
+        // so only the level is needed here: it gates the write actions below.
         $subnet_permission = $Subnets->check_permission($User->user, $line['subnetId']);
-        if ($subnet_permission > 0 && $Addresses->validate_address($line['ip_addr'])) {
+        if ($Addresses->validate_address($line['ip_addr'])) {
             $n++;
 
             // get the Subnet details

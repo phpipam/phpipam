@@ -12,7 +12,6 @@ $Database = new Database_PDO;
 $User = new User($Database);
 $Admin = new Admin($Database, false);
 $Tools = new Tools($Database);
-$Subnets = new Subnets($Database);
 $Result = new Result;
 
 // verify that user is logged in
@@ -89,11 +88,6 @@ if (count($result_addresses) > 0 || count($result_subnets) > 0) {
     if (count($result_subnets) > 0) {
         $html1[] = '<h4>Subnets</h4>';
         foreach ($result_subnets as $s) {
-            // skip subnets in sections the user has no access to
-            if ($Subnets->check_permission($User->user, $s->id) == User::ACCESS_NONE) {
-                continue;
-            }
-
             // skip subnets already mapped to this NAT
             if (in_array($s->id, $src_subnets) || in_array($s->id, $dst_subnets)) {
                 continue;
@@ -110,11 +104,6 @@ if (count($result_addresses) > 0 || count($result_subnets) > 0) {
     if (count($result_addresses) > 0) {
         $html2[] = '<h4>Addresses</h4>';
         foreach ($result_addresses as $a) {
-            // skip addresses in sections the user has no access to
-            if ($Subnets->check_permission($User->user, $a->subnetId) == User::ACCESS_NONE) {
-                continue;
-            }
-
             // skip addresses already mapped to this NAT
             if (in_array($a->id, $src_addresses) || in_array($a->id, $dst_addresses)) {
                 continue;

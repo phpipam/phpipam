@@ -26,3 +26,7 @@ $upgrade_queries['1.91.48'][] = "UPDATE `settings` set `version` = '1.91';";
 $upgrade_queries['1.92.48'] = [];
 $upgrade_queries['1.92.48'][] = '-- Version update';
 $upgrade_queries['1.92.48'][] = "UPDATE `settings` set `version` = '1.92';";
+
+$upgrade_queries['1.93.48'] = [];
+$upgrade_queries['1.93.48'][] = '-- Version update';
+$upgrade_queries['1.93.48'][] = "UPDATE `settings` set `version` = '1.93';";

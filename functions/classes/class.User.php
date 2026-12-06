@@ -5,10 +5,35 @@
 //
 use Dapphp\Radius\Radius;
 
+interface User_interface
+{
+    /**
+     * The active user record, e.g. the row from the `users` table.
+     *
+     * @return object|false
+     */
+    public function get_user();
+
+    /**
+     * Checks if current user is admin or not
+     *
+     * @param  bool  $die  (default: true)
+     * @return string|bool
+     */
+    public function is_admin($die = true);
+
+    /**
+     * Check if 2fa is required for user
+     *
+     * @return bool
+     */
+    public function twofa_required();
+}
+
 /**
  *  User class to work with current user, authentication etc
  */
-class User extends Common_functions
+class User extends Common_functions implements User_interface
 {
     const ACCESS_NONE = 0;
 
@@ -323,6 +348,16 @@ class User extends Common_functions
 
         // return
         return $this->authenticated;
+    }
+
+    /**
+     * Return the active user record
+     *
+     * @return object|false
+     */
+    public function get_user()
+    {
+        return $this->user;
     }
 
     /**
@@ -2013,13 +2048,15 @@ class User extends Common_functions
         $groups = [];
         foreach ((array) db_json_decode($json, true) as $group_id => $perm) {
             $group_details = $this->groups_parse([$group_id]);
+            // the group itself can be missing if it was deleted after being granted access
+            $group = $group_details[$group_id] ?? [];
 
             $tmp = [];
             $tmp['group_id'] = $group_id;
             $tmp['permission'] = $perm;
-            $tmp['name'] = $group_details[$group_id]['g_name'];
-            $tmp['desc'] = $group_details[$group_id]['g_desc'];
-            $tmp['members'] = $group_details[$group_id]['members'];
+            $tmp['name'] = $group['g_name'] ?? null;
+            $tmp['desc'] = $group['g_desc'] ?? null;
+            $tmp['members'] = $group['members'] ?? [];
 
             $groups[] = $tmp;
         }
@@ -2050,9 +2087,8 @@ class User extends Common_functions
                 if (is_object($group)) {
                     $out[$group->g_id] = (array) $group;
                     $members = $this->fetch_multiple_objects('users', 'groups', "%\"$g_id\"%", 'real_name', true, true, ['username']);
-                    if (is_array($members)) {
-                        $out[$group->g_id]['members'] = $members;
-                    }
+                    // a group without members yields false, not an empty array
+                    $out[$group->g_id]['members'] = is_array($members) ? $members : [];
                 }
             }
         }
@@ -2352,7 +2388,7 @@ class User extends Common_functions
 /**
  * Fake User object for install/scripts
  */
-class FakeUser
+class FakeUser implements User_interface
 {
     /**
      * Settings object
@@ -2360,6 +2396,14 @@ class FakeUser
      * @var object
      */
     public $settings;
+
+    /**
+     * Pseudo user record.  There is no session behind it, so it grants the
+     * access of an administrator: scripts and installers run with full rights.
+     *
+     * @var object
+     */
+    public $user;
 
     /**
      * __construct function.
@@ -2371,5 +2415,43 @@ class FakeUser
         $this->settings = new StdClass;
         $this->settings->prettyLinks = $prettyLinks ? 'Yes' : 'No';
         $this->settings->theme = 'dark';
+
+        // role is read by Subnets::check_permission() and Sections::check_permission()
+        $this->user = new StdClass;
+        $this->user->id = 0;
+        $this->user->username = '__FakeUserClass__';
+        $this->user->role = 'Administrator';
+        $this->user->groups = null;
+    }
+
+    /**
+     * Return the pseudo user record
+     *
+     * @return object
+     */
+    public function get_user()
+    {
+        return $this->user;
+    }
+
+    /**
+     * There is no session to check, so always report an administrator.
+     *
+     * @param  bool  $die  (default: true)
+     * @return bool
+     */
+    public function is_admin($die = true)
+    {
+        return true;
+    }
+
+    /**
+     * A fake user never has a pending second factor.
+     *
+     * @return bool
+     */
+    public function twofa_required()
+    {
+        return false;
     }
 }

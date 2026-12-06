@@ -105,13 +105,17 @@ class Tools extends Common_functions
     /**
      * Search database for addresses
      *
+     *  Only addresses in subnets the user has access to are returned.
+     *  Pass an explicit $user for callers without an application session, e.g. the API.
+     *
      * @param  mixed  $search_term
      * @param  string  $high  (default: "")
      * @param  string  $low  (default: "")
      * @param  array  $custom_fields  (default: array())
+     * @param  bool|object  $user  (default: false) - user to filter for, defaults to session user
      * @return array
      */
-    public function search_addresses($search_term, $high = '', $low = '', $custom_fields = [])
+    public function search_addresses($search_term, $high = '', $low = '', $custom_fields = [], $user = false)
     {
 
         $tags = $this->fetch_all_objects('ipTags', 'id');
@@ -158,11 +162,11 @@ class Tools extends Common_functions
         } catch (Exception $exception) {
             $this->Result->show('danger', _('Error: ').$exception->getMessage());
 
-            return false;
+            return [];
         }
 
-        // result
-        return $result;
+        // result - only addresses in subnets the user has access to
+        return $this->filter_objects_by_subnet_permission($result, 'subnetId', $user);
     }
 
     /**
@@ -171,27 +175,41 @@ class Tools extends Common_functions
      *  First search range
      *  If host provided search also inside subnet ranges
      *
+     *  Only subnets the user has access to are returned.
+     *  Pass an explicit $user for callers without an application session, e.g. the API.
+     *
      * @param  mixed  $search_term
      * @param  string  $high
      * @param  string  $low
      * @param  mixed  $search_req
      * @param  mixed  $custom_fields  (default: array())
+     * @param  bool|object  $user  (default: false) - user to filter for, defaults to session user
      * @return array
      */
-    public function search_subnets($search_term, $high, $low, $search_req, $custom_fields = [])
+    public function search_subnets($search_term, $high, $low, $search_req, $custom_fields = [], $user = false)
     {
         // first search if range provided
         $result1 = $this->search_subnets_range($search_term, $high, $low, $custom_fields);
         // search inside subnets even if IP does not exist!
         $result2 = $this->search_subnets_inside($search_term, $high, $low);
+
+        // both return false if the query failed, and array_merge () needs arrays
+        if (! is_array($result1)) {
+            $result1 = [];
+        }
+
+        if (! is_array($result2)) {
+            $result2 = [];
+        }
+
         // filter results based on id
         $results = [];
         foreach (array_merge($result1, $result2) as $result) {
             $results[$result->id] = $result;
         }
 
-        // result
-        return $results;
+        // result - only subnets the user has access to
+        return $this->filter_objects_by_subnet_permission($results, 'id', $user);
     }
 
     /**
@@ -1092,7 +1110,7 @@ class Tools extends Common_functions
             $recipients = $this->ip_request_get_mail_recipients($values['subnetId']);
 
             // add requester to cc
-            $recipients_requester = $values['requester'];
+            $recipients_requester = $values['requester'] ?? '';
 
             // reformat key / values
             $values = $this->ip_request_reformat_mail_values($values);
@@ -1112,7 +1130,7 @@ class Tools extends Common_functions
 
             // set html content
             $content[] = "<table style='margin-left:10px;margin-top:20px;width:auto;padding:0px;border-collapse:collapse;'>";
-            $content[] = "<tr><td colspan='2' style='margin:0px;>$this->mail_font_style <strong>$subject</strong></font></td></tr>";
+            $content[] = "<tr><td colspan='2' style='margin:0px;'>$this->mail_font_style <strong>$subject</strong></font></td></tr>";
             foreach ($values as $k => $v) {
                 // title search
                 if (preg_match('/s_title_/', (string) $k)) {
@@ -1232,8 +1250,10 @@ class Tools extends Common_functions
                 $mail['s_title_1'] = '<br>'._('Subnet details');
 
                 $subnet = $this->fetch_object('subnets', 'id', $v);
-                $mail['Subnet'] = $this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask;
-                $mail['Subnet'] .= ! is_blank($subnet->description) ? ' - '.$subnet->description : '';
+                if (is_object($subnet)) {
+                    $mail['Subnet'] = $this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask;
+                    $mail['Subnet'] .= ! is_blank($subnet->description) ? ' - '.$subnet->description : '';
+                }
             } elseif ($k == 'ip_addr') {
                 // ip_addr
                 // add title
@@ -1249,37 +1269,37 @@ class Tools extends Common_functions
                 $mail['State'] = $this->Addresses->address_type_index_to_type($v);
             } elseif ($k == 'description') {
                 // description
-                $mail['Description'] = $v;
+                $mail['Description'] = escape_input($v);
             } elseif ($k == 'hostname') {
                 // hostname
-                $mail['Hostname'] = $v;
+                $mail['Hostname'] = escape_input($v);
             } elseif ($k == 'owner') {
                 // owner
-                $mail['Address owner'] = $v;
+                $mail['Address owner'] = escape_input($v);
             } elseif ($k == 'requester') {
                 // requester
-                $mail['Requested by'] = $v;
+                $mail['Requested by'] = escape_input($v);
             } elseif ($k == 'comment') {
                 // comment
-                $mail['Request comment'] = $v;
+                $mail['Request comment'] = escape_input($v);
             } elseif ($k == 'adminComment') {
                 // admin comment
                 // add title
                 $mail['s_title_3'] = '<br>'._('Admin comment');
 
-                $mail['Admin comment'] = $v;
+                $mail['Admin comment'] = escape_input($v);
             } elseif ($k == 'gateway') {
                 // admin comment
-                $mail['Gateway'] = $v;
+                $mail['Gateway'] = escape_input($v);
             } elseif ($k == 'dns') {
                 // nameservers
                 if (! is_blank($v)) {
-                    $mail['DNS servers'] = $v;
+                    $mail['DNS servers'] = escape_input($v);
                 }
             } elseif ($k == 'vlan') {
                 // vlans
                 if (! is_blank($v)) {
-                    $mail['VLAN'] = $v;
+                    $mail['VLAN'] = escape_input($v);
                 }
             }
         }
@@ -3378,11 +3398,20 @@ class Tools extends Common_functions
      *
      * @param  array  $objects
      * @param  string  $field  - field of the object holding the id of the belonging subnet
+     * @param  bool|object  $user  (default: false) - user to filter for, defaults to session user
      * @return array
      */
-    private function filter_objects_by_subnet_permission($objects, $field)
+    private function filter_objects_by_subnet_permission($objects, $field, $user = false)
     {
         if (! is_array($objects)) {
+            return [];
+        }
+
+        // user
+        $user = is_object($user) ? $user : $this->get_session_user();
+
+        // no user, no objects
+        if (! is_object($user)) {
             return [];
         }
 
@@ -3391,20 +3420,19 @@ class Tools extends Common_functions
             $this->Subnets = new Subnets($this->Database);
         }
 
-        $user = $this->get_session_user();
-
-        // no user, no objects
-        if (! is_object($user)) {
-            return [];
-        }
-
         return array_values(array_filter($objects, function ($object) use ($user, $field) {
-            // an object without a subnet cannot be permission checked
+            // an object without a subnet cannot be permission checked and is
+            // dropped, e.g. an address whose subnet row no longer exists
             if (! isset($object->{$field}) || is_null($object->{$field})) {
                 return false;
             }
 
-            return $this->Subnets->check_permission($user, $object->{$field}) > User::ACCESS_NONE;
+            // when the object *is* the subnet, hand it to check_permission() and skip the
+            // re-fetch; it only trusts an object that carries permissions + sectionId, and
+            // falls back to fetching the row when those are absent.
+            $subnet = $field === 'id' ? $object : false;
+
+            return $this->Subnets->check_permission($user, $object->{$field}, $subnet) > User::ACCESS_NONE;
         }));
     }
 

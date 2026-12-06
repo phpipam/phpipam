@@ -1,3 +1,20 @@
+== 1.9.3
+
+    Bugfixes:
+    ----------------------------
+    + PHP8 compatibility fixes;
+    + Empty error alert when adding IP address (#4708);
+    + Missing username in user notification emails on account edit (#4709);
+    + API fatals on empty-subnet address lookup (#4711);
+    + API returns 404 instead of 400 for missing subnet, VRF, tools objects and NAT records (#4706);
+    + API PATCH on a nonexistent device reported success;
+
+    Security Fixes:
+    ----------------------------
+    + User account notification email no longer contains the account password;
+    + Search no longer discloses subnets and addresses the user has no access to;
+    + Missing is_admin gates and CSRF checks in export paths;
+
 == 1.9.2
 
     Bugfixes:

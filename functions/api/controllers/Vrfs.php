@@ -238,7 +238,7 @@ class Vrfs_controller extends Common_api_functions
 
         // check that it exists
         if ($this->Tools->fetch_object('vrf', 'vrfId', $this->_params->id) === false) {
-            $this->Response->throw_exception(400, 'Invalid VRF id');
+            $this->Response->throw_exception(404, 'Invalid VRF id');
         }
     }
 
