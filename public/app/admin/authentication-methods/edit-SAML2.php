@@ -20,7 +20,15 @@ if ($POST->action != 'add') {
 
     // fetch method settings
     $method_settings = $Admin->fetch_object('usersAuthMethod', 'id', $POST->id);
+    if (! is_object($method_settings)) {
+        $Result->show('danger', _('Invalid ID'), true, true);
+    }
+
+    // params is a __no_html_escape__ column (db/SCHEMA.sql): its values are never escaped by the database layer, method_settings->params must use escape_input() on output.
     $method_settings->params = db_json_decode($method_settings->params);
+    if (! is_object($method_settings->params)) {
+        $method_settings->params = new Params;
+    }
 } else {
     $method_settings = new Params;
     // set default values
@@ -116,7 +124,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('Client ID'); ?></td>
         <td>
-            <input type="text" name="clientId" class="form-control input-sm" value="<?php print @$method_settings->params->clientId; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="clientId" class="form-control input-sm" value="<?php print escape_input($method_settings->params->clientId ?? ''); ?>" <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Enter unique client entity ID'); ?>
@@ -140,7 +148,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('IDP issuer'); ?></td>
         <td>
-            <input type="text" name="idpissuer" class="form-control input-sm" value="<?php print @$method_settings->params->idpissuer; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="idpissuer" class="form-control input-sm" value="<?php print escape_input($method_settings->params->idpissuer ?? ''); ?>" <?php print $is_disabled; ?> >
             <input type="hidden" name="type" value="SAML2">
             <input type="hidden" name="id" value="<?php print @$method_settings->id; ?>">
             <input type="hidden" name="action" value="<?php print escape_input($POST->action); ?>">
@@ -155,7 +163,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('IDP login url'); ?></td>
         <td>
-            <input type="text" name="idplogin" class="form-control input-sm" value="<?php print @$method_settings->params->idplogin; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="idplogin" class="form-control input-sm" value="<?php print escape_input($method_settings->params->idplogin ?? ''); ?>" <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Enter IDP login url'); ?>
@@ -166,7 +174,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('IDP logout url'); ?></td>
         <td>
-            <input type="text" name="idplogout" class="form-control input-sm" value="<?php print @$method_settings->params->idplogout; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="idplogout" class="form-control input-sm" value="<?php print escape_input($method_settings->params->idplogout ?? ''); ?>" <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Enter IDP logout url'); ?>
@@ -181,7 +189,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('IDP X.509 public cert'); ?></td>
         <td>
-            <input type="text" name="idpx509cert" class="form-control input-sm" value="<?php print @$method_settings->params->idpx509cert; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="idpx509cert" class="form-control input-sm" value="<?php print escape_input($method_settings->params->idpx509cert ?? ''); ?>" <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Enter IDP X.509 public certificate'); ?>
@@ -205,7 +213,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('Authn X.509 signing cert'); ?></td>
         <td>
-            <input type="text" name="spx509cert" class="form-control input-sm" value="<?php print @$method_settings->params->spx509cert; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="spx509cert" class="form-control input-sm" value="<?php print escape_input($method_settings->params->spx509cert ?? ''); ?>" <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Enter SP (Client) X.509 certificate'); ?>
@@ -216,7 +224,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('Authn X.509 signing cert key'); ?></td>
         <td>
-            <input type="text" name="spx509key" class="form-control input-sm" value="<?php print @$method_settings->params->spx509key; ?>" <?php print $is_disabled; ?> >
+            <input type="text" name="spx509key" class="form-control input-sm" value="<?php print escape_input($method_settings->params->spx509key ?? ''); ?>" <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Enter SP (Client) X.509 certificate key'); ?>
@@ -231,7 +239,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('SAML username attribute'); ?></td>
         <td>
-            <input type="text" class="form-control input-sm" name="UserNameAttr" value="<?php print @$method_settings->params->UserNameAttr; ?>"  <?php print $is_disabled; ?> >
+            <input type="text" class="form-control input-sm" name="UserNameAttr" value="<?php print escape_input($method_settings->params->UserNameAttr ?? ''); ?>"  <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Extract username from SAML attribute').'<br>'._('blank=use NameId'); ?>
@@ -242,7 +250,7 @@ $(document).ready(function() {
     <tr>
         <td><?php print _('SAML mapped user'); ?></td>
         <td>
-        <input type="text" class="form-control input-sm" name="MappedUser" value="<?php print @$method_settings->params->MappedUser; ?>"  <?php print $is_disabled; ?> >
+        <input type="text" class="form-control input-sm" name="MappedUser" value="<?php print escape_input($method_settings->params->MappedUser ?? ''); ?>"  <?php print $is_disabled; ?> >
         </td>
         <td class="base_dn info2">
             <?php print _('Map all SAML users to a single local account. e.g. admin').'<br>'._('blank=disabled'); ?>

@@ -30,8 +30,14 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
 
 // validations
 
-// check for the maximum length of the zone name, it has to be between 3 and 31. also be sure that this value is decimal.
-if (($POST->zoneLength < 1) || ($POST->zoneLength > 31)) {
+if (! is_string($POST->zoneLength) || ! preg_match('/\A\d{1,2}\z/', $POST->zoneLength)) {
+    $Result->show('danger', _('Invalid zone name length parameter. A valid valid value is between 1 and 31.'), true);
+}
+
+// cast before the range check, the value is stored as an integer in the settings json blob
+$zoneLength = (int) $POST->zoneLength;
+
+if ($zoneLength < 1 || $zoneLength > 31) {
     $Result->show('danger', _('Invalid zone name length parameter. A valid valid value is between 1 and 31.'), true);
 }
 
@@ -125,7 +131,7 @@ if (! preg_match('/^[0-1]$/i', (string) $POST->subnetPattern)) {
 $values = new StdClass;
 
 // set the array values
-$values->zoneLength = $POST->zoneLength;
+$values->zoneLength = $zoneLength;
 $values->ipType = $POST->ipType;
 $values->separator = $POST->separator;
 $values->indicator = $POST->indicator;
@@ -158,9 +164,14 @@ if ($POST->autogen != 'on') {
 }
 
 // prepare the database update and encode the array with JSON_FORCE_OBJECT to keep the ids.
-$values = ['id' => 1,
-    'firewallZoneSettings' => json_encode($values, JSON_FORCE_OBJECT),
-];
+$firewallZoneSettings = json_encode($values, JSON_FORCE_OBJECT);
+
+// json_encode() fails on invalid utf-8, an empty blob would break the whole module
+if ($firewallZoneSettings === false) {
+    $Result->show('danger', _('Invalid settings value').': '.json_last_error_msg(), true);
+}
+
+$values = ['id' => 1, 'firewallZoneSettings' => $firewallZoneSettings];
 
 // update the settings, alert or reply the success message.
 if (! $Admin->object_modify('settings', 'edit', 'id', $values)) {

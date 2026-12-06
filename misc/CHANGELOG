@@ -4,6 +4,10 @@
     ----------------------------
     + PHP8 compatibility fixes;
 
+    Security Fixes:
+    ----------------------------
+    + HTML escape prints derived from JSON and markdown columns;
+
 == 1.9.3
 
     Bugfixes:

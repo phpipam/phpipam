@@ -59,7 +59,7 @@ if ($GET->subnetId == 1 || $GET->subnetId == 2) {
     <!-- form -->
     <form name="instructions" id="instructionsForm">
 
-        <textarea style="width:100%;" name="instructions" id="instructions" rows="<?php print $rowcount; ?>"><?php print $instructions; ?></textarea>
+        <textarea style="width:100%;" name="instructions" id="instructions" rows="<?php print $rowcount; ?>"><?php print escape_input($instructions); ?></textarea>
         <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
         <input type="hidden" name="id" value="<?php print escape_input($GET->subnetId); ?>">
 

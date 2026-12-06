@@ -33,7 +33,8 @@ if ($User->get_module_permissions('pdns') >= User::ACCESS_R) {
         // errors
         if (isset($PowerDNS->db_check_error)) {
             foreach ($PowerDNS->db_check_error as $err) {
-                $Result->show('warning', $err);
+                // the error carries the host name straight from the powerDNS blob
+                $Result->show('warning', escape_input($err));
             }
         }
         ?>
