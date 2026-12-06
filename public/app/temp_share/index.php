@@ -32,9 +32,13 @@ $settings = $Tools->get_settings();
     <link rel="stylesheet" type="text/css" href="css/bootstrap/bootstrap-custom.css?v=<?php print SCRIPT_PREFIX; ?>">
     <link rel="stylesheet" type="text/css" href="css/font-awesome/font-awesome.min.css?v=<?php print SCRIPT_PREFIX; ?>">
     <link rel="shortcut icon" href="css/images/favicon.png">
-    <?php if ($User->user->ui_theme != 'white') { ?>
-    <link rel="stylesheet" type="text/css" href="css/bootstrap/bootstrap-custom-<?php print $User->user->ui_theme; ?>.css?v=<?php print SCRIPT_PREFIX; ?>">
-    <?php } ?>
+    <?php
+    // no application session on a share link, so fall back to the site theme
+    $ui_theme = $User->user->ui_theme ?? $User->settings->theme;
+if ($ui_theme != 'white') {
+    print '<link rel="stylesheet" type="text/css" href="css/bootstrap/bootstrap-custom-'.$ui_theme.'.css?v='.SCRIPT_PREFIX.'">';
+}
+?>
 
     <!-- js -->
     <script src="js/jquery-3.7.1.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
@@ -90,7 +94,7 @@ $temp_objects = db_json_decode($settings->tempAccess);
 // check
 $temp_objects = ! is_null($temp_objects) ? (array) $temp_objects : [];
 // set width
-$max_width = (@$temp_objects[$GET->section]->type == 'ipaddresses' || isset($GET->subnetId)) ? 'max-width:700px' : '';
+$max_width = (($temp_objects[$GET->section]->type ?? '') == 'ipaddresses' || isset($GET->subnetId)) ? 'max-width:700px' : '';
 ?>
 
 <!-- content -->

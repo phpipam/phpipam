@@ -13,7 +13,8 @@ if ($addresses_visual) {
     }
 }
 
-$alpha = ($User->user->theme == 'dark') ? 'cc' : '';
+// $User->user is null on a temporary share link, so fall back to the site theme
+$alpha = (($User->user->theme ?? $User->settings->theme) == 'dark') ? 'cc' : '';
 
 // print
 foreach ($Subnets->get_all_possible_subnet_addresses($subnet) as $m) {

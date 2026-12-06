@@ -3,7 +3,11 @@
 /**
  * Main script to display master subnet details if subnet has slaves
  ***********************************************************************/
-$csrf = $User->Crypto->csrf_session_token();
+
+// A temporary share link (app/temp_share/) prints the same table, read-only.
+$temp_share = ! empty($temp_share);
+
+$csrf = $temp_share ? null : $User->Crypto->csrf_session_token();
 
 // set rowspan
 $rowSpan = 10 + count($custom_fields);
@@ -78,7 +82,7 @@ else {
     <tr>
         <th><?php print _('Hierarchy'); ?></th>
         <td>
-            <?php $Subnets->print_breadcrumbs($Sections, $Subnets, $GET->as_array()); ?>
+            <?php $Subnets->print_breadcrumbs($Sections, $Subnets, $breadcrumb_params ?? $GET->as_array()); ?>
         </td>
     </tr>
     <tr>
@@ -296,7 +300,7 @@ if (! empty($subnet['customer_id'])) {
     </tr>
     <?php } ?>
 
-    <?php if ($subnet_permission == 3) { ?>
+    <?php if ($subnet_permission == 3 && ! $temp_share) { ?>
     <tr>
         <th><?php print _('Last edited'); ?></th>
         <td>
@@ -376,6 +380,26 @@ if (! empty($subnet['customer_id'])) {
     }
 
 if (! $slaves) {
+    // Are IP requests allowed?  On a share link the visitor has no tier, so show the
+    // plain enabled/disabled state instead of the administrator wording.
+    if ($User->settings->enableIPrequests == 1 && $temp_share) {
+        // divider
+        print '<tr>';
+        print '\t<th><hr></th>';
+        print '\t<td></td>';
+        print '</tr>';
+
+        print '<tr>';
+        print '\t<th>'._('IP requests').'</th>';
+        if ($subnet['allowRequests'] == 1) {
+            print '\t<td>'._('enabled').'</td>';
+        }     // yes
+        else {
+            print "\t<td class='info2'>"._('disabled').'</td>';
+        }     // no
+        print '</tr>';
+    }
+
     // Are IP requests allowed?
     if ($User->settings->enableIPrequests == 1 && $subnet_permission == 3) {
         // divider
@@ -398,7 +422,7 @@ if (! $slaves) {
     }
 
     // admin only
-    if ($subnet_permission == 3) {
+    if ($subnet_permission == 3 && ! $temp_share) {
         // divider
         print '<tr>';
         print "	<td colspan='2'><hr></td>";
@@ -568,7 +592,7 @@ if (is_array($custom_fields)) {
 }
 
 // check for temporary shares!
-if ($User->settings->tempShare == 1) {
+if ($User->settings->tempShare == 1 && ! $temp_share) {
     if (is_array(db_json_decode($User->settings->tempAccess, true))) {
         foreach (db_json_decode($User->settings->tempAccess) as $s) {
             if ($s->type == 'subnets' && $s->id == $subnet['id']) {
@@ -622,6 +646,14 @@ if ($User->settings->tempShare == 1) {
 print '<tr>';
 print '<td colspan=2><hr></td>';
 print '</tr>';
+
+// A share link has no session, so there are no actions to offer ; everything below is
+// the authenticated action button toolbar.
+if ($temp_share) {
+    print '</table>';
+
+    return;
+}
 
 // action button groups
 print '<tr>';

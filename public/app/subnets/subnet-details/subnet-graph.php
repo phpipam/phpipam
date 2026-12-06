@@ -7,8 +7,8 @@
 // get usage
 $details = $Subnets->calculate_subnet_usage($subnet);
 
-// set free color
-$unused_color = $User->user->ui_theme == 'dark' ? 'rgba(0,0,0,0.1)' : 'white';
+// set free color - $User->user is null on a temporary share link
+$unused_color = ($User->user->ui_theme ?? $User->settings->theme) == 'dark' ? 'rgba(0,0,0,0.1)' : 'white';
 ?>
 
 
