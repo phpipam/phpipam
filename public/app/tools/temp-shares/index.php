@@ -94,14 +94,14 @@ elseif (! is_object($temp_shares)) {
             print "<tr class='text-top'>";
             print "    <td>$s->type_text</td>";
             print "    <td>$s->details</td>";
-            print "    <td><a href='".$Tools->createURL().BASE."temp_share/$s->code/'>$s->code</a></td>";
+            print "    <td><a href='".$Tools->createURL().BASE.'temp_share/'.escape_input($s->code)."/'>".escape_input($s->code).'</a></td>';
             print "    <td class='$class'>".date('Y-m-d H:i:s', $s->validity).'</td>';
             print "    <td>$user->real_name ($user->username)</td>";
             print "    <td>$logText</td>";
             // remove
             print "    <td class='actions'>";
             print "    <div class='btn-group'>";
-            print "        <button class='btn btn-xs btn-default removeSharedTemp' data-csrf='$csrf' data-code='$s->code' ><i class='fa fa-times'></i></button>";
+            print "        <button class='btn btn-xs btn-default removeSharedTemp' data-csrf='$csrf' data-code='".escape_input($s->code)."' ><i class='fa fa-times'></i></button>";
             print '    </div>';
             print '</td>';
 

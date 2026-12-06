@@ -116,14 +116,14 @@ $readonly = $POST->action == 'delete' ? 'readonly' : '';
     <tr>
         <td><?php print _('Name servers'); ?></th>
         <td>
-            <input type="text" class="form-control input-sm" name="ns" value="<?php print $pdns->ns; ?>">
+            <input type="text" class="form-control input-sm" name="ns" value="<?php print escape_input($pdns->ns ?? ''); ?>">
         </td>
     </tr>
     <!-- mail -->
     <tr>
         <td><?php print _('Hostmaster'); ?></th>
         <td>
-            <input type="text" class="form-control input-sm" name="hostmaster" value="<?php print $pdns->hostmaster; ?>">
+            <input type="text" class="form-control input-sm" name="hostmaster" value="<?php print escape_input($pdns->hostmaster ?? ''); ?>">
         </td>
     </tr>
     <!-- ttl -->

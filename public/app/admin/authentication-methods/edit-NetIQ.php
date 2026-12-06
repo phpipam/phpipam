@@ -20,7 +20,15 @@ if ($POST->action != 'add') {
 
     // feth method settings
     $method_settings = $Admin->fetch_object('usersAuthMethod', 'id', $POST->id);
+    if (! is_object($method_settings)) {
+        $Result->die('danger', _('Invalid ID'), true);
+    }
+
+    // params is a __no_html_escape__ column (db/SCHEMA.sql): its values are never escaped by the database layer, method_settings->params must use escape_input() on output.
     $method_settings->params = db_json_decode($method_settings->params);
+    if (! is_object($method_settings->params)) {
+        $method_settings->params = new Params;
+    }
 } else {
     $method_settings = new Params;
     // set default values
@@ -70,7 +78,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td style="width:130px;"><?php print _('Domain controllers'); ?></td>
         <td style="width:250px;">
-            <input type="text" name="domain_controllers" class="form-control input-sm" value="<?php print @$method_settings->params->domain_controllers; ?>" <?php print $delete; ?>>
+            <input type="text" name="domain_controllers" class="form-control input-sm" value="<?php print escape_input($method_settings->params->domain_controllers ?? ''); ?>" <?php print $delete; ?>>
             <input type="hidden" name="type" value="NetIQ">
             <input type="hidden" name="id" value="<?php print @$method_settings->id; ?>">
             <input type="hidden" name="action" value="<?php print escape_input($POST->action); ?>">
@@ -84,7 +92,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Base DN'); ?></td>
         <td>
-            <input type="text" name="base_dn" class="form-control input-sm" value="<?php print @$method_settings->params->base_dn; ?>" <?php print $delete; ?>>
+            <input type="text" name="base_dn" class="form-control input-sm" value="<?php print escape_input($method_settings->params->base_dn ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="base_dn info2">
             <?php print _('Enter base DN for LDAP'); ?>
@@ -95,7 +103,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Account suffix'); ?></td>
         <td>
-            <input type="text" name="account_suffix" class="form-control input-sm" value="<?php print @$method_settings->params->account_suffix; ?>" <?php print $delete; ?>>
+            <input type="text" name="account_suffix" class="form-control input-sm" value="<?php print escape_input($method_settings->params->account_suffix ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="info2">
             <?php print _('The account suffix for your domain'); ?>
@@ -144,7 +152,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('AD port'); ?></td>
         <td>
-            <input type="text" name="ad_port" class="form-control input-sm input-w-100" value="<?php print @$method_settings->params->ad_port; ?>" <?php print $delete; ?>>
+            <input type="text" name="ad_port" class="form-control input-sm input-w-100" value="<?php print escape_input($method_settings->params->ad_port ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="port info2">
             <?php print _('The default port for LDAP non-SSL connections'); ?>
@@ -159,8 +167,8 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Domain account'); ?></td>
         <td>
-            <input type="text" name="adminUsername" class="form-control input-sm" style="margin-bottom:5px;" placeholder="<?php print _('Username'); ?>" value="<?php print @$method_settings->params->adminUsername; ?>" <?php print $delete; ?>>
-            <input type="password" name="adminPassword" class="form-control input-sm" placeholder="<?php print _('Password'); ?>" value="<?php print @$method_settings->params->adminPassword; ?>" <?php print $delete; ?>>
+            <input type="text" name="adminUsername" class="form-control input-sm" style="margin-bottom:5px;" placeholder="<?php print _('Username'); ?>" value="<?php print escape_input($method_settings->params->adminUsername ?? ''); ?>" <?php print $delete; ?>>
+            <input type="password" name="adminPassword" class="form-control input-sm" placeholder="<?php print _('Password'); ?>" value="<?php print escape_input($method_settings->params->adminPassword ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="info2">
             <?php print _('Domain account for search operations (optional)'); ?>

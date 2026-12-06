@@ -13,6 +13,7 @@ $User->check_module_permissions('pdns', User::ACCESS_R, true, false);
 $csrf = $User->Crypto->csrf_session_token();
 
 // if hostname is array implode to ; separated values
+// the powerDNS blob is a __no_html_escape__ column (db/SCHEMA.sql), so none of these values were escaped by the database layer.
 if (is_array($pdns->host)) {
     $pdns->host = implode(';', $pdns->host);
 }
@@ -44,7 +45,7 @@ $(document).ready(function() {
 <tr>
     <td><?php print _('Host'); ?></th>
     <td style="width:300px;">
-        <input type="text" class="form-control input-sm" name="host" value="<?php print $pdns->host; ?>">
+        <input type="text" class="form-control input-sm" name="host" value="<?php print escape_input($pdns->host); ?>">
         <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
     </td>
 </tr>
@@ -52,28 +53,28 @@ $(document).ready(function() {
 <tr>
     <td><?php print _('Database'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="name" value="<?php print $pdns->name; ?>">
+        <input type="text" class="form-control input-sm" name="name" value="<?php print escape_input($pdns->name); ?>">
     </td>
 </tr>
 <!-- user -->
 <tr>
     <td><?php print _('Username'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="username" value="<?php print $pdns->username; ?>">
+        <input type="text" class="form-control input-sm" name="username" value="<?php print escape_input($pdns->username); ?>">
     </td>
 </tr>
 <!-- pass -->
 <tr>
     <td><?php print _('Password'); ?></th>
     <td>
-        <input type="password" class="form-control input-sm" name="password" value="<?php print $pdns->password; ?>">
+        <input type="password" class="form-control input-sm" name="password" value="<?php print escape_input($pdns->password); ?>">
     </td>
 </tr>
 <!-- port -->
 <tr>
     <td><?php print _('Port'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="port" value="<?php print $pdns->port; ?>">
+        <input type="text" class="form-control input-sm" name="port" value="<?php print escape_input($pdns->port); ?>">
     </td>
 </tr>
 <!-- autoserial -->
@@ -109,7 +110,8 @@ $(document).ready(function() {
         // multiple ?
         if (isset($PowerDNS->db_check_error)) {
             foreach ($PowerDNS->db_check_error as $err) {
-                $Result->warn('warning', $err);
+                // the error carries the host name straight from the powerDNS blob
+                $Result->warn('warning', escape_input($err));
             }
             // none
             if ($PowerDNS->active_db === false) {
@@ -120,7 +122,7 @@ $(document).ready(function() {
                 // set to array
                 $active_db = explode(';', (string) $PowerDNS->db_settings->host);
                 // print
-                $Result->warn('success ', 'Database connection ok'.'. '._('Active database').': '.$active_db[$PowerDNS->active_db]);
+                $Result->warn('success ', 'Database connection ok'.'. '._('Active database').': '.escape_input($active_db[$PowerDNS->active_db] ?? ''));
             }
         }
         // none selected

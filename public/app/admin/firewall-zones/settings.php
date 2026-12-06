@@ -70,12 +70,13 @@ foreach ($types as $t) {
 }
 
 // build the array for name pattern
+// the firewallZoneSettings blob is a __no_html_escape__ column (db/SCHEMA.sql), so these values were never escaped by the database layer
 $namePattern = ['patternIndicator' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternIndicator">Indicator</span>',
     'patternZoneName' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternZoneName">Zone name</span>',
     'patternIPType' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternIPType">IP Type</span>',
     'patternHost' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternHost">Host</span>',
     'patternFQDN' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternFQDN">FQDN</span>',
-    'patternSeparator' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternSeparator">'.$firewallZoneSettings->separator.'</span>'];
+    'patternSeparator' => '<span class="label label-default" style="margin-right:5px;"><input type="hidden" value="patternSeparator">'.escape_input($firewallZoneSettings->separator).'</span>'];
 ?>
 
 <script>
@@ -128,7 +129,7 @@ $(function() {
     <tr>
         <td><?php print _('Maximum zone name length'); ?></td>
         <td style="width:120px;">
-            <input type="text" class="form-control input-sm" name="zoneLength" value="<?php print $firewallZoneSettings->zoneLength; ?>">
+            <input type="text" class="form-control input-sm" name="zoneLength" value="<?php print (int) $firewallZoneSettings->zoneLength; ?>">
         </td>
         <td>
             <span class="text-muted"><?php print _('Choose a maximum length of the zone name.<br>The default: 3, maximum: 31 characters.<br>(keep in mind that your firewall may have a limit for the length of zone names or address objects )'); ?></span>
@@ -140,11 +141,11 @@ $(function() {
         <td><?php print _('Zone generator method'); ?></td>
         <td>
             <select name="zoneGenerator" class="form-control input-w-auto input-sm" style="width:110px;">
-                <?php foreach ($firewallZoneSettings->zoneGeneratorType as $key => $generator) {
+                <?php foreach ($firewallZoneSettings->zoneGeneratorType ?? [] as $key => $generator) {
                     if ($firewallZoneSettings->zoneGenerator == $key) {
-                        print '<option value='.$key.' selected>'.$generator.'</option>';
+                        print '<option value="'.(int) $key.'" selected>'.escape_input($generator).'</option>';
                     } else {
-                        print '<option value='.$key.'>'.$generator.'</option>';
+                        print '<option value="'.(int) $key.'">'.escape_input($generator).'</option>';
                     }
                 }?>
             </select>
@@ -158,7 +159,7 @@ $(function() {
         <td><?php print _('Zone name padding'); ?></td>
         <td>
             <input type="checkbox" class="input-switch" name="padding" value="on" <?php if ($firewallZoneSettings->padding == 'on') {
-                print 'value="'.$firewallZoneSettings->padding.'" checked';
+                print 'value="'.escape_input($firewallZoneSettings->padding).'" checked';
             } ?>>
         </td>
         <td>
@@ -170,7 +171,7 @@ $(function() {
         <td><?php print _('Zone name strict mode'); ?></td>
         <td>
             <input type="checkbox" class="input-switch" name="strictMode" value="on" <?php if ($firewallZoneSettings->strictMode == 'on') {
-                print 'value="'.$firewallZoneSettings->strictMode.'" checked';
+                print 'value="'.escape_input($firewallZoneSettings->strictMode).'" checked';
             } ?>>
         </td>
         <td>
@@ -207,7 +208,7 @@ $(function() {
         <td><?php print _('Autogenerate address objects'); ?></td>
         <td>
             <input type="checkbox" class="input-switch" name="autogen" value="on" <?php if ($firewallZoneSettings->autogen == 'on') {
-                print 'value="'.$firewallZoneSettings->autogen.'" checked';
+                print 'value="'.escape_input($firewallZoneSettings->autogen).'" checked';
             } ?>>
         </td>
         <td>
@@ -218,7 +219,7 @@ $(function() {
     <tr>
         <td><?php print _('IPv4 address type alias'); ?></td>
         <td>
-            <input type="text" class="form-control input-sm" name="ipType[0]" value="<?php print $firewallZoneSettings->ipType['0']; ?>">
+            <input type="text" class="form-control input-sm" name="ipType[0]" value="<?php print escape_input($firewallZoneSettings->ipType['0']); ?>">
         </td>
         <td rowspan="2">
             <span class="text-muted"><?php print _('Address type aliases are used to indicate a IPv4 or IPv6 address object.'); ?></span>
@@ -227,14 +228,14 @@ $(function() {
     <tr>
         <td><?php print _('IPv6 address type alias'); ?></td>
         <td>
-            <input type="text" class="form-control input-sm" name="ipType[1]" value="<?php print $firewallZoneSettings->ipType['1']; ?>">
+            <input type="text" class="form-control input-sm" name="ipType[1]" value="<?php print escape_input($firewallZoneSettings->ipType['1']); ?>">
         </td>
     </tr>
     <!-- separator -->
     <tr>
         <td><?php print _('Separator'); ?></td>
         <td>
-            <input type="text" class="form-control input-sm" name="separator" value="<?php print $firewallZoneSettings->separator; ?>">
+            <input type="text" class="form-control input-sm" name="separator" value="<?php print escape_input($firewallZoneSettings->separator); ?>">
         </td>
         <td>
             <span class="text-muted"><?php print _('The separator is used to keep the name of address objects tidy.'); ?></span>
@@ -244,7 +245,7 @@ $(function() {
     <tr>
         <td><?php print _('Own zone indicator'); ?></td>
         <td>
-            <input type="text" class="form-control input-sm" name="indicator[0]" value="<?php print $firewallZoneSettings->indicator['0']; ?>">
+            <input type="text" class="form-control input-sm" name="indicator[0]" value="<?php print escape_input($firewallZoneSettings->indicator['0']); ?>">
         </td>
         <td rowspan="2">
             <span class="text-muted"><?php print _('The indicator is used to indicate a zone wether is owned by the company or by a customer.<br>It is the leading character of the zone name but will be separated from the zone name in the database.'); ?></span>
@@ -253,7 +254,7 @@ $(function() {
     <tr>
         <td><?php print _('Customer zone indicator'); ?></td>
         <td>
-            <input type="text" class="form-control input-sm" name="indicator[1]" value="<?php print $firewallZoneSettings->indicator['1']; ?>">
+            <input type="text" class="form-control input-sm" name="indicator[1]" value="<?php print escape_input($firewallZoneSettings->indicator['1']); ?>">
         </td>
     </tr>
     <!-- address object pattern -->
@@ -318,9 +319,9 @@ while ($patternCount <= 4) {
                 <?php
 foreach ($firewallZoneSettings->subnetPatternValues ?? [] as $key => $subnetObjectPattern) {
     if ($firewallZoneSettings->subnetPattern == $key) {
-        print '<option value='.$key.' selected>'.$subnetObjectPattern.'</option>';
+        print '<option value="'.escape_input($key).'" selected>'.escape_input($subnetObjectPattern).'</option>';
     } else {
-        print '<option value='.$key.'>'.$subnetObjectPattern.'</option>';
+        print '<option value="'.escape_input($key).'">'.escape_input($subnetObjectPattern).'</option>';
     }
 }?>
             </select>
@@ -337,10 +338,10 @@ foreach ($firewallZoneSettings->subnetPatternValues ?? [] as $key => $subnetObje
         <td>
             <?php
             foreach ($firewallZoneSettings->zoneGeneratorType ?? [] as $key => $value) {
-                print '<input type="hidden" name="zoneGeneratorType['.$key.']" value="'.$value.'">';
+                print '<input type="hidden" name="zoneGeneratorType['.(int) $key.']" value="'.escape_input($value).'">';
             }
 foreach ($firewallZoneSettings->subnetPatternValues ?? [] as $key => $value) {
-    print '<input type="hidden" name="subnetPatternValues['.$key.']" value="'.$value.'">';
+    print '<input type="hidden" name="subnetPatternValues['.escape_input($key).']" value="'.escape_input($value).'">';
 } ?>
         </td>
         <td style="text-align: right">

@@ -13,7 +13,11 @@ $User->is_admin();
 $csrf = $User->Crypto->csrf_session_token();
 
 // current policy
+// passwordPolicy is a __no_html_escape__ column (db/SCHEMA.sql), so its values were never escaped by the database layer
 $policy = db_json_decode($User->settings->passwordPolicy);
+if (! is_object($policy)) {
+    $policy = new Params;
+}
 ?>
 
 <!-- title -->
@@ -34,7 +38,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Minimum length'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="minLength" maxlength="3" value="<?php print $policy->minLength; ?>">
+        <input type="text" class="form-control input-sm" name="minLength" maxlength="3" value="<?php print (int) $policy->minLength; ?>">
         <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
     </td>
     <td class="info2"><?php print _('Minimum password length'); ?></td>
@@ -43,7 +47,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Maximum length'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="maxLength" maxlength="3" value="<?php print $policy->maxLength; ?>">
+        <input type="text" class="form-control input-sm" name="maxLength" maxlength="3" value="<?php print (int) $policy->maxLength; ?>">
     </td>
     <td class="info2"><?php print _('Maximum password length'); ?></td>
 </tr>
@@ -51,7 +55,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Minimum numbers'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="minNumbers" maxlength="3" value="<?php print $policy->minNumbers; ?>">
+        <input type="text" class="form-control input-sm" name="minNumbers" maxlength="3" value="<?php print (int) $policy->minNumbers; ?>">
     </td>
     <td class="info2"><?php print _('Minimum number of numbers'); ?></td>
 </tr>
@@ -59,7 +63,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Minimum letters'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="minLetters" maxlength="3" value="<?php print $policy->minLetters; ?>">
+        <input type="text" class="form-control input-sm" name="minLetters" maxlength="3" value="<?php print (int) $policy->minLetters; ?>">
     </td>
     <td class="info2"><?php print _('Minimum number of letters'); ?></td>
 </tr>
@@ -67,7 +71,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Minimum lowercase letter'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="minLowerCase" maxlength="3" value="<?php print $policy->minLowerCase; ?>">
+        <input type="text" class="form-control input-sm" name="minLowerCase" maxlength="3" value="<?php print (int) $policy->minLowerCase; ?>">
     </td>
     <td class="info2"><?php print _('Minimum number of lowercase letters'); ?></td>
 </tr>
@@ -75,7 +79,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Minimum uppercase letter'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="minUpperCase" maxlength="3" value="<?php print $policy->minUpperCase; ?>">
+        <input type="text" class="form-control input-sm" name="minUpperCase" maxlength="3" value="<?php print (int) $policy->minUpperCase; ?>">
     </td>
     <td class="info2"><?php print _('Minimum number of uppercase letters'); ?></td>
 </tr>
@@ -83,7 +87,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Minimum symbols'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="minSymbols" maxlength="3" value="<?php print $policy->minSymbols; ?>">
+        <input type="text" class="form-control input-sm" name="minSymbols" maxlength="3" value="<?php print (int) $policy->minSymbols; ?>">
     </td>
     <td class="info2"><?php print _('Minimum number of symbols'); ?></td>
 </tr>
@@ -91,7 +95,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Maximum symbols'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="maxSymbols" maxlength="3" value="<?php print $policy->maxSymbols; ?>">
+        <input type="text" class="form-control input-sm" name="maxSymbols" maxlength="3" value="<?php print (int) $policy->maxSymbols; ?>">
     </td>
     <td class="info2"><?php print _('Maximum number of symbols'); ?></td>
 </tr>
@@ -99,7 +103,7 @@ $policy = db_json_decode($User->settings->passwordPolicy);
 <tr>
     <td><?php print _('Symbols'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="allowedSymbols" value="<?php print $policy->allowedSymbols; ?>">
+        <input type="text" class="form-control input-sm" name="allowedSymbols" value="<?php print escape_input($policy->allowedSymbols ?? ''); ?>">
     </td>
     <td class="info2"><?php print _('List of allowed symbols. csv separated.'); ?></td>
 </tr>

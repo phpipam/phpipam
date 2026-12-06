@@ -93,11 +93,26 @@ function is_blank($data)
 /**
  * Escape HTML and quotes in user provided input
  *
- * @param  string  $data
+ * @param  mixed  $data
  * @return string
  */
 function escape_input($data)
 {
+    // Arrays and objects have no printable HTML representation: strlen() and
+    // return what print() shows for them - 'Array' for an array, nothing for an object.
+
+    if (is_array($data)) {
+        return 'Array';
+    }
+
+    if (is_object($data)) {
+        if (! method_exists($data, '__toString')) {
+            return '';
+        }
+
+        $data = (string) $data;
+    }
+
     if (is_blank($data)) {
         return '';
     }

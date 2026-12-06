@@ -18,7 +18,15 @@ if ($POST->action != 'add') {
 
     // feth method settings
     $method_settings = $Admin->fetch_object('usersAuthMethod', 'id', $POST->id);
+    if (! is_object($method_settings)) {
+        $Result->die('danger', _('Invalid ID'), true);
+    }
+
+    // params is a __no_html_escape__ column (db/SCHEMA.sql): its values are never escaped by the database layer, method_settings->params must use escape_input() on output.
     $method_settings->params = db_json_decode($method_settings->params);
+    if (! is_object($method_settings->params)) {
+        $method_settings->params = new StdClass;
+    }
 } else {
     $method_settings = new StdClass;
     // set default values
@@ -84,7 +92,7 @@ foreach ($User->fetch_available_server_http_auth_vars() as $v) {
     <tr>
         <td><?php print _('Prefix (Domain\)'); ?></td>
         <td>
-            <input type="text" name="prefix" class="form-control input-sm" value="<?php print @$method_settings->params->prefix; ?>" <?php print $delete; ?>>
+            <input type="text" name="prefix" class="form-control input-sm" value="<?php print escape_input($method_settings->params->prefix ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="info2">
             <?php print _('Server variable must begin with prefix and it will be removed)'); ?>
