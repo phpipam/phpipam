@@ -27,7 +27,7 @@
     }
   ],
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "ext-ctype": "*",
     "ext-curl": "*",
     "ext-dom": "*",
@@ -57,7 +57,7 @@
   },
   "config": {
     "platform": {
-      "php": "8.2"
+      "php": "8.3"
     },
     "sort-packages": true,
     "allow-plugins": {

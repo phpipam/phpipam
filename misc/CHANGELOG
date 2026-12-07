@@ -17,6 +17,7 @@
 
     Enhancements, changes:
     ----------------------------
+    + Minimum PHP version raised to 8.3.0;
     + Add vendormacs.json update script to functions/scripts;
     + Active Directory authentication SSL/TLS and port validation;
 
@@ -36,6 +37,7 @@
     + User account notification email no longer contains the account password;
     + Search no longer discloses subnets and addresses the user has no access to;
     + Missing is_admin gates and CSRF checks in export paths;
+    + Update composer dependencies - fixes 8 PHPMailer advisories;
 
 == 1.9.0
 

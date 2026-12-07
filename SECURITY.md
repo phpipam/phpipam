@@ -13,6 +13,8 @@ Please report suspected security vulnerabilities to the contacts below. We will 
 - Gary Allan (maintainer) github@gallan.co.uk
 - Miha Petkovsek (owner) miha.petkovsek@gmail.com
 
+Please submit reports via plain email and/or MARKDOWN.md atachments.
+
 ## Guidelines
 
 CVE numbers will not be provided by the phpIPAM project due to lack of resources to manage their lifecycle. If you require a CVE number please obtain prior to reporting a vulnerability and include with your submission.
