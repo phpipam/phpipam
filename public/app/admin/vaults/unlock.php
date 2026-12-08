@@ -15,12 +15,14 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode();
 
 // create csrf token
 $csrf = $User->Crypto->csrf_session_token();
 
 // make sure user has access
-if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
+if ($User->get_module_permissions('vaults') < User::ACCESS_R) {
     $Result->die('danger', _('Insufficient privileges').'.', true);
 }
 
@@ -51,7 +53,7 @@ $vault === false ? $Result->die('danger', _('Invalid ID')) : null;
         </td>
         <td>
             <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
-            <input type="hidden" name="vaultId" value="<?php print $vault->id; ?>">
+            <input type="hidden" name="vaultid" value="<?php print $vault->id; ?>">
             <input type="password" class="form-control input-sm" name="vaultpass">
         </td>
     </tr>

@@ -17,7 +17,7 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
     $custom_fields_v = $Tools->fetch_custom_fields('vaults');
 
     // create new Vault
-    if ($User->get_module_permissions('vaults') == User::ACCESS_RWA) {
+    if ($User->get_module_permissions('vaults') >= User::ACCESS_RWA) {
         print "<button class='btn btn-sm btn-default open_popup' style='margin-bottom:10px;' data-script='app/admin/vaults/edit.php' data-class='700' data-action='add'><i class='fa fa-plus'></i> "._('Create Vault').'</button>';
     }
 
@@ -42,7 +42,7 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
         print "<th data-sortable='true' data-width='120' data-width-unit='px'>"._('Status').'</th>';
         print '<th data-sortable="true">'._('Description').'</th>';
         // custom
-        if (is_array(@$custom_fields_v)) {
+        if ($custom_fields_v !== []) {
             foreach ($custom_fields_v as $field) {
                 print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
@@ -66,8 +66,10 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
 
         if (is_array($all_vaults_grouped) && $all_vaults_grouped != []) {
             foreach ($all_vaults_grouped as $a) {
-                // set link
-                if (isset($_SESSION['vault'.$a->id]) && $User->Crypto->decrypt($a->test, $_SESSION['vault'.$a->id]) !== false) {
+                // set link - use the same tier-aware check as every vault handler, so a
+                // secret that is no longer usable cannot show this vault as unlocked
+                $vault_unlocked = $User->Crypto->vault_session_secret($a) !== false;
+                if ($vault_unlocked) {
                     $href = '<a class="btn btn-xs btn-success" href="'.create_link('tools', 'vaults', $a->id).'">'.$a->name.'</a>';
                     $status = 'Unlocked';
                 } else {
@@ -78,10 +80,10 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
                 print '<tr class="text-top">';
                 print '    <td><i class="'.$icon.'"></i> '.$href.'</td>';
                 print '    <td>'._($status).'</td>';
-                print '    <td class="text-muted">'.$a->description.'</td>'."\n";
+                print '    <td class="text-muted">'.($a->description ?? '').'</td>'.PHP_EOL;
 
                 // custom fields
-                if (is_array(@$custom_fields_v)) {
+                if ($custom_fields_v !== []) {
                     foreach ($custom_fields_v as $field) {
                         print "<td class='hidden-xs hidden-sm hidden-md'>";
 
@@ -103,14 +105,20 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
                 // add/remove vaults
                 print "    <td class='actions'>";
                 print "    <div class='btn-group'>";
-                if (isset($_SESSION['vault'.$a->id]) && $User->Crypto->decrypt($a->test, $_SESSION['vault'.$a->id]) !== false) {
-                    print "        <button class='btn btn-xs btn-success open_popup' data-script='app/admin/vaults/lock.php' data-class='500' data-id='{$a->id}' rel='tooltip' title='"._('Lock Vault')."'><i class='fa fa-lock'></i></button>";
+                if ($vault_unlocked) {
+                    print "        <button class='btn btn-xs btn-success open_popup' data-script='app/admin/vaults/lock.php' data-class='500' data-id='{$a->id}' data-csrf_cookie='{$User->Crypto->csrf_session_token()}' rel='tooltip' title='"._('Lock Vault')."'><i class='fa fa-lock'></i></button>";
                 } else {
                     print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/unlock.php' data-class='500' data-id='{$a->id}' rel='tooltip' title='"._('Unlock Vault')."'><i class='fa fa-unlock'></i></button>";
                 }
 
-                print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='edit' data-id='{$a->id}' rel='tooltip' title='"._('Edit Vault details')."'><i class='fa fa-pencil'></i></button>";
-                print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='delete' data-id='{$a->id}' rel='tooltip' title='"._('Remove Vault')."'><i class='fa fa-times'></i></button>";
+                if ($User->get_module_permissions('vaults') >= User::ACCESS_RW) {
+                    print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='edit' data-id='{$a->id}' data-csrf_cookie='{$User->Crypto->csrf_session_token()}' rel='tooltip' title='"._('Edit Vault details')."'><i class='fa fa-pencil'></i></button>";
+                }
+
+                if ($User->get_module_permissions('vaults') >= User::ACCESS_RWA) {
+                    print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vaults/edit.php' data-class='700' data-action='delete' data-id='{$a->id}' data-csrf_cookie='{$User->Crypto->csrf_session_token()}' rel='tooltip' title='"._('Remove Vault')."'><i class='fa fa-times'></i></button>";
+                }
+
                 print '    </div>';
                 print '</td>';
 

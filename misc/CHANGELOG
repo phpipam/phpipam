@@ -39,6 +39,7 @@
     + Search no longer discloses subnets and addresses the user has no access to;
     + Missing is_admin gates and CSRF checks in export paths;
     + HTML escape prints derived from JSON and markdown columns;
+    + Cross vault modification and deletion;
     + Update composer dependencies - fixes 8 PHPMailer advisories;
 
 == 1.9.0
