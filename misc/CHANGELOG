@@ -11,6 +11,7 @@
     Security Fixes:
     ----------------------------
     + HTML escape prints derived from JSON and markdown columns;
+    + Cross vault modification and deletion;
 
 == 1.9.3
 

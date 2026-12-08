@@ -16,12 +16,25 @@ if (! isset($Tools)) {
     $Tools = new Tools($Database);
 }
 
+if (! isset($Result)) {
+    $Result = new Result;
+}
+
 // verify that user is logged in, to guard against direct access of page and possible exploits
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
+
+// validate CSRF token submitted with the upload form
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    print '{"status":"error", "error":"Invalid CSRF cookie"}';
+    exit;
+}
 
 // make sure user has access
 if ($User->get_module_permissions('vaults') < User::ACCESS_RW) {
-    $Result->show('danger', _('Insufficient privileges').'.', true, true);
+    print '{"status":"error", "error":"Insufficient privileges"}';
+    exit;
 }
 
 // Don't corrupt output with php errors!
@@ -32,8 +45,7 @@ disable_php_errors();
  *************************************************/
 
 /* get extension */
-$filename = $_FILES['file']['name'];
-$filename = explode('.', (string) $filename);
+$filename = explode('.', (string) ($_FILES['file']['name'] ?? ''));
 $filename = end($filename);
 
 /* list of permitted file extensions */

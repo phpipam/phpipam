@@ -11,8 +11,8 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
 elseif (! is_numeric($GET->subnetId)) {
     $Result->show('danger', _('Invalid ID'), false);
 } else {
-    // set vaultx pass variable
-    $vault_id = 'vault'.$GET->subnetId;
+    // cast to int so a padded or whitespace-surrounded value cannot reach the fetch as a string
+    $GET->subnetId = (int) $GET->subnetId;
     $vault = $Tools->fetch_object('vaults', 'id', $GET->subnetId);
 
     if (! is_object($vault)) {

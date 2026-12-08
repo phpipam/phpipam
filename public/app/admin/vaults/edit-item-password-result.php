@@ -29,10 +29,20 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
     $Result->show('danger', _('Invalid CSRF cookie'), true);
 }
 
+// validate action - reject anything that is not add/edit/delete before touching the vault
+$Admin->validate_action();
+
 // fetch vault details
-$vault = $Admin->fetch_object('vaults', 'id', $POST->vaultId);
+$vault = $Admin->fetch_object('vaults', 'id', $POST->vaultid);
 if (! is_object($vault)) {
     $Result->show('danger', _('Invalid ID'), true);
+}
+
+// the session must hold a secret that decrypts this vault, and it is the only
+// secret that may be used to (de)crypt its items
+$vault_secret = $User->Crypto->vault_session_secret($vault);
+if ($vault_secret === false) {
+    $Result->die('danger', _('Cannot unlock vault'));
 }
 
 // fetch custom fields
@@ -61,6 +71,20 @@ if ($POST->action != 'delete') {
 if (count($error) > 0) {
     $Result->show('danger', $error, true);
 } else {
+    // for edit and delete the item must exist and belong to the supplied vault,
+    // so an item of a locked vault cannot be mutated with another vault's secret
+    if ($POST->action != 'add') {
+        $vault_item = $Tools->fetch_object('vaultItems', 'id', $POST->id);
+        if (! is_object($vault_item) || (int) $vault_item->vaultId !== (int) $vault->id) {
+            $Result->die('danger', _('Invalid ID'));
+        }
+        // only password items may be mutated by the password handler, otherwise a
+        // certificate item in the same vault would be overwritten with a password
+        if ($vault_item->type !== 'password') {
+            $Result->die('danger', _('Invalid ID'));
+        }
+    }
+
     // compose values to be encrypted
     $values_array = [
         'name' => $POST->name,
@@ -72,7 +96,7 @@ if (count($error) > 0) {
     // create array of values for modification
     $values = [
         'id' => $POST->id,
-        'values' => $User->Crypto->encrypt(json_encode($values_array), $_SESSION['vault'.$vault->id]),
+        'values' => $User->Crypto->encrypt(json_encode($values_array), $vault_secret),
     ];
 
     // add test

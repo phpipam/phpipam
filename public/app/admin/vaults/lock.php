@@ -19,8 +19,12 @@ $User->check_user_session();
 $User->check_maintaneance_mode();
 
 // make sure user has access
-if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
+if ($User->get_module_permissions('vaults') < User::ACCESS_R) {
     $Result->show('danger', _('Insufficient privileges').'.', true, true);
+}
+
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
 }
 
 // fetch vault
@@ -30,7 +34,7 @@ if (! is_object($vault)) {
 }
 
 // delete session
-unset($_SESSION['vault'.$vault->id]);
+$User->Crypto->vault_session_secret_clear($vault->id);
 
 // OK, redirect
 $Result->show('success', _('Vault locked').'.', false, true, false, false, true);

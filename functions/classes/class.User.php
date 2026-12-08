@@ -181,6 +181,7 @@ class User extends Common_functions implements User_interface
 
         // initialize Crypto
         $this->Crypto = new Crypto;
+        $this->Crypto->set_user($this);
 
         if (PHP_SAPI !== 'cli') {
             // register new session

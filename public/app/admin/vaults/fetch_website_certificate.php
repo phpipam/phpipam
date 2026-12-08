@@ -15,6 +15,8 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
 
 function die_with_error($msg)
 {
@@ -26,9 +28,17 @@ function php_error_handler($errno, $errstr)
     exit(_('Error').': '.$errstr);
 }
 
-// make sure user has access
-if ($User->get_module_permissions('vaults') < User::ACCESS_RWA) {
+// make sure user has access. Fetching a certificate from a website only returns
+// the public chain to the form, it writes nothing, so ACCESS_R is enough;
+// storing it as a vault item goes through edit-item-certificate-result.php (ACCESS_RW).
+if ($User->get_module_permissions('vaults') < User::ACCESS_R) {
     die_with_error(_('Insufficient privileges'));
+}
+
+// this opens an outbound socket to a caller-supplied URL, so require the CSRF
+// token that the certificate popup renders into its form.
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    die_with_error(_('Invalid CSRF cookie'));
 }
 
 // check posted url
