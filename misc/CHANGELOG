@@ -4,6 +4,10 @@
     ----------------------------
     + PHP8 compatibility fixes;
 
+    Enhancements, changes:
+    ----------------------------
+    + Vendored jQuery updated to 3.8.0 and Leaflet to 1.9.4;
+
     Security Fixes:
     ----------------------------
     + HTML escape prints derived from JSON and markdown columns;

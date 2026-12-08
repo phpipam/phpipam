@@ -37,7 +37,7 @@ $settings = $Tools->get_settings();
     <?php } ?>
 
     <!-- js -->
-    <script src="js/jquery-3.7.1.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
+    <script src="js/jquery-3.8.0.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
     <script src="js/bootstrap.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
     <script src="js/bootstrap.custom.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
     <script>
