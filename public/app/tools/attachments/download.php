@@ -16,6 +16,7 @@ try {
     $Attachments = new Attachments($Database, $User);
     $attachment = $Attachments->get($id);
     $file = $Attachments->file($attachment);
+    $headers = $Attachments->delivery_headers($attachment, $file, ($_GET['open'] ?? null) === '1');
     $handle = fopen($file, 'rb');
     if ($handle === false) {
         throw new AttachmentException(_('Attachment file is unavailable'));
@@ -26,14 +27,11 @@ try {
     attachment_error(_('Unable to load attachment'), 500);
 }
 
-// Always download user uploads instead of rendering active content in our origin.
-$name = html_entity_decode($attachment->original_filename, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-header('Content-Type: application/octet-stream');
-header("Content-Disposition: attachment; filename=\"attachment\"; filename*=UTF-8''".rawurlencode($name));
+foreach ($headers as $value) {
+    header($value);
+}
+
 header('Content-Length: '.fstat($handle)['size']);
-header('Cache-Control: private, no-store');
-header('X-Content-Type-Options: nosniff');
-header("Content-Security-Policy: sandbox; default-src 'none'");
 session_write_close();
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     fpassthru($handle);

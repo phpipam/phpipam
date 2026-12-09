@@ -3,6 +3,10 @@
 // Test-only adapter. Run via test_service.py, never deploy this as an application.
 require __DIR__.'/../../functions/classes/class.Attachments.php';
 
+if (! function_exists('_')) {
+    throw new RuntimeException('The attachment test harness requires the PHP gettext extension');
+}
+
 class Config
 {
     public static function ValueOf($key)
@@ -102,6 +106,11 @@ try {
         case 'download':
             $file = $attachments->file($attachments->get((int) $_GET['id']));
             $result = ['sha256' => hash_file('sha256', $file)];
+            break;
+        case 'headers':
+            $attachment = $attachments->get((int) $_GET['id']);
+            $file = $attachments->file($attachment);
+            $result = $attachments->delivery_headers($attachment, $file, ($_GET['open'] ?? null) === '1');
             break;
         case 'delete':
             $attachments->delete((int) $_GET['id']);

@@ -136,6 +136,44 @@ class Attachments
         return $file;
     }
 
+    /**
+     * Only explicitly supported, revalidated formats may be displayed inline.
+     * Ignore the original filename and database MIME type when choosing headers.
+     */
+    public function delivery_headers(object $attachment, string $file, bool $inline = false): array
+    {
+        $mime = 'application/octet-stream';
+        if ($inline) {
+            if (! extension_loaded('fileinfo')) {
+                throw new AttachmentException(_('The PHP fileinfo extension is required to open attachments'));
+            }
+
+            $detected = (new finfo(FILEINFO_MIME_TYPE))->file($file);
+            if (! isset(self::TYPES[$detected]) || ! str_ends_with($attachment->stored_filename, '.'.self::TYPES[$detected])) {
+                throw new AttachmentException(_('This attachment cannot be opened in the browser'));
+            }
+
+            $mime = $detected;
+        }
+
+        $name = html_entity_decode($attachment->original_filename, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $disposition = $inline ? 'inline' : 'attachment';
+        // Let the browser's native PDF/image viewer handle allowlisted content.
+        $policy = $inline
+            ? "default-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+            : "sandbox; default-src 'none'; frame-ancestors 'none'";
+
+        return [
+            'Content-Type: '.$mime,
+            'Content-Disposition: '.$disposition.'; filename="attachment"; filename*=UTF-8\'\''.rawurlencode($name),
+            'Cache-Control: private, no-store',
+            'X-Content-Type-Options: nosniff',
+            'Content-Security-Policy: '.$policy,
+            'Cross-Origin-Opener-Policy: same-origin',
+            'Referrer-Policy: no-referrer',
+        ];
+    }
+
     public function upload(string $type, int $id, array $files, string $description): void
     {
         $this->check_object($type, $id, true);
