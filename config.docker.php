@@ -110,3 +110,6 @@ $session_storage = 'database';
  * General tweaks
  ******************************/
 $config['footer_message'] = file_env('IPAM_FOOTER_MESSAGE', $config['footer_message']);
+
+// Optional volume outside /phpipam/public; empty disables attachments.
+$attachments_path = file_env('IPAM_ATTACHMENTS_PATH', '');

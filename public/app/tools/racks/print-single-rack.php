@@ -185,6 +185,11 @@ if (isset($error)) { ?>
         print "<tr><td colspan='2'><hr></td></tr>";
     }
 
+    // File attachments
+    $attachment_type = 'rack';
+    $attachment_object_id = $rack->id;
+    include __DIR__.'/../attachments/list.php';
+
     // attached devices
     if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
         print '<tr>';
