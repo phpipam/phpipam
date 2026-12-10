@@ -57,6 +57,11 @@ else {
                 $location->description = 'Location not set for this racks.';
             } else {
                 $location = $Tools->fetch_object('locations', 'id', $location_id);
+                // dangling rack.location : same fallback as print-racks-list.php, and $location->name below would fatal on a false return
+                if (! is_object($location)) {
+                    $location = new StdClass;
+                    $location->name = _('Invalid location');
+                }
             }
             $class = isset($GET->sPage) && $GET->sPage == $location_id ? 'active' : '';
             print " <li role='presentation' class='$class'><a href='".create_link('tools', 'racks', 'map', $location_id)."'>$location->name</a></li>";

@@ -51,6 +51,8 @@ if (isset($objects['vrf'])) {
     print '<tbody>';
     $m = 0;
     foreach ($vrfs as $vrf) {
+        // odd / even striping
+        $class = $m % 2 == 0 ? 'odd' : 'even';
         // start - VLAN details
         print "<tr class='$class change'>";
         print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'vrf', $vrf->vrfId)."'><i class='fa fa-cloud prefix'></i> ".$vrf->name.'</a></td>';

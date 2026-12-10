@@ -34,6 +34,9 @@ if ($Subnets->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA
 $groups = $Admin->fetch_all_objects('userGroups', 'g_name');
 // get subnet details
 $subnet = $Subnets->fetch_subnet(null, $POST->subnetId);
+if (! is_object($subnet)) {
+    $Result->die('danger', _('Invalid ID'), true);
+}
 ?>
 
 
