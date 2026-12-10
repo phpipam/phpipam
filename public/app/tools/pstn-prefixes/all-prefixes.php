@@ -1,4 +1,23 @@
- <h4><?php print _('List of PSTN prefixes'); ?></h4>
+<?php
+/**
+ * Script to print locations
+ ***************************/
+
+// verify that user is logged in
+$User->check_user_session();
+
+// perm check
+if ($User->settings->enablePSTN != '1') {
+    $Result->die('danger', _('PSTN prefixes module disabled.'));
+}
+
+// perm check
+if ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
+
+?>
+<h4><?php print _('List of PSTN prefixes'); ?></h4>
 <hr>
 
 <div class="btn-group">
@@ -9,72 +28,57 @@
 <br>
 
 <?php
+// fetch all locations
+$all_prefixes = $Tools->fetch_all_prefixes();
 
-/**
- * Script to print locations
- ***************************/
+$colspan = $User->get_module_permissions('pstn') >= User::ACCESS_RWA ? 9 : 8;
 
-// verify that user is logged in
-$User->check_user_session();
-
-// perm check
-if ($User->get_module_permissions('pstn') == User::ACCESS_NONE) {
-    $Result->show('danger', _('You do not have permissions to access this module'), false);
+// table
+print "<table id='manageSubnets' class='table sorted table-striped table-top table-td-top' data-cookie-id-table='pstn_p'>";
+// headers
+print '<thead>';
+print '<tr>';
+print ' <th>'._('Prefix').'</th>';
+print ' <th>'._('Name').'</th>';
+print ' <th>'._('Range').'</th>';
+print ' <th>'._('Start').'</th>';
+print ' <th>'._('Stop').'</th>';
+print ' <th>'._('Numbers').'</th>';
+// the header gates below must match the body gates in Tools::print_menu_prefixes() : the device
+// column is readable with devices ACCESS_R, the actions column is present for every user who can
+// read PSTN and its links are gated RW/RWA inside that method.
+if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
+    print ' <th>'._('Device').'</th>';
 }
-// check that location support isenabled
-elseif ($User->settings->enablePSTN != '1') {
-    $Result->show('danger', _('PSTN prefixes module disabled.'), false);
-} else {
-    // fetch all locations
-    $all_prefixes = $Tools->fetch_all_prefixes();
+if (is_array($custom)) {
+    foreach ($custom as $field) {
+        if (! in_array($field['name'], $hidden_custom_fields)) {
+            print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        }
+    }
+}
+if ($User->get_module_permissions('pstn') >= User::ACCESS_R) {
+    print " <th style='width:80px'></th>";
+}
+print '</tr>';
+print '</thead>';
 
-    $colspan = $User->get_module_permissions('pstn') >= User::ACCESS_RWA ? 9 : 8;
+print '<tbody>';
 
-    // table
-    print "<table id='manageSubnets' class='table sorted table-striped table-top table-td-top' data-cookie-id-table='pstn_p'>";
-    // headers
-    print '<thead>';
+// if none than print
+if ($all_prefixes === false) {
     print '<tr>';
-    print ' <th>'._('Prefix').'</th>';
-    print ' <th>'._('Name').'</th>';
-    print ' <th>'._('Range').'</th>';
-    print ' <th>'._('Start').'</th>';
-    print ' <th>'._('Stop').'</th>';
-    print ' <th>'._('Numbers').'</th>';
-    if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
-        print ' <th>'._('Device').'</th>';
-    }
-    if (is_array($custom)) {
-        foreach ($custom as $field) {
-            if (! in_array($field['name'], $hidden_custom_fields)) {
-                print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
-                $colspan++;
-            }
-        }
-    }
-    if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
-        print " <th style='width:80px'></th>";
-    }
+    print " <td colspan='$colspan'>".$Result->show('info', _('No PSTN prefixes configured'), false, false, true).'</td>';
     print '</tr>';
-    print '</thead>';
-
-    print '<tbody>';
-
-    // if none than print
-    if ($all_prefixes === false) {
-        print '<tr>';
-        print " <td colspan='$colspan'>".$Result->show('info', _('No PSTN prefixes configured'), false, false, true).'</td>';
-        print '</tr>';
+} else {
+    $html = $Tools->print_menu_prefixes($User->user, $all_prefixes, $custom);
+    if ($html !== false) {
+        print implode("\n", $html);
     } else {
-        $html = $Tools->print_menu_prefixes($User->user, $all_prefixes, $custom);
-        if ($html !== false) {
-            print implode("\n", $html);
-        } else {
-            print '<tr>';
-            print " <td colspan='$colspan'>".$Result->show('info', _('No PSTN prefixes available'), false, false, true).'</td>';
-            print '</tr>';
-        }
+        print '<tr>';
+        print " <td colspan='$colspan'>".$Result->show('info', _('No PSTN prefixes available'), false, false, true).'</td>';
+        print '</tr>';
     }
-    print '</tbody>';
-    print '</table>';
 }
+print '</tbody>';
+print '</table>';

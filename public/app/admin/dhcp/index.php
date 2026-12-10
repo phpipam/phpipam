@@ -1,8 +1,15 @@
 <?php
 // verify that user is logged in
 $User->check_user_session();
-// perm check
-$User->check_module_permissions('dhcp', User::ACCESS_R, true, false);
+
+// check that DHCP support is enabled
+if ($User->settings->enableDHCP != 1) {
+    $Result->die('info', _('Please enable DHCP module under server management'));
+}
+
+if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
 
 // valid tabs
 $tabs = ['subnets', 'leases', 'reservations', 'settings', 'config'];
@@ -12,16 +19,10 @@ $tabs = ['subnets', 'leases', 'reservations', 'settings', 'config'];
 <!-- display existing groups -->
 <h4><?php print _('DHCP management'); ?></h4>
 <hr><br>
-
-<?php
-// perm check
-if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
-    $Result->show('danger', _('You do not have permissions to access this module'), false);
-} elseif ($User->settings->enableDHCP == 1) { ?>
     <?php
     // validate DHCP settings - JSON
     if ($Tools->validate_json_string($User->settings->DHCP) === false) {
-        $Result->show('danger', 'Error parsing DHCP settings: '.$Tools->json_error, false);
+        $Result->warn('danger', 'Error parsing DHCP settings: '.$Tools->json_error);
 
         // settings
         include __DIR__.'/settings.php';
@@ -45,7 +46,7 @@ if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
 
         // check
         if (! in_array($GET->subnetId, $tabs)) {
-            $Result->show('danger', 'Invalid request', true);
+            $Result->die('danger', 'Invalid request');
         }
 
         // print
@@ -61,9 +62,9 @@ if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
         <?php
         // include file
         if (! file_exists(__DIR__.'/'.$GET->subnetId.'.php')) {
-            $Result->show('danger', 'Invalid request', true);
+            $Result->die('danger', 'Invalid request');
         } elseif (! in_array($GET->subnetId, $tabs)) {
-            $Result->show('danger', 'Invalid request', true);
+            $Result->die('danger', 'Invalid request');
         } else {
             include __DIR__.'/'.$GET->subnetId.'.php';
         }
@@ -71,8 +72,5 @@ if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
         </div>
         <?php
     }
-} else {
-    $Result->show('info', _('Please enable DHCP module under server management'), false);
-}
 ?>
 </div>

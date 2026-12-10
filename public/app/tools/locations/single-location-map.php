@@ -7,18 +7,19 @@
 // verify that user is logged in
 $User->check_user_session();
 
+// perm check
+if ($User->get_module_permissions('locations') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
+
 // fetch location
 if (! isset($location)) {
     $location = $Tools->fetch_object('locations', 'id', $location_index);
 }
 
-// perm check
-if ($User->get_module_permissions('locations') == User::ACCESS_NONE) {
-    $Result->show('danger', _('You do not have permissions to access this module'), false);
-}
 // if none than print
-elseif (! is_object($location)) {
-    $Result->show('info', 'Invalid location', false);
+if (! is_object($location)) {
+    $Result->warn('info', 'Invalid location');
 } else {
     $OSM = new OpenStreetMap($Database);
 
