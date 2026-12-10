@@ -30,11 +30,19 @@ if (! isset($POST->tableid) || is_blank($POST->tableid)) {
 } else {
     // fix table
     if ($POST->type == 'table') {
+        $fix = $Tools->get_table_fix($POST->tableid);
+        if ($fix === false || $fix === '') {
+            $Result->die('danger', _('Cannot get fix for table'));
+        }
         $Tools->fix_table($POST->tableid);
         $Result->warn('success', _('Table fixed'));
     }
     // fix field
     elseif ($POST->type == 'field') {
+        $fix = $Tools->get_field_fix($POST->tableid, $POST->fieldid);
+        if ($fix === false || $fix === '') {
+            $Result->die('danger', _('Cannot get fix for table field'));
+        }
         $Tools->fix_field($POST->tableid, $POST->fieldid);
         $Result->warn('success', _('Field fixed'));
     } else {

@@ -66,11 +66,6 @@ if ($Rewrite->is_api()) {
         // make upgrade and php build checks
         require __DIR__.'/../functions/checks/check_db_upgrade.php';  // check if database needs upgrade
         require __DIR__.'/../functions/checks/check_php_build.php';   // check for support for PHP modules and database connection
-        if ($GET->switch && $_SESSION['realipamusername'] && $GET->switch == 'back') {
-            $_SESSION['ipamusername'] = $_SESSION['realipamusername'];
-            unset($_SESSION['realipamusername']);
-            print '<script>window.location.href = "'.create_link().'";</script>';
-        }
 
         // set default pagesize
         if (! isset($_COOKIE['table-page-size'])) {

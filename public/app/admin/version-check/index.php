@@ -6,6 +6,8 @@
 
 // verify that user is logged in
 $User->check_user_session();
+// admin check
+$User->is_admin();
 
 print '<h4>phpIPAM version check</h4><hr>';
 
@@ -73,14 +75,18 @@ if (! empty($Tools->phpipam_releases)) {
         // pre-release ?
         $prerelease = ! is_numeric(str_replace(['Version', '.'], '', (string) $r->title)) ? "<span class='label label-danger'>Prerelease</span>" : '';
 
+        // download link ; an atom entry can carry one or several <link> elements
+        $link = is_array($r->link ?? null) ? ($r->link[0] ?? null) : ($r->link ?? null);
+        $href = escape_input((string) ($link->{'@attributes'}->href ?? ''));
+
         // title
-        print "<h5><i class='fa fa-angle-double-right'></i> $r->title $prerelease</h5>";
+        print "<h5><i class='fa fa-angle-double-right'></i> ".escape_input($r->title)." $prerelease</h5>";
         // date
         print "<div style='padding-left:20px;margin-bottom:20px;'>";
         print "<span class='text-muted'>Released on ".date('Y-M-d', strtotime((string) $r->updated)).'</span> ';
-        print "<div style='padding-top:10px;'>$r->content</div>";
+        print "<div style='padding-top:10px;'>".strip_tags($r->content, ['p', 'br', 'hr', 'code', 'pre']).'</div>';
         // tag
-        print "<a class='btn btn-xs btn-default' href='".$r->link->{'@attributes'}->href."'>Download (GitHub)</a>";
+        print "<a class='btn btn-xs btn-default' href='$href'>Download (GitHub)</a>";
         print '</div>';
     }
 

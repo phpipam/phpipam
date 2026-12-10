@@ -184,7 +184,7 @@ foreach ($users as $user) {
     if (! isset($_SESSION['realipamusername'])) {
         $links[] = ['type' => 'divider'];
         $links[] = ['type' => 'header', 'text' => _('Swap user')];
-        $links[] = ['type' => 'link', 'text' => _('Swap user'), 'href' => create_link('administration', 'users', 'switch', $user['username']), 'icon' => 'exchange'];
+        $links[] = ['type' => 'link', 'text' => _('Swap user'), 'href' => '', 'class' => 'switchUser', 'dataparams' => " data-username='".escape_input($user['username'])."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'exchange'];
     }
 
     // print links
