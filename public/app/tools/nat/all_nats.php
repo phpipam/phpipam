@@ -6,6 +6,16 @@
 
 // verify that user is logged in
 $User->check_user_session();
+
+// check that nat support isenabled
+if ($User->settings->enableNAT != '1') {
+    $Result->die('danger', _('NAT module disabled.'));
+}
+
+// no access
+if ($User->check_module_permissions('nat', User::ACCESS_R, false, false) === false) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
 ?>
 
 <h4><?php print _('NAT translations'); ?></h4>
@@ -21,182 +31,173 @@ $User->check_user_session();
 <?php } ?>
 
 <?php
-// check that nat support isenabled
-if ($User->settings->enableNAT != '1') {
-    $Result->warn('danger', _('NAT module disabled.'));
-}
-// no access
-elseif ($User->check_module_permissions('nat', User::ACCESS_R, false, false) === false) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
-} else {
     // fetch all nats
     $all_nats = $Tools->fetch_all_objects('nat', 'name');
 
-    // get custom device fields
-    $custom_fields = (array) $Tools->fetch_custom_fields('nat');
+// get custom device fields
+$custom_fields = (array) $Tools->fetch_custom_fields('nat');
 
-    // set hidden fields
-    $hidden_fields = db_json_decode($User->settings->hiddenCustomFields, true);
-    $hidden_fields = is_array(@$hidden_fields['nat']) ? $hidden_fields['nat'] : [];
+// set hidden fields
+$hidden_fields = db_json_decode($User->settings->hiddenCustomFields, true);
+$hidden_fields = is_array(@$hidden_fields['nat']) ? $hidden_fields['nat'] : [];
 
-    // check if we have any policy nat !
-    $policy_nat_found = false;
-    if ($all_nats !== false) {
-        foreach ($all_nats as $n) {
-            if ($n->policy == 'Yes') {
-                $policy_nat_found = true;
-                break;
-            }
+// check if we have any policy nat !
+$policy_nat_found = false;
+if ($all_nats !== false) {
+    foreach ($all_nats as $n) {
+        if ($n->policy == 'Yes') {
+            $policy_nat_found = true;
+            break;
         }
     }
+}
 
-    // table
-    print "<table class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='nat_table'>";
-    // headers
-    print '<thead>';
-    print '<tr>';
-    print ' <th data-sortable="true">'._('Name').'</th>';
-    print ' <th data-sortable="true">'._('Type').'</th>';
-    print ' <th data-sortable="true">'._('Translation').'</th>';
-    print ' <th data-switchable="false"></th>';
-    print ' <th data-switchable="false"></th>';
-    if ($policy_nat_found) {
-        print ' <th data-sortable="true">'._('Policy SRC/DST IP').'</th>';
-    }
-    print ' <th data-sortable="true">'._('Device').'</th>';
-    print ' <th data-sortable="true">'._('Src Port').'</th>';
-    print ' <th data-sortable="true">'._('Dst Port').'</th>';
-    print ' <th data-sortable="true">'._('Description').'</th>';
+// table
+print "<table class='table sortable sorted table-striped table-top table-td-top' data-cookie-id-table='nat_table'>";
+// headers
+print '<thead>';
+print '<tr>';
+print ' <th data-sortable="true">'._('Name').'</th>';
+print ' <th data-sortable="true">'._('Type').'</th>';
+print ' <th data-sortable="true">'._('Translation').'</th>';
+print ' <th data-switchable="false"></th>';
+print ' <th data-switchable="false"></th>';
+if ($policy_nat_found) {
+    print ' <th data-sortable="true">'._('Policy SRC/DST IP').'</th>';
+}
+print ' <th data-sortable="true">'._('Device').'</th>';
+print ' <th data-sortable="true">'._('Src Port').'</th>';
+print ' <th data-sortable="true">'._('Dst Port').'</th>';
+print ' <th data-sortable="true">'._('Description').'</th>';
 
-    if (is_array(@$custom_fields)) {
-        foreach ($custom_fields as $field) {
-            if (! in_array($field['name'], $hidden_fields)) {
-                print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
-            }
+if (is_array(@$custom_fields)) {
+    foreach ($custom_fields as $field) {
+        if (! in_array($field['name'], $hidden_fields)) {
+            print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
+}
 
-    if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
-        print " <th data-switchable='false' style='width:80px'></th>";
-    }
-    print '</tr>';
-    print '</thead>';
+if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
+    print " <th data-switchable='false' style='width:80px'></th>";
+}
+print '</tr>';
+print '</thead>';
 
-    print '<tbody>';
+print '<tbody>';
 
-    // init array
-    $nats_reordered = ['source' => [], 'static' => [], 'destination' => []];
-    $notice = [];
+// init array
+$nats_reordered = ['source' => [], 'static' => [], 'destination' => []];
+$notice = [];
 
-    // rearrange based on type
-    if ($all_nats !== false) {
-        foreach ($all_nats as $n) {
-            // policy
-            if ($n->policy == 'Yes') {
-                $n->type .= ' policy';
-            }
-            // save
-            $nats_reordered[$n->type][] = $n;
+// rearrange based on type
+if ($all_nats !== false) {
+    foreach ($all_nats as $n) {
+        // policy
+        if ($n->policy == 'Yes') {
+            $n->type .= ' policy';
         }
+        // save
+        $nats_reordered[$n->type][] = $n;
     }
+}
 
-    // reorder
-    ksort($nats_reordered);
+// reorder
+ksort($nats_reordered);
 
-    // loop
-    foreach ($nats_reordered as $k => $nats) {
-        // no group caption row : the 'Type' column already carries the group, and a full-width
-        // row inside <tbody> is parsed as an ordinary record that sorting can move anywhere
+// loop
+foreach ($nats_reordered as $k => $nats) {
+    // no group caption row : the 'Type' column already carries the group, and a full-width
+    // row inside <tbody> is parsed as an ordinary record that sorting can move anywhere
 
-        // if none than print
-        if (count($nats) == 0) {
-            $notice[] = $Result->warn('info', _('No')." $k "._('NAT configured'), false, true);
-        } else {
-            foreach ($nats as $n) {
-                // translate json to array, links etc - only objects the user has access to
-                $sources = $Tools->translate_nat_objects_for_display($n->src, false, false, false, false, $User->user);
-                $destinations = $Tools->translate_nat_objects_for_display($n->dst, false, false, false, false, $User->user);
+    // if none than print
+    if (count($nats) == 0) {
+        $notice[] = $Result->warn('info', _('No')." $k "._('NAT configured'), false, true);
+    } else {
+        foreach ($nats as $n) {
+            // translate json to array, links etc - only objects the user has access to
+            $sources = $Tools->translate_nat_objects_for_display($n->src, false, false, false, false, $User->user);
+            $destinations = $Tools->translate_nat_objects_for_display($n->dst, false, false, false, false, $User->user);
 
-                // no src/dst
-                if ($sources === false) {
-                    $sources = ["<span class='badge badge1 badge5 alert-danger'>"._('None').'</span>'];
+            // no src/dst
+            if ($sources === false) {
+                $sources = ["<span class='badge badge1 badge5 alert-danger'>"._('None').'</span>'];
+            }
+            if ($destinations === false) {
+                $destinations = ["<span class='badge badge1 badge5 alert-danger'>"._('None').'</span>'];
+            }
+
+            // device
+            if (strlen((string) $n->device)) {
+                if ($n->device !== 0) {
+                    $device = $Tools->fetch_object('devices', 'id', $n->device);
+                    $n->device = $device === false ? '/' : "<a href='".create_link('tools', 'devices', $device->id)."'>$device->hostname</a>";
                 }
-                if ($destinations === false) {
-                    $destinations = ["<span class='badge badge1 badge5 alert-danger'>"._('None').'</span>'];
-                }
+            } else {
+                $n->device = '/';
+            }
 
-                // device
-                if (strlen((string) $n->device)) {
-                    if ($n->device !== 0) {
-                        $device = $Tools->fetch_object('devices', 'id', $n->device);
-                        $n->device = $device === false ? '/' : "<a href='".create_link('tools', 'devices', $device->id)."'>$device->hostname</a>";
+            // icon
+            $icon = $n->type == 'static' ? 'fa-arrows-h' : 'fa-long-arrow-right';
+
+            // append policy
+            $policy_dst = $n->policy == 'Yes' ? $n->policy_dst : '/';
+
+            // description
+            $n->description = is_null($n->description) ? '' : str_replace("\n", '<br>', (string) $n->description);
+
+            // port
+            if (is_blank($n->src_port)) {
+                $n->src_port = '/';
+            }
+            if (is_blank($n->dst_port)) {
+                $n->dst_port = '/';
+            }
+
+            // print
+            print '<tr>';
+            print " <td><strong><a href='".create_link($GET->page, 'nat', $n->id)."'>$n->name</a></strong></td>";
+            print " <td><span class='badge badge1 badge5'>".ucwords((string) $n->type).'</span></td>';
+            print ' <td>'.implode('<br>', $sources).'</td>';
+            print " <td style='width:10px;'><i class='fa $icon'></i></td>";
+            print ' <td>'.implode('<br>', $destinations).'</td>';
+            if ($policy_nat_found) {
+                print " <td>$policy_dst</td>";
+            }
+            print " <td>$n->device</td>";
+            print " <td>$n->src_port</td>";
+            print " <td>$n->dst_port</td>";
+            print " <td><span class='text-muted'>$n->description</span></td>";
+            // custom fields
+            if (is_array(@$custom_fields)) {
+                foreach ($custom_fields as $field) {
+                    // hidden
+                    if (! in_array($field['name'], $hidden_fields)) {
+                        print "<td class='hidden-xs hidden-sm hidden-md'>";
+                        $Tools->print_custom_field($field['type'], $n->{$field['name']});
+                        print '</td>';
                     }
-                } else {
-                    $n->device = '/';
                 }
-
-                // icon
-                $icon = $n->type == 'static' ? 'fa-arrows-h' : 'fa-long-arrow-right';
-
-                // append policy
-                $policy_dst = $n->policy == 'Yes' ? $n->policy_dst : '/';
-
-                // description
-                $n->description = is_null($n->description) ? '' : str_replace("\n", '<br>', (string) $n->description);
-
-                // port
-                if (is_blank($n->src_port)) {
-                    $n->src_port = '/';
-                }
-                if (is_blank($n->dst_port)) {
-                    $n->dst_port = '/';
-                }
-
-                // print
-                print '<tr>';
-                print " <td><strong><a href='".create_link($GET->page, 'nat', $n->id)."'>$n->name</a></strong></td>";
-                print " <td><span class='badge badge1 badge5'>".ucwords((string) $n->type).'</span></td>';
-                print ' <td>'.implode('<br>', $sources).'</td>';
-                print " <td style='width:10px;'><i class='fa $icon'></i></td>";
-                print ' <td>'.implode('<br>', $destinations).'</td>';
-                if ($policy_nat_found) {
-                    print " <td>$policy_dst</td>";
-                }
-                print " <td>$n->device</td>";
-                print " <td>$n->src_port</td>";
-                print " <td>$n->dst_port</td>";
-                print " <td><span class='text-muted'>$n->description</span></td>";
-                // custom fields
-                if (is_array(@$custom_fields)) {
-                    foreach ($custom_fields as $field) {
-                        // hidden
-                        if (! in_array($field['name'], $hidden_fields)) {
-                            print "<td class='hidden-xs hidden-sm hidden-md'>";
-                            $Tools->print_custom_field($field['type'], $n->{$field['name']});
-                            print '</td>';
-                        }
-                    }
-                }
-                // actions
-                if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
-                    print "    <td class='actions'>";
-                    $links = [];
-                    $links[] = ['type' => 'header', 'text' => _('Manage NAT')];
-                    $links[] = ['type' => 'link', 'text' => _('Edit NAT'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/nat/edit.php' data-class='700' data-action='edit' data-id='$n->id'", 'icon' => 'pencil'];
-                    $links[] = ['type' => 'link', 'text' => _('Delete NAT'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/nat/edit.php' data-class='700' data-action='delete' data-id='$n->id'", 'icon' => 'times'];
-                    // print links
-                    print $User->print_actions($User->user->compress_actions, $links);
-                    print ' </td>';
-                }
-
-                print '</tr>';
             }
+            // actions
+            if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
+                print "    <td class='actions'>";
+                $links = [];
+                $links[] = ['type' => 'header', 'text' => _('Manage NAT')];
+                $links[] = ['type' => 'link', 'text' => _('Edit NAT'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/nat/edit.php' data-class='700' data-action='edit' data-id='$n->id'", 'icon' => 'pencil'];
+                $links[] = ['type' => 'link', 'text' => _('Delete NAT'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/nat/edit.php' data-class='700' data-action='delete' data-id='$n->id'", 'icon' => 'times'];
+                // print links
+                print $User->print_actions($User->user->compress_actions, $links);
+                print ' </td>';
+            }
+
+            print '</tr>';
         }
     }
-    print '</tbody>';
-    print '</table>';
+}
+print '</tbody>';
+print '</table>';
 
-    foreach ($notice as $n) {
-        print $n;
-    }
+foreach ($notice as $n) {
+    print $n;
 }

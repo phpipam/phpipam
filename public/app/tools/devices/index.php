@@ -9,10 +9,11 @@ $User->check_user_session();
 
 // perm check
 if ($User->get_module_permissions('devices') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
+
 // details
-elseif (isset($GET->subnetId)) {
+if (isset($GET->subnetId)) {
     // device by types ?
     if (
         in_array($GET->subnetId, ['type', 'section', 'rack', 'location'])
@@ -26,6 +27,9 @@ elseif (isset($GET->subnetId)) {
 
         // fetch device
         $device = $Tools->fetch_object('devices', 'id', $GET->subnetId);
+        if (! is_object($device)) {
+            $Result->die('danger', _('Invalid ID'));
+        }
 
         // count subnets and addresses
         $cnt_subnets = $Tools->count_database_objects('subnets', 'device', $device->id);
@@ -42,10 +46,8 @@ elseif (isset($GET->subnetId)) {
         }
         ?>
 
-        <?php if ($device !== false) { ?>
         <h4>
             <?php print _('Device').' '._((string) $device->hostname); ?></h4><hr>
-        <?php } ?>
 
         <!-- tabs -->
         <ul class='nav nav-tabs' style='margin-bottom:20px;'>

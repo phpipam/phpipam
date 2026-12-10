@@ -19,9 +19,10 @@ $Tools = new Tools($Database);
 
 // verify that user is logged in
 $User->check_user_session();
+
 // perm check
 if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
 
 // generate a dropdown list for all subnets within a section
@@ -206,5 +207,3 @@ if ($POST->operation == 'checkMapping') {
         $Zones->get_zone_detail($POST->zoneId);
     }
 }
-
-?>

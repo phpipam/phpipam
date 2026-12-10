@@ -13,9 +13,10 @@ $Zones = new FirewallZones($Database);
 
 // validate session parameters
 $User->check_user_session();
+
 // perm check
 if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
 
 // fetch all zone mappings
@@ -147,4 +148,3 @@ if (is_array($firewallZoneMappings)) {
     // print an info if there are no zones in the database
     $Result->warn('info', _('No firewall zones configured'));
 }
-?>

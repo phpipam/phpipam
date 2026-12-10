@@ -40,6 +40,7 @@
     + Missing is_admin gates and CSRF checks in export paths;
     + HTML escape prints derived from JSON and markdown columns;
     + Cross vault modification and deletion;
+    + Promote Result warnings to fatals in module/permission guards;
     + Update composer dependencies - fixes 8 PHPMailer advisories;
 
 == 1.9.0

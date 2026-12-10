@@ -7,36 +7,35 @@
 // verify that user is logged in
 $User->check_user_session();
 
+if ($User->settings->enableRACK != '1') {
+    $Result->die('danger', _('RACK management disabled.'));
+}
+
 // verify module permissions
 $User->check_module_permissions('racks', User::ACCESS_R, true);
 
-// check that rack support isenabled
-if ($User->settings->enableRACK != '1') {
-    $Result->warn('danger', _('RACK management disabled.'));
-} else {
-    // validate integer
-    if (! is_numeric($GET->subnetId)) {
-        header('Location: '.create_link($GET->page, 'racks'));
-        $error = _('Invalid rack Id');
-    }
-    // init racks object
-    $Racks = new phpipam_rack($Database);
-    // fetch all racks
-    $rack = $Racks->fetch_rack_details($GET->subnetId);
-    $rack_devices = $Racks->fetch_rack_devices($GET->subnetId);
-    $rack_contents = $Racks->fetch_rack_contents($GET->subnetId);
-    $Racks->add_rack_start_print($rack_devices);
-    $Racks->add_rack_start_print($rack_contents);
-
-    // rack check
-    if ($rack === false) {
-        header('Location: '.create_link($GET->page, 'racks'));
-        $error = _('Invalid rack Id');
-    }
-
-    // get custom fields
-    $cfields = $Tools->fetch_custom_fields('racks');
+// validate integer
+if (! is_numeric($GET->subnetId)) {
+    header('Location: '.create_link($GET->page, 'racks'));
+    $error = _('Invalid rack Id');
 }
+// init racks object
+$Racks = new phpipam_rack($Database);
+// fetch all racks
+$rack = $Racks->fetch_rack_details($GET->subnetId);
+$rack_devices = $Racks->fetch_rack_devices($GET->subnetId);
+$rack_contents = $Racks->fetch_rack_contents($GET->subnetId);
+$Racks->add_rack_start_print($rack_devices);
+$Racks->add_rack_start_print($rack_contents);
+
+// rack check
+if ($rack === false) {
+    header('Location: '.create_link($GET->page, 'racks'));
+    $error = _('Invalid rack Id');
+}
+
+// get custom fields
+$cfields = $Tools->fetch_custom_fields('racks');
 
 // if error set print it, otherwise print rack
 if (isset($error)) { ?>

@@ -1,8 +1,15 @@
 <?php
 // verify that user is logged in
 $User->check_user_session();
-// perm check
-$User->check_module_permissions('dhcp', User::ACCESS_R, true, false);
+
+// check that DHCP support is enabled
+if ($User->settings->enableDHCP != 1) {
+    $Result->die('info', _('Please enable DHCP module under server management'));
+}
+
+if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
 
 // valid tabs
 $tabs = ['subnets', 'leases', 'reservations', 'settings', 'config'];
@@ -12,12 +19,6 @@ $tabs = ['subnets', 'leases', 'reservations', 'settings', 'config'];
 <!-- display existing groups -->
 <h4><?php print _('DHCP management'); ?></h4>
 <hr><br>
-
-<?php
-// perm check
-if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
-} elseif ($User->settings->enableDHCP == 1) { ?>
     <?php
     // validate DHCP settings - JSON
     if ($Tools->validate_json_string($User->settings->DHCP) === false) {
@@ -71,8 +72,5 @@ if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
         </div>
         <?php
     }
-} else {
-    $Result->warn('info', _('Please enable DHCP module under server management'));
-}
 ?>
 </div>
