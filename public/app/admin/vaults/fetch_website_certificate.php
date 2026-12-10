@@ -41,21 +41,25 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
     die_with_error(_('Invalid CSRF cookie'));
 }
 
-// check posted url
-if (! filter_var($POST->website, FILTER_VALIDATE_URL)) {
+// parse the url : only http/https, and connect to the parsed host so path/query cannot steer the transport
+$parts = parse_url((string) $POST->website);
+if ($parts === false || ! isset($parts['host']) || isset($parts['user'])) {
+    die_with_error(_('Invalid URL'));
+}
+if (! in_array($parts['scheme'] ?? '', ['http', 'https'], true)) {
     die_with_error(_('Invalid URL'));
 }
 
-// replace https
-$website = str_replace(['https://', 'http://'], 'ssl://', (string) $POST->website);
-if (! preg_match('/:\d+$/', $website)) {
-    $website .= ':443';
-}
+$transport = ($parts['scheme'] === 'https') ? 'ssl://' : 'tcp://';
+$port = $parts['port'] ?? (($parts['scheme'] === 'https') ? 443 : 80);
+$website = $transport.$parts['host'].':'.$port;
 
-// create context
+// create context : verification is on unless the caller explicitly asks for an unverified fetch
+$unverified = filter_var($POST->unverified, FILTER_VALIDATE_BOOLEAN);
 $options = [
     'ssl' => ['capture_peer_cert_chain' => true,
-        'verify_peer' => filter_var($POST->verify_peer, FILTER_VALIDATE_BOOLEAN),
+        'verify_peer' => ! $unverified,
+        'verify_peer_name' => ! $unverified,
     ],
 ];
 $g = stream_context_create($options);

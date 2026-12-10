@@ -75,8 +75,8 @@ if ($POST->action == 'edit') {
     }
 }
 
-// if subrack is being enabled, prevent nesting subracks
-if ($POST->subrack == '1') {
+// if subrack is being enabled, prevent nesting subracks ; a new rack has no contents to check
+if ($POST->subrack == '1' && isset($rack_details)) {
     $rack_content = $Racks->fetch_rack_contents($rack_details->id) ?: [];
     foreach ($rack_content as $c) {
         if ($c->subrackId > 0) {

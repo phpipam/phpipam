@@ -89,9 +89,9 @@ elseif ($POST->type == 'website') {
 
     $html[] = '<tr>';
     $html[] = '<td></td><td>';
-    $html[] = " <input type='checkbox' id='verify_peer' checked='On'>";
+    $html[] = " <input type='checkbox' id='unverified'>";
     $html[] = '</td>';
-    $html[] = "<td class='info2'>"._('Verify certificate chain').'</td>';
+    $html[] = "<td class='info2'>"._('Skip certificate chain verification').'</td>';
     $html[] = '</tr>';
 
     $html[] = '<tr>';
@@ -191,7 +191,7 @@ $(function(){
                 //get error message
                 var respErr = resp['error'];
                 $('ul.progressUl li.alert').addClass('alert alert-danger');     //add error class
-                $('li.alert p').append("<strong>Error: "+respErr+"</strong>");
+                $('li.alert p').text('Error: ' + respErr);
             }
 
         }

@@ -234,11 +234,11 @@ $(document).ready(function () {
 
     // fetch
     $(document).on('click', ".fetch_certificate",  function () {
-        $.post("app/admin/vaults/fetch_website_certificate.php", {"website": $("input[name=website]").val(),"verify_peer": $('#verify_peer').is(':checked'),"csrf_cookie": '<?php print $csrf; ?>'}, function(data) {
+        $.post("app/admin/vaults/fetch_website_certificate.php", {"website": $("input[name=website]").val(),"unverified": $('#unverified').is(':checked'),"csrf_cookie": '<?php print $csrf; ?>'}, function(data) {
             // check for error
             if(data.indexOf("Error") !== -1 || data.indexOf("Warning") !== -1 || data.indexOf("alert-danger") !== -1) {
-                // print error
-                $('div.fetch-result').html("<div class='alert alert-danger'>"+data+"</div>")
+                // print error : the server returns raw socket error text, so escape it before wrapping
+                $('<div class="alert alert-danger"></div>').text(data).appendTo('div.fetch-result')
                 // remove
                 if($('input[name=certificate]').length) {
                     $('input[name=certificate]').remove()
