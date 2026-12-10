@@ -2904,7 +2904,8 @@ $(document).on('click', '.btn-tablefix', function() {
     var tableid = $(this).attr('data-tableid');
     var fieldid = $(this).attr('data-fieldid');
     var type    = $(this).attr('data-type');
-    $.post('app/admin/verify-database/fix.php', {tableid:tableid, fieldid:fieldid, type:type}, function(data) {
+    var csrf    = $(this).attr('data-csrf_cookie');
+    $.post('app/admin/verify-database/fix.php', {tableid:tableid, fieldid:fieldid, type:type, csrf_cookie:csrf}, function(data) {
         $('div#fix-result-'+tableid+fieldid).html(data).fadeIn('fast');
         hideSpinner();
     }).fail(function(jqxhr, textStatus, errorThrown) { showError(jqxhr.statusText + "<br>Status: " + textStatus + "<br>Error: "+errorThrown); });

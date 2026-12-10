@@ -7,6 +7,8 @@
 // verify that user is logged in
 $User->check_user_session();
 
+$User->is_admin();
+
 // fetch all Active requests
 $active_requests = $Tools->fetch_multiple_objects('requests', 'processed', 0, 'id', false);
 $inactive_requests = $Tools->fetch_multiple_objects('requests', 'processed', 1, 'id', false);
