@@ -114,6 +114,28 @@ if ($POST->disabled == 'Yes' && $POST->userId == 1) {
     $Result->die('danger', _('Admin user cannot be disabled'));
 }
 
+// the acting administrator cannot act on their own account
+if (($POST->action == 'delete' || $POST->disabled == 'Yes') && $POST->userId == $User->user->id) {
+    $Result->die('danger', _('You cannot delete or disable your own account'));
+}
+
+// the last remaining administrator must not be removed or demoted
+if ($POST->action != 'add') {
+    $target = $Admin->fetch_object('users', 'id', $POST->userId);
+    if ($target === false) {
+        $Result->die('danger', _('Invalid ID'));
+    }
+    $removing = $POST->action == 'delete' || $POST->disabled == 'Yes' || ($POST->action == 'edit' && $POST->role != 'Administrator');
+    if ($removing && $target->role == 'Administrator' && $Database->numObjectsFilter('users', 'role', 'Administrator') <= 1) {
+        $Result->die('danger', _('At least one administrator is required'));
+    }
+}
+
+// role must be one of the values the application understands
+if ($POST->action != 'delete' && ! in_array($POST->role, ['Administrator', 'User'], true)) {
+    $Result->die('danger', _('Invalid role'));
+}
+
 // formulate update values
 // nothing to do here for l10n, the content of the array goes into the database
 $values = [

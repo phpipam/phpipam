@@ -369,15 +369,17 @@ class Subnets extends Common_functions
     {
         // save old values
         $old_subnet = $this->fetch_subnet(null, $subnetId);
+        // an orphaned subnet has no row to describe
+        $describe = $old_subnet === false ? _('id').' '.$subnetId : $old_subnet->description.' '._('id').' '.$old_subnet->id;
         // execute
         try {
             $this->Database->deleteRow('ipaddresses', 'subnetId', $subnetId);
         } catch (Exception $exception) {
-            $this->Log->write(_('Subnet truncate'), _('Failed to truncate subnet').' '.$old_subnet->description.' '._('id').' '.$old_subnet->id.'.<hr>'.$exception->getMessage(), 2);
+            $this->Log->write(_('Subnet truncate'), _('Failed to truncate subnet').' '.$describe.'.<hr>'.$exception->getMessage(), 2);
             $this->Result->die('danger', _('Error: ').$exception->getMessage());
         }
 
-        $this->Log->write(_('Subnet truncate'), _('Subnet').' '.$old_subnet->description.' '._('id').' '.$old_subnet->id.' '._('truncated'), 0);
+        $this->Log->write(_('Subnet truncate'), _('Subnet').' '.$describe.' '._('truncated'), 0);
 
         return true;
     }

@@ -26,19 +26,18 @@ if (! is_numeric($POST->subnetId)) {
     $Result->die('danger', _('Invalid ID'), true);
 }
 
-// get subnet details
-$subnet = $Subnets->fetch_subnet(null, $POST->subnetId);
-
 // verify that user has write permissions for subnet
-$subnetPerm = $Subnets->check_permission($User->user, $subnet->id);
+$subnetPerm = $Subnets->check_permission($User->user, $POST->subnetId);
 if ($subnetPerm < 3) {
     $Result->die('danger', _('You do not have permissions to resize subnet').'!', true);
 }
 
-// on empty subnet it means it came from database validity check, fake id !
+// get subnet details
+$subnet = $Subnets->fetch_subnet(null, $POST->subnetId);
+
+// this page renders the subnet itself, so an orphaned id cannot be shown
 if ($subnet === false) {
-    $subnet = new StdClass;
-    $subnet->id = (int) $POST->subnetId;
+    $Result->die('danger', _('Invalid ID'), true);
 }
 
 // set prefix - folder or subnet

@@ -26,7 +26,7 @@ if (! is_numeric($POST->subnetId)) {
     $Result->die('danger', _('Invalid ID'), true);
 }
 
-if ($Sections->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA) {
+if ($Subnets->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA) {
     $Result->die('danger', _('You do not have permissions to add edit/delete this subnet').'!');
 }
 
