@@ -13,6 +13,7 @@
     + HTML escape prints derived from JSON and markdown columns;
     + Cross vault modification and deletion;
     + Promote Result warnings to fatals in module/permission guards;
+    + AI assisted audit of app/admin and app/tools;
 
 == 1.9.3
 

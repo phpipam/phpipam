@@ -32,7 +32,7 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
 // validations
 if ($POST->action == 'delete' || $POST->action == 'edit') {
     if ($Admin->fetch_object('nat', 'id', $POST->id) === false) {
-        $Result->show('danger', _('Invalid NAT object identifier'), false);
+        $Result->die('danger', _('Invalid NAT object identifier'));
     }
 }
 

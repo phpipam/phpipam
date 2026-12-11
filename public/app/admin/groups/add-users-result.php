@@ -41,9 +41,9 @@ foreach ($POST as $k => $p) {
     }
 }
 
-// verify that description is present if action != delete
-if (strlen($POST->gid == 0)) {
-    $Result->show('danger', _('Error - no group ID'), true);
+// verify that gid is present if action != delete
+if (is_blank($POST->gid)) {
+    $Result->die('danger', _('Error - no group ID'));
 }
 
 // add each user to group

@@ -54,7 +54,10 @@ if (isset($objects['vlans'])) {
     foreach ($vlans as $vlan) {
         // fixes
         $vlan->description = ! is_blank($vlan->description) ? " <span class='text-muted'>( ".$vlan->description.' )</span>' : '';
-        $vlan->domainDescription = ! is_blank($vlan->domainDescription) ? " <span class='text-muted'>( ".$vlan->domainDescription.' )</span>' : '';
+        $vlan->domainDescription = ! is_blank($vlan->domainDescription ?? '') ? " <span class='text-muted'>( ".($vlan->domainDescription ?? '').' )</span>' : '';
+
+        // odd / even striping
+        $class = $m % 2 == 0 ? 'odd' : 'even';
 
         // l2 domain
         $domain = $Tools->fetch_object('vlanDomains', 'id', $vlan->domainId);
