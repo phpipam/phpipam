@@ -6,8 +6,8 @@
 
 // verify that user is logged in
 $User->check_user_session();
-// perm check
-$User->check_module_permissions('pdns', User::ACCESS_R, true, false);
+// perm check : this page renders the backend password, so require the same tier as settings-save.php
+$User->check_module_permissions('pdns', User::ACCESS_RWA, true, false);
 
 // create csrf token
 $csrf = $User->Crypto->csrf_session_token();

@@ -57,5 +57,5 @@ elseif ($POST->action == 'remove_secret') {
 }
 // invalid action
 else {
-    $Result->show('success', _('2fa deactivated'), true, true, false, false, true);
+    $Result->die('danger', _('Invalid action'), true, false, false, true);
 }
