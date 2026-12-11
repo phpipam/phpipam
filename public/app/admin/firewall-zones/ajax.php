@@ -21,8 +21,13 @@ $Tools = new Tools($Database);
 $User->check_user_session();
 
 // perm check
-if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
+if ($User->get_module_permissions('fwzones') < User::ACCESS_R) {
     $Result->die('danger', _('You do not have permissions to access this module'));
+}
+
+// validate csrf cookie for every operation
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
 }
 
 // generate a dropdown list for all subnets within a section
@@ -104,11 +109,6 @@ if ($POST->noZone == 1) {
 
 // generate a new firewall address object on request
 if ($POST->operation == 'autogen') {
-    // validate csrf cookie
-    if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
-        $Result->die('danger', _('Invalid CSRF cookie'));
-    }
-
     // permissions - only subnets the user has access to
     if (preg_match('/^[0-9]+$/i', (string) $POST->subnetId) && $Subnets->check_permission($User->user, $POST->subnetId) == User::ACCESS_NONE) {
         $Result->die('danger', _('You do not have permissions to access this subnet.'));

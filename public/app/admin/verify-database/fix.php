@@ -19,6 +19,11 @@ $User->check_user_session();
 // admin user is required
 $User->is_admin();
 
+// check csrf cookie
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
+}
+
 /* verifications */
 if (! isset($POST->tableid) || is_blank($POST->tableid)) {
     $Result->show('danger', _('Wrong parameters'), true);
