@@ -1230,6 +1230,22 @@ $(document).on("click", '.show-masks', function() {
 
 /* @administration ---------- */
 
+// switch acting user
+$(document).on("click", ".switchUser, .switchUserBack", function() {
+    showSpinner();
+    var post = {csrf_cookie: $(this).attr('data-csrf_cookie')};
+    if ($(this).hasClass('switchUserBack')) {
+        post.action = 'back';
+    } else {
+        post.username = $(this).attr('data-username');
+    }
+    $.post('app/admin/users/switch-user.php', post, function(data) {
+        reload_window (data);
+    }).fail(function(jqxhr, textStatus, errorThrown) { showError(jqxhr.statusText + "<br>Status: " + textStatus + "<br>Error: "+errorThrown); });
+
+    return false;
+});
+
 // clear logo
 $(document).on("click", ".logo-clear", function() {
      $.post('app/admin/settings/logo/logo-clear.php', {csrf_cookie: $(this).attr('data-csrf_cookie')}, function(data) {

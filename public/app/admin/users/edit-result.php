@@ -206,6 +206,11 @@ if (! $Admin->object_modify('users', $POST->action, 'id', $values)) {
 // remove passkeys if required
 if (is_array($passkeys_to_remove)) {
     foreach ($passkeys_to_remove as $pk) {
+        // only delete a passkey that belongs to the user being edited
+        $passkey = $Admin->fetch_object('passkeys', 'id', $pk);
+        if ($passkey === false || $passkey->user_id != $POST->userId) {
+            continue;
+        }
         $User->delete_passkey($pk);
     }
 }
