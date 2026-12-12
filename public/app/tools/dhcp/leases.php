@@ -23,16 +23,16 @@ function print_leases($s, $type)
 
     $html[] = '<tr>';
 
-    $html[] = ' <td>'.$s->address.'</td>';
+    $html[] = ' <td>'.($s->address ?? '').'</td>';
     // IPv4/IPv6 : the address family is a column, not a full-width caption row inside <tbody>
     $html[] = ' <td>'.$type.'</td>';
-    $html[] = ' <td>'.$User->reformat_mac_address($s->hwaddr, 1).'</td>';
-    $html[] = ' <td>'.$s->subnet_id.'</td>';
-    $html[] = ' <td>'.$s->client_id.'</td>';
-    $html[] = ' <td>'.$s->valid_lifetime.' s</td>';
-    $html[] = ' <td>'.$s->expire.'</td>';
-    $html[] = ' <td>'.$s->state.'</td>';
-    $html[] = ' <td>'.$s->hostname.'</td>';
+    $html[] = ' <td>'.$User->reformat_mac_address($s->hwaddr ?? '', 1).'</td>';
+    $html[] = ' <td>'.($s->subnet_id ?? '').'</td>';
+    $html[] = ' <td>'.($s->client_id ?? '').'</td>';
+    $html[] = ' <td>'.($s->valid_lifetime ?? '').' s</td>';
+    $html[] = ' <td>'.($s->expire ?? '').'</td>';
+    $html[] = ' <td>'.($s->state ?? '').'</td>';
+    $html[] = ' <td>'.($s->hostname ?? '').'</td>';
 
     $html[] = ' </td>';
     $html[] = '</tr>';
@@ -118,4 +118,3 @@ print implode("\n", $html);
 foreach ($notice as $n) {
     print $n;
 }
-?>

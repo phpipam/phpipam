@@ -100,11 +100,11 @@ class phpipamSNMP extends Common_functions
     /**
      * array of objects of SNMP methods
      *
-     * (default value: false)
+     * (default value: [])
      *
-     * @var mixed
+     * @var array
      */
-    public $snmp_queries = false;
+    public $snmp_queries = [];
 
     /**
      * array of text to numerical oid mappings.

@@ -19,17 +19,17 @@ function print_leases($s, $type)
 
     $html[] = '<tr>';
 
-    $html[] = ' <td>'.$s->{'subnet'}.'</td>';
+    $html[] = ' <td>'.($s->{'subnet'} ?? '').'</td>';
     // IPv4/IPv6 : the address family is a column, not a full-width caption row inside <tbody>
     $html[] = ' <td>'.$type.'</td>';
-    $html[] = ' <td>'.$User->transform_address($s->{'ip-address'}, 'dotted').'</td>';
-    $html[] = ' <td>'.$User->reformat_mac_address($s->{'hw-address'}, 1).'</td>';
-    $html[] = ' <td>'.$s->hostname.'</td>';
-    $html[] = ' <td>'.$s->location.'</td>';
+    $html[] = ' <td>'.$User->transform_address($s->{'ip-address'} ?? '', 'dotted').'</td>';
+    $html[] = ' <td>'.$User->reformat_mac_address($s->{'hw-address'} ?? '', 1).'</td>';
+    $html[] = ' <td>'.($s->hostname ?? '').'</td>';
+    $html[] = ' <td>'.($s->location ?? '').'</td>';
 
     // options
     $html[] = ' <td>';
-    if (is_array($s->{'options'}) && $s->{'options'} != []) {
+    if (is_array($s->{'options'} ?? []) && ($s->{'options'} ?? []) != []) {
         foreach ($s->{'options'} as $k => $v) {
             $html[] = $k.': '.$v.'<br>';
         }
@@ -40,7 +40,7 @@ function print_leases($s, $type)
 
     // classes
     $html[] = ' <td>';
-    if (is_array($s->{'classes'}) && $s->{'classes'} != []) {
+    if (is_array($s->{'classes'} ?? []) && ($s->{'classes'} ?? []) != []) {
         foreach ($s->{'classes'} as $v) {
             $html[] = $v.'<br>';
         }
@@ -131,4 +131,3 @@ print implode("\n", $html);
 foreach ($notice as $n) {
     print $n;
 }
-?>

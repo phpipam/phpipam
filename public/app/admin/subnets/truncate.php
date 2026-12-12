@@ -35,9 +35,12 @@ if ($subnetPerm < 3) {
 // get subnet details
 $subnet = $Subnets->fetch_subnet(null, $POST->subnetId);
 
-// this page renders the subnet itself, so an orphaned id cannot be shown
+// an orphaned id has no row: the database verification page offers to truncate the addresses left behind by it
 if ($subnet === false) {
-    $Result->die('danger', _('Invalid ID'), true);
+    $subnet = new StdClass;
+    $subnet->id = (int) $POST->subnetId;
+    $subnet->isFolder = '0';
+    $subnet->description = _('orphaned subnet');
 }
 
 // set prefix - folder or subnet
@@ -45,8 +48,8 @@ $prefix = $subnet->isFolder == '1' ? 'folder' : 'subnet';
 
 // reformat description
 $subnet->description = ! is_blank($subnet->description) ? "($subnet->description)" : '';
-// set subnet
-$subnet->description = $subnet->isFolder == '1' ? $subnet->description : $Subnets->transform_to_dotted($subnet->subnet)."/$subnet->mask $subnet->description";
+// set subnet - orphaned id has no address to transform
+$subnet->description = $subnet->isFolder == '1' ? $subnet->description : ((isset($subnet->subnet) ? $Subnets->transform_to_dotted($subnet->subnet)."/$subnet->mask " : '').$subnet->description);
 ?>
 
 <!-- header -->
