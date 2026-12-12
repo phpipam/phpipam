@@ -24,32 +24,50 @@ if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
     <?php
     // tabs
     $tabs = ['mapping', 'zones', 'settings'];
+// errors array - any entry here means the requested tab must not be rendered or included
+$errors = [];
 
 // default tab
 if (! isset($GET->subnetId)) {
     $GET->subnetId = 'mapping';
 }
 
-// check
+// check - collect, do not print: the markup is printed once below
 if (! in_array($GET->subnetId, $tabs)) {
-    $Result->die('danger', 'Invalid request');
+    $errors[] = $Result->warn('danger', 'Invalid request', false, true);
 }
 
-// print
-foreach ($tabs as $t) {
-    $class = $GET->subnetId == $t ? "class='active'" : '';
-    print "<li role='presentation' $class><a href=".create_link('administration', 'firewall-zones', "$t").'>'._(ucwords($t)).'</a></li>';
+// print the tab bar only when the requested tab is valid
+if ($errors === []) {
+    foreach ($tabs as $t) {
+        $class = $GET->subnetId == $t ? "class='active'" : '';
+        print "<li role='presentation' $class><a href=".create_link('administration', 'firewall-zones', "$t").'>'._(ucwords($t)).'</a></li>';
+    }
 }
 ?>
 </ul>
 
 <div>
     <?php
-// include content
-if (! file_exists(__DIR__.'/'.$GET->subnetId.'.php')) {
-    $Result->die('danger', 'Invalid request');
-} else {
-    include __DIR__.'/'.$GET->subnetId.'.php';
+// include content - only when nothing above already rejected the request
+if ($errors === []) {
+    if (! in_array($GET->subnetId, $tabs) || ! file_exists(__DIR__.'/'.$GET->subnetId.'.php')) {
+        $errors[] = $Result->warn('danger', 'Invalid request', false, true);
+    } else {
+        include __DIR__.'/'.$GET->subnetId.'.php';
+    }
+}
+
+// print any collected errors here so the page shell still closes
+if ($errors !== []) {
+    // headers are still open here, so keep the request non-2xx as the old exit() path did
+    if (! headers_sent()) {
+        http_response_code(400);
+    }
+
+    foreach ($errors as $error) {
+        print $error;
+    }
 }
 ?>
 </div>

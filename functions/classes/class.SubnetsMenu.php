@@ -69,7 +69,8 @@ class SubnetsMenu
         }
 
         $this->expandall = $expandall;
-        $this->selected = $selected;
+        // $selected is null for a section with no selected subnet, and is used as an array key below
+        $this->selected = $selected ?? 0;
     }
 
     /**

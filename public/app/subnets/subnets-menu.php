@@ -58,7 +58,14 @@ else {
     /* print Subnets */
 
     // get section details
-    $section = (array) $Sections->fetch_section('id', $GET->section);
+    $section = $Sections->fetch_section('id', $GET->section);
+
+    // invalid section id ; must be checked before casting, (array) false is not empty
+    if (! is_object($section)) {
+        $Result->show('danger', _('Section does not exist'), true);
+    }
+
+    $section = (array) $section;
 
     // verify permissions
     $section_permission = $Sections->check_permission($User->user, $GET->section);
@@ -66,11 +73,6 @@ else {
     // no access
     if ($section_permission == 0) {
         $Result->show('danger', _('You do not have access to this section'), true);
-    }
-
-    // invalid section id
-    if (count($section) == 0) {
-        $Result->show('danger', _('Section does not exist'), true);
     }
 
     // expand all folders?
@@ -89,12 +91,16 @@ else {
 
     // Check if it has parent, and if so print back link
     if ($section['masterSection'] != 0 && $section['masterSection'] != null) {
-        // get details
-        $master_section = (array) $Sections->fetch_section('id', $section['masterSection']);
+        // get details ; the master section may have been deleted since
+        $master_section = $Sections->fetch_section('id', $section['masterSection']);
 
-        print "<div class='subnets' style='padding-top:10px;'>";
-        print "	<a href='".create_link('subnets', $master_section['id'])."'><i class='fa fa-gray fa-angle-left fa-pad-left'></i> "._('Back to')." $master_section[name]</a><hr>";
-        print '</div>';
+        if (is_object($master_section)) {
+            $master_section = (array) $master_section;
+
+            print "<div class='subnets' style='padding-top:10px;'>";
+            print "\t<a href='".create_link('subnets', $master_section['id'])."'><i class='fa fa-gray fa-angle-left fa-pad-left'></i> "._('Back to')." $master_section[name]</a><hr>";
+            print '</div>';
+        }
     }
 
     /* print subnets menu ---------- */
