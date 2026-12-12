@@ -349,7 +349,8 @@ ul.progressUl li {
 }
 
 /* fix for closed folder */
-.fa-folder-close-o:before {
+.fa-folder-close-o:before,
+.fa-folder-o:before {
 	content: "\f114";
 }
 td#actions .btn-group .btn {

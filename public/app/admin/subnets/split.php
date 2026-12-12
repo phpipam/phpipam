@@ -150,7 +150,7 @@ for ($mask = ($subnet->mask + 1); $mask <= $max_new_mask; $mask++) {
 <div class="pFooter">
     <div class="btn-group">
         <button class="btn btn-sm btn-default hidePopup2"><?php print _('Cancel'); ?></button>
-        <button class="btn btn-sm btn-default btn-success" id="subnetSplitSubmit"><i class="fa fa-ok"></i> <?php print _('Split subnet'); ?></button>
+        <button class="btn btn-sm btn-default btn-success" id="subnetSplitSubmit"><i class="fa fa-check"></i> <?php print _('Split subnet'); ?></button>
     </div>
 
     <div class="subnetSplitResult"></div>
