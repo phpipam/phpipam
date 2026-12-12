@@ -14,6 +14,7 @@
     + Cross vault modification and deletion;
     + Promote Result warnings to fatals in module/permission guards;
     + AI assisted audit of app/admin and app/tools;
+    + Update composer dependencies - fixes 8 PHPMailer advisories;
 
 == 1.9.3
 
