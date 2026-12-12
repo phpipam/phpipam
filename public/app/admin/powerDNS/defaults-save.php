@@ -31,9 +31,14 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
     $Result->show('danger', _('Invalid CSRF cookie'), true);
 }
 
-// validations
+// validations : fall back to the same default the PowerDNS class uses (class.PowerDNS.php:208)
 if (is_blank($POST->ttl)) {
-    $POST->ttl = $PowerDNS->defaults->ttl;
+    $POST->ttl = 86400;
+}
+
+// ttl is written into the settings json and used in SOA records
+if (! is_numeric($POST->ttl)) {
+    $Result->die('danger', _('Invalid TTL'));
 }
 
 // formulate json

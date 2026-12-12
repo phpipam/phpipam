@@ -78,8 +78,8 @@ foreach ($all_methods as $method) {
                 $parameter = '********';
             }
             $parameter = $Tools->shorten_text($parameter, 80);
-            // print
-            print $key.' => '.$parameter.'<br>';
+            // params is a __no_html_escape__ column (db/SCHEMA.sql), so neither the key nor the value was escaped by the database layer
+            print escape_input($key).' => '.escape_input($parameter).'<br>';
         }
     } else {
         print _('no parameters');

@@ -1,11 +1,18 @@
 <?php
 // verify that user is logged in
 $User->check_user_session();
-// perm check
-$User->check_module_permissions('dhcp', User::ACCESS_R, true, false);
+
+if ($User->settings->enableDHCP != 1) {
+    $Result->die('info', _('Please enable DHCP module under server management'));
+}
+if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
 
 // tabs
 $tabs = ['subnets', 'leases', 'reservations'];
+// errors array - any entry here means the requested tab must not be rendered or included
+$errors = [];
 
 ?>
 <div class="DHCP">
@@ -13,12 +20,10 @@ $tabs = ['subnets', 'leases', 'reservations'];
 <!-- display existing groups -->
 <h4><?php print _('DHCP information'); ?></h4>
 <hr><br>
-
-<?php if ($User->settings->enableDHCP == 1 && $User->get_module_permissions('dhcp') >= User::ACCESS_R) { ?>
     <?php
     // validate DHCP settings - JSON
     if ($Tools->validate_json_string($User->settings->DHCP) === false) {
-        $Result->show('danger', 'Error parsing DHCP settings: '.$Tools->json_error, false);
+        $Result->warn('danger', 'Error parsing DHCP settings: '.$Tools->json_error);
     } else {
         // parse and verify settings
         $dhcp_db = db_json_decode($User->settings->DHCP, true);
@@ -37,16 +42,18 @@ $tabs = ['subnets', 'leases', 'reservations'];
                 $GET->subnetId = 'subnets';
             }
 
-        // check
+        // check - collect, do not print: the markup is printed once below
         if (! in_array($GET->subnetId, $tabs)) {
-            $Result->show('danger', 'Invalid request', true);
+            $errors[] = $Result->warn('danger', 'Invalid request', false, true);
         }
 
-        // print
-        foreach ($tabs as $t) {
-            $title = str_replace('_', ' ', $t);
-            $class = $GET->subnetId == $t ? "class='active'" : '';
-            print "<li role='presentation' $class><a href=".create_link('tools', 'dhcp', "$t").'>'._(ucwords(str_replace('_', ' ', $title))).'</a></li>';
+        // print the tab bar only when the requested tab is valid
+        if ($errors === []) {
+            foreach ($tabs as $t) {
+                $title = str_replace('_', ' ', $t);
+                $class = $GET->subnetId == $t ? "class='active'" : '';
+                print "<li role='presentation' $class><a href=".create_link('tools', 'dhcp', "$t").'>'._(ucwords(str_replace('_', ' ', $title))).'</a></li>';
+            }
         }
         ?>
         </ul>
@@ -56,22 +63,29 @@ $tabs = ['subnets', 'leases', 'reservations'];
         // include content
         $filename = $GET->subnetId.'.php';
 
-        // include file
-        if (! file_exists(__DIR__.$filename)) {
-            $Result->show('danger', 'Invalid request', true);
-        } else {
-            include __DIR__.$filename;
+        // include file - only when nothing above already rejected the request
+        if ($errors === []) {
+            if (! in_array($GET->subnetId, $tabs) || ! file_exists(__DIR__.'/'.$filename)) {
+                $errors[] = $Result->warn('danger', 'Invalid request', false, true);
+            } else {
+                include __DIR__.'/'.$filename;
+            }
+        }
+
+        // print any collected errors here so the page shell still closes
+        if ($errors !== []) {
+            // headers are still open here, so keep the request non-2xx as the old exit() path did
+            if (! headers_sent()) {
+                http_response_code(400);
+            }
+
+            foreach ($errors as $error) {
+                print $error;
+            }
         }
         ?>
         </div>
         <?php
     }
-} else {
-    if ($User->get_module_permissions('dhcp') == User::ACCESS_NONE) {
-        $Result->show('danger', _('You do not have permissions to access this module'), false);
-    } else {
-        $Result->show('info', _('Please enable DHCP module under server management'), false);
-    }
-}
 ?>
 </div>

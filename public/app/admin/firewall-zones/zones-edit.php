@@ -108,7 +108,7 @@ if ($POST->action == 'add') {
     }
 }
 ?>
-        <input type="hidden" name="generator" value="<?php print $firewallZoneSettings['zoneGenerator']; ?>">
+        <input type="hidden" name="generator" value="<?php print (int) $firewallZoneSettings['zoneGenerator']; ?>">
 
     </tr>
     <tr>

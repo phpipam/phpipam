@@ -40,27 +40,50 @@ if ($User->settings->dbversion >= 40 && $User->settings->passkeys == 1) {
     $subpages['passkeys'] = 'Passwordless authentication';
 }
 
+// errors array - any entry here means the requested subpage must not be rendered or included
+$errors = [];
+
 // default tab
 if (! isset($GET->subnetId)) {
     $GET->subnetId = 'account';
 }
 
-// check
+// check - collect, do not print: the markup is printed once below
 if (! array_key_exists($GET->subnetId, $subpages)) {
-    $Result->show('danger', 'Invalid request', true);
+    $errors[] = $Result->warn('danger', 'Invalid request', false, true);
 }
 
-// print
-foreach ($subpages as $href => $t) {
-    $class = $GET->subnetId == $href ? "class='active'" : '';
-    print "<li role='presentation' $class><a href=".create_link('tools', 'user-menu', "$href").'>'._($t).'</a></li>';
+// print the tab bar only when the requested subpage is valid
+if ($errors === []) {
+    foreach ($subpages as $href => $t) {
+        $class = $GET->subnetId == $href ? "class='active'" : '';
+        print "<li role='presentation' $class><a href=".create_link('tools', 'user-menu', "$href").'>'._($t).'</a></li>';
+    }
 }
 ?>
 </ul>
 
 <div class="container-fluid" style="margin-top: 10px;">
     <?php
-// include
-include $GET->subnetId.'.php';
+// include - only when nothing above already rejected the request
+if ($errors === []) {
+    if (! array_key_exists($GET->subnetId, $subpages)) {
+        $errors[] = $Result->warn('danger', 'Invalid request', false, true);
+    } else {
+        include $GET->subnetId.'.php';
+    }
+}
+
+// print any collected errors here so the page shell still closes
+if ($errors !== []) {
+    // headers are still open here, so keep the request non-2xx as the old exit() path did
+    if (! headers_sent()) {
+        http_response_code(400);
+    }
+
+    foreach ($errors as $error) {
+        print $error;
+    }
+}
 ?>
 </div>

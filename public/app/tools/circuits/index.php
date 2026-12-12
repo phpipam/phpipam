@@ -13,6 +13,11 @@
 // verify that user is logged in
 $User->check_user_session();
 
+// perm check
+if ($User->get_module_permissions('circuits') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
+
 // get hidden fields
 $hidden_circuit_fields = db_json_decode($User->settings->hiddenCustomFields, true);
 $hidden_circuit_fields = is_array(@$hidden_circuit_fields['circuits']) ? $hidden_circuit_fields['circuits'] : [];
@@ -26,12 +31,8 @@ $hidden_provider_fields = is_array(@$hidden_provider_fields['circuitProviders'])
 // menu
 require __DIR__.'/../../tools/circuits/menu.php';
 
-// perm check
-if ($User->get_module_permissions('circuits') == User::ACCESS_NONE) {
-    $Result->show('danger', _('You do not have permissions to access this module'), false);
-}
 // load subpage
-elseif (! isset($GET->subnetId) || ($GET->subnetId == 'providers' && ! isset($GET->sPage))) {
+if (! isset($GET->subnetId) || ($GET->subnetId == 'providers' && ! isset($GET->sPage))) {
     // all circuits
     if (! isset($GET->subnetId)) {
         include __DIR__.'/physical-circuits/all-circuits.php';

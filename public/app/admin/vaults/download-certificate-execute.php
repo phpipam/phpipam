@@ -19,36 +19,46 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
 
 // content
 $content = '';
 $filename = '';
 
-// make sure user has access
-if ($User->get_module_permissions('vaults') < User::ACCESS_RW) {
+// make sure user has access. Downloading a certificate is a read operation, so
+// ACCESS_R is enough; creating, editing and deleting items require ACCESS_RW.
+if ($User->get_module_permissions('vaults') < User::ACCESS_R) {
     $Result->show('danger', _('Insufficient privileges').'.', true, true);
 }
 
-// set vaultx pass variable
-$vault_id = 'vault'.$GET->vaultid;
-// fetch vault
-$vault = $Tools->fetch_object('vaults', 'id', $GET->vaultid);
-// test pass
-if (isset($_SESSION[$vault_id]) && $User->Crypto->decrypt($vault->test, $_SESSION[$vault_id]) === false) {
-    // content
-    $content = 'Cannot unlock vault';
+// this is a GET download, so require the CSRF token appended to the link
+if ($User->Crypto->csrf_validate($GET->csrf) === false) {
+    $Result->die('danger', 'Invalid CSRF cookie', true);
 }
 
-// fetch item
-$vault_item = $Tools->fetch_object('vaultItems', 'id', $GET->id);
-$vault_item_values = db_json_decode($User->Crypto->decrypt($vault_item->values, $_SESSION[$vault_id]));
+// fetch vault
+$vault = $Tools->fetch_object('vaults', 'id', $GET->vaultid);
+// the session must hold a secret that decrypts this vault
+$vault_secret = is_object($vault) ? $User->Crypto->vault_session_secret($vault) : false;
+if ($vault_secret === false) {
+    $Result->die('danger', 'Cannot unlock vault', true);
+}
 
-// check
-if ($vault_item_values === false || $vault_item_values === null || ! isset($vault_item_values)) {
-    $content = 'Cannot decrypt vault';
-} else {
-    // parse certificate to cer format
-    $certificate = base64_decode((string) $vault_item_values->certificate);
+// fetch item - it must belong to the supplied vault, and only certificate items
+// carry a certificate; password items are edited through their own popup instead.
+$vault_item = $Tools->fetch_object('vaultItems', 'id', $GET->id);
+if (! is_object($vault_item) || (int) $vault_item->vaultId !== (int) $vault->id) {
+    $Result->die('danger', 'Invalid ID', true);
+} elseif ($vault_item->type !== 'certificate') {
+    $Result->die('danger', _('This vault item has no certificate'), true);
+}
+
+$vault_item_values = db_json_decode($User->Crypto->decrypt($vault_item->values, $vault_secret));
+
+// check - the stored value must decode and carry a certificate
+if ($vault_item_values === false || $vault_item_values === null || ! isset($vault_item_values->certificate)) {
+    $Result->die('danger', 'Cannot decrypt vault', true);
 }
 
 // no key
@@ -62,10 +72,16 @@ try {
         // base64 decode cert form DB
         $certificate = base64_decode((string) $vault_item_values->certificate);
 
-        // public and private keys
+        // public and private keys.  A stored value that is not a parsable certificate makes these
+        // return false, so they must be checked before being handed to the export functions below.
         // $cert_res_pub = openssl_pkey_get_public  ($certificate);
         $cert_res_pri = openssl_pkey_get_private($certificate, '');
-        $cert_res_pub = openssl_x509_read($certificate);
+        // x509_read() itself warns on unparsable input, so only a parseable certificate is passed to it
+        $cert_res_pub = openssl_x509_parse($certificate) === false ? false : openssl_x509_read($certificate);
+
+        if ($cert_res_pub === false) {
+            $Result->die('danger', _('Cannot parse certificate'), true);
+        }
 
         //
         // PEM encoded ASCII formats
@@ -79,8 +95,13 @@ try {
             if ($GET->certtype == 'crt') {
                 openssl_x509_export($cert_res_pub, $content);
             } else {
-                // encrypt private ky
+                // encrypt private ky.  Only a certificate that actually carries a private key can be
+                // exported with one; the popup hides these options, but the handler must not rely on it.
                 if ($GET->key != '' && $GET->key !== 'null') {
+                    if ($cert_res_pri === false) {
+                        $Result->die('danger', _('Certificate does not contain private key'), true);
+                    }
+
                     openssl_pkey_export($cert_res_pri, $exported_pri, $GET->key);
                     openssl_x509_export($cert_res_pub, $exported_pub);
 
@@ -112,6 +133,12 @@ try {
         //  The PKCS#12 can store the server certificate, the intermediate certificate and the private key in a single .pfx file with password protection.
         //
         elseif ($GET->certtype == 'p12') {
+            // a PKCS#12 bundle needs a private key; without one both exports below fail and would
+            // emit warnings while producing an empty download
+            if ($cert_res_pri === false) {
+                $Result->die('danger', _('Certificate does not contain private key'), true);
+            }
+
             // parse
             openssl_pkey_export($cert_res_pri, $exported_pri, $GET->key);
             openssl_x509_export($cert_res_pub, $exported_pub);
@@ -120,7 +147,7 @@ try {
         }
         // error
         else {
-            $content = 'Incorrect format';
+            $Result->die('danger', _('Incorrect format'), true);
         }
     }
 } catch (Exception $exception) {
@@ -128,9 +155,15 @@ try {
 }
 
 // headers
+// only the formats handled above may reach the filename, and the item name is decrypted JSON
+// (raw, not HTML escaped by the PDO layer) -> keep it from breaking the quoted header value
+$certtype = in_array(strtolower((string) $GET->certtype), ['crt', 'pem', 'cer', 'der', 'p12'], true)
+    ? strtolower((string) $GET->certtype) : 'pem';
+$filename = preg_replace('/[^A-Za-z0-9 ._-]/', '', (string) $vault_item_values->name);
+
 header('Cache-Control: private');
 header('Content-Description: File Transfer');
 header('Content-type: application/octet-stream');
-header('Content-Disposition: attachment; filename="'.$vault_item_values->name.'.'.escape_input($GET->certtype).'"');
+header('Content-Disposition: attachment; filename="'.$filename.'.'.$certtype.'"');
 
 print $content;

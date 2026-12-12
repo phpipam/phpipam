@@ -1,3 +1,21 @@
+== 1.9.4
+
+    Bugfixes:
+    ----------------------------
+    + PHP8 compatibility fixes;
+
+    Enhancements, changes:
+    ----------------------------
+    + Vendored jQuery updated to 3.8.0 and Leaflet to 1.9.4;
+
+    Security Fixes:
+    ----------------------------
+    + HTML escape prints derived from JSON and markdown columns;
+    + Cross vault modification and deletion;
+    + Promote Result warnings to fatals in module/permission guards;
+    + AI assisted audit of app/admin and app/tools;
+    + Update composer dependencies - fixes 8 PHPMailer advisories;
+
 == 1.9.3
 
     Bugfixes:

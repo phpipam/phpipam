@@ -54,9 +54,16 @@ $values['name'] = $zone;
 // domain missing, create it and default records
 if ($domain === false) {
     // create domain
-    $PowerDNS->domain_edit('add', ['name' => $zone, 'type' => 'NATIVE']);
+    if ($PowerDNS->domain_edit('add', ['name' => $zone, 'type' => 'NATIVE']) === false) {
+        $Result->die('danger', _('Failed to create PTR zone'));
+    }
     // create default records
     $PowerDNS->create_default_records($values);
+    // the id is needed below, so fetch the domain that was just created
+    $domain = $PowerDNS->fetch_domain_by_name($zone);
+    if ($domain === false) {
+        $Result->die('danger', _('Failed to create PTR zone'));
+    }
 }
 
 // fetch PTR records for current domain

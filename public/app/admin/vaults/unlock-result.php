@@ -20,7 +20,7 @@ $User->check_user_session();
 $User->check_maintaneance_mode();
 
 // make sure user has access
-if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
+if ($User->get_module_permissions('vaults') < User::ACCESS_R) {
     $Result->show('danger', _('Insufficient privileges').'.', true, true);
 }
 
@@ -29,7 +29,7 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
 }
 
 // fetch vault
-$vault = $Admin->fetch_object('vaults', 'id', $POST->vaultId);
+$vault = $Admin->fetch_object('vaults', 'id', $POST->vaultid);
 if (! is_object($vault)) {
     $Result->show('danger', _('Invalid ID'), true);
 }
@@ -38,8 +38,8 @@ if (! is_object($vault)) {
 if ($User->Crypto->decrypt($vault->test, $POST->vaultpass) === false) {
     $Result->show('danger', _('Invalid master password'), true);
 } else {
-    // write session
-    $_SESSION['vault'.$vault->id] = $POST->vaultpass;
+    // write session, together with the tier that allowed the unlock
+    $User->Crypto->vault_session_secret_store($vault->id, $POST->vaultpass);
     // OK, redirect
     $Result->show('success', _('Vault unlocked, redirecting...'), false);
 }

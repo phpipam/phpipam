@@ -25,7 +25,7 @@ if (count($errors = $Tools->verify_database()) > 0) {
             if (! $fix = $Tools->get_table_fix($table)) {
                 $Result->show('danger', _('Cannot get fix for table')." $table!", true);
             } else {
-                print "<a class='btn btn-xs btn-default btn-tablefix' style='margin-left:8px;' href='' data-tableid='$table' data-fieldid='' data-type='table'><i class='fa fa-magic fa-pad-right'></i>"._('Fix table').'</a>';
+                print "<a class='btn btn-xs btn-default btn-tablefix' style='margin-left:8px;' href='' data-tableid='$table' data-fieldid='' data-type='table' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'><i class='fa fa-magic fa-pad-right'></i>"._('Fix table').'</a>';
                 print "<div id='fix-result-$table' style='display:none'></div>";
             }
 
@@ -52,7 +52,7 @@ if (count($errors = $Tools->verify_database()) > 0) {
                 if (! $fix = $Tools->get_field_fix($table, $f)) {
                     $Result->show('danger', _('Cannot get fix for table field ')." `$table` `$f`!", true);
                 } else {
-                    print "<a class='btn btn-xs btn-default btn-tablefix' style='margin-left:8px;'  href='' data-tableid='$table' data-fieldid='$f' data-type='field'><i class='fa fa-magic fa-pad-right'></i>"._('Fix field').'</a>';
+                    print "<a class='btn btn-xs btn-default btn-tablefix' style='margin-left:8px;'  href='' data-tableid='$table' data-fieldid='$f' data-type='field' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'><i class='fa fa-magic fa-pad-right'></i>"._('Fix field').'</a>';
                     print "<div id='fix-result-$table$f' style='display:none'></div>";
                 }
 

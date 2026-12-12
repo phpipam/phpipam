@@ -3,18 +3,22 @@
 // verify that user is logged in
 $User->check_user_session();
 
-// fetch items
-$certificates_db = $Tools->fetch_multiple_objects('vaultItems', 'vaultId', $GET->subnetId, 'id', false);
+// the session must hold a secret that decrypts this vault
+$vault_secret = $User->Crypto->vault_session_secret($vault);
+
+// fetch items — only certificates, not password items that may share the same vault
+$certificates_db = $Tools->fetch_multiple_objects('vaultItems', 'vaultId', $GET->subnetId);
 
 // create new item
-if ($User->get_module_permissions('vaults') >= User::ACCESS_RW) {
-    print "<button class='btn btn-sm btn-default open_popup' style='margin-bottom:10px;' data-script='app/admin/vaults/edit-item-certificate.php' data-class='700' data-action='add' data-vaultId='{$vault->id}'><i class='fa fa-plus'></i> "._('Import certificate').'</button>';
+if ($vault_secret !== false && $User->get_module_permissions('vaults') >= User::ACCESS_RW) {
+    print "<button class='btn btn-sm btn-default open_popup' style='margin-bottom:10px;' data-script='app/admin/vaults/edit-item-certificate.php' data-class='700' data-action='add' data-vaultid='{$vault->id}' data-csrf_cookie='{$User->Crypto->csrf_session_token()}'><i class='fa fa-plus'></i> "._('Import certificate').'</button>';
 }
 
 // get custom fields
 $custom_fields = $Tools->fetch_custom_fields('vaultItems');
-// size of custom fields
-$csize = count($custom_fields) + 9;
+// size of the table: the seven fixed data columns plus the actions column,
+// then one per custom field.  Must match the <th> count printed below.
+$csize = count($custom_fields) + 8;
 
 // printout
 print "<table class='table sorted table-striped sorted table-certificates' data-cookie-id-table='vault-certificates'>";
@@ -24,12 +28,12 @@ print '<thead>';
 print '	<th>'._('Name').'</th>';
 print '	<th>'._('Key').'</th>';
 print '	<th>'._('Status').'</th>';
-print '	<th>'._('Name').'</th>';
+print '	<th>'._('Common name').'</th>';
 print "	<th class='hidden-sm'>"._('Expires').'</th>';
 print "	<th class='hidden-sm'>"._('Issuer').'</th>';
 print "	<th class='hidden-sm'>"._('Alt names').'</th>';
 // custom
-if (is_array(@$custom_fields)) {
+if ($custom_fields !== []) {
     foreach ($custom_fields as $field) {
         print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
@@ -39,19 +43,39 @@ print "	<th style='width:50px;'></th>";
 print '</thead>';
 
 print '<tbody>';
-if ($certificates_db !== false) {
+if ($vault_secret === false) {
+    print "<tr class='alert-danger'>";
+    print "    <td colspan='$csize'><strong>"._('Cannot unlock vault').'</strong></td>';
+    print '</tr>';
+} elseif ($certificates_db !== false) {
     // loop
     foreach ($certificates_db as $p) {
+        // skip items that are not certificates (e.g. password items in a mixed vault)
+        if ($p->type !== 'certificate') {
+            continue;
+        }
+
         // decrypt values
-        $values = $User->Crypto->decrypt($p->values, $_SESSION['vault'.$vault->id]);
+        $values = $User->Crypto->decrypt($p->values, $vault_secret);
         // check
         if ($values === false || $values === null) {
             // print
             print "<tr class='alert-danger'>";
-            print "	<td colspan='7'><strong>"._('Cannot decrypt').'</strong></td>';
+            print "	<td colspan='$csize'><strong>"._('Cannot decrypt').'</strong></td>';
             print '</tr>';
         } else {
             $values = db_json_decode($values, true);
+
+            // a stored value that does not decode to an object, or carries no certificate,
+            // must not be indexed below: the keys are absent rather than empty.
+            if (! is_array($values) || ! isset($values['certificate'])) {
+                print "<tr class='alert-danger'>";
+                print "    <td colspan='$csize'><strong>"._('Cannot decrypt').'</strong></td>';
+                print '</tr>';
+
+                continue;
+            }
+
             $trclass = '';
             // parse certificate
             $certificate = openssl_x509_parse(base64_decode((string) $values['certificate']));
@@ -61,25 +85,37 @@ if ($certificates_db !== false) {
             //  print_r($certificate);
             // }
 
-            // validity
-            $validFrom = date('Y-m-d H:i:s', $certificate['validFrom_time_t']);
-            $validTo = date('Y-m-d H:i:s', $certificate['validTo_time_t']);
-            $valid_days = round((strtotime(date('Y-m-d', $certificate['validTo_time_t'])) - time()) / (60 * 60 * 24));
-
-            // warning class
-            // status
-            if ($valid_days < 0) {
-                $status = "<span class='badge alert-danger'>"._('Expired').'</span>';
+            // validity.  A stored value that is not a parsable certificate makes openssl_x509_parse()
+            // return false, so the timestamps must not be read from it unguarded.
+            if ($certificate === false) {
+                // display-only placeholders; the numeric status comparisons below live in the
+                // else branch, where $valid_days is always a number - never compare '-' here
+                $validFrom = '-';
+                $validTo = '-';
+                $valid_days = '-';
+                $status = "<span class='badge alert-danger'>"._('Cannot parse certificate').'</span>';
                 $warning = 'danger';
                 $warningIcon = "<i class='fa fa-warning'></i>";
-            } elseif ($valid_days < 30) {
-                $status = "<span class='badge alert-warning'>"._('Warning').'</span>';
-                $warning = 'warning';
-                $warningIcon = "<i class='fa fa-warning'></i>";
             } else {
-                $status = "<span class='badge alert-success'>"._('OK').'</span>';
-                $warning = '';
-                $warningIcon = '';
+                $validFrom = date('Y-m-d H:i:s', $certificate['validFrom_time_t']);
+                $validTo = date('Y-m-d H:i:s', $certificate['validTo_time_t']);
+                $valid_days = round((strtotime(date('Y-m-d', $certificate['validTo_time_t'])) - time()) / (60 * 60 * 24));
+
+                // warning class
+                // status
+                if ($valid_days < 0) {
+                    $status = "<span class='badge alert-danger'>"._('Expired').'</span>';
+                    $warning = 'danger';
+                    $warningIcon = "<i class='fa fa-warning'></i>";
+                } elseif ($valid_days < 30) {
+                    $status = "<span class='badge alert-warning'>"._('Warning').'</span>';
+                    $warning = 'warning';
+                    $warningIcon = "<i class='fa fa-warning'></i>";
+                } else {
+                    $status = "<span class='badge alert-success'>"._('OK').'</span>';
+                    $warning = '';
+                    $warningIcon = '';
+                }
             }
 
             // pkey
@@ -87,16 +123,16 @@ if ($certificates_db !== false) {
 
             // print
             print "<tr class='text-top $warning'>";
-            print "	<td><strong><a href='".create_link('tools', 'vaults', $vault->id, $p->id)."'>".escape_input($values['name'])."</a> $warningIcon</strong></td>";
+            print "	<td><strong><a href='".create_link('tools', 'vaults', $vault->id, $p->id)."'>".escape_input((string) ($values['name'] ?? ''))."</a> $warningIcon</strong></td>";
             print '	<td>'._($pkey).'</td>';
             print "	<td>$status</td>";
-            print '	<td>'.$certificate['subject']['CN'].'</td>';
+            print '	<td>'.escape_input((string) ($certificate['subject']['CN'] ?? '')).'</td>';
             print '	<td>'.$validTo." ($valid_days days)</td>";
-            print '	<td>'.$certificate['issuer']['O'].'</td>';
-            print '	<td>'.str_replace([','], '<br>', (string) $certificate['extensions']['subjectAltName']).'</td>';
+            print '	<td>'.escape_input((string) ($certificate['issuer']['O'] ?? '')).'</td>';
+            print '	<td>'.str_replace([','], '<br>', escape_input((string) ($certificate['extensions']['subjectAltName'] ?? ''))).'</td>';
 
             // custom fields
-            if (is_array(@$custom_fields)) {
+            if ($custom_fields !== []) {
                 foreach ($custom_fields as $field) {
                     print "<td class='hidden-xs hidden-sm hidden-md'>";
 
@@ -115,12 +151,12 @@ if ($certificates_db !== false) {
             $links = [];
 
             $links[] = ['type' => 'header', 'text' => _('Download')];
-            $links[] = ['type' => 'link', 'text' => _('Download certificate'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/vaults/download-certificate.php' data-class='700' data-vaultid='$vault->id', data-id='$p->id'", 'icon' => 'download'];
+            $links[] = ['type' => 'link', 'text' => _('Download certificate'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/vaults/download-certificate.php' data-class='700' data-vaultid='$vault->id' data-id='$p->id' data-csrf_cookie='{$User->Crypto->csrf_session_token()}'", 'icon' => 'download'];
 
             if ($User->get_module_permissions('vaults') >= User::ACCESS_RW) {
                 $links[] = ['type' => 'header', 'text' => _('Manage')];
-                $links[] = ['type' => 'link', 'text' => _('Edit certificate'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/vaults/edit-item-certificate.php' data-class='700' data-action='edit' data-vaultid='$vault->id', data-id='$p->id'", 'icon' => 'pencil'];
-                $links[] = ['type' => 'link', 'text' => _('Delete certificate'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/vaults/edit-item-certificate.php' data-class='700' data-action='delete' data-vaultId='$vault->id', data-id='$p->id'", 'icon' => 'times'];
+                $links[] = ['type' => 'link', 'text' => _('Edit certificate'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/vaults/edit-item-certificate.php' data-class='700' data-action='edit' data-vaultid='$vault->id' data-id='$p->id' data-csrf_cookie='{$User->Crypto->csrf_session_token()}'", 'icon' => 'pencil'];
+                $links[] = ['type' => 'link', 'text' => _('Delete certificate'), 'href' => '', 'class' => 'open_popup', 'dataparams' => " data-script='app/admin/vaults/edit-item-certificate.php' data-class='700' data-action='delete' data-vaultid='$vault->id' data-id='$p->id' data-csrf_cookie='{$User->Crypto->csrf_session_token()}'", 'icon' => 'times'];
             }
 
             // print links

@@ -19,9 +19,15 @@ $Tools = new Tools($Database);
 
 // verify that user is logged in
 $User->check_user_session();
+
 // perm check
-if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
-    $Result->show('danger', _('You do not have permissions to access this module'), false);
+if ($User->get_module_permissions('fwzones') < User::ACCESS_R) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
+
+// validate csrf cookie for every operation
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'));
 }
 
 // generate a dropdown list for all subnets within a section
@@ -31,7 +37,7 @@ if ($POST->operation == 'fetchSectionSubnets') {
             $sectionId = $POST->sectionId;
             print $Subnets->print_mastersubnet_dropdown_menu($sectionId, 0, false, $User->user);
         } else {
-            $Result->show('danger', _('Invalid ID.'), true);
+            $Result->die('danger', _('Invalid ID.'));
         }
     }
 }
@@ -43,7 +49,7 @@ if ($POST->operation == 'deliverZoneDetail') {
             // return the zone details
             $Zones->get_zone_detail($POST->zoneId);
         } else {
-            $Result->show('danger', _('Invalid zone ID.'), true);
+            $Result->die('danger', _('Invalid zone ID.'));
         }
     }
 }
@@ -54,7 +60,7 @@ if ($POST->netZoneId) {
         // return the zone details
         $Zones->get_zone_network($POST->netZoneId);
     } else {
-        $Result->show('danger', _('Invalid netZone ID.'), true);
+        $Result->die('danger', _('Invalid netZone ID.'));
     }
 }
 
@@ -103,11 +109,6 @@ if ($POST->noZone == 1) {
 
 // generate a new firewall address object on request
 if ($POST->operation == 'autogen') {
-    // validate csrf cookie
-    if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
-        $Result->die('danger', _('Invalid CSRF cookie'));
-    }
-
     // permissions - only subnets the user has access to
     if (preg_match('/^[0-9]+$/i', (string) $POST->subnetId) && $Subnets->check_permission($User->user, $POST->subnetId) == User::ACCESS_NONE) {
         $Result->die('danger', _('You do not have permissions to access this subnet.'));
@@ -201,5 +202,3 @@ if ($POST->operation == 'checkMapping') {
         $Zones->get_zone_detail($POST->zoneId);
     }
 }
-
-?>

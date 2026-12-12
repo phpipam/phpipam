@@ -12,6 +12,11 @@ if (! is_numeric($GET->section)) {
 
 $section = $Sections->fetch_section(null, $GET->section);
 
+// an unknown section id has no row to read
+if (! is_object($section)) {
+    $Result->show('danger', _('Section does not exist'), true);
+}
+
 // title
 print '<h4>'._('Available subnets').'</h4>';
 print $Sections->print_section_subnets_table($User, $GET->section, $section->showSupernetOnly);

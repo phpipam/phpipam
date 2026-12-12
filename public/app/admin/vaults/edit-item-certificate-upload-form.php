@@ -24,6 +24,14 @@ if ($User->get_module_permissions('vaults') < User::ACCESS_RW) {
     $Result->show('danger', _('Insufficient privileges').'.', true, true);
 }
 
+// validate CSRF token submitted with the AJAX request
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'), true);
+}
+
+// csrf token for the certificate upload form
+$csrf = $User->Crypto->csrf_session_token();
+
 // print content
 $html = [];
 
@@ -33,6 +41,7 @@ if ($POST->type == 'public' || $POST->type == 'pkcs12') {
     $html[] = '<td></td>';
     $html[] = '<td>';
     $html[] = '<form id="csvimport" method="post" data-type="'.$POST->type.'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
+    $html[] = '    <input type="hidden" name="csrf_cookie" value="'.$csrf.'">';
     $html[] = '<div id="drop">';
     $html[] = '	<input type="file" name="file" id="csvfile" style="display:none;">';
     $html[] = '<a class="btn btn-sm btn-default">'._('Select certificate').'</a>';
@@ -50,6 +59,7 @@ elseif ($POST->type == 'certificate') {
     $html[] = '<td></td>';
     $html[] = '<td>';
     $html[] = '<form id="csvimport" method="post" data-type="'.$POST->type.'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
+    $html[] = '    <input type="hidden" name="csrf_cookie" value="'.$csrf.'">';
     $html[] = '<div id="drop">';
     $html[] = ' <input type="file" name="file" id="csvfile" style="display:none;" multiple>';
     $html[] = '<a class="btn btn-sm btn-default">'._('Select files').'</a>';
@@ -79,9 +89,9 @@ elseif ($POST->type == 'website') {
 
     $html[] = '<tr>';
     $html[] = '<td></td><td>';
-    $html[] = " <input type='checkbox' id='verify_peer' checked='On'>";
+    $html[] = " <input type='checkbox' id='unverified'>";
     $html[] = '</td>';
-    $html[] = "<td class='info2'>"._('Verify certificate chain').'</td>';
+    $html[] = "<td class='info2'>"._('Skip certificate chain verification').'</td>';
     $html[] = '</tr>';
 
     $html[] = '<tr>';
@@ -181,7 +191,7 @@ $(function(){
                 //get error message
                 var respErr = resp['error'];
                 $('ul.progressUl li.alert').addClass('alert alert-danger');     //add error class
-                $('li.alert p').append("<strong>Error: "+respErr+"</strong>");
+                $('li.alert p').text('Error: ' + respErr);
             }
 
         }

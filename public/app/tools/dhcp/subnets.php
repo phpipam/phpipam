@@ -25,13 +25,13 @@ function print_subnets($s)
 
     $html[] = '<tr>';
     // subnet
-    $html[] = ' <td>'.$s->subnet.'</td>';
-    $html[] = ' <td>'.$s->id.'</td>';
+    $html[] = ' <td>'.($s->subnet ?? '').'</td>';
+    $html[] = ' <td>'.($s->id ?? '').'</td>';
     // pools
     $html[] = ' <td>';
-    if (is_array($s->pools) && $s->pools != []) {
+    if (is_array($s->pools ?? []) && ($s->pools ?? []) != []) {
         foreach ($s->pools as $p) {
-            $html[] = $p['pool'].'<br>';
+            $html[] = ($p['pool'] ?? '').'<br>';
         }
     } else {
         $html[] = 'No pools configured';
@@ -39,11 +39,11 @@ function print_subnets($s)
     $html[] = ' </td>';
     // options
     $html[] = ' <td>';
-    if (is_array($s->{'option-data'}) && $s->{'option-data'} != []) {
+    if (is_array($s->{'option-data'} ?? []) && ($s->{'option-data'} ?? []) != []) {
         foreach ($s->{'option-data'} as $p) {
-            $html[] = $p['name'].': '.$p['data'].'<br>';
+            $html[] = ($p['name'] ?? '').': '.($p['data'] ?? '').'<br>';
             // save to printed options vas
-            $printed_options[] = $p['name'];
+            $printed_options[] = $p['name'] ?? '';
         }
     } else {
         $html[] = '/';
@@ -53,9 +53,9 @@ function print_subnets($s)
     if (isset($config['Dhcp4']['option-data'])) {
         foreach ($config['Dhcp4']['option-data'] as $d) {
             // if more specific parameter is already set for subnet ignore, otherwise show
-            if (! in_array($d['name'], $printed_options)) {
+            if (! in_array($d['name'] ?? '', $printed_options)) {
                 $hr = $m == 0 ? "<hr><span class='text-muted'>"._('Defaults').':</span><br>' : '<br>';
-                $html[] = $hr.$d['name'].': '.$d['data'];
+                $html[] = $hr.($d['name'] ?? '').': '.($d['data'] ?? '');
                 // next index
                 $m++;
             }

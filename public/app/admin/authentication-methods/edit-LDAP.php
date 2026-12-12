@@ -20,7 +20,15 @@ if ($POST->action != 'add') {
 
     // feth method settings
     $method_settings = $Admin->fetch_object('usersAuthMethod', 'id', $POST->id);
+    if (! is_object($method_settings)) {
+        $Result->show('danger', _('Invalid ID'), true, true);
+    }
+
+    // params is a __no_html_escape__ column (db/SCHEMA.sql): its values are never escaped by the database layer, method_settings->params must use escape_input() on output.
     $method_settings->params = db_json_decode($method_settings->params);
+    if (! is_object($method_settings->params)) {
+        $method_settings->params = new Params;
+    }
 } else {
     $method_settings = new Params;
     // set default values
@@ -80,7 +88,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td style="width:130px;"><?php print _('LDAP servers'); ?></td>
         <td style="width:250px;">
-            <input type="text" name="domain_controllers" class="form-control input-sm" value="<?php print @$method_settings->params->domain_controllers; ?>" <?php print $delete; ?>>
+            <input type="text" name="domain_controllers" class="form-control input-sm" value="<?php print escape_input($method_settings->params->domain_controllers ?? ''); ?>" <?php print $delete; ?>>
             <input type="hidden" name="type" value="LDAP">
             <input type="hidden" name="id" value="<?php print @$method_settings->id; ?>">
             <input type="hidden" name="action" value="<?php print escape_input($POST->action); ?>">
@@ -94,7 +102,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Base DN'); ?></td>
         <td>
-            <input type="text" name="base_dn" class="form-control input-sm" value="<?php print @$method_settings->params->base_dn; ?>" <?php print $delete; ?>>
+            <input type="text" name="base_dn" class="form-control input-sm" value="<?php print escape_input($method_settings->params->base_dn ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="base_dn info2">
             <?php print _('Base DN for your directory'); ?>
@@ -105,7 +113,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Users DN'); ?></td>
         <td>
-            <input type="text" name="users_base_dn" class="form-control input-sm" value="<?php print @$method_settings->params->users_base_dn; ?>" <?php print $delete; ?>>
+            <input type="text" name="users_base_dn" class="form-control input-sm" value="<?php print escape_input($method_settings->params->users_base_dn ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="users_base_dn info2">
             <?php print _('Base DN for your users, if different from the base DN above.'); ?>
@@ -116,7 +124,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('UID Attribute'); ?></td>
         <td>
-            <input type="text" name="uid_attr" class="form-control input-sm" value="<?php print @$method_settings->params->uid_attr; ?>" <?php print $delete; ?>>
+            <input type="text" name="uid_attr" class="form-control input-sm" value="<?php print escape_input($method_settings->params->uid_attr ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="uid_attr_dn info2">
             <?php print _('LDAP uid naming attribute for users, e.g. "uid" or "cn"'); ?>
@@ -148,7 +156,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('LDAP port'); ?></td>
         <td>
-            <input type="text" id="ad_port" name="ad_port" class="form-control input-sm input-w-100" value="<?php print @$method_settings->params->ad_port; ?>" <?php print $delete; ?>>
+            <input type="text" id="ad_port" name="ad_port" class="form-control input-sm input-w-100" value="<?php print escape_input($method_settings->params->ad_port ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="port info2">
             <?php print _('Listening port for your LDAP service. TLS/unencrypted Default: 389 <br /> SSL Default: 636'); ?>
@@ -162,7 +170,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Bind user'); ?></td>
         <td>
-            <input type="text" name="adminUsername" class="form-control input-sm" style="margin-bottom:5px;" placeholder="<?php print _('Username'); ?>" value="<?php print @$method_settings->params->adminUsername; ?>" <?php print $delete; ?>>
+            <input type="text" name="adminUsername" class="form-control input-sm" style="margin-bottom:5px;" placeholder="<?php print _('Username'); ?>" value="<?php print escape_input($method_settings->params->adminUsername ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="info2">
             <?php print _('User DN to bind as for search operations (optional). '); ?>
@@ -173,7 +181,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Bind password'); ?></td>
         <td>
-            <input type="password" name="adminPassword" class="form-control input-sm" placeholder="<?php print _('Password'); ?>" value="<?php print @$method_settings->params->adminPassword; ?>" <?php print $delete; ?>>
+            <input type="password" name="adminPassword" class="form-control input-sm" placeholder="<?php print _('Password'); ?>" value="<?php print escape_input($method_settings->params->adminPassword ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="info2">
             <?php print _('Password for the bind account (only required if bind user is set).'); ?>

@@ -24,12 +24,20 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
     $Result->show('danger', _('Invalid CSRF cookie'), true);
 }
 
-if ($Sections->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA) {
-    $Result->show('danger', _('You do not have permissions to add edit/delete this subnet').'!', true);
+// ID must be numeric
+if (! is_numeric($POST->subnetId)) {
+    $Result->die('danger', _('Invalid ID'), true);
+}
+
+if ($Subnets->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA) {
+    $Result->die('danger', _('You do not have permissions to add edit/delete this subnet').'!');
 }
 
 // fetch old subnet
 $subnet_old = $Subnets->fetch_subnet('id', $POST->subnetId);
+if (! is_object($subnet_old)) {
+    $Result->die('danger', _('Invalid ID'), true);
+}
 // parse old permissions
 $old_permissions = db_json_decode($subnet_old->permissions, true);
 

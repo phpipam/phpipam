@@ -16,6 +16,8 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
 
 // make sure user has access
 if ($User->get_module_permissions('vaults') < User::ACCESS_RWA) {

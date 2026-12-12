@@ -33,9 +33,14 @@ if (! is_numeric($POST->subnetId)) {
 $subnet_old = $Subnets->fetch_subnet(null, $POST->subnetId);
 
 // verify that user has write permissions for subnet
-$subnetPerm = $Subnets->check_permission($User->user, $subnet_old->id);
+$subnetPerm = $Subnets->check_permission($User->user, $POST->subnetId);
 if ($subnetPerm < 3) {
     $Result->show('danger', _('You do not have permissions to resize subnet').'!', true);
+}
+
+// subnet must exist
+if ($subnet_old === false) {
+    $Result->die('danger', _('Invalid ID'), true);
 }
 
 // verify

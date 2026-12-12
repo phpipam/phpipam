@@ -29,6 +29,10 @@ if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
     $Result->show('danger', _('Invalid CSRF cookie'), true);
 }
 
+// validate action - object_modify() reports an unknown action with warn(), which does not
+// stop execution, so an unvalidated action would fall through and be reported as a success
+$Admin->validate_action();
+
 // fetch custom fields
 $custom = $Tools->fetch_custom_fields('vaults');
 
@@ -89,6 +93,11 @@ if (count($error) > 0) {
     if (! $Admin->object_modify('vaults', $POST->action, 'id', $values)) {
         $Result->show('danger', _('Vault').' '.$User->get_post_action().' '._('error'), true);
     } else {
+        // a deleted vault must not leave its master secret behind in this session
+        if ($POST->action == 'delete') {
+            $User->Crypto->vault_session_secret_clear($POST->id);
+        }
+
         $Result->show('success', _('Vault').' '.$User->get_post_action().' '._('success'), true);
     }
 }
