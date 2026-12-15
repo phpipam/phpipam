@@ -50,14 +50,9 @@ if (! isset($custom_fields)) {
 $vlan_domains = $Admin->fetch_all_objects('vlanDomains', 'id');
 // load VLANs and process for easier later check
 $vlan_data = [];
-$default_domain = 'default';
 foreach ($vlan_domains as $vlan_domain) {
     // cast
     $vlan_domain = (array) $vlan_domain;
-    // the default L2 domain is always id 1, but it may have been renamed
-    if ($vlan_domain['id'] == 1) {
-        $default_domain = $vlan_domain['name'];
-    }
     // read vlans
     $all_vlans = $Admin->fetch_multiple_objects('vlans', 'domainId', $vlan_domain['id'], 'number');
     $all_vlans = is_array($all_vlans) ? $all_vlans : [];
@@ -215,7 +210,7 @@ foreach ($data as &$cdata) {
     }
 
     if (! isset($section_names[$cdata['section']])) {
-        $msg .= 'Invalid section "'.escape_input($cdata['section']).'".';
+        $msg .= 'Invalid section.';
         $action = 'error';
     } else {
         $cdata['sectionId'] = $section_names[$cdata['section']]['id'];
@@ -248,7 +243,7 @@ foreach ($data as &$cdata) {
     // Check if VLAN Domain and VLAN are valid, and link them if they are
     // exports from before this change wrote NA for subnets without a VLAN,
     // treat it as no VLAN unless a real VLAN with that name exists in the domain
-    $cdom = ! empty($cdata['domain']) ? $cdata['domain'] : $default_domain;
+    $cdom = ! empty($cdata['domain']) ? $cdata['domain'] : 'default';
     $v = strtolower((string) $cdata['vlan']);
     if (in_array($v, ['na', 'n/a', 'nan']) && ! isset($vlan_data[$cdom][$v])) {
         $cdata['vlan'] = '';
@@ -290,7 +285,12 @@ foreach ($data as &$cdata) {
             $action = 'error';
         }
 
-        // no format checks for VRF and VLAN domain names, they were already matched against existing names above
+        // Allow VLAN to be the string now.
+        //       if ((!empty($cdata['vlan'])) && (!preg_match("/^[0-9]+$/", $cdata['vlan']))) { $msg.="Invalid VLAN number format."; $action = "error"; }
+        if ((! empty($cdata['domain'])) && (! preg_match('/^[a-zA-Z0-9-_. ]+$/', (string) $cdata['domain']))) {
+            $msg .= 'Invalid VLAN domain format.';
+            $action = 'error';
+        }
     }
 
     // check if duplicate in the import data

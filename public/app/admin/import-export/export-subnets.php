@@ -110,7 +110,7 @@ if ($GET->description == 'on') {
 if ($GET->VLAN == 'on') {
     $worksheet->write($curRow, $curColumn, _('VLAN'), $format_header);
     $curColumn++;
-    $worksheet->write($curRow, $curColumn, _('Domain'), $format_header);
+    $worksheet->write($curRow, $curColumn, _('VLAN Domain'), $format_header);
     $curColumn++;
 }
 
