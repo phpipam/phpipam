@@ -90,24 +90,45 @@ foreach ($all_vrfs as $vrf) {
     $vrf_data[(string) $vrf['rd']] = $vrf;   // add also RD as VRF name, will allow matches against both name and RD
 }
 
+// fetch all devices, indexed by hostname
+$all_devices = $Admin->fetch_all_objects('devices', 'id');
+if (! $all_devices) {
+    $all_devices = [];
+}
+
+$device_data = [];
+foreach ($all_devices as $device) {
+    // cast
+    $device = (array) $device;
+    // keep the first device if hostnames are duplicated
+    if (! isset($device_data[strtolower((string) $device['hostname'])])) {
+        $device_data[strtolower((string) $device['hostname'])] = $device;
+    }
+}
+
 // fetch all sections and load all subnets
 $all_sections = $Sections->fetch_all_sections();
 
 // get all subnets in all sections
 $edata = [];
 $section_names = [];
+$section_keys = [];
+// section names are matched ignoring case, surrounding spaces and HTML entities
+$section_key = fn ($name) => mb_strtolower(trim(html_entity_decode((string) $name, ENT_QUOTES, 'UTF-8')), 'UTF-8');
 
 foreach ($all_sections as $section) {
     $section = (array) $section;
     $section_names[$section['name']] = $section;
+    $section_keys[$section_key($section['name'])] = $section['name'];
     $section_subnets = $Subnets->fetch_section_subnets($section['id']);
     // skip empty sections
     if (is_array($section_subnets)) {
         foreach ($section_subnets as $subnet) {
             $subnet = (array) $subnet;
             // load whole record in array
-            $edata[$section['id']][(int) $subnet['vrfId']][(string) $subnet['ip']][(int) $subnet['mask']] = $subnet;
-            $edata[$section['id']][(int) $subnet['vrfId']][(string) $subnet['ip']][(int) $subnet['mask']]['type'] = $Subnets->identify_address($subnet['ip']);
+            // a section can hold the same subnet more than once (same VRF), so keep a list per key
+            $subnet['type'] = $Subnets->identify_address($subnet['ip']);
+            $edata[$section['id']][(int) $subnet['vrfId']][(string) $subnet['ip']][(int) $subnet['mask']][] = $subnet;
         }
     }
 }
@@ -117,6 +138,31 @@ foreach ($all_sections as $section) {
 $rows = '';
 $counters = ['add' => 0, 'edit' => 0, 'skip' => 0, 'error' => 0];
 $ndata = []; // store new networks in a similar format with edata for easier processing
+$claimed = []; // ids of existing subnets already matched by an earlier row
+
+// returns the change messages for an import row compared with an existing subnet, empty if identical
+$subnet_changes = function ($cdata, $cedata) use ($custom_fields) {
+    $changes = '';
+    if ($cdata['description'] != $cedata['description']) {
+        $changes .= 'Subnet description will be updated.';
+    }
+    if ($cdata['vlanId'] != $cedata['vlanId']) {
+        $changes .= 'VLAN ID will be updated.';
+    }
+    if (isset($cdata['deviceId']) && ($cdata['deviceId'] != $cedata['device'])) {
+        $changes .= 'Device will be updated.';
+    }
+    // Check if the values of the custom fields have changed
+    if (is_array($custom_fields)) {
+        foreach ($custom_fields as $myField) {
+            if ($cdata[$myField['name']] != $cedata[$myField['name']]) {
+                $changes .= $myField['name'].' will be updated.';
+            }
+        }
+    }
+
+    return $changes;
+};
 
 // check the fields
 foreach ($data as &$cdata) {
@@ -158,6 +204,11 @@ foreach ($data as &$cdata) {
     }
 
     // Check if section is provided and valid and link it if it is
+    if (isset($section_keys[$section_key($cdata['section'])])) {
+        // use the section name as stored in the database
+        $cdata['section'] = $section_keys[$section_key($cdata['section'])];
+    }
+
     if (! isset($section_names[$cdata['section']])) {
         $msg .= 'Invalid section.';
         $action = 'error';
@@ -178,34 +229,39 @@ foreach ($data as &$cdata) {
         $cdata['vrfId'] = 0;
     }
 
-    // Check if VLAN Domain and VLAN are valid, and link them if they are
-    if (! empty($cdata['domain'])) {
-        $cdom = $cdata['domain'];
-    } else {
-        $cdom = 'default';
+    // Check if device is provided and valid and link it if it is
+    // empty device leaves deviceId unset, so existing subnets keep their current device
+    if (! empty($cdata['device'])) {
+        if (! isset($device_data[strtolower((string) $cdata['device'])])) {
+            $msg .= 'Invalid device.';
+            $action = 'error';
+        } else {
+            $cdata['deviceId'] = $device_data[strtolower((string) $cdata['device'])]['id'];
+        }
     }
 
-    if (! isset($vlan_data[$cdom])) {
-        // the default domain is always there, so if anything is missing we return an error
-        $msg .= 'Invalid VLAN domain.';
-        $action = 'error';
-    } else {
-        if (! empty($cdata['vlan'])) {
-            if (in_array(strtolower((string) $cdata['vlan']), ['na', 'n/a', 'nan'])) {
-                $cdata['vlan'] = '';
-            }
+    // Check if VLAN Domain and VLAN are valid, and link them if they are
+    // exports from before this change wrote NA for subnets without a VLAN,
+    // treat it as no VLAN unless a real VLAN with that name exists in the domain
+    $cdom = ! empty($cdata['domain']) ? $cdata['domain'] : 'default';
+    $v = strtolower((string) $cdata['vlan']);
+    if (in_array($v, ['na', 'n/a', 'nan']) && ! isset($vlan_data[$cdom][$v])) {
+        $cdata['vlan'] = '';
+    }
 
-            if ((! empty($cdata['vlan'])) && (strtolower((string) $cdata['vlan']) != 'na')) {
-                $v = strtolower((string) $cdata['vlan']);
-                if (! isset($vlan_data[$cdom][$v])) {
-                    $msg .= 'VLAN not found in provided domain.';
-                    $action = 'error';
-                } else {
-                    $cdata['vlanId'] = $vlan_data[$cdom][$v]['vlanId'];
-                }
+    if (empty($cdata['vlan'])) {
+        // no VLAN provided, the domain is irrelevant
+        $cdata['vlanId'] = 0;
+    } else {
+        if (! isset($vlan_data[$cdom])) {
+            $msg .= 'Invalid VLAN domain.';
+            $action = 'error';
+        } else {
+            if (! isset($vlan_data[$cdom][$v])) {
+                $msg .= 'VLAN not found in provided domain.';
+                $action = 'error';
             } else {
-                // no VLAN provided
-                $cdata['vlanId'] = 0;
+                $cdata['vlanId'] = $vlan_data[$cdom][$v]['vlanId'];
             }
         }
     }
@@ -229,11 +285,6 @@ foreach ($data as &$cdata) {
             $action = 'error';
         }
 
-        if ((! empty($cdata['vrf'])) && (! preg_match('/^[a-zA-Z0-9-_]+$/', (string) $cdata['vrf']))) {
-            $msg .= 'Invalid VRF name format.';
-            $action = 'error';
-        }
-
         // Allow VLAN to be the string now.
         //       if ((!empty($cdata['vlan'])) && (!preg_match("/^[0-9]+$/", $cdata['vlan']))) { $msg.="Invalid VLAN number format."; $action = "error"; }
         if ((! empty($cdata['domain'])) && (! preg_match('/^[a-zA-Z0-9-_. ]+$/', (string) $cdata['domain']))) {
@@ -252,31 +303,29 @@ foreach ($data as &$cdata) {
 
     // check if existing in database
     if ($action != 'error') {
-        if (isset($edata[$cdata['sectionId']][$cdata['vrfId']][$cdata['subnet']][$cdata['mask']])) {
-            // copy content to a variable for easier checks
-            $cedata = $edata[$cdata['sectionId']][$cdata['vrfId']][$cdata['subnet']][$cdata['mask']];
+        $candidates = $edata[$cdata['sectionId']][$cdata['vrfId']][$cdata['subnet']][$cdata['mask']] ?? [];
+        // drop subnets already matched by an earlier row
+        $candidates = array_values(array_filter($candidates, fn ($s) => ! isset($claimed[$s['id']])));
 
-            // Check if we need to change any fields
-            $action = 'skip'; // skip duplicate fields if identical, update if different
-            if ($cdata['description'] != $cedata['description']) {
-                $msg .= 'Subnet description will be updated.';
-                $action = 'edit';
-            }
-
-            if ($cdata['vlanId'] != $cedata['vlanId']) {
-                $msg .= 'VLAN ID will be updated.';
-                $action = 'edit';
-            }
-
-            // Check if the values of the custom fields have changed
-            if (is_array($custom_fields)) {
-                foreach ($custom_fields as $myField) {
-                    if ($cdata[$myField['name']] != $cedata[$myField['name']]) {
-                        $msg .= $myField['name'].' will be updated.';
-                        $action = 'edit';
-                    }
+        if (empty($candidates) && isset($edata[$cdata['sectionId']][$cdata['vrfId']][$cdata['subnet']][$cdata['mask']])) {
+            // every existing copy of this subnet is already matched by earlier rows
+            $msg .= 'Duplicate entry in imported data.';
+            $action = 'error';
+        } elseif (! empty($candidates)) {
+            // prefer an identical subnet, otherwise update the first unmatched one
+            $cedata = $candidates[0];
+            foreach ($candidates as $candidate) {
+                if ($subnet_changes($cdata, $candidate) === '') {
+                    $cedata = $candidate;
+                    break;
                 }
             }
+            $claimed[$cedata['id']] = true;
+
+            // Check if we need to change any fields
+            $changes = $subnet_changes($cdata, $cedata);
+            $msg .= $changes;
+            $action = $changes === '' ? 'skip' : 'edit'; // skip duplicate fields if identical, update if different
 
             if ($action == 'skip') {
                 $msg .= 'Duplicate, will skip.';

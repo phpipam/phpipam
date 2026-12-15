@@ -56,6 +56,11 @@ foreach ($data as &$cdata) {
             'isFolder' => 0,
         ];
 
+        // set device only if one was provided, otherwise keep the existing one
+        if (isset($cdata['deviceId'])) {
+            $values['device'] = $cdata['deviceId'];
+        }
+
         // add custom fields
         if (is_array($custom_fields)) {
             foreach ($custom_fields as $myField) {
