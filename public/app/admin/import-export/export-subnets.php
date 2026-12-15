@@ -92,36 +92,35 @@ $curRow = 0;
 $curColumn = 0;
 
 // write headers
-// importable columns use the import field names (untranslated) so the import auto-matches them
 if ($GET->section == 'on') {
-    $worksheet->write($curRow, $curColumn, 'section', $format_header);
+    $worksheet->write($curRow, $curColumn, _('Section'), $format_header);
     $curColumn++;
 }
 
 if ($GET->subnet == 'on') {
-    $worksheet->write($curRow, $curColumn, 'subnet', $format_header);
+    $worksheet->write($curRow, $curColumn, _('Subnet'), $format_header);
     $curColumn++;
 }
 
 if ($GET->description == 'on') {
-    $worksheet->write($curRow, $curColumn, 'description', $format_header);
+    $worksheet->write($curRow, $curColumn, _('Description'), $format_header);
     $curColumn++;
 }
 
 if ($GET->VLAN == 'on') {
-    $worksheet->write($curRow, $curColumn, 'vlan', $format_header);
+    $worksheet->write($curRow, $curColumn, _('VLAN'), $format_header);
     $curColumn++;
-    $worksheet->write($curRow, $curColumn, 'domain', $format_header);
+    $worksheet->write($curRow, $curColumn, _('Domain'), $format_header);
     $curColumn++;
 }
 
 if ($GET->VRF == 'on') {
-    $worksheet->write($curRow, $curColumn, 'vrf', $format_header);
+    $worksheet->write($curRow, $curColumn, _('VRF'), $format_header);
     $curColumn++;
 }
 
 if ($GET->device == 'on') {
-    $worksheet->write($curRow, $curColumn, 'device', $format_header);
+    $worksheet->write($curRow, $curColumn, _('Device'), $format_header);
     $curColumn++;
 }
 
