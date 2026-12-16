@@ -108,7 +108,7 @@ if (@$config['requests_public'] === false) {
     if (in_array('owner', $setFields)) {
         print '<tr class="owner">'."\n";
         print '<th>'._('Owner').'</th>'."\n";
-        print '<td>	'."\n";
+        print '<td>    '."\n";
         print '</script> '."\n";
         print '<input type="text" name="owner" class="form-control" id="owner" size="30" placeholder="'._('Responsible person').'"></td>'."\n";
         print '</tr>'."\n";

@@ -82,7 +82,7 @@ print "<a class='btn btn-sm btn-default' href='".create_link($GET->page, $GET->s
     /* print custom subnet fields if any */
     if (count($custom_fields) > 0) {
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         foreach ($custom_fields as $key => $field) {
@@ -103,8 +103,8 @@ print "<a class='btn btn-sm btn-default' href='".create_link($GET->page, $GET->s
             $vlan[$key] = $Tools->create_links($vlan[$key]);
 
             print '<tr>';
-            print '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-            print "	<td style='vertical-align:top;align-content:left;'>$vlan[$key]</td>";
+            print '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+            print "    <td style='vertical-align:top;align-content:left;'>$vlan[$key]</td>";
             print '</tr>';
         }
     }
@@ -112,13 +112,13 @@ print "<a class='btn btn-sm btn-default' href='".create_link($GET->page, $GET->s
 // permissions
 if ($User->get_module_permissions('vlan') >= User::ACCESS_RW) {
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     /* action button groups */
     print '<tr>';
-    print "	<th style='vertical-align:bottom;align-content:left;'>"._('Actions').'</th>';
-    print "	<td style='vertical-align:bottom;align-content:left;'>";
+    print "    <th style='vertical-align:bottom;align-content:left;'>"._('Actions').'</th>';
+    print "    <td style='vertical-align:bottom;align-content:left;'>";
 
     // actions
     $links = [];
@@ -131,7 +131,7 @@ if ($User->get_module_permissions('vlan') >= User::ACCESS_RW) {
     // print links
     print $User->print_actions($User->user->compress_actions, $links, true, true);
 
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 }
 
@@ -185,19 +185,19 @@ if ($subnets !== false) {
             // edit
             if ($permission == 3) {
                 $html[] = "<td class='actions'>";
-                $html[] = "	<div class='btn-group'>";
-                $html[] = "		<button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
-                $html[] = "		<button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
-                $html[] = "		<button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
-                $html[] = '	</div>';
+                $html[] = "    <div class='btn-group'>";
+                $html[] = "        <button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
+                $html[] = "        <button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
+                $html[] = "        <button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
+                $html[] = '    </div>';
                 $html[] = '</td>';
             } else {
                 $html[] = "<td class='small actions'>";
-                $html[] = "	<div class='btn-group'>";
-                $html[] = "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
-                $html[] = "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
-                $html[] = "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
-                $html[] = '	</div>';
+                $html[] = "    <div class='btn-group'>";
+                $html[] = "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
+                $html[] = "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
+                $html[] = "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
+                $html[] = '    </div>';
                 $html[] = '</td>';
             }
             $html[] = '</tr>'."\n";
@@ -219,11 +219,11 @@ if ($scnt == 0) {
 
     // headers
     print '<tr>';
-    print "	<th class='small description'>"._('Subnet').'</th>';
-    print '	<th>'._('Subnet description').'</th>';
-    print '	<th>'._('Section').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>"._('Hosts check').'</th>';
-    print "	<th class='hidden-xs hidden-sm'>"._('Requests').'</th>';
+    print "    <th class='small description'>"._('Subnet').'</th>';
+    print '    <th>'._('Subnet description').'</th>';
+    print '    <th>'._('Section').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>"._('Hosts check').'</th>';
+    print "    <th class='hidden-xs hidden-sm'>"._('Requests').'</th>';
     print ' <th></th>';
     print '</tr>';
 

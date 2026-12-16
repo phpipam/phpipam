@@ -25,13 +25,18 @@ if (! is_numeric($POST->subnetId)) {
     $Result->die('danger', _('Invalid ID'), true);
 }
 
+// verify that user has write permissions for subnet
+$subnetPerm = $Subnets->check_permission($User->user, $POST->subnetId);
+if ($subnetPerm < User::ACCESS_RWA) {
+    $Result->die('danger', _('You do not have permissions to resize subnet').'!', true);
+}
+
 // get subnet details
 $subnet = $Subnets->fetch_subnet(null, $POST->subnetId);
 
-// verify that user has write permissions for subnet
-$subnetPerm = $Subnets->check_permission($User->user, $subnet->id);
-if ($subnetPerm < 3) {
-    $Result->die('danger', _('You do not have permissions to resize subnet').'!', true);
+// splitting requires the existing subnet
+if ($subnet === false) {
+    $Result->die('danger', _('Invalid ID'), true);
 }
 
 // check if it has slaves - if yes it cannot be split!
@@ -145,7 +150,7 @@ for ($mask = ($subnet->mask + 1); $mask <= $max_new_mask; $mask++) {
 <div class="pFooter">
     <div class="btn-group">
         <button class="btn btn-sm btn-default hidePopup2"><?php print _('Cancel'); ?></button>
-        <button class="btn btn-sm btn-default btn-success" id="subnetSplitSubmit"><i class="fa fa-ok"></i> <?php print _('Split subnet'); ?></button>
+        <button class="btn btn-sm btn-default btn-success" id="subnetSplitSubmit"><i class="fa fa-check"></i> <?php print _('Split subnet'); ?></button>
     </div>
 
     <div class="subnetSplitResult"></div>

@@ -1650,37 +1650,37 @@ class Logging extends Common_functions
         }
 
         $query = "
-					select * from (
-					(select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`ip_addr`,'mask',`sectionId`,`subnetId`,`ipaddresses`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
-					FROM `changelog`
-					LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
-					LEFT JOIN `ipaddresses` ON `changelog`.`coid`=`ipaddresses`.`id`
-					LEFT JOIN `subnets` ON `subnets`.`id`=`ipaddresses`.`subnetId`
-					where `changelog`.`ctype` = 'ip_addr'
-					$subquery_filter1
-					order by `cid` desc limit $limit)
+                    select * from (
+                    (select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`ip_addr`,'mask',`sectionId`,`subnetId`,`ipaddresses`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
+                    FROM `changelog`
+                    LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
+                    LEFT JOIN `ipaddresses` ON `changelog`.`coid`=`ipaddresses`.`id`
+                    LEFT JOIN `subnets` ON `subnets`.`id`=`ipaddresses`.`subnetId`
+                    where `changelog`.`ctype` = 'ip_addr'
+                    $subquery_filter1
+                    order by `cid` desc limit $limit)
 
-					union all
+                    union all
 
-					(select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`subnet`,`mask`,`sectionId`,'subnetId',`subnets`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
-					FROM `changelog`
-					LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
-					LEFT JOIN `subnets` ON `subnets`.`id`=`changelog`.`coid`
-					where `changelog`.`ctype` = 'subnet'
-					$subquery_filter2
-					order by `cid` desc limit $limit)
+                    (select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`subnet`,`mask`,`sectionId`,'subnetId',`subnets`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
+                    FROM `changelog`
+                    LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
+                    LEFT JOIN `subnets` ON `subnets`.`id`=`changelog`.`coid`
+                    where `changelog`.`ctype` = 'subnet'
+                    $subquery_filter2
+                    order by `cid` desc limit $limit)
 
-					union all
+                    union all
 
-					(select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`name` ,'empty','empty','empty',`sections`.`id` as `tid`,`users`.`id` as `userid`,'empty',`sections`.`description` as `sDescription`
-					FROM `changelog`
-					LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
-					LEFT JOIN `sections` ON `sections`.`id`=`changelog`.`coid`
-					where `changelog`.`ctype` = 'section'
-					$subquery_filter2
-					order by `cid` desc limit $limit)
+                    (select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`name` ,'empty','empty','empty',`sections`.`id` as `tid`,`users`.`id` as `userid`,'empty',`sections`.`description` as `sDescription`
+                    FROM `changelog`
+                    LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
+                    LEFT JOIN `sections` ON `sections`.`id`=`changelog`.`coid`
+                    where `changelog`.`ctype` = 'section'
+                    $subquery_filter2
+                    order by `cid` desc limit $limit)
 
-					) as `ips` order by `cid` desc limit $limit;";
+                    ) as `ips` order by `cid` desc limit $limit;";
 
         // fetch
         try {
@@ -1712,29 +1712,29 @@ class Logging extends Common_functions
 
         // set query
         $query = "select * from (
-					select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`ip_addr`,'mask',`sectionId`,`subnetId`,`ipaddresses`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
-					FROM `changelog`
-					LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
-					LEFT JOIN `ipaddresses` ON `changelog`.`coid`=`ipaddresses`.`id`
-					LEFT JOIN `subnets` ON `subnets`.`id`=`ipaddresses`.`subnetId`
-					where `changelog`.`ctype` = 'ip_addr' and `changelog`.`cid` = :id
+                    select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`ip_addr`,'mask',`sectionId`,`subnetId`,`ipaddresses`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
+                    FROM `changelog`
+                    LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
+                    LEFT JOIN `ipaddresses` ON `changelog`.`coid`=`ipaddresses`.`id`
+                    LEFT JOIN `subnets` ON `subnets`.`id`=`ipaddresses`.`subnetId`
+                    where `changelog`.`ctype` = 'ip_addr' and `changelog`.`cid` = :id
 
-					union all
+                    union all
 
-					select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`subnet`,`mask`,`sectionId`,'subnetId',`subnets`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
-					FROM `changelog`
-					LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
-					LEFT JOIN `subnets` ON `subnets`.`id`=`changelog`.`coid`
-					where `changelog`.`ctype` = 'subnet' and `changelog`.`cid` = :id
+                    select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`subnet`,`mask`,`sectionId`,'subnetId',`subnets`.`id` as `tid`,`users`.`id` as `userid`,`subnets`.`isFolder` as `isFolder`,`subnets`.`description` as `sDescription`
+                    FROM `changelog`
+                    LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
+                    LEFT JOIN `subnets` ON `subnets`.`id`=`changelog`.`coid`
+                    where `changelog`.`ctype` = 'subnet' and `changelog`.`cid` = :id
 
-					union all
+                    union all
 
-					select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`name` ,'empty','empty','empty',`sections`.`id` as `tid`,`users`.`id` as `userid`,'empty',`sections`.`description` as `sDescription`
-					FROM `changelog`
-					LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
-					LEFT JOIN `sections` ON `sections`.`id`=`changelog`.`coid`
-					where `changelog`.`ctype` = 'section' and `changelog`.`cid` = :id
-				) as `ips`  order by `cid` desc limit 1;";
+                    select `cid`, `coid`,`ctype`,`real_name`,`caction`,`cresult`,`cdate`,`cdiff`,`name` ,'empty','empty','empty',`sections`.`id` as `tid`,`users`.`id` as `userid`,'empty',`sections`.`description` as `sDescription`
+                    FROM `changelog`
+                    LEFT JOIN `users` ON `users`.`id`=`changelog`.`cuser`
+                    LEFT JOIN `sections` ON `sections`.`id`=`changelog`.`coid`
+                    where `changelog`.`ctype` = 'section' and `changelog`.`cid` = :id
+                ) as `ips`  order by `cid` desc limit 1;";
         // fetch
         try {
             $logs = $this->Database->getObjectQuery('changelog', $query, ['id' => $id]);
@@ -1769,11 +1769,11 @@ class Logging extends Common_functions
         if (count($ips) > 0) {
             // query
             $query = 'select
-		    			`u`.`real_name`,`o`.`id`,`o`.`ip_addr`,`o`.`description`,`o`.`id`,`o`.`subnetId`,`c`.`caction`,`c`.`cresult`,`c`.`cdate`,`c`.`cdiff`
-						from `changelog` as `c`
-						left join `users` as `u` on `c`.`cuser` = `u`.`id`
-						join `ipaddresses` as `o` on `c`.`coid`=`o`.`id`
-						where (';
+                        `u`.`real_name`,`o`.`id`,`o`.`ip_addr`,`o`.`description`,`o`.`id`,`o`.`subnetId`,`c`.`caction`,`c`.`cresult`,`c`.`cdate`,`c`.`cdiff`
+                        from `changelog` as `c`
+                        left join `users` as `u` on `c`.`cuser` = `u`.`id`
+                        join `ipaddresses` as `o` on `c`.`coid`=`o`.`id`
+                        where (';
 
             $args = [];
             foreach ($ips as $ip) {
@@ -1842,15 +1842,15 @@ class Logging extends Common_functions
         // query
         if ($long) {
             $query = "select *
-						from `changelog` as `c`
-						left join `users` as `u` on `c`.`cuser` = `u`.`id`
-						join `$object_typeTable` as `o` on `c`.`coid`=`o`.`id`
-						where `c`.`coid` = ? and `c`.`ctype` = ? order by `c`.`cid` desc limit $limit;";
+                        from `changelog` as `c`
+                        left join `users` as `u` on `c`.`cuser` = `u`.`id`
+                        join `$object_typeTable` as `o` on `c`.`coid`=`o`.`id`
+                        where `c`.`coid` = ? and `c`.`ctype` = ? order by `c`.`cid` desc limit $limit;";
         } else {
             $query = "select *
-						from `changelog` as `c`
-						left join `users` as `u` on `c`.`cuser` = `u`.`id`
-						where `c`.`coid` = ? and `c`.`ctype` = ? order by `c`.`cid` desc limit $limit;";
+                        from `changelog` as `c`
+                        left join `users` as `u` on `c`.`cuser` = `u`.`id`
+                        where `c`.`coid` = ? and `c`.`ctype` = ? order by `c`.`cid` desc limit $limit;";
         }
 
         // fetch
@@ -1910,10 +1910,10 @@ class Logging extends Common_functions
 
                 // set query
                 $query = 'select
-							`u`.`real_name`,`o`.`sectionId`,`o`.`subnet`,`o`.`mask`,`o`.`isFolder`,`o`.`description`,`o`.`id`,`c`.`caction`,`c`.`cresult`,`c`.`cdate`,`c`.`cdiff`  from `changelog` as `c`
-							left join `users` as `u` on `c`.`cuser` = `u`.`id`
-							join `subnets` as `o` on `c`.`coid`=`o`.`id`
-							where (';
+                            `u`.`real_name`,`o`.`sectionId`,`o`.`subnet`,`o`.`mask`,`o`.`isFolder`,`o`.`description`,`o`.`id`,`c`.`caction`,`c`.`cresult`,`c`.`cdate`,`c`.`cdiff`  from `changelog` as `c`
+                            left join `users` as `u` on `c`.`cuser` = `u`.`id`
+                            join `subnets` as `o` on `c`.`coid`=`o`.`id`
+                            where (';
                 foreach ($this->Subnets->slaves as $slaveId) {
 
                     $query .= '`c`.`coid` = ? or ';

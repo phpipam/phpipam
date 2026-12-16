@@ -82,7 +82,7 @@ if (empty($vlans)) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -148,9 +148,9 @@ if (empty($vlans)) {
                     $class = $n == 0 ? 'odd' : 'even';
                     // start - VLAN details
                     print "<tr class='$class change'>";
-                    print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, $GET->section, $vlan_domain->id, $vlan[0]->vlanId)."'><i class='fa fa-cloud prefix'></i> ".$vlan[0]->number.'</a></td>';
-                    print "	<td><a href='".create_link($GET->page, $GET->section, $vlan_domain->id, $vlan[0]->vlanId)."'>".$vlan[0]->name.'</a></td>';
-                    print '	<td>'.$vlan[0]->description.'</td>';
+                    print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, $GET->section, $vlan_domain->id, $vlan[0]->vlanId)."'><i class='fa fa-cloud prefix'></i> ".$vlan[0]->number.'</a></td>';
+                    print "    <td><a href='".create_link($GET->page, $GET->section, $vlan_domain->id, $vlan[0]->vlanId)."'>".$vlan[0]->name.'</a></td>';
+                    print '    <td>'.$vlan[0]->description.'</td>';
                     if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {
                         $customer = $Tools->fetch_object('customers', 'id', $vlan[0]->customer_id);
                         print $customer === false ? '<td></td>' : "<td>{$customer->title} <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></td>";
@@ -212,8 +212,8 @@ if (empty($vlans)) {
                 }
                 // no subnets
                 else {
-                    print '	<td>/</td>';
-                    print '	<td>/</td>';
+                    print '    <td>/</td>';
+                    print '    <td>/</td>';
                     // actions
                     if ($k == 0 && $User->get_module_permissions('vlan') >= User::ACCESS_RW) {
                         print "<td class='actions'>";
@@ -231,7 +231,7 @@ if (empty($vlans)) {
                         print $User->print_actions($User->user->compress_actions, $links);
                         print '</td>';
                     } else {
-                        print '	<td>/</td>';
+                        print '    <td>/</td>';
                     }
 
                     print '</tr>';

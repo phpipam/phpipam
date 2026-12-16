@@ -110,7 +110,7 @@ foreach ($scan_devices as $d) {
 // none and errors
 if (count($new_vlans) == 0 && isset($errors)) {
     $Result->warn('info', _('No VLANS found'));
-    $Result->warn('warning', implode('<hr>', $errors));
+    $Result->warn('warning', implode('<hr>', array_map('escape_input', $errors)));
 }
 // none
 elseif (count($new_vlans) == 0) {
@@ -137,9 +137,9 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('Number').'</th>';
-    print '	<th>'._('Name').'</th>';
-    print '	<th>'._('Description').'</th>';
+    print '    <th>'._('Number').'</th>';
+    print '    <th>'._('Name').'</th>';
+    print '    <th>'._('Description').'</th>';
     // custom
     if (isset($required_fields)) {
         foreach ($required_fields as $field) {
@@ -147,7 +147,7 @@ else {
         }
     }
 
-    print '	<th></th>';
+    print '    <th></th>';
     print '</tr>';
 
     // alive
@@ -155,17 +155,17 @@ else {
     foreach ($new_vlans as $number => $name) {
         print "<tr class='result$m'>";
         // number
-        print "<td>$number</td>";
+        print '<td>'.escape_input((string) $number).'</td>';
         // name
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='name$m' value='$name'>";
-        print "	<input type='hidden' name='number$m' value='$number'>";
-        print "	<input type='hidden' name='domainId$m' value='".escape_input($POST->domainId)."'>";
+        print "    <input type='text' class='form-control input-sm' name='name$m' value='".escape_input((string) $name)."'>";
+        print "    <input type='hidden' name='number$m' value='".escape_input((string) $number)."'>";
+        print "    <input type='hidden' name='domainId$m' value='".escape_input($POST->domainId)."'>";
 
         print '</td>';
         // description
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='description$m' value='$name'>";
+        print "    <input type='text' class='form-control input-sm' name='description$m' value='".escape_input((string) $name)."'>";
         print '</td>';
         // custom
         if (isset($required_fields)) {
@@ -187,10 +187,10 @@ else {
 
     // submit
     print '<tr>';
-    print "	<td colspan='$colspan'>";
+    print "    <td colspan='$colspan'>";
     print " <div id='vlanScanAddResult'></div>";
-    print "		<a href='' class='btn btn-sm btn-success pull-right' id='saveVlanScanResults' data-script='vlans-scan' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered VLANS').'</a>';
-    print '	</td>';
+    print "        <a href='' class='btn btn-sm btn-success pull-right' id='saveVlanScanResults' data-script='vlans-scan' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered VLANS').'</a>';
+    print '    </td>';
     print '</tr>';
 
     print '</table>';
@@ -201,7 +201,7 @@ else {
     if (isset($errors)) {
         print '<hr>';
         foreach ($errors as $e) {
-            print $Result->warn('warning', $e);
+            print $Result->warn('warning', escape_input((string) $e));
         }
     }
 }
@@ -212,7 +212,7 @@ print " <span class='muted'>";
 print ' Scan method: SNMP VLAN table<hr>';
 print ' Scanned devices: <br>';
 foreach ($debug as $k => $d) {
-    print '&middot; '.$k.'<br>';
+    print '&middot; '.escape_input((string) $k).'<br>';
 }
 
 print '</span>';
@@ -221,6 +221,6 @@ print '</div>';
 // show debug?
 if ($POST->debug == 1) {
     print '<pre>';
-    print_r($debug);
+    print htmlspecialchars(print_r($debug, true), ENT_QUOTES, 'UTF-8');
     print '</pre>';
 }

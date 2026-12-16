@@ -40,7 +40,7 @@ if (isset($objects['vlans'])) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -54,7 +54,10 @@ if (isset($objects['vlans'])) {
     foreach ($vlans as $vlan) {
         // fixes
         $vlan->description = ! is_blank($vlan->description) ? " <span class='text-muted'>( ".$vlan->description.' )</span>' : '';
-        $vlan->domainDescription = ! is_blank($vlan->domainDescription) ? " <span class='text-muted'>( ".$vlan->domainDescription.' )</span>' : '';
+        $vlan->domainDescription = ! is_blank($vlan->domainDescription ?? '') ? " <span class='text-muted'>( ".($vlan->domainDescription ?? '').' )</span>' : '';
+
+        // odd / even striping
+        $class = $m % 2 == 0 ? 'odd' : 'even';
 
         // l2 domain
         $domain = $Tools->fetch_object('vlanDomains', 'id', $vlan->domainId);
@@ -62,9 +65,9 @@ if (isset($objects['vlans'])) {
 
         // start - VLAN details
         print "<tr class='$class change'>";
-        print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'vlan', $vlan->domainId, $vlan->vlanId)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
-        print "	<td><a href='".create_link($GET->page, 'vlan', $vlan->domainId, $vlan->vlanId)."'>".$vlan->name.'</a>'.$vlan->description.'</td>';
-        print '	<td>'.$domain_text.'</td>';
+        print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'vlan', $vlan->domainId, $vlan->vlanId)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
+        print "    <td><a href='".create_link($GET->page, 'vlan', $vlan->domainId, $vlan->vlanId)."'>".$vlan->name.'</a>'.$vlan->description.'</td>';
+        print '    <td>'.$domain_text.'</td>';
         // custom fields - no subnets
         if (is_array(@$custom_fields)) {
             foreach ($custom_fields as $field) {

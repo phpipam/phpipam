@@ -59,7 +59,7 @@ if ($vlans === false) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -115,9 +115,9 @@ if ($vlans === false) {
         $class = $n == 0 ? 'odd' : 'even';
         // start - VLAN details
         print "<tr class='$class change'>";
-        print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
-        print "	<td><a href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'>".$vlan->name.'</a>'.$vlan->description.'</td>';
-        print '	<td>'.$vlan->domainName.$vlan->domainDescription.'</td>';
+        print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
+        print "    <td><a href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'>".$vlan->name.'</a>'.$vlan->description.'</td>';
+        print '    <td>'.$vlan->domainName.$vlan->domainDescription.'</td>';
         if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {
             $customer = $Tools->fetch_object('customers', 'id', $vlan->customer_id);
             print $customer === false ? '<td></td>' : "<td>{$customer->title} <a target='_blank' href='".create_link('tools', 'customers', unescape_input($customer->title))."'><i class='fa fa-external-link'></i></a></td>";

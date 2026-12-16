@@ -106,18 +106,18 @@ if (count($groups) == 0) {
         $esc_members = ! empty($groupMembers) ? escape_input(implode(';', $groupMembers)) : '';
 
         print '<tr>';
-        print "	<td>$esc_k</td>";
-        print "	<td>$esc_g</td>";
+        print "    <td>$esc_k</td>";
+        print "    <td>$esc_g</td>";
         // actions
         print " <td style='width:10px;'>";
-        print "		<a href='' class='btn btn-sm btn-default btn-success groupselect' data-gname='$esc_k' data-gdescription='$esc_g' data-members='$esc_members' data-gid='$esc_k' data-csrf_cookie='$csrf'>"._('Add group').'</a>';
-        print '	</td>';
+        print "        <a href='' class='btn btn-sm btn-default btn-success groupselect' data-gname='$esc_k' data-gdescription='$esc_g' data-members='$esc_members' data-gid='$esc_k' data-csrf_cookie='$csrf'>"._('Add group').'</a>';
+        print '    </td>';
         print '</tr>';
 
         print '<tr>';
-        print '	<td>'._('Members:').'</td>';
+        print '    <td>'._('Members:').'</td>';
         print "<td colspan='2'>";
-        print "	<div class='adgroup-$esc_k'></div>";
+        print "    <div class='adgroup-$esc_k'></div>";
 
         if (! empty($groupMembers)) {
             foreach ($groupMembers as $m) {
@@ -127,8 +127,8 @@ if (count($groups) == 0) {
             print "<span class='muted'>"._('No members').'</span>';
         }
 
-        print '	</td>';
-        print '	</tr>';
+        print '    </td>';
+        print '    </tr>';
     }
 
     print '</table>';

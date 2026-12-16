@@ -316,7 +316,7 @@ else {
         if (! $hide_free_range && $subnet['isFull'] != '1') {
             if ($unused) {
                 print "<tr class='th1'>";
-                print "	<td class='unused'>$unused[ip] ($unused[hosts])</td>";
+                print "    <td class='unused'>$unused[ip] ($unused[hosts])</td>";
                 $print_row_pad($ip_table_columns, 'unused');
                 print '</tr>';
             }
@@ -329,19 +329,19 @@ else {
         // ip - range
         if ($is_range_row($addresses[$n])) {
             print "<tr class='dhcp'>";
-            print '	<td>';
+            print '    <td>';
             // status icon
             if ($subnet['pingSubnet'] == '1') {
-                print "		<span class='status status-padded'></span>";
+                print "        <span class='status status-padded'></span>";
             }
             print $Subnets->transform_to_dotted($addresses[$n]->ip_addr).' - '.$Subnets->transform_to_dotted($addresses[$n]->stopIP).' ('.$addresses[$n]->numHosts.')';
             print $Addresses->address_type_format_tag($addresses[$n]->state);
-            print '	</td>';
-            print '	<td>'.$Addresses->address_type_index_to_type($addresses[$n]->state).' ('._('range').')</td>';
+            print '    </td>';
+            print '    <td>'.$Addresses->address_type_index_to_type($addresses[$n]->state).' ('._('range').')</td>';
             if ($col_fw) {
-                print "	<td class='fwzone'>".$addresses[$n]->firewallAddressObject.'</td>';
+                print "    <td class='fwzone'>".$addresses[$n]->firewallAddressObject.'</td>';
             }
-            print '	<td>'.$addresses[$n]->description.'</td>';
+            print '    <td>'.$addresses[$n]->description.'</td>';
             // hostname, the firewall object, description and the action cell are printed elsewhere.
             $print_row_pad($ip_table_columns, 'unused', ['hostname', 'firewallAddressObject', 'description', 'actions']);
             // tr ends after!
@@ -485,7 +485,7 @@ else {
                 ? create_link('temp_share', $GET->section, $addresses[$n]->id)
                 : create_link('subnets', $subnet['sectionId'], $GET->subnetId, 'address-details', $addresses[$n]->id);
 
-            print "	<td class='ipaddress $gw'><span class='status status-$hStatus' $hTooltip></span><a href='".$address_link."'>".$Subnets->transform_to_dotted($addresses[$n]->ip_addr).'</a>';
+            print "    <td class='ipaddress $gw'><span class='status status-$hStatus' $hTooltip></span><a href='".$address_link."'>".$Subnets->transform_to_dotted($addresses[$n]->ip_addr).'</a>';
             if ($addresses[$n]->is_gateway == 1) {
                 print " <i class='fa fa-info-circle fa-gateway' rel='tooltip' title='"._('Address is marked as gateway')."'></i>";
             }
@@ -645,62 +645,62 @@ else {
 
         if ($print_actions) {
             print "<td class='btn-actions'>";
-            print "	<div class='btn-group'>";
+            print "    <div class='btn-group'>";
         }
         // orphaned
         if ($print_actions && @$orphaned && $subnet_permission > 1) {
-            print "		<a class='move_ipaddress   btn btn-xs btn-default moveIPaddr' data-action='move'   data-subnetId='$subnet[id]' data-id='".$addresses[$n]->id."' href='#' rel='tooltip' title='"._('Move to different subnet')."'>		<i class='fa fa-gray fa-pencil'> </i></a>";
-            print "		<a class='delete_ipaddress btn btn-xs btn-default modIPaddr'  data-action='delete' data-subnetId='$subnet[id]' data-id='".$addresses[$n]->id."' href='#' rel='tooltip' title='"._('Delete IP address')."'>				<i class='fa fa-gray fa-times'>  </i></a>";
+            print "        <a class='move_ipaddress   btn btn-xs btn-default moveIPaddr' data-action='move'   data-subnetId='$subnet[id]' data-id='".$addresses[$n]->id."' href='#' rel='tooltip' title='"._('Move to different subnet')."'>      <i class='fa fa-gray fa-pencil'> </i></a>";
+            print "        <a class='delete_ipaddress btn btn-xs btn-default modIPaddr'  data-action='delete' data-subnetId='$subnet[id]' data-id='".$addresses[$n]->id."' href='#' rel='tooltip' title='"._('Delete IP address')."'>              <i class='fa fa-gray fa-times'>  </i></a>";
         }
         // write permitted
         elseif ($print_actions && $subnet_permission > 1) {
             if ($is_range_row($addresses[$n])) {
-                print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-stopIP='".$addresses[$n]->stopIP."' href='#'>				<i class='fa fa-gray fa-pencil'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled' href='#'>																																									<i class='fa fa-gray fa-cogs'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled' href='#'>																																									<i class='fa fa-gray fa-search'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled' href='#'>																																									<i class='fa fa-gray fa-envelope-o'></i></a>";
-                print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-stopIP='".$addresses[$n]->stopIP."' href='#' id2='".$Subnets->transform_to_dotted($addresses[$n]->ip_addr)."'>		<i class='fa fa-gray fa-times'></i></a>";
+                print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-stopIP='".$addresses[$n]->stopIP."' href='#'>             <i class='fa fa-gray fa-pencil'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled' href='#'>                                                                                                                                                                   <i class='fa fa-gray fa-cogs'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled' href='#'>                                                                                                                                                                   <i class='fa fa-gray fa-search'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled' href='#'>                                                                                                                                                                   <i class='fa fa-gray fa-envelope-o'></i></a>";
+                print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-stopIP='".$addresses[$n]->stopIP."' href='#' id2='".$Subnets->transform_to_dotted($addresses[$n]->ip_addr)."'>      <i class='fa fa-gray fa-times'></i></a>";
             } else {
-                print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' href='#' >															<i class='fa fa-gray fa-pencil'></i></a>";
-                print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
+                print "<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' href='#' >                                                            <i class='fa fa-gray fa-pencil'></i></a>";
+                print "<a class='ping_ipaddress   btn btn-xs btn-default' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>                  <i class='fa fa-gray fa-cogs'></i></a>";
                 print "<a class='search_ipaddress btn btn-xs btn-default         ";
                 if (is_blank($resolve['name'])) {
                     print 'disabled';
                 } print "' href='".create_link('tools', 'search', $resolve['name'])."' ";
                 if (! is_blank($resolve['name'])) {
                     print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
-                } print ">	<i class='fa fa-gray fa-search'></i></a>";
-                print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$addresses[$n]->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>																																		<i class='fa fa-gray fa-envelope-o'></i></a>";
+                } print ">   <i class='fa fa-gray fa-search'></i></a>";
+                print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$addresses[$n]->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>                                                                                                                                      <i class='fa fa-gray fa-envelope-o'></i></a>";
                 if ($zone) {
-                    print "<a class='fw_autogen	   	  btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$addresses[$n]->subnetId."' data-action='adr' data-ipid='".$addresses[$n]->id."' data-dnsname='".$addresses[$n]->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
+                    print "<a class='fw_autogen          btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$addresses[$n]->subnetId."' data-action='adr' data-ipid='".$addresses[$n]->id."' data-dnsname='".$addresses[$n]->hostname."' rel='tooltip' data-container='body' title='"._('Generate or regenerate a firewall address object of this ip address.')."'><i class='fa fa-gray fa-repeat'></i></a>";
                 }
-                print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' href='#' id2='".$Subnets->transform_to_dotted($addresses[$n]->ip_addr)."'>		<i class='fa fa-gray fa-times'>  </i></a>";
+                print "<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='".$addresses[$n]->subnetId."' data-id='".$addresses[$n]->id."' href='#' id2='".$Subnets->transform_to_dotted($addresses[$n]->ip_addr)."'>      <i class='fa fa-gray fa-times'>  </i></a>";
             }
         }
         // write not permitted
         elseif ($print_actions) {
             if ($is_range_row($addresses[$n])) {
-                print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>	<i class='fa fa-gray fa-pencil'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled' href='#'>																					<i class='fa fa-gray fa-cogs'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled' href='#'>																					<i class='fa fa-gray fa-search'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled' href='#'>																					<i class='fa fa-gray fa-envelope-o'></i></a>";
-                print "<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>			<i class='fa fa-gray fa-times'></i></a>";
+                print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>  <i class='fa fa-gray fa-pencil'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled' href='#'>                                                                                   <i class='fa fa-gray fa-cogs'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled' href='#'>                                                                                   <i class='fa fa-gray fa-search'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled' href='#'>                                                                                   <i class='fa fa-gray fa-envelope-o'></i></a>";
+                print "<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>          <i class='fa fa-gray fa-times'></i></a>";
             } else {
-                print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>													<i class='fa fa-gray fa-pencil'></i></a>";
-                print "<a class='				   btn btn-xs btn-default disabled'  data-id='".$addresses[$n]->id."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>					<i class='fa fa-gray fa-cogs'></i></a>";
+                print "<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>                                                  <i class='fa fa-gray fa-pencil'></i></a>";
+                print "<a class='                 btn btn-xs btn-default disabled'  data-id='".$addresses[$n]->id."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>                  <i class='fa fa-gray fa-cogs'></i></a>";
                 print "<a class='search_ipaddress btn btn-xs btn-default         ";
                 if (is_blank($resolve['name'])) {
                     print 'disabled';
                 } print "' href='".create_link('tools', 'search', $resolve['name'])."' ";
                 if (! is_blank($resolve['name'])) {
                     print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
-                } print ">	<i class='fa fa-gray fa-search'></i></a>";
-                print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$addresses[$n]->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>				<i class='fa fa-gray fa-envelope-o'></i></a>";
-                print "<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>														<i class='fa fa-gray fa-times'></i></a>";
+                } print ">   <i class='fa fa-gray fa-search'></i></a>";
+                print "<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$addresses[$n]->id."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>              <i class='fa fa-gray fa-envelope-o'></i></a>";
+                print "<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>                                                      <i class='fa fa-gray fa-times'></i></a>";
             }
         }
         if ($print_actions) {
-            print '	</div>';
+            print '    </div>';
             print '</td>';
         }
 
@@ -735,7 +735,7 @@ else {
                     $sn = $Subnets->fetch_subnet('id', $s->subnetId);
 
                     print "<tr class='similar $last'>";
-                    print "	<td class='ipaddress'><i class='fa fa-angle-right'></i> <a href='".create_link('subnets', $sn->sectionId, $sn->id)."'>".$Subnets->transform_to_dotted($s->ip_addr).'</a>';
+                    print "    <td class='ipaddress'><i class='fa fa-angle-right'></i> <a href='".create_link('subnets', $sn->sectionId, $sn->id)."'>".$Subnets->transform_to_dotted($s->ip_addr).'</a>';
                     print $Addresses->address_type_format_tag($s->state);
                     print '</td>';
 
@@ -822,7 +822,7 @@ else {
 
                 if ($unused) {
                     print '<tr>';
-                    print "	<td class='unused success'>$unused[ip] ($unused[hosts])</td>";
+                    print "    <td class='unused success'>$unused[ip] ($unused[hosts])</td>";
                     $print_row_pad($ip_table_columns, 'unused success');
                     print '</tr>';
                 }

@@ -147,13 +147,13 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('IP').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('MAC').'</th>';
-    print '	<th>'._('Hostname').'</th>';
+    print '    <th>'._('IP').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('MAC').'</th>';
+    print '    <th>'._('Hostname').'</th>';
     // port
     if (in_array('port', $selected_ip_fields)) {
-        print '	<th>'._('Port').'</th>';
+        print '    <th>'._('Port').'</th>';
     }
 
     // custom
@@ -163,7 +163,7 @@ else {
         }
     }
 
-    print '	<th></th>';
+    print '    <th></th>';
     print '</tr>';
 
     // alive
@@ -178,22 +178,22 @@ else {
             print "<td>$ip[ip]</td>";
             // description, ip, device
             print '<td>';
-            print "	<input type='text' class='form-control input-sm' name='description$m'>";
-            print "	<input type='hidden' name='ip$m' value='$ip[ip]'>";
-            print "	<input type='hidden' name='device$m' value='$deviceid'>";
+            print "    <input type='text' class='form-control input-sm' name='description$m'>";
+            print "    <input type='hidden' name='ip$m' value='$ip[ip]'>";
+            print "    <input type='hidden' name='device$m' value='$deviceid'>";
             print '</td>';
             // mac
             print '<td>';
-            print "	<input type='text' class='form-control input-sm' name='mac$m' value='$ip[mac]'>";
+            print "    <input type='text' class='form-control input-sm' name='mac$m' value='$ip[mac]'>";
             print '</td>';
             // hostname
             print '<td>';
-            print "	<input type='text' class='form-control input-sm' name='hostname$m' value='".@$hostname['name']."'>";
+            print "    <input type='text' class='form-control input-sm' name='hostname$m' value='".@$hostname['name']."'>";
             print '</td>';
             // port
             if (in_array('port', $selected_ip_fields)) {
                 print '<td>';
-                print "	<input type='text' class='form-control input-sm' name='port$m' value='".@$ip['port']."'>";
+                print "    <input type='text' class='form-control input-sm' name='port$m' value='".@$ip['port']."'>";
                 print '</td>';
             }
 
@@ -218,10 +218,10 @@ else {
 
     // submit
     print '<tr>';
-    print "	<td colspan='$colspan'>";
+    print "    <td colspan='$colspan'>";
     print "<div id='subnetScanAddResult'></div>";
-    print "		<a href='' class='btn btn-sm btn-success pull-right' id='saveScanResults' data-script='scan-snmp-arp' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered hosts').'</a>';
-    print '	</td>';
+    print "        <a href='' class='btn btn-sm btn-success pull-right' id='saveScanResults' data-script='scan-snmp-arp' data-subnetId='".escape_input($POST->subnetId)."'><i class='fa fa-plus'></i> "._('Add discovered hosts').'</a>';
+    print '    </td>';
     print '</tr>';
 
     print '</table>';

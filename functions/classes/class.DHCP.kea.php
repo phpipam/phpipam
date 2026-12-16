@@ -240,9 +240,9 @@ class DHCP_kea extends Common_functions
     private function parse_subnets()
     {
         // save to subnets4 object
-        $this->subnets4 = @$this->config['Dhcp4']['subnet4'];
+        $this->subnets4 = $this->config['Dhcp4']['subnet4'] ?? [];
         // save to subnets6 object
-        $this->subnets6 = @$this->config['Dhcp6']['subnet6'];
+        $this->subnets6 = $this->config['Dhcp6']['subnet6'] ?? [];
     }
 
     /* @leases --------------- */
@@ -257,13 +257,13 @@ class DHCP_kea extends Common_functions
     {
         // first check where they are stored - mysql, postgres or file
         if ($type == 'IPv4') {
-            $lease_database = $this->config['Dhcp4']['lease-database'];
+            $lease_database = $this->config['Dhcp4']['lease-database'] ?? [];
         } else {
-            $lease_database = $this->config['Dhcp6']['lease-database'];
+            $lease_database = $this->config['Dhcp6']['lease-database'] ?? [];
         }
 
         // set lease type
-        $lease_database_type = $lease_database['type'];
+        $lease_database_type = $lease_database['type'] ?? '';
 
         // validate database type
         if (! in_array($lease_database_type, $this->lease_types)) {
@@ -287,12 +287,13 @@ class DHCP_kea extends Common_functions
      */
     private function get_leases_memfile($lease_database, $type)
     {
-        // read file to array
-        $leases_from_file = @file($lease_database['name']);
+        // read file to array - an unreadable lease file yields false, which count() cannot take
+        $lease_file = $lease_database['name'] ?? '';
+        $leases_from_file = $lease_file === '' || ! file_exists($lease_file) ? [] : (file($lease_file) ?: []);
         // first item are titles
         unset($leases_from_file[0]);
         // if leases are present format to array
-        if (count($leases_from_file) > 0 && $leases_from_file !== false) {
+        if (count($leases_from_file) > 0) {
             // init array
             $leases_parsed = [];
             // loop and save leases
@@ -300,6 +301,11 @@ class DHCP_kea extends Common_functions
                 if (strlen($l) > 1) {
                     // to array
                     $l = explode(',', (string) $l);
+
+                    // a malformed line has fewer fields than the documented layout, skip it
+                    if (count($l) < 10) {
+                        continue;
+                    }
 
                     // set state
                     switch ($l[9]) {
@@ -332,7 +338,7 @@ class DHCP_kea extends Common_functions
                 }
             }
         } else {
-            throw new exception('Cannot read leases file '.$lease_database['name']);
+            throw new exception('Cannot read leases file '.($lease_database['name'] ?? ''));
         }
 
         if (! $this->api) {
@@ -363,12 +369,12 @@ class DHCP_kea extends Common_functions
     private function get_leases_mysql($lease_database, $type)
     {
         // if host not specified assume localhost
-        if (is_blank($lease_database['host'])) {
+        if (is_blank($lease_database['host'] ?? '')) {
             $lease_database['host'] = 'localhost';
         }
 
         // open DB connection
-        $this->init_database_conection($lease_database['user'], $lease_database['password'], $lease_database['host'], 3306, $lease_database['name']);
+        $this->init_database_conection($lease_database['user'] ?? '', $lease_database['password'] ?? '', $lease_database['host'], 3306, $lease_database['name'] ?? '');
         // set query
         if ($type == 'IPv4') {
             $query = 'select ';
@@ -432,19 +438,9 @@ class DHCP_kea extends Common_functions
     public function get_reservations($type = 'IPv4')
     {
         // first check where they are stored - mysql, postgres or file
-        if ($type == 'IPv4') {
-            if (isset($this->config['Dhcp4']['hosts-database'])) {
-                $reservations_database = $this->config['Dhcp4']['hosts-database'];
-            } else {
-                $reservations_database = false;
-            }
-        } else {
-            if (isset($this->config['Dhcp4']['hosts-database'])) {
-                $reservations_database = $this->config['Dhcp6']['hosts-database'];
-            } else {
-                $reservations_database = false;
-            }
-        }
+        $reservations_database = $type == 'IPv4'
+            ? $this->config['Dhcp4']['hosts-database'] ?? false
+            : $this->config['Dhcp6']['hosts-database'] ?? false;
 
         // first check reservations under subnet > reservations, can be both
         $this->get_reservations_config_file($type, $reservations_database);
@@ -452,7 +448,7 @@ class DHCP_kea extends Common_functions
         // if set in config check also database
         if ($reservations_database !== false) {
             // set lease type
-            $reservations_database_type = $reservations_database['type'];
+            $reservations_database_type = $reservations_database['type'] ?? '';
 
             // id database type is set and valid check it also
             if (! in_array($reservations_database_type, $this->reservation_types)) {
@@ -493,11 +489,11 @@ class DHCP_kea extends Common_functions
                         foreach ($s['reservations'] as $r) {
                             $this->reservations4[$m] = [
                                 'location' => 'Config file',
-                                'hw-address' => $r['hw-address'],
-                                'ip-address' => $r['ip-address'],
-                                'hostname' => $r['hostname'],
+                                'hw-address' => $r['hw-address'] ?? '',
+                                'ip-address' => $r['ip-address'] ?? '',
+                                'hostname' => $r['hostname'] ?? '',
                                 'dhcp4_subnet_id' => $s_id,
-                                'subnet' => $s['subnet'],
+                                'subnet' => $s['subnet'] ?? '',
                             ];
                             // options
                             if (isset($r['options'])) {
@@ -525,7 +521,8 @@ class DHCP_kea extends Common_functions
                 }
             }
         } else {
-            $this->reservations6 = file($reservations_database['name']);
+            // kea keeps IPv6 reservations only in a hosts-database, never in the config file
+            $this->reservations6 = [];
         }
     }
 
@@ -539,12 +536,12 @@ class DHCP_kea extends Common_functions
     private function get_reservations_mysql($reservations_database, $type)
     {
         // if host not specified assume localhost
-        if (is_blank($reservations_database['host'])) {
+        if (is_blank($reservations_database['host'] ?? '')) {
             $reservations_database['host'] = 'localhost';
         }
 
         // open DB connection
-        $this->init_database_conection($reservations_database['user'], $reservations_database['password'], $reservations_database['host'], 3306, $reservations_database['name']);
+        $this->init_database_conection($reservations_database['user'] ?? '', $reservations_database['password'] ?? '', $reservations_database['host'], 3306, $reservations_database['name'] ?? '');
         // set query
         if ($type == 'IPv4') {
             $query = "select 'MySQL' as 'location', `dhcp4_subnet_id`, `ipv4_address` as `ip-address`, HEX(`dhcp_identifier`) as `hw-address`, `hostname` from `hosts`;";

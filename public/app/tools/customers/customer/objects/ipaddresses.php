@@ -131,15 +131,15 @@ if ($addresses !== []) {
         $gw = $addresses[$n]->is_gateway == 1 ? 'gateway' : '';
 
         // ip address
-        print "	<td class='ipaddress $gw'><span class='status status-$hStatus' $hTooltip></span><a href='".create_link('subnets', $subnet['sectionId'], $dummy->subnetId, 'address-details', $dummy->id)."'>".$Subnets->transform_to_dotted($addresses[$n]->ip_addr).'</a>';
+        print "    <td class='ipaddress $gw'><span class='status status-$hStatus' $hTooltip></span><a href='".create_link('subnets', $subnet['sectionId'], $dummy->subnetId, 'address-details', $dummy->id)."'>".$Subnets->transform_to_dotted($addresses[$n]->ip_addr).'</a>';
         if ($addresses[$n]->is_gateway == 1) {
             print " <i class='fa fa-info-circle fa-gateway' rel='tooltip' title='"._('Address is marked as gateway')."'></i>";
         }
         print $Addresses->address_type_format_tag($addresses[$n]->state);
-        print '	</td>';
+        print '    </td>';
 
         // subnet
-        print "	<td><a href='".create_link('subnets', $subnet['sectionId'], $subnet['id'])."' rel='tooltip' title='".$subnet['description']."'>".$Tools->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].'</a></td>';
+        print "    <td><a href='".create_link('subnets', $subnet['sectionId'], $subnet['id'])."' rel='tooltip' title='".$subnet['description']."'>".$Tools->transform_to_dotted($subnet['subnet']).'/'.$subnet['mask'].'</a></td>';
 
         // hostname
         print "<td class='hostname'>{$addresses[$n]->hostname}</td>";
@@ -195,7 +195,7 @@ if ($addresses !== []) {
         }
 
         // edit
-        print "	<td class='actions'>";
+        print "    <td class='actions'>";
         $links = [];
 
         $links[] = ['type' => 'header', 'text' => _('View')];

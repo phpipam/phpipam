@@ -115,40 +115,40 @@ if ($member_circuits != false) {
 
         // headers
         print '<tr>';
-        print "	<th style='border-top:none;border-bottom-style:solid;border-bottom-width:1px;'><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix' style='border:none;'></i> $circuit->cid</a></th>";
-        print "	<th style='border-top:none;border-bottom-style:solid;border-bottom-width:1px;'><img src='css/images/red-dot.png' alt='"._('Red locator pin')."' style='height:18px;'> "._('Point A').'</th>';
-        print "	<th style='border-top:none;border-bottom-style:solid;border-bottom-width:1px;'><img src='css/images/blue-dot.png' alt='"._('Blue locator pin')."' style='height:18px;'> "._('Point B').'</th>';
+        print "    <th style='border-top:none;border-bottom-style:solid;border-bottom-width:1px;'><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix' style='border:none;'></i> $circuit->cid</a></th>";
+        print "    <th style='border-top:none;border-bottom-style:solid;border-bottom-width:1px;'><img src='css/images/red-dot.png' alt='"._('Red locator pin')."' style='height:18px;'> "._('Point A').'</th>';
+        print "    <th style='border-top:none;border-bottom-style:solid;border-bottom-width:1px;'><img src='css/images/blue-dot.png' alt='"._('Blue locator pin')."' style='height:18px;'> "._('Point B').'</th>';
         print '</tr>';
 
         // type
         print '<tr>';
-        print '	<td><strong>'._('Type').'</strong></td>';
-        print '	<td>'.ucwords(substr((string) $locationA->type, 0, -1)).'</td>';
-        print '	<td>'.ucwords(substr((string) $locationB->type, 0, -1)).'</td>';
+        print '    <td><strong>'._('Type').'</strong></td>';
+        print '    <td>'.ucwords(substr((string) $locationA->type, 0, -1)).'</td>';
+        print '    <td>'.ucwords(substr((string) $locationB->type, 0, -1)).'</td>';
         print '</tr>';
 
         // rack
         if ($User->settings->enableRACK == 1) {
             print '<tr>';
-            print '	<td><strong>'._('Rack').'</strong></td>';
-            print "	<td>$rackA->name</td>";
-            print "	<td>$rackB->name</td>";
+            print '    <td><strong>'._('Rack').'</strong></td>';
+            print "    <td>$rackA->name</td>";
+            print "    <td>$rackB->name</td>";
             print '</tr>';
         }
 
         // device
         print '<tr>';
-        print '	<td><strong>'._('Device').'</strong></td>';
-        print "	<td>$deviceA->hostname</td>";
-        print "	<td>$deviceB->hostname</td>";
+        print '    <td><strong>'._('Device').'</strong></td>';
+        print "    <td>$deviceA->hostname</td>";
+        print "    <td>$deviceB->hostname</td>";
         print '</tr>';
 
         // location
         if ($User->settings->enableLocations == 1) {
             print '<tr>';
-            print '	<td><strong>'._('Location').'</strong></td>';
-            print "	<td>$locA->name_print</td>";
-            print "	<td>$locB->name_print</td>";
+            print '    <td><strong>'._('Location').'</strong></td>';
+            print "    <td>$locA->name_print</td>";
+            print "    <td>$locB->name_print</td>";
             print '</tr>';
         }
 

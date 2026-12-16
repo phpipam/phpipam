@@ -50,19 +50,19 @@ if ($all_agents !== false) {
 
         // print
         print '<tr>'."\n";
-        print '	<td>'.$a['id'].'</td>'."\n";
-        print '	<td>'.$a['name'].'</td>'."\n";
-        print '	<td>'.$a['description'].'</td>'."\n";
-        print '	<td>'.$a['type'].'</td>'."\n";
-        print '	<td>'.$a['code'].'</td>'."\n";
-        print '	<td>'.$a['last_access'].'</td>'."\n";
+        print '    <td>'.$a['id'].'</td>'."\n";
+        print '    <td>'.$a['name'].'</td>'."\n";
+        print '    <td>'.$a['description'].'</td>'."\n";
+        print '    <td>'.$a['type'].'</td>'."\n";
+        print '    <td>'.$a['code'].'</td>'."\n";
+        print '    <td>'.$a['last_access'].'</td>'."\n";
 
         // add/remove agents
-        print "	<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/scan-agents/edit.php' data-class='700' data-action='edit' data-id='$a[id]' rel='tooltip' title='"._('edit agent details')."'><i class='fa fa-pencil'></i></a>";
-        print "		<a class='btn btn-xs btn-default open_popup' data-script='app/admin/scan-agents/edit.php' data-class='700' data-action='delete' data-id='$a[id]' rel='tooltip' title='"._('remove agents')."'><i class='fa fa-times'></i></a>";
-        print '	</div>';
+        print "    <td class='actions'>";
+        print "    <div class='btn-group'>";
+        print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/scan-agents/edit.php' data-class='700' data-action='edit' data-id='$a[id]' rel='tooltip' title='"._('edit agent details')."'><i class='fa fa-pencil'></i></a>";
+        print "        <a class='btn btn-xs btn-default open_popup' data-script='app/admin/scan-agents/edit.php' data-class='700' data-action='delete' data-id='$a[id]' rel='tooltip' title='"._('remove agents')."'><i class='fa fa-times'></i></a>";
+        print '    </div>';
         print '</td>';
 
         print '</tr>'."\n";

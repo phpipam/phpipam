@@ -113,7 +113,7 @@ if ($agent->type == 'direct' && $POST->action == 'delete') {
             if ($k == $agent->type) {
                 print "<option value='$k' selected='selected'>"._($p).'</option>';
             } else {
-                print "<option value='$k' 				   >"._($p).'</option>';
+                print "<option value='$k'                 >"._($p).'</option>';
             }
         }
         ?>

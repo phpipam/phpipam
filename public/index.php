@@ -66,11 +66,6 @@ if ($Rewrite->is_api()) {
         // make upgrade and php build checks
         require __DIR__.'/../functions/checks/check_db_upgrade.php';  // check if database needs upgrade
         require __DIR__.'/../functions/checks/check_php_build.php';   // check for support for PHP modules and database connection
-        if ($GET->switch && $_SESSION['realipamusername'] && $GET->switch == 'back') {
-            $_SESSION['ipamusername'] = $_SESSION['realipamusername'];
-            unset($_SESSION['realipamusername']);
-            print '<script>window.location.href = "'.create_link().'";</script>';
-        }
 
         // set default pagesize
         if (! isset($_COOKIE['table-page-size'])) {
@@ -123,7 +118,7 @@ if ($Rewrite->is_api()) {
         <?php } ?>
 
         <!-- js -->
-        <script src="js/jquery-3.7.1.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
+        <script src="js/jquery-3.8.0.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
         <script src="js/jclock.jquery.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
         <?php if ($GET->page == 'login' || $GET->page == 'request_ip') { ?>
         <script src="js/login.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
@@ -141,10 +136,10 @@ if ($Rewrite->is_api()) {
         <script src="js/dieIE.js"></script>
         <![endif]-->
         <?php if ($User->settings->enableLocations == '1') { ?>
-        <link rel="stylesheet" href="css/leaflet.css"/>
-        <script src="js/leaflet.js"></script>
-        <link rel="stylesheet" href="css/leaflet.fullscreen.css"/>
-        <script src="js/leaflet.fullscreen.min.js"></script>
+        <link rel="stylesheet" href="css/leaflet.css?v=<?php print SCRIPT_PREFIX; ?>"/>
+        <script src="js/leaflet.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
+        <link rel="stylesheet" href="css/leaflet.fullscreen.css?v=<?php print SCRIPT_PREFIX; ?>"/>
+        <script src="js/leaflet.fullscreen.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
         <?php } ?>
         <!-- jQuery UI -->
         <script src="js/jquery-ui.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>

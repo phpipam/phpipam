@@ -124,9 +124,9 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('Name').'</th>';
-    print '	<th>'._('RD').'</th>';
-    print '	<th>'._('Description').'</th>';
+    print '    <th>'._('Name').'</th>';
+    print '    <th>'._('RD').'</th>';
+    print '    <th>'._('Description').'</th>';
     // custom
     if (isset($required_fields)) {
         foreach ($required_fields as $field) {
@@ -134,7 +134,7 @@ else {
         }
     }
 
-    print '	<th></th>';
+    print '    <th></th>';
     print '</tr>';
 
     // alive
@@ -147,11 +147,11 @@ else {
         print '</td>';
         // rd
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='rd$m' value='".$data['rd']."'>";
+        print "    <input type='text' class='form-control input-sm' name='rd$m' value='".$data['rd']."'>";
         print '</td>';
         // description
         print '<td>';
-        print "	<input type='text' class='form-control input-sm' name='description$m' value='".$data['descr']."'>";
+        print "    <input type='text' class='form-control input-sm' name='description$m' value='".$data['descr']."'>";
         print '</td>';
         // custom
         if (isset($required_fields)) {
@@ -173,10 +173,10 @@ else {
 
     // submit
     print '<tr>';
-    print "	<td colspan='$colspan'>";
+    print "    <td colspan='$colspan'>";
     print " <div id='vrfScanAddResult'></div>";
-    print "		<a href='' class='btn btn-sm btn-success pull-right' id='saveVrfScanResults'><i class='fa fa-plus'></i> "._('Add discovered vrfs').'</a>';
-    print '	</td>';
+    print "        <a href='' class='btn btn-sm btn-success pull-right' id='saveVrfScanResults'><i class='fa fa-plus'></i> "._('Add discovered vrfs').'</a>';
+    print '    </td>';
     print '</tr>';
 
     print '</table>';

@@ -57,10 +57,10 @@ if ($all_vrfs === false) {
     // headers
     print '<thead>';
     print '<tr>'."\n";
-    print '	<th data-sortable="true">'._('Name').'</th>'."\n";
-    print '	<th data-sortable="true">'._('RD').'</th>'."\n";
-    print '	<th data-sortable="true">'._('Sections').'</th>'."\n";
-    print '	<th data-sortable="true">'._('Description').'</th>'."\n";
+    print '    <th data-sortable="true">'._('Name').'</th>'."\n";
+    print '    <th data-sortable="true">'._('RD').'</th>'."\n";
+    print '    <th data-sortable="true">'._('Sections').'</th>'."\n";
+    print '    <th data-sortable="true">'._('Description').'</th>'."\n";
     if ($User->settings->enableCustomers == '1') {
         print ' <th data-field="customer" data-sortable="true">'._('Customer').'</th>'."\n";
     }
@@ -71,7 +71,7 @@ if ($all_vrfs === false) {
             }
         }
     }
-    print '	<th data-switchable="false"></th>'."\n";
+    print '    <th data-switchable="false"></th>'."\n";
     print '</tr>'."\n";
     print '</thead>';
 
@@ -100,10 +100,10 @@ if ($all_vrfs === false) {
         }
         // print details
         print '<tr class="text-top">'."\n";
-        print '	<td class="name"><a class="btn btn-xs btn-default" href="'.create_link($GET->page, 'vrf', $vrf['vrfId']).'"><i class="fa fa-cloud prefix"></i>'.$vrf['name'].'</a></td>'."\n";
-        print '	<td class="rd">'.$vrf['rd'].'</td>'."\n";
-        print "	<td><span class='text-muted'>$sections</span></td>";
-        print '	<td class="description">'.$vrf['description'].'</td>'."\n";
+        print '    <td class="name"><a class="btn btn-xs btn-default" href="'.create_link($GET->page, 'vrf', $vrf['vrfId']).'"><i class="fa fa-cloud prefix"></i>'.$vrf['name'].'</a></td>'."\n";
+        print '    <td class="rd">'.$vrf['rd'].'</td>'."\n";
+        print "    <td><span class='text-muted'>$sections</span></td>";
+        print '    <td class="description">'.$vrf['description'].'</td>'."\n";
 
         // customer
         if ($User->settings->enableCustomers == '1') {

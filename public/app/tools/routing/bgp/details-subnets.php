@@ -24,16 +24,16 @@ if ($subnets === false) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th data-sortable="true">'._('Subnet').'</th>';
-    print '	<th data-sortable="true">'._('Description').'</th>';
-    print '	<th data-sortable="true">'._('Direction').'</th>';
+    print '    <th data-sortable="true">'._('Subnet').'</th>';
+    print '    <th data-sortable="true">'._('Description').'</th>';
+    print '    <th data-sortable="true">'._('Direction').'</th>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "	<th data-sortable='true' class='small'>"._('VLAN').'</th>';
+        print "    <th data-sortable='true' class='small'>"._('VLAN').'</th>';
         $colspan++;
     }
 
     if ($User->get_module_permissions('vrf') >= User::ACCESS_R) {
-        print "	<th data-sortable='true' class='small'>"._('VRF').'</th>';
+        print "    <th data-sortable='true' class='small'>"._('VRF').'</th>';
         $colspan++;
     }
 
@@ -65,20 +65,20 @@ if ($subnets === false) {
             $icon = $subnet['direction'] == 'advertised' ? "<i class='fa fa-arrow-up'></i>" : "<i class='fa fa-arrow-down'></i>";
 
             print '<tr>';
-            print "	<td><a href='".create_link('subnets', $subnet['sectionId'], $subnet['subnet_id'])."'>".$Subnets->transform_address($subnet['subnet'], 'dotted')."/$subnet[mask] $fullinfo</a></td>";
-            print "	<td>$subnet[description]</td>";
-            print "	<td>$icon ".ucwords((string) $subnet['direction']).'</td>';
+            print "    <td><a href='".create_link('subnets', $subnet['sectionId'], $subnet['subnet_id'])."'>".$Subnets->transform_address($subnet['subnet'], 'dotted')."/$subnet[mask] $fullinfo</a></td>";
+            print "    <td>$subnet[description]</td>";
+            print "    <td>$icon ".ucwords((string) $subnet['direction']).'</td>';
 
             if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-                print "	<td class='small'><a href='".create_link('tools', 'vlan', $vlan->domainId, $vlan->vlanId)."'><span class='badge badge1'>$vlan->number</span></a></td>";
+                print "    <td class='small'><a href='".create_link('tools', 'vlan', $vlan->domainId, $vlan->vlanId)."'><span class='badge badge1'>$vlan->number</span></a></td>";
             }
 
             if ($User->get_module_permissions('vrf') >= User::ACCESS_R) {
-                print "	<td class='small'><a href='".create_link('tools', 'vrf', $vrf->vrfId)."'><span class='badge badge1'>$vrf->name</span></a></td>";
+                print "    <td class='small'><a href='".create_link('tools', 'vrf', $vrf->vrfId)."'><span class='badge badge1'>$vrf->name</span></a></td>";
             }
 
             // edit
-            print "	<td class='actions'>";
+            print "    <td class='actions'>";
             $links = [];
             if ($User->get_module_permissions('routing') >= User::ACCESS_RWA) {
                 $links[] = ['type' => 'header', 'text' => _('Edit mapping')];

@@ -113,11 +113,11 @@ if (is_array($result_addresses)) {
             print ' <td>'.$line['hostname'].'</td>'."\n";
             // mac
             if (in_array('mac', $selected_ip_fields)) {
-                print '	<td>'."\n";
+                print '    <td>'."\n";
                 if (! is_blank($line['mac'])) {
                     print "<i class='info fa fa-gray fa-sitemap' rel='tooltip' data-container='body' data-html='true' title='".$User->show_mac_and_vendor($line['mac'])."'></i>";
                 }
-                print '	</td>'."\n";
+                print '    </td>'."\n";
             }
             // device
             if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('devices') >= User::ACCESS_R) {
@@ -161,7 +161,7 @@ if (is_array($result_addresses)) {
                 print '<td class="note">'."\n";
                 if (! empty($line['note'])) {
                     $line['note'] = str_replace("\n", '<br>', (string) $line['note']);
-                    print '	<i class="fa fa-gray fa fa-comment-o" rel="tooltip" title="'.$line['note'].'"></i>'."\n";
+                    print '    <i class="fa fa-gray fa fa-comment-o" rel="tooltip" title="'.$line['note'].'"></i>'."\n";
                 }
                 print '</td>'."\n";
             }
@@ -177,20 +177,20 @@ if (is_array($result_addresses)) {
 
             // print action links if user can edit
             print "<td class='actions'>";
-            print "	<div class='btn-group'>";
+            print "    <div class='btn-group'>";
 
             if ($subnet_permission > 1) {
-                print "		<a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='$subnet[id]' data-id='".$line['id']."' href='#' 	rel='tooltip' data-container='body'  title='"._('Edit IP address details')."'>		<i class='fa fa-gray fa fa-pencil'>  </i></a>";
-                print "		<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$line['id']."' rel='tooltip' data-container='body'  title='"._('Send mail notification')."'>														<i class='fa fa-gray fa fa-envelope-o'></i></a>";
-                print "		<a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='$subnet[id]' data-id='".$line['id']."' href='#'  rel='tooltip' data-container='body'  title='"._('Delete IP address')."'>			<i class='fa fa-gray fa fa-times'>  </i></a>";
+                print "        <a class='edit_ipaddress   btn btn-xs btn-default modIPaddr' data-action='edit'   data-subnetId='$subnet[id]' data-id='".$line['id']."' href='#'  rel='tooltip' data-container='body'  title='"._('Edit IP address details')."'>      <i class='fa fa-gray fa fa-pencil'>  </i></a>";
+                print "        <a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$line['id']."' rel='tooltip' data-container='body'  title='"._('Send mail notification')."'>                                                      <i class='fa fa-gray fa fa-envelope-o'></i></a>";
+                print "        <a class='delete_ipaddress btn btn-xs btn-default modIPaddr' data-action='delete' data-subnetId='$subnet[id]' data-id='".$line['id']."' href='#'  rel='tooltip' data-container='body'  title='"._('Delete IP address')."'>          <i class='fa fa-gray fa fa-times'>  </i></a>";
             }
             // unlocked
             else {
-                print "		<a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body'  title='"._('Edit IP address details (disabled)')."'>										<i class='fa fa-gray fa fa-pencil'>  </i></a>";
-                print "		<a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$line['id']."' rel='tooltip' data-container='body'  title='"._('Send mail notification')."'>				<i class='fa fa-gray fa fa-envelope'></i></a>";
-                print "		<a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body'  title='"._('Delete IP address (disabled)')."'>												<i class='fa fa-gray fa fa-times'>  </i></a>";
+                print "        <a class='edit_ipaddress   btn btn-xs btn-default disabled' rel='tooltip' data-container='body'  title='"._('Edit IP address details (disabled)')."'>                                      <i class='fa fa-gray fa fa-pencil'>  </i></a>";
+                print "        <a class='mail_ipaddress   btn btn-xs btn-default          ' href='#' data-id='".$line['id']."' rel='tooltip' data-container='body'  title='"._('Send mail notification')."'>              <i class='fa fa-gray fa fa-envelope'></i></a>";
+                print "        <a class='delete_ipaddress btn btn-xs btn-default disabled' rel='tooltip' data-container='body'  title='"._('Delete IP address (disabled)')."'>                                              <i class='fa fa-gray fa fa-times'>  </i></a>";
             }
-            print '	</div>';
+            print '    </div>';
             print '</td>';
 
             print '</tr>'."\n";

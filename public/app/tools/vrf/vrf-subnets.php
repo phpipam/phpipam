@@ -30,13 +30,13 @@ if (! $slaves) {
     print '<thead>';
     print '<tr>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "	<th class='small'>"._('VLAN').'</th>';
+        print "    <th class='small'>"._('VLAN').'</th>';
     }
 
-    print "	<th class='small description'>"._('Subnet description').'</th>';
-    print "	<th class='description'>"._('Subnet').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>"._('Used').'</th>';
-    print "	<th class='small hidden-xs hidden-sm'>% "._('Free').'</th>';
+    print "    <th class='small description'>"._('Subnet description').'</th>';
+    print "    <th class='description'>"._('Subnet').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>"._('Used').'</th>';
+    print "    <th class='small hidden-xs hidden-sm'>% "._('Free').'</th>';
     print " <th class='actions'></th>";
     print '</tr>';
     print '</thead>';
@@ -59,31 +59,31 @@ if (! $slaves) {
 
             print '<tr>';
             if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-                print is_object($vlan) ? "	<td><a href='".create_link('tools', 'vlan', $vlan->domainId, $vlan->vlanId)."'><span class='badge badge1'>$vlan->number</span></a></td>" : '<td></td>';
+                print is_object($vlan) ? "    <td><a href='".create_link('tools', 'vlan', $vlan->domainId, $vlan->vlanId)."'><span class='badge badge1'>$vlan->number</span></a></td>" : '<td></td>';
             }
 
-            print "	<td class='small description'><a href='".create_link('subnets', $subnet['sectionId'], $subnet['id'])."'>$subnet[description]</a></td>";
-            print "	<td><a href='".create_link('subnets', $subnet['sectionId'], $subnet['id'])."'>".$Subnets->transform_address($subnet['subnet'], 'dotted')."/$subnet[mask] $fullinfo</a></td>";
+            print "    <td class='small description'><a href='".create_link('subnets', $subnet['sectionId'], $subnet['id'])."'>$subnet[description]</a></td>";
+            print "    <td><a href='".create_link('subnets', $subnet['sectionId'], $subnet['id'])."'>".$Subnets->transform_address($subnet['subnet'], 'dotted')."/$subnet[mask] $fullinfo</a></td>";
 
             // print usage
             $calculate = $Subnets->calculate_subnet_usage($subnet);
             print ' <td class="small hidden-xs hidden-sm">'.$calculate['used'].'/'.$calculate['maxhosts'].'</td>'."\n";
-            print '	<td class="small hidden-xs hidden-sm">'.$calculate['freehosts_percent'].'</td>';
+            print '    <td class="small hidden-xs hidden-sm">'.$calculate['freehosts_percent'].'</td>';
 
             // edit
-            print "	<td class='actions'>";
-            print "	<div class='btn-group'>";
+            print "    <td class='actions'>";
+            print "    <div class='btn-group'>";
             if ($permission == 3) {
-                print "		<button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
-                print "		<button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
+                print "        <button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
+                print "        <button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$subnet['id']."'  data-sectionid='".$subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
             } else {
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
-                print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
+                print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa-times'></i></button>";
             }
 
-            print '	</div>';
+            print '    </div>';
             print ' </td>';
             print '</tr>'."\n";
 

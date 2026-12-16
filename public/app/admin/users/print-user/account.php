@@ -46,8 +46,8 @@ if (is_array($custom_fields) && $custom_fields != []) {
     foreach ($custom_fields as $key => $field) {
         $user->{$key} = str_replace("\n", '<br>', (string) $user->{$key});
         print '<tr>';
-        print "	<td>$key</td>";
-        print '	<td>';
+        print "    <td>$key</td>";
+        print '    <td>';
         // no length
         if (is_blank($user->{$key})) {
             print '/';
@@ -62,14 +62,14 @@ if (is_array($custom_fields) && $custom_fields != []) {
         } else {
             print $user->{$key};
         }
-        print '	</td>';
+        print '    </td>';
         print '</tr>';
     }
 } else {
     print '<tr>';
-    print "	<td colspan='2'>";
+    print "    <td colspan='2'>";
     $Result->warn('muted', _('No custom fields'));
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 }
     ?>

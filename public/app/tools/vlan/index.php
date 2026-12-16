@@ -7,6 +7,11 @@
 // verify that user is logged in
 $User->check_user_session();
 
+// perm check
+if ($User->get_module_permissions('vlan') == User::ACCESS_NONE) {
+    $Result->die('danger', _('You do not have permissions to access this module'));
+}
+
 // fetch all l2 domains
 $vlan_domains = $Tools->fetch_all_objects('vlanDomains', 'name');
 
@@ -15,12 +20,8 @@ if (count($vlan_domains) == 1) {
     $GET->subnetId = 1;
 }
 
-// perm check
-if ($User->get_module_permissions('vlan') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
-}
 // search vlan requested
-elseif ($GET->subnetId == 'all') {
+if ($GET->subnetId == 'all') {
     include __DIR__.'/domain-vlans-all.php';
 }
 // vlan requested

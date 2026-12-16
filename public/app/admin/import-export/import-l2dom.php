@@ -59,9 +59,9 @@ foreach ($data as &$cdata) {
             $msg = 'L2 Domain '.$cdata['action'].' failed.';
         }
         $rows .= "<tr class='".$trc."'><td><i class='fa ".$icons[$cdata['action']]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>
-			<td>".$cdata['name'].'</td>
-			<td>'.$cdata['description'].'</td>
-			<td>'._($msg).'</td></tr>';
+            <td>".$cdata['name'].'</td>
+            <td>'.$cdata['description'].'</td>
+            <td>'._($msg).'</td></tr>';
     }
 }
 

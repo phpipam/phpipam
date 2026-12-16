@@ -40,7 +40,7 @@ $result_subnets = $Tools->search_subnets($searchTerm, $searchTerm_edited['high']
     if (is_array($custom_subnet_fields)) {
         foreach ($custom_subnet_fields as $field) {
             if (! in_array($field['name'], $hidden_subnet_fields)) {
-                print "	<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -97,12 +97,12 @@ if (count($result_subnets) > 0) {
         print '<tr class="subnetSearch" subnetId="'.$line['id'].'" sectionName="'.$section['name'].'" sectionId="'.$section['id'].'" link="'.$section['name'].'|'.$line['id'].'">'."\n";
 
         // section
-        print '	<td>'.$section['name'].'</td>'."\n";
+        print '    <td>'.$section['name'].'</td>'."\n";
         // folder?
         if ($line['isFolder'] == 1) {
-            print '	<td><a href="'.create_link('subnets', $line['sectionId'], $line['id']).'"><i class="fa fa-folder-o fa fa-gray"></i> '.$line['description'].'</a></td>'."\n";
+            print '    <td><a href="'.create_link('subnets', $line['sectionId'], $line['id']).'"><i class="fa fa-folder-o fa fa-gray"></i> '.$line['description'].'</a></td>'."\n";
         } else {
-            print '	<td><a href="'.create_link('subnets', $line['sectionId'], $line['id']).'">'.$Subnets->transform_to_dotted($line['subnet']).'/'.$line['mask'].'</a></td>'."\n";
+            print '    <td><a href="'.create_link('subnets', $line['sectionId'], $line['id']).'">'.$Subnets->transform_to_dotted($line['subnet']).'/'.$line['mask'].'</a></td>'."\n";
         }
         print ' <td><a href="'.create_link('subnets', $line['sectionId'], $line['id']).'">'.$line['description'].'</a></td>'."\n";
         // master
@@ -123,7 +123,7 @@ if (count($result_subnets) > 0) {
             foreach ($custom_subnet_fields as $field) {
                 if (! in_array($field['name'], $hidden_subnet_fields)) {
                     $line[$field['name']] = $Tools->create_links($line[$field['name']], $field['type']);
-                    print "	<td class='hidden-xs hidden-sm'>".$line[$field['name']].'</td>';
+                    print "    <td class='hidden-xs hidden-sm'>".$line[$field['name']].'</td>';
                 }
             }
         }
@@ -131,12 +131,12 @@ if (count($result_subnets) > 0) {
         // locked for writing
         if ($subnet_permission > 1) {
             if (@$line['isFolder'] == '1') {
-                print "	<td><button class='btn btn-xs btn-default add_folder' data-action='edit'  data-subnetId='$line[id]' data-sectionId='$line[sectionId]' href='#' rel='tooltip' data-container='body'  title='"._('Edit folder details')."'>		<i class='fa fa-gray fa fa-pencil'>  </i></a>";
+                print "    <td><button class='btn btn-xs btn-default add_folder' data-action='edit'  data-subnetId='$line[id]' data-sectionId='$line[sectionId]' href='#' rel='tooltip' data-container='body'  title='"._('Edit folder details')."'>      <i class='fa fa-gray fa fa-pencil'>  </i></a>";
             } else {
-                print "	<td><button class='btn btn-xs btn-default edit_subnet' data-action='edit' data-subnetId='$line[id]' data-sectionId='$line[sectionId]' href='#' rel='tooltip' data-container='body'  title='"._('Edit subnet details')."'>		<i class='fa fa-gray fa fa-pencil'>  </i></a>";
+                print "    <td><button class='btn btn-xs btn-default edit_subnet' data-action='edit' data-subnetId='$line[id]' data-sectionId='$line[sectionId]' href='#' rel='tooltip' data-container='body'  title='"._('Edit subnet details')."'>      <i class='fa fa-gray fa fa-pencil'>  </i></a>";
             }
         } else {
-            print "	<td><button class='btn btn-xs btn-default disabled' rel='tooltip' data-container='body'  title='"._('Edit subnet (disabled)')."'>	<i class='fa fa-gray fa fa-pencil'>  </i></button>";
+            print "    <td><button class='btn btn-xs btn-default disabled' rel='tooltip' data-container='body'  title='"._('Edit subnet (disabled)')."'>  <i class='fa fa-gray fa fa-pencil'>  </i></button>";
         }
         print '</tr>'."\n";
     }

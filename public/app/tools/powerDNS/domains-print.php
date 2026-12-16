@@ -139,22 +139,22 @@ elseif ($domains === false) {
         print '<tr>';
         if ($User->get_module_permissions('pdns') >= User::ACCESS_RW) {
             // actions
-            print '	<td>';
-            print "	<div class='btn-group'>";
+            print '    <td>';
+            print "    <div class='btn-group'>";
             print "     <button class='btn btn-default btn-xs open_popup' data-script='app/admin/powerDNS/domain-edit.php' data-class='700' data-action='edit' data-id='$d->id'><i class='fa fa-pencil'></i></button>";
             if ($User->get_module_permissions('pdns') >= User::ACCESS_RWA) {
                 print "     <button class='btn btn-default btn-xs open_popup' data-script='app/admin/powerDNS/domain-edit.php' data-class='700' data-action='delete' data-id='$d->id'><i class='fa fa-times'></i></button>";
             }
-            print '	</div>';
-            print '	</td>';
+            print '    </div>';
+            print '    </td>';
         }
 
         // content
-        print "	<td><a href='".create_link('tools', 'powerDNS', $GET->subnetId, 'records', $d->name)."'>$d->name</a></td>";
-        print "	<td><span class='badge badge1'>$d->type</span></td>";
-        print "	<td>$d->master</td>";
-        print "	<td><span class='badge'>$cnt</span></td>";
-        print "	<td>$serial</td>";
+        print "    <td><a href='".create_link('tools', 'powerDNS', $GET->subnetId, 'records', $d->name)."'>$d->name</a></td>";
+        print "    <td><span class='badge badge1'>$d->type</span></td>";
+        print "    <td>$d->master</td>";
+        print "    <td><span class='badge'>$cnt</span></td>";
+        print "    <td>$serial</td>";
 
         print '</tr>';
     }

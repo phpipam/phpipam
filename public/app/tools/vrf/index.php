@@ -9,10 +9,11 @@ $User->check_user_session();
 
 // perm check
 if ($User->get_module_permissions('vrf') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
+
 // display single VRF or all ?
-elseif (is_numeric($GET->subnetId)) {
+if (is_numeric($GET->subnetId)) {
     // get VRF details
     $vrf = $Tools->fetch_object('vrf', 'vrfId', $GET->subnetId);
 

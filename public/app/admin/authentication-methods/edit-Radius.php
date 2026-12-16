@@ -20,7 +20,15 @@ if ($POST->action != 'add') {
 
     // feth method settings
     $method_settings = $Admin->fetch_object('usersAuthMethod', 'id', $POST->id);
+    if (! is_object($method_settings)) {
+        $Result->die('danger', _('Invalid ID'), true);
+    }
+
+    // params is a __no_html_escape__ column (db/SCHEMA.sql): its values are never escaped by the database layer, method_settings->params must use escape_input() on output.
     $method_settings->params = db_json_decode($method_settings->params);
+    if (! is_object($method_settings->params)) {
+        $method_settings->params = new Params;
+    }
 } else {
     $method_settings = new Params;
     // set default values
@@ -62,7 +70,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td style="width:130px;"><?php print _('Radius server'); ?></td>
         <td style="width:250px;">
-            <input type="text" name="hostname" class="form-control input-sm" value="<?php print @$method_settings->params->hostname; ?>" <?php print $delete; ?>>
+            <input type="text" name="hostname" class="form-control input-sm" value="<?php print escape_input($method_settings->params->hostname ?? ''); ?>" <?php print $delete; ?>>
             <input type="hidden" name="type" value="Radius">
             <input type="hidden" name="id" value="<?php print @$method_settings->id; ?>">
             <input type="hidden" name="action" value="<?php print escape_input($POST->action); ?>">
@@ -76,7 +84,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Secret'); ?></td>
         <td>
-            <input type="password" name="secret" class="form-control input-sm" value="<?php print @$method_settings->params->secret; ?>" <?php print $delete; ?>>
+            <input type="password" name="secret" class="form-control input-sm" value="<?php print escape_input($method_settings->params->secret ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="base_dn info2">
             <?php print _('Enter radius secret'); ?>
@@ -87,7 +95,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Port'); ?></td>
         <td>
-            <input type="text" name="port" class="form-control input-sm" value="<?php print @$method_settings->params->port; ?>" <?php print $delete; ?>>
+            <input type="text" name="port" class="form-control input-sm" value="<?php print escape_input($method_settings->params->port ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="base_dn info2">
             <?php print _('Enter radius port (default 1812)'); ?>
@@ -98,7 +106,7 @@ $delete = $POST->action == 'delete' ? 'disabled' : '';
     <tr>
         <td><?php print _('Suffix'); ?></td>
         <td>
-            <input type="text" name="suffix" class="form-control input-sm" value="<?php print @$method_settings->params->suffix; ?>" <?php print $delete; ?>>
+            <input type="text" name="suffix" class="form-control input-sm" value="<?php print escape_input($method_settings->params->suffix ?? ''); ?>" <?php print $delete; ?>>
         </td>
         <td class="base_dn info2">
             <?php print _('Enter suffix'); ?>
@@ -116,7 +124,7 @@ foreach ($values as $v) {
     if ($v == @$method_settings->params->authProtocol) {
         print "<option value='$v' selected=selected>$v</option>";
     } else {
-        print "<option value='$v'					 >$v</option>";
+        print "<option value='$v'                   >$v</option>";
     }
 }
 ?>
@@ -138,7 +146,7 @@ foreach ($values as $v) {
     if ($v == @$method_settings->params->timeout) {
         print "<option value='$v' selected=selected>$v</option>";
     } else {
-        print "<option value='$v'					 >$v</option>";
+        print "<option value='$v'                   >$v</option>";
     }
 }
 ?>

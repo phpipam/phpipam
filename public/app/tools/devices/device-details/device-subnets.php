@@ -27,11 +27,11 @@ print "<table id='switchMainTable' class='devices table sorted table-striped tab
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('Subnet').'</th>';
-print '	<th data-sortable="true">'._('Section').'</th>';
-print '	<th data-sortable="true">'._('Description').'</th>';
+print '    <th data-sortable="true">'._('Subnet').'</th>';
+print '    <th data-sortable="true">'._('Section').'</th>';
+print '    <th data-sortable="true">'._('Description').'</th>';
 if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-    print '	<th data-sortable="true">'._('VLAN').'</th>';
+    print '    <th data-sortable="true">'._('VLAN').'</th>';
 }
 
 print '</tr>';
@@ -53,11 +53,11 @@ if ($subnets !== false) {
 
             // print
             print '<tr>';
-            print "	<td class='ip'><a href='".create_link('subnets', $section['id'], $s->id)."'>".$Subnets->transform_to_dotted($s->subnet).'/'.$s->mask.'</a></td>';
-            print "	<td class='ip'><a href='".create_link('subnets', $section['id'])."'>".$section['description'].'</a></td>';
-            print "	<td class='port'>".$s->description.'</td>';
+            print "    <td class='ip'><a href='".create_link('subnets', $section['id'], $s->id)."'>".$Subnets->transform_to_dotted($s->subnet).'/'.$s->mask.'</a></td>';
+            print "    <td class='ip'><a href='".create_link('subnets', $section['id'])."'>".$section['description'].'</a></td>';
+            print "    <td class='port'>".$s->description.'</td>';
             if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-                print "	<td class='description'>".@$vlan->number.' '.@$vlan->description.'</td>';
+                print "    <td class='description'>".@$vlan->number.' '.@$vlan->description.'</td>';
             }
 
             // add count

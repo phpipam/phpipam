@@ -38,14 +38,14 @@ include __DIR__.'/import-vrf-check.php';
 
 print '<h4>'._('Uploaded data').'</h4><hr>';
 print _('The entries marked with ')."<i class='fa ".$icons['add']."'></i>, "._('will be added,
-	the ones marked with ')."<i class='fa ".$icons['edit']."'></i>, "._('will be updated
-	and the ones marked with ')."<i class='fa ".$icons['skip']."'></i> "._('will be skipped.');
+    the ones marked with ')."<i class='fa ".$icons['edit']."'></i>, "._('will be updated
+    and the ones marked with ')."<i class='fa ".$icons['skip']."'></i> "._('will be skipped.');
 
 print '<b>'._('Summary: ').'</b>'.($counters['add'] > 0 ? $counters['add'] : 'no')._(' new entries.
-		').($counters['edit'] > 0 ? $counters['edit'] : 'no')._(' updated entries.
-		').($counters['error'] > 0 ? $counters['error'] : 'no')._(' entries skipped due to errors.
-		').($counters['skip'] > 0 ? $counters['skip'] : 'no')._(' duplicate entries.
-		')._('Scroll down for details.');
+        ').($counters['edit'] > 0 ? $counters['edit'] : 'no')._(' updated entries.
+        ').($counters['error'] > 0 ? $counters['error'] : 'no')._(' entries skipped due to errors.
+        ').($counters['skip'] > 0 ? $counters['skip'] : 'no')._(' duplicate entries.
+        ')._('Scroll down for details.');
 
 print "<form id='selectImportFields'>";
 print "<input name='expfields' type='hidden' value='".escape_input(implode('|', $expfields))."' style='display:none;'>";

@@ -116,7 +116,7 @@ if (count($languages) > 0) {
         if ($lang->l_id == $settings['defaultLang']) {
             print "<option value='$lang->l_id' selected='selected'>$lang->l_name ($lang->l_code)</option>";
         } else {
-            print "<option value='$lang->l_id' 					>$lang->l_name ($lang->l_code)</option>";
+            print "<option value='$lang->l_id'                     >$lang->l_name ($lang->l_code)</option>";
         }
     }
 }
@@ -136,7 +136,7 @@ foreach ($User->themes as $theme) {
     if ($theme == $settings['theme']) {
         print "<option value='$theme' selected='selected'>$theme</option>";
     } else {
-        print "<option value='$theme' 				   >$theme</option>";
+        print "<option value='$theme'                 >$theme</option>";
     }
 }
 ?>
@@ -180,7 +180,7 @@ foreach ($durations as $k => $d) {
     if ($k == $settings['inactivityTimeout']) {
         print "<option value='$k' selected='selected'>$d</option>";
     } else {
-        print "<option value='$k' 				   >$d</option>";
+        print "<option value='$k'                 >$d</option>";
     }
 }
 ?>
@@ -558,7 +558,7 @@ foreach ($custom_fields as $k => $d) {
     if ($d['name'] == $settings['link_field']) {
         print "<option value='$d[name]' selected='selected'>$d[name]</option>";
     } else {
-        print "<option value='$d[name]' 				     >$d[name]</option>";
+        print "<option value='$d[name]'                     >$d[name]</option>";
     }
 }
 ?>
@@ -582,7 +582,7 @@ foreach ($types as $k => $d) {
     if ($k == $settings['log']) {
         print "<option value='$k' selected='selected'>$d</option>";
     } else {
-        print "<option value='$k' 				   >$d</option>";
+        print "<option value='$k'                 >$d</option>";
     }
 }
 ?>
@@ -690,7 +690,7 @@ foreach ($types as $k => $d) {
     if ($k == $settings['scanPingType']) {
         print "<option value='$k' selected='selected'>$d</option>";
     } else {
-        print "<option value='$k' 				   >$d</option>";
+        print "<option value='$k'                 >$d</option>";
     }
 }
 ?>

@@ -82,30 +82,30 @@ if (! is_array($unique_ips)) {
         print "<tr class='$trclass'>";
         // actions
         if ($User->get_module_permissions('pdns') >= User::ACCESS_RW) {
-            print '	<td>';
-            print "	<div class='btn-group'>";
-            print "		<button class='btn btn-default btn-xs editRecord' data-action='edit'   data-id='$r->id' data-domain_id='$r->domain_id'><i class='fa fa-pencil'></i></button>";
+            print '    <td>';
+            print "    <div class='btn-group'>";
+            print "        <button class='btn btn-default btn-xs editRecord' data-action='edit'   data-id='$r->id' data-domain_id='$r->domain_id'><i class='fa fa-pencil'></i></button>";
             if ($User->get_module_permissions('pdns') >= User::ACCESS_RWA) {
-                print "		<button class='btn btn-default btn-xs editRecord' data-action='delete' data-id='$r->id' data-domain_id='$r->domain_id'><i class='fa fa-remove'></i></button>";
+                print "        <button class='btn btn-default btn-xs editRecord' data-action='delete' data-id='$r->id' data-domain_id='$r->domain_id'><i class='fa fa-remove'></i></button>";
             }
-            print '	</div>';
-            print '	</td>';
+            print '    </div>';
+            print '    </td>';
         }
 
         // content
-        print "	<td>$r->name</td>";
-        print "	<td><span class='badge badge1'>$r->type</span></td>";
-        print "	<td>$r->content</td>";
-        print "	<td>$r->ttl</td>";
-        print "	<td>$r->prio</td>";
-        print "	<td>$r->change_date</td>";
+        print "    <td>$r->name</td>";
+        print "    <td><span class='badge badge1'>$r->type</span></td>";
+        print "    <td>$r->content</td>";
+        print "    <td>$r->ttl</td>";
+        print "    <td>$r->prio</td>";
+        print "    <td>$r->change_date</td>";
 
         print '</tr>';
     }
 
     // host records
     print '<tr>';
-    print "	<th colspan='7' style='padding-top:20px;'>"._('Domain records').'</th>';
+    print "    <th colspan='7' style='padding-top:20px;'>"._('Domain records').'</th>';
     print '</tr>';
 
     // defaults

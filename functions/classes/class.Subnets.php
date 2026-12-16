@@ -369,15 +369,17 @@ class Subnets extends Common_functions
     {
         // save old values
         $old_subnet = $this->fetch_subnet(null, $subnetId);
+        // an orphaned subnet has no row to describe
+        $describe = $old_subnet === false ? _('id').' '.$subnetId : $old_subnet->description.' '._('id').' '.$old_subnet->id;
         // execute
         try {
             $this->Database->deleteRow('ipaddresses', 'subnetId', $subnetId);
         } catch (Exception $exception) {
-            $this->Log->write(_('Subnet truncate'), _('Failed to truncate subnet').' '.$old_subnet->description.' '._('id').' '.$old_subnet->id.'.<hr>'.$exception->getMessage(), 2);
+            $this->Log->write(_('Subnet truncate'), _('Failed to truncate subnet').' '.$describe.'.<hr>'.$exception->getMessage(), 2);
             $this->Result->die('danger', _('Error: ').$exception->getMessage());
         }
 
-        $this->Log->write(_('Subnet truncate'), _('Subnet').' '.$old_subnet->description.' '._('id').' '.$old_subnet->id.' '._('truncated'), 0);
+        $this->Log->write(_('Subnet truncate'), _('Subnet').' '.$describe.' '._('truncated'), 0);
 
         return true;
     }
@@ -848,8 +850,8 @@ class Subnets extends Common_functions
     {
         try {
             $query = 'SELECT s.* FROM subnets AS s
-				INNER JOIN (SELECT subnet,mask,COUNT(*) AS cnt FROM subnets GROUP BY subnet,mask HAVING cnt >1) dups ON s.subnet=dups.subnet AND s.mask=dups.mask
-				AND s.isFolder=0 ORDER BY s.subnet,s.mask,s.id;';
+                INNER JOIN (SELECT subnet,mask,COUNT(*) AS cnt FROM subnets GROUP BY subnet,mask HAVING cnt >1) dups ON s.subnet=dups.subnet AND s.mask=dups.mask
+                AND s.isFolder=0 ORDER BY s.subnet,s.mask,s.id;';
 
             $subnets = $this->Database->getObjectsQuery('subnets', $query);
 
@@ -903,8 +905,8 @@ class Subnets extends Common_functions
 
         // Exclude subnets with children
         $query = "SELECT s.id, s.subnet, s.sectionId, s.mask, s.resolveDNS, s.nameserverId FROM subnets AS s
-				LEFT JOIN subnets AS child ON child.masterSubnetId = s.id
-				WHERE s.scanAgent = ? AND s.$discoverytype = 1 AND s.isFolder = 0 AND s.mask > 0 AND s.subnet < 4294967296 AND child.id IS NULL;";
+                LEFT JOIN subnets AS child ON child.masterSubnetId = s.id
+                WHERE s.scanAgent = ? AND s.$discoverytype = 1 AND s.isFolder = 0 AND s.mask > 0 AND s.subnet < 4294967296 AND child.id IS NULL;";
         try {
             $subnets = $this->Database->getObjectsQuery('subnets', $query, [$agentId]);
         } catch (Exception $exception) {
@@ -1274,11 +1276,11 @@ class Subnets extends Common_functions
                 $slaves = $this->Database->getObjectsQuery(
                     'subnets',
                     'WITH RECURSIVE cte_query AS (
-						SELECT id FROM subnets WHERE masterSubnetId=:id
-						UNION ALL
-						SELECT subnets.id FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id
-					)
-					SELECT subnets.* FROM subnets INNER JOIN cte_query ON subnets.id = cte_query.id;',
+                        SELECT id FROM subnets WHERE masterSubnetId=:id
+                        UNION ALL
+                        SELECT subnets.id FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id
+                    )
+                    SELECT subnets.* FROM subnets INNER JOIN cte_query ON subnets.id = cte_query.id;',
                     ['id' => $subnetId]
                 );
             } else {
@@ -1534,9 +1536,9 @@ class Subnets extends Common_functions
                 $iptags = $this->Database->getObjectsQuery(
                     'ipTags',
                     'SELECT ipTags.type,COUNT(*) AS total FROM ipTags
-					LEFT JOIN ipaddresses AS ip ON ipTags.id = coalesce(ip.state,2)
-					WHERE ip.subnetId = :id
-					GROUP BY 1;',
+                    LEFT JOIN ipaddresses AS ip ON ipTags.id = coalesce(ip.state,2)
+                    WHERE ip.subnetId = :id
+                    GROUP BY 1;',
                     ['id' => $subnet->id]
                 );
             }
@@ -1568,41 +1570,41 @@ class Subnets extends Common_functions
                 $iptags = $this->Database->getObjectsQuery(
                     'subnets',
                     'WITH RECURSIVE cte_query AS (
-						SELECT id,isFull FROM subnets WHERE id=:id
-						UNION ALL
-						SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id WHERE cte_query.isFull=0
-					)
-					SELECT ipTags.type,COUNT(*) AS total FROM ipTags
-						LEFT JOIN ipaddresses AS ip ON ipTags.id = coalesce(ip.state,2)
-						WHERE ip.subnetId IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
-						GROUP BY 1;',
+                        SELECT id,isFull FROM subnets WHERE id=:id
+                        UNION ALL
+                        SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id WHERE cte_query.isFull=0
+                    )
+                    SELECT ipTags.type,COUNT(*) AS total FROM ipTags
+                        LEFT JOIN ipaddresses AS ip ON ipTags.id = coalesce(ip.state,2)
+                        WHERE ip.subnetId IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
+                        GROUP BY 1;',
                     ['id' => $subnet->id]
                 );
 
                 $leaf_nodes = $this->Database->getObjectsQuery(
                     'subnets',
                     'WITH RECURSIVE cte_query AS (
-						SELECT id,isFull FROM subnets WHERE id=:id
-						UNION ALL
-						SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id WHERE cte_query.isFull=0
-					)
-					SELECT id,subnet,mask,isPool FROM subnets
-						WHERE subnets.id IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
-						AND isFull = 0
-						AND id <> :id',
+                        SELECT id,isFull FROM subnets WHERE id=:id
+                        UNION ALL
+                        SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id WHERE cte_query.isFull=0
+                    )
+                    SELECT id,subnet,mask,isPool FROM subnets
+                        WHERE subnets.id IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
+                        AND isFull = 0
+                        AND id <> :id',
                     ['id' => $subnet->id]
                 );
 
                 $full_nodes = $this->Database->getObjectsQuery(
                     'subnets',
                     'WITH RECURSIVE cte_query AS (
-						SELECT id,isFull FROM subnets WHERE id=:id
-						UNION ALL
-						SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id WHERE cte_query.isFull=0
-					)
-					SELECT subnet,mask,isPool FROM subnets AS s INNER JOIN cte_query AS c ON s.id = c.id
-						WHERE c.isFull = 1
-						AND s.id <> :id;',
+                        SELECT id,isFull FROM subnets WHERE id=:id
+                        UNION ALL
+                        SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_query ON subnets.masterSubnetId = cte_query.id WHERE cte_query.isFull=0
+                    )
+                    SELECT subnet,mask,isPool FROM subnets AS s INNER JOIN cte_query AS c ON s.id = c.id
+                        WHERE c.isFull = 1
+                        AND s.id <> :id;',
                     ['id' => $subnet->id]
                 );
             } else {
@@ -1614,9 +1616,9 @@ class Subnets extends Common_functions
                     ['id' => $subnet->id],                                                                              // Anchor query
                     'SELECT subnets.id,subnets.isFull FROM subnets INNER JOIN cte_last ON subnets.masterSubnetId = cte_last.id WHERE cte_last.isFull=0',    // Recursive query (last iteration in cte_last)
                     'SELECT ipTags.type, COUNT(*) AS total FROM ipTags
-						LEFT JOIN ipaddresses AS ip ON ipTags.id = coalesce(ip.state, 2)
-						WHERE ip.subnetId IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
-						GROUP BY 1',
+                        LEFT JOIN ipaddresses AS ip ON ipTags.id = coalesce(ip.state, 2)
+                        WHERE ip.subnetId IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
+                        GROUP BY 1',
                     false
                 );
 
@@ -1624,17 +1626,17 @@ class Subnets extends Common_functions
                 $leaf_nodes = $this->Database->getObjectsQuery(
                     'subnets',
                     'SELECT id,subnet,mask,isPool FROM subnets
-						WHERE subnets.id IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
-						AND isFull = 0
-						AND id <> :id',
+                        WHERE subnets.id IN (SELECT cte_query.id FROM cte_query LEFT JOIN subnets AS s ON s.masterSubnetId = cte_query.id WHERE s.Id IS NULL AND cte_query.isFull = 0)
+                        AND isFull = 0
+                        AND id <> :id',
                     ['id' => $subnet->id]
                 );
 
                 $full_nodes = $this->Database->getObjectsQuery(
                     'subnets',
                     'SELECT subnet,mask,isPool FROM subnets AS s INNER JOIN cte_query AS c ON s.id = c.id
-						WHERE c.isFull = 1
-						AND s.id <> :id;',
+                        WHERE c.isFull = 1
+                        AND s.id <> :id;',
                     ['id' => $subnet->id]
                 );
             }

@@ -108,13 +108,13 @@ if (! isset($userinfo['count'])) {
             $u_mail = escape_input($u['mail'][0] ?? '');
 
             print '<tr>';
-            print '	<td>'.$u_displayname.'</td>';
-            print '	<td>'.$u_samaccountname.'</td>';
-            print '	<td>'.$u_mail.'</td>';
+            print '    <td>'.$u_displayname.'</td>';
+            print '    <td>'.$u_samaccountname.'</td>';
+            print '    <td>'.$u_mail.'</td>';
             // actions
             print " <td style='width:10px;'>";
-            print "		<a href='' class='btn btn-sm btn-default btn-success userselect' data-uname='".$u_displayname."' data-username='".$u_samaccountname."' data-email='".$u_mail."' data-server='".escape_input($POST->server)."' data-server-type='".$server->type."'>"._('Select').'</a>';
-            print '	</td>';
+            print "        <a href='' class='btn btn-sm btn-default btn-success userselect' data-uname='".$u_displayname."' data-username='".$u_samaccountname."' data-email='".$u_mail."' data-server='".escape_input($POST->server)."' data-server-type='".$server->type."'>"._('Select').'</a>';
+            print '    </td>';
             print '</tr>';
         }
     }

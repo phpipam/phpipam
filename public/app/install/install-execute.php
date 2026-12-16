@@ -1,7 +1,7 @@
 <?php
 
 /*
- *	Script to install database
+ *  Script to install database
  **************************************/
 
 // Manually start session as we do not have $User.

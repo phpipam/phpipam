@@ -38,14 +38,14 @@ print '</p>';
         // headers
         print '<thead>';
         print '<tr>';
-        print '	<th data-sortable="true">'._('Title').'</th>';
-        print '	<th>'._('Description').'</th>';
-        print '	<th data-sortable="true">'._('File').'</th>';
-        print '	<th data-sortable="true">'._('Admin').'</th>';
-        print '	<th data-sortable="true">'._('Active').'</th>';
-        print '	<th data-sortable="true">'._('Parameters').'</th>';
-        print '	<th data-sortable="true">'._('Validity').'</th>';
-        print '	<th data-switchable="false"></th>';
+        print '    <th data-sortable="true">'._('Title').'</th>';
+        print '    <th>'._('Description').'</th>';
+        print '    <th data-sortable="true">'._('File').'</th>';
+        print '    <th data-sortable="true">'._('Admin').'</th>';
+        print '    <th data-sortable="true">'._('Active').'</th>';
+        print '    <th data-sortable="true">'._('Parameters').'</th>';
+        print '    <th data-sortable="true">'._('Validity').'</th>';
+        print '    <th data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 
@@ -65,19 +65,19 @@ print '</p>';
             }
 
             print '<tr>';
-            print '	<td>'._((string) $w['wtitle']).'</td>';
-            print '	<td>'._((string) $w['wdescription']).'</td>';
-            print "	<td>$w[wfile].php</td>";
-            print '	<td>'._((string) $w['wadminonly']).'</td>';
-            print '	<td>'._((string) $w['wactive']).'</td>';
-            print '	<td>'._((string) $w['wparams']).'</td>';
-            print "	<td>$vPrint</td>";
-            print '	<td>';
-            print "	<div class='btn-group'>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-wid='$w[wid]' data-script='app/admin/widgets/edit.php' data-class='700' data-action='edit'><i class='fa fa-pencil'></i></button>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-wid='$w[wid]' data-script='app/admin/widgets/edit.php' data-class='700' data-action='delete'><i class='fa fa-times'></i></button>";
-            print '	</div>';
-            print '	</td>';
+            print '    <td>'._((string) $w['wtitle']).'</td>';
+            print '    <td>'._((string) $w['wdescription']).'</td>';
+            print "    <td>$w[wfile].php</td>";
+            print '    <td>'._((string) $w['wadminonly']).'</td>';
+            print '    <td>'._((string) $w['wactive']).'</td>';
+            print '    <td>'._((string) $w['wparams']).'</td>';
+            print "    <td>$vPrint</td>";
+            print '    <td>';
+            print "    <div class='btn-group'>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-wid='$w[wid]' data-script='app/admin/widgets/edit.php' data-class='700' data-action='edit'><i class='fa fa-pencil'></i></button>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-wid='$w[wid]' data-script='app/admin/widgets/edit.php' data-class='700' data-action='delete'><i class='fa fa-times'></i></button>";
+            print '    </div>';
+            print '    </td>';
             print '</tr>';
         }
         print '</tbody>';

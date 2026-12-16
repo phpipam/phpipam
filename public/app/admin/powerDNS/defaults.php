@@ -13,6 +13,8 @@ $User->check_module_permissions('pdns', User::ACCESS_R, true, false);
 $csrf = $User->Crypto->csrf_session_token();
 
 $readonly = $POST->action == 'delete' ? 'readonly' : '';
+
+// the powerDNS blob is a __no_html_escape__ column (db/SCHEMA.sql), so its values were never escaped by the database layer
 ?>
 <!-- database settings -->
 <form name="pdns" id="pdns-defaults">
@@ -27,7 +29,7 @@ $readonly = $POST->action == 'delete' ? 'readonly' : '';
 <tr>
     <td><?php print _('Name servers'); ?></th>
     <td style="width:300px;">
-        <input type="text" class="form-control input-sm" name="ns" value="<?php print $pdns->ns; ?>">
+        <input type="text" class="form-control input-sm" name="ns" value="<?php print escape_input($pdns->ns ?? ''); ?>">
         <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
     </td>
     <td>
@@ -40,7 +42,7 @@ $readonly = $POST->action == 'delete' ? 'readonly' : '';
 <tr>
     <td><?php print _('Hostmaster'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="hostmaster" value="<?php print $pdns->hostmaster; ?>">
+        <input type="text" class="form-control input-sm" name="hostmaster" value="<?php print escape_input($pdns->hostmaster ?? ''); ?>">
     </td>
     <td>
         <span class="text-muted"><?php print _('Enter default hostmaster for domain'); ?></span>
@@ -51,7 +53,7 @@ $readonly = $POST->action == 'delete' ? 'readonly' : '';
 <tr>
     <td><?php print _('Default PTR domain'); ?></th>
     <td>
-        <input type="text" class="form-control input-sm" name="def_ptr_domain" placeholder="Not used" value="<?php print @$pdns->def_ptr_domain; ?>">
+        <input type="text" class="form-control input-sm" name="def_ptr_domain" placeholder="Not used" value="<?php print escape_input($pdns->def_ptr_domain ?? ''); ?>">
     </td>
     <td>
         <span class="text-muted"><?php print _('Default PTR domain if no valid hostname for PTR is provided'); ?></span>

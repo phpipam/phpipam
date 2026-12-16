@@ -15,10 +15,11 @@ $User->check_user_session();
 
 // perm check
 if ($User->get_module_permissions('customers') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
+
 // load subpage
-elseif (! isset($GET->subnetId)) {
+if (! isset($GET->subnetId)) {
     include __DIR__.'/all-customers.php';
 } else {
     include __DIR__.'/customer/index.php';

@@ -26,7 +26,7 @@ if (! is_numeric($POST->subnetId)) {
     $Result->die('danger', _('Invalid ID'), true);
 }
 
-if ($Sections->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA) {
+if ($Subnets->check_permission($User->user, $POST->subnetId) != User::ACCESS_RWA) {
     $Result->die('danger', _('You do not have permissions to add edit/delete this subnet').'!');
 }
 
@@ -34,6 +34,9 @@ if ($Sections->check_permission($User->user, $POST->subnetId) != User::ACCESS_RW
 $groups = $Admin->fetch_all_objects('userGroups', 'g_name');
 // get subnet details
 $subnet = $Subnets->fetch_subnet(null, $POST->subnetId);
+if (! is_object($subnet)) {
+    $Result->die('danger', _('Invalid ID'), true);
+}
 ?>
 
 
@@ -94,12 +97,12 @@ if ($groups) {
         $g = (array) $g;
 
         print '<tr>';
-        print "	<td>$g[g_name]</td>";
-        print '	<td>';
+        print "    <td>$g[g_name]</td>";
+        print '    <td>';
 
         print "<span class='checkbox inline noborder'>";
 
-        print "	<input type='radio' name='group$g[g_id]' value='0' checked> na";
+        print "    <input type='radio' name='group$g[g_id]' value='0' checked> na";
         if (@$permissons[$g['g_id']] == 1) {
             print " <input type='radio' name='group$g[g_id]' value='1' checked> ro";
         } else {
@@ -120,12 +123,12 @@ if ($groups) {
         // hidden
         print "<input type='hidden' name='subnetId' value='".escape_input($POST->subnetId)."'>";
 
-        print '	</td>';
+        print '    </td>';
         print '</tr>';
     }
 } else {
     print '<tr>';
-    print "	<td colspan='2'><span class='alert alert-info'>"._('No groups available').'</span></td>';
+    print "    <td colspan='2'><span class='alert alert-info'>"._('No groups available').'</span></td>';
     print '</tr>';
 }
 ?>

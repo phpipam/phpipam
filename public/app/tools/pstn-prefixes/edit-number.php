@@ -135,9 +135,9 @@ if (! is_numeric(@$address['state'])) {
 } // online
 
 print '<tr>';
-print '	<th>'._('Tag').'</th>';
-print '	<td>';
-print '		<select name="state" '.$readonly.' class="ip_addr form-control input-sm input-w-auto">';
+print '    <th>'._('Tag').'</th>';
+print '    <td>';
+print '        <select name="state" '.$readonly.' class="ip_addr form-control input-sm input-w-auto">';
 // printout
 foreach ($ip_types as $k => $type) {
     if ($number->state == $k) {
@@ -146,8 +146,8 @@ foreach ($ip_types as $k => $type) {
         print "<option value='$k'>"._((string) $type['type']).'</option>';
     }
 }
-print '		</select>';
-print '	</td>';
+print '        </select>';
+print '    </td>';
 print '</tr>';
 ?>
 
@@ -195,7 +195,7 @@ print '</tr>';
         <?php
         if (count($custom) > 0) {
             print '<tr>';
-            print '	<td colspan="2"><hr></td>';
+            print '    <td colspan="2"><hr></td>';
             print '</tr>';
 
             // count datepickers
@@ -208,8 +208,8 @@ print '</tr>';
                 $timepicker_index = $custom_input['timepicker_index'];
                 // print
                 print '<tr>';
-                print '	<td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
-                print '	<td>'.$custom_input['field'].'</td>';
+                print '    <td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
+                print '    <td>'.$custom_input['field'].'</td>';
                 print '</tr>';
             }
         }

@@ -113,7 +113,7 @@ if ($User->user->authMethod == 1) {
                 if ($theme == $User->user->theme) {
                     print "<option value='$theme' selected>$theme</option>";
                 } else {
-                    print "<option value='$theme'		    >$theme</option>";
+                    print "<option value='$theme'          >$theme</option>";
                 }
             }
 ?>
@@ -132,7 +132,7 @@ foreach ($langs as $lang) {
     if ($lang->l_id == $User->user->lang) {
         print "<option value='$lang->l_id' selected>$lang->l_name ($lang->l_code)</option>";
     } else {
-        print "<option value='$lang->l_id'		 >$lang->l_name ($lang->l_code)</option>";
+        print "<option value='$lang->l_id'      >$lang->l_name ($lang->l_code)</option>";
     }
 }
 ?>

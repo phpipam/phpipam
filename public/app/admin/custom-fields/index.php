@@ -86,19 +86,19 @@ foreach ($custom_fields as $k => $cf) {
     print "<tbody id='custom-$k'>";
 
     // title
-    print '	<tr>';
-    print "	<th colspan='8'>";
-    print '		<h5>'._((string) $title).'</h5>';
-    print '	</th>';
-    print '	</tr>';
+    print '    <tr>';
+    print "    <th colspan='8'>";
+    print '        <h5>'._((string) $title).'</h5>';
+    print '    </th>';
+    print '    </tr>';
 
     // empty
     if (count($cf) == 0) {
-        print '	<tr>';
-        print "	<td colspan='8'>";
-        print "		<div class='alert alert-info alert-nomargin'>"._('No custom fields created yet').'</div>';
-        print '	</td>';
-        print '	</tr>';
+        print '    <tr>';
+        print "    <td colspan='8'>";
+        print "        <div class='alert alert-info alert-nomargin'>"._('No custom fields created yet').'</div>';
+        print '    </td>';
+        print '    </tr>';
     }
     // content
     else {
@@ -145,10 +145,10 @@ foreach ($custom_fields as $k => $cf) {
 
             // actions
             print "<td class='actions'>";
-            print "	<div class='btn-group'>";
-            print "		<button class='btn btn-xs btn-default edit-custom-field' data-action='edit'   data-fieldname='$f[name]' data-table='$table'><i class='fa fa-pencil'></i></button>";
-            print "		<button class='btn btn-xs btn-default edit-custom-field' data-action='delete' data-fieldname='$f[name]' data-table='$table'><i class='fa fa-times'></i></button>";
-            print '	</div>';
+            print "    <div class='btn-group'>";
+            print "        <button class='btn btn-xs btn-default edit-custom-field' data-action='edit'   data-fieldname='$f[name]' data-table='$table'><i class='fa fa-pencil'></i></button>";
+            print "        <button class='btn btn-xs btn-default edit-custom-field' data-action='delete' data-fieldname='$f[name]' data-table='$table'><i class='fa fa-times'></i></button>";
+            print '    </div>';
 
             // warning for older versions
             if ((is_numeric(substr((string) $f['name'], 0, 1))) || (! preg_match('/^(\p{L}|\p{N})[(\p{L}|\p{N}) _.-]+$/u', (string) $f['name']))) {
@@ -166,21 +166,21 @@ foreach ($custom_fields as $k => $cf) {
     // add
     print '<tr>';
     print "<td colspan='8' style='padding-right:0px;'>";
-    print "	<button class='btn btn-xs btn-default pull-right edit-custom-field' data-action='add'  data-fieldname='' data-table='$table' rel='tooltip' data-placement='right' title='"._((string) $tooltip)."'><i class='fa fa-plus'></i></button>";
+    print "    <button class='btn btn-xs btn-default pull-right edit-custom-field' data-action='add'  data-fieldname='' data-table='$table' rel='tooltip' data-placement='right' title='"._((string) $tooltip)."'><i class='fa fa-plus'></i></button>";
     print '</td>';
     print '</tr>';
 
     // filter
     print '<tr>';
     print "<td colspan='8' style='padding-right:0px;'>";
-    print "	<button class='btn btn-xs btn-info pull-right edit-custom-filter' data-table='$table' rel='tooltip' data-placement='right' title='"._('Set which field to display in table')."'><i class='fa fa-filter'></i> Filter</button>";
+    print "    <button class='btn btn-xs btn-info pull-right edit-custom-filter' data-table='$table' rel='tooltip' data-placement='right' title='"._('Set which field to display in table')."'><i class='fa fa-filter'></i> Filter</button>";
     print '</td>';
     print '</tr>';
 
     // result
     print '<tr>';
-    print "	<td colspan='8' class='result'>";
-    print "		<div class='$table-order-result'></div>";
+    print "    <td colspan='8' class='result'>";
+    print "        <div class='$table-order-result'></div>";
     print '</td>';
     print '</tr>';
 

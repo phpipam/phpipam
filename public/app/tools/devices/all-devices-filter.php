@@ -73,11 +73,11 @@ if ($devices !== false) {
 print "<div class='btn-group' style='margin-bottom:7px;'>";
 // filters - device type
 print "<div class='btn-group'>";
-print "	<button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Device type')." <span class='caret'></span></button>";
+print "    <button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Device type')." <span class='caret'></span></button>";
 print " <ul class='dropdown-menu' aria-labelledby='dropdownMenua3'>";
 print "   <li><a href='".create_link('tools', 'devices')."'>"._('All types').'</a></li>';
 print "   <li><a href='".create_link('tools', 'devices', 'type', '')."'>"._('No type').'</a></li>';
-print "		<li role='separator' class='divider'></li>";
+print "        <li role='separator' class='divider'></li>";
 foreach ($device_types_indexed as $d) {
     $selected = $d == $GET->sPage ? "class='active'" : '';
     print "   <li $selected><a href='".create_link('tools', 'devices', 'type', $d)."'>".$d.'</a></li>';
@@ -92,12 +92,12 @@ if ($User->get_module_permissions('racks') >= User::ACCESS_R && $User->settings-
     $Racks->fetch_all_racks(true);
 
     print "<div class='btn-group'>";
-    print "	<button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Rack')." <span class='caret'></span></button>";
+    print "    <button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Rack')." <span class='caret'></span></button>";
     print " <ul class='dropdown-menu' aria-labelledby='dropdownMenua3'>";
     print "   <li><a href='".create_link('tools', 'devices')."'>"._('All racks').'</a></li>';
     print "   <li><a href='".create_link('tools', 'devices', 'rack', '')."'>"._('No rack').'</a></li>';
     if ($Racks->all_racks !== false) {
-        print "		<li role='separator' class='divider'></li>";
+        print "        <li role='separator' class='divider'></li>";
         foreach ($Racks->all_racks as $r) {
             $selected = isset($GET->sPage) && $r->name == $GET->sPage ? "class='active'" : '';
             print "   <li $selected><a href='".create_link('tools', 'devices', 'rack', $r->name)."'>".$r->name.'</a></li>';
@@ -113,12 +113,12 @@ if ($User->get_module_permissions('locations') >= User::ACCESS_R && $User->setti
     $all_locations = $Tools->fetch_all_objects('locations', 'name');
 
     print "<div class='btn-group'>";
-    print "	<button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Location')." <span class='caret'></span></button>";
+    print "    <button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Location')." <span class='caret'></span></button>";
     print " <ul class='dropdown-menu' aria-labelledby='dropdownMenua3'>";
     print "   <li><a href='".create_link('tools', 'devices')."'>"._('All locations').'</a></li>';
     print "   <li><a href='".create_link('tools', 'devices', 'location', '')."'>"._('No location').'</a></li>';
     if ($all_locations !== false) {
-        print "		<li role='separator' class='divider'></li>";
+        print "        <li role='separator' class='divider'></li>";
         foreach ($all_locations as $l) {
             $selected = isset($GET->sPage) && $l->name == $GET->sPage ? "class='active'" : '';
             print "   <li $selected><a href='".create_link('tools', 'devices', 'location', $l->name)."'>".$l->name.'</a></li>';
@@ -130,11 +130,11 @@ if ($User->get_module_permissions('locations') >= User::ACCESS_R && $User->setti
 
 // filters - section
 print "<div class='btn-group'>";
-print "	<button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Section')." <span class='caret'></span></button>";
+print "    <button class='btn btn-sm btn-default dropdown-toggle' type='button' id='dropdownMenua3' data-toggle='dropdown' aria-haspopup='true' aria-expanded='true'>"._('Section')." <span class='caret'></span></button>";
 print " <ul class='dropdown-menu' aria-labelledby='dropdownMenua3'>";
 print "   <li><a href='".create_link('tools', 'devices')."'>"._('All sections').'</a></li>';
 print "   <li><a href='".create_link('tools', 'devices', 'section', '')."'>"._('No section').'</a></li>';
-print "		<li role='separator' class='divider'></li>";
+print "        <li role='separator' class='divider'></li>";
 if (is_array($sections)) {
     foreach ($sections as $s) {
         $selected = $s->name == $GET->sPage ? "class='active'" : '';
@@ -147,7 +147,7 @@ print '</div>';
 // Clear
 if (isset($GET->subnetId) && isset($GET->sPage)) {
     print "<div class='btn-group'>";
-    print "	<a href='".create_link('tools', 'devices')."'><button class='btn btn-sm btn-default btn-danger' type='button' rel='tooltip' title='"._('Clear filter')."'><i class='fa fa-times'></i></button></a>";
+    print "    <a href='".create_link('tools', 'devices')."'><button class='btn btn-sm btn-default btn-danger' type='button' rel='tooltip' title='"._('Clear filter')."'><i class='fa fa-times'></i></button></a>";
     print '</div>';
 }
 

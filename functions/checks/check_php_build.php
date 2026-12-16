@@ -24,11 +24,11 @@ $requiredPks = [
 ];
 
 if (! defined('PHPIPAM_PHP_MIN')) {
-    define('PHPIPAM_PHP_MIN', '8.2');
+    define('PHPIPAM_PHP_MIN', '8.3');
 }
 
 if (! defined('PHPIPAM_PHP_UNTESTED')) {
-    define('PHPIPAM_PHP_UNTESTED', '8.6');  // PHP 8.6 or greater is untested, use at own risk and expect issues
+    define('PHPIPAM_PHP_UNTESTED', '8.7');  // PHP 8.7 or greater is untested, use at own risk and expect issues
 }
 
 if (version_compare(PHP_VERSION, PHPIPAM_PHP_MIN, '<') || version_compare(PHP_VERSION, PHPIPAM_PHP_UNTESTED, '>=')) {

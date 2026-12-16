@@ -36,7 +36,7 @@ $hidden_custom_fields = is_array(@$hidden_custom_fields['devices']) ? $hidden_cu
 
 <?php
 /* first check if they exist! */
-if ($User->settings->enableSNMP === false) {
+if ($User->settings->enableSNMP != 1) {
     $Result->warn('danger alert-absolute', _('SNMP module disabled').'!');
 }
 /* Print them out */
@@ -46,10 +46,10 @@ else {
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th data-sortable="true">'._('Query').'</th>';
-    print '	<th data-sortable="true">'._('Description').'</th>';
-    print '	<th data-sortable="true">'._('OID').'</th>';
-    print '	<th data-sortable="true">'._('Devices').'</th>';
+    print '    <th data-sortable="true">'._('Query').'</th>';
+    print '    <th data-sortable="true">'._('Description').'</th>';
+    print '    <th data-sortable="true">'._('OID').'</th>';
+    print '    <th data-sortable="true">'._('Devices').'</th>';
     //  print ' <th class="actions"></th>';
     print '</tr>';
     print '</thead>';

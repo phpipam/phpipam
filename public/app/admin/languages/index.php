@@ -34,11 +34,11 @@ $languages = $Admin->fetch_all_objects('lang', 'l_id');
         // headers
         print '<thead>';
         print '<tr>';
-        print '	<th data-sortable="true">'._('Language code').'</th>';
-        print '	<th data-sortable="true">'._('Language name').'</th>';
-        print '	<th data-sortable="true">'._('Validity').'</th>';
-        print '	<th data-sortable="true">'._('Version').'</th>';
-        print '	<th data-switchable="false"></th>';
+        print '    <th data-sortable="true">'._('Language code').'</th>';
+        print '    <th data-sortable="true">'._('Language name').'</th>';
+        print '    <th data-sortable="true">'._('Validity').'</th>';
+        print '    <th data-sortable="true">'._('Version').'</th>';
+        print '    <th data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 
@@ -61,16 +61,16 @@ $languages = $Admin->fetch_all_objects('lang', 'l_id');
             }
 
             print '<tr>';
-            print "	<td>$lang[l_code]</td>";
-            print "	<td>$lang[l_name]</td>";
-            print "	<td>$vPrint</td>";
-            print "	<td>$tversion</td>";
-            print '	<td>';
-            print "	<div class='btn-group'>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-langid='$lang[l_id]' data-script='app/admin/languages/edit.php' data-class='700' data-action='edit'><i class='fa fa-pencil'></i></button>";
-            print "		<button class='btn btn-xs btn-default open_popup' data-langid='$lang[l_id]' data-script='app/admin/languages/edit.php' data-class='700' data-action='delete'><i class='fa fa-times'></i></button>";
-            print '	</div>';
-            print '	</td>';
+            print "    <td>$lang[l_code]</td>";
+            print "    <td>$lang[l_name]</td>";
+            print "    <td>$vPrint</td>";
+            print "    <td>$tversion</td>";
+            print '    <td>';
+            print "    <div class='btn-group'>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-langid='$lang[l_id]' data-script='app/admin/languages/edit.php' data-class='700' data-action='edit'><i class='fa fa-pencil'></i></button>";
+            print "        <button class='btn btn-xs btn-default open_popup' data-langid='$lang[l_id]' data-script='app/admin/languages/edit.php' data-class='700' data-action='delete'><i class='fa fa-times'></i></button>";
+            print '    </div>';
+            print '    </td>';
             print '</tr>';
         }
         print '</tbody>';

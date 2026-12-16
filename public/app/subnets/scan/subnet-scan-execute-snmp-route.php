@@ -82,10 +82,10 @@ else {
 
     // titles
     print '<tr>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('Bitmask').'</th>';
-    print '	<th>'._('Mask').'</th>';
-    print "	<th style='width:5px;'></th>";
+    print '    <th>'._('Subnet').'</th>';
+    print '    <th>'._('Bitmask').'</th>';
+    print '    <th>'._('Mask').'</th>';
+    print "    <th style='width:5px;'></th>";
     print '</tr>';
 
     // alive

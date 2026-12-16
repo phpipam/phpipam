@@ -26,8 +26,8 @@ if (count($address) > 1) {
     print "<tr><td colspan='2'><h4>"._('General').'</h4></tr>';
     // ip
     print '<tr>';
-    print '	<th>'._('IP address').'</th>';
-    print "	<td><strong>$address[ip]</strong></td>";
+    print '    <th>'._('IP address').'</th>';
+    print "    <td><strong>$address[ip]</strong></td>";
     print '</tr>';
 
     // mask
@@ -90,16 +90,16 @@ if (count($address) > 1) {
 
     // description
     print '<tr>';
-    print '	<th>'._('Description').'</th>';
-    print "	<td>$address[description]</td>";
+    print '    <th>'._('Description').'</th>';
+    print "    <td>$address[description]</td>";
     print '</tr>';
 
     // hostname
     $resolve1['name'] = is_blank($resolve['name']) ? "<span class='text-muted'>/</span>" : $resolve['name'];
 
     print '<tr>';
-    print '	<th>'._('Hostname').'</th>';
-    print "	<td>$resolve1[name]</td>";
+    print '    <th>'._('Hostname').'</th>';
+    print "    <td>$resolve1[name]</td>";
     print '</tr>';
 
     // firewall address object
@@ -111,8 +111,8 @@ if (count($address) > 1) {
 
             if ($zone) {
                 print '<tr>';
-                print '	<th>'._('Firewall address object').'</th>';
-                print "	<td>$address[firewallAddressObject]</td>";
+                print '    <th>'._('Firewall address object').'</th>';
+                print "    <td>$address[firewallAddressObject]</td>";
                 print '</tr>';
             }
         }
@@ -134,30 +134,30 @@ if (count($address) > 1) {
     // mac
     if (in_array('owner', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('Owner').'</th>';
-        print "	<td>$address[owner]</td>";
+        print '    <th>'._('Owner').'</th>';
+        print "    <td>$address[owner]</td>";
         print '</tr>';
     }
 
     // note
     if (in_array('note', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('Note').'</th>';
-        print "	<td>$address[note]</td>";
+        print '    <th>'._('Note').'</th>';
+        print "    <td>$address[note]</td>";
         print '</tr>';
     }
 
     // switch
     if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('devices') >= User::ACCESS_R) {
         print '<tr>';
-        print '	<th>'._('Device').'</th>';
+        print '    <th>'._('Device').'</th>';
         if (is_numeric($address['switch']) && $address['switch'] > 0) {
             // get device
             $device = (array) $Tools->fetch_object('devices', 'id', $address['switch']);
             $device = $Addresses->reformat_empty_array_fields($device, '');
-            print "	<td><a href='".create_link('tools', 'devices', $device['id'])."'>".@$device['hostname'].'</a> '.@$device['description'].'</td>';
+            print "    <td><a href='".create_link('tools', 'devices', $device['id'])."'>".@$device['hostname'].'</a> '.@$device['description'].'</td>';
         } else {
-            print "	<td>$address[switch]</td>";
+            print "    <td>$address[switch]</td>";
         }
         print '</tr>';
     }
@@ -193,11 +193,11 @@ if (count($address) > 1) {
 
     // last edited
     print '<tr>';
-    print '	<th>'._('Last edited').'</th>';
+    print '    <th>'._('Last edited').'</th>';
     if (strlen((string) $address['editDate']) > 1) {
-        print "	<td>$address[editDate]</td>";
+        print "    <td>$address[editDate]</td>";
     } else {
-        print '	<td>'._('Never').'</td>';
+        print '    <td>'._('Never').'</td>';
     }
     print '</tr>';
 
@@ -230,11 +230,11 @@ if (count($address) > 1) {
         $seen_text = _('Device status unknown');
     }
 
-    print '	<th>'._('Availability')."<br><span class='status status-ip status-$seen_status' style='pull-right'></span></th>";
-    print '	<td>';
+    print '    <th>'._('Availability')."<br><span class='status status-ip status-$seen_status' style='pull-right'></span></th>";
+    print '    <td>';
     print "$seen_text";
 
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 
     // search for DNS records
@@ -267,8 +267,8 @@ if (count($address) > 1) {
             if (! is_blank($address[$key])) {
                 $address[$key] = str_replace(["\n", "\r\n"], '<br>', (string) $address[$key]);
                 print '<tr>';
-                print '	<th>'.$Tools->print_custom_field_name($key).'</th>';
-                print '	<td>';
+                print '    <th>'.$Tools->print_custom_field_name($key).'</th>';
+                print '    <td>';
                 // booleans
                 if ($field['type'] == 'tinyint(1)') {
                     if ($address[$key] == 0) {
@@ -279,7 +279,7 @@ if (count($address) > 1) {
                 } else {
                     print $Tools->create_links($address[$key]);
                 }
-                print '	</td>';
+                print '    </td>';
                 print '</tr>';
             }
         }
@@ -317,8 +317,8 @@ if (count($address) > 1) {
         if (isset($expired_shares)) {
             // divider
             print '<tr>';
-            print '	<th><hr></th>';
-            print '	<td></td>';
+            print '    <th><hr></th>';
+            print '    <td></td>';
             print '</tr>';
             // print
             print '<tr>';
@@ -338,65 +338,65 @@ if (count($address) > 1) {
     print "<tr><td colspan='2'><h4 style='padding-top:20px;'>"._('Actions').'</h4></tr>';
 
     print '<tr>';
-    print '	<th></th>';
+    print '    <th></th>';
 
     print "<td class='btn-actions'>";
-    print "	<div class='btn-toolbar'>";
-    print "	<div class='btn-group'>";
+    print "    <div class='btn-toolbar'>";
+    print "    <div class='btn-group'>";
     // write permitted
     if ($subnet_permission > 1) {
         if (@$address['class'] == 'range-dhcp') {
-            print "		<a class='edit_ipaddress   btn btn-default btn-xs modIPaddr' data-action='edit'   data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' data-stopIP='".$address['stopIP']."' href='#' 		   rel='tooltip' data-container='body' title='"._('Edit IP address details')."'>	<i class='fa fa-gray fa-pencil'>  </i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled' href='#'>																																													<i class='fa fa-gray fa-cogs'> </i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled' href='#'>																																													<i class='fa fa-gray fa-search'></i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled' href='#'>																																													<i class='fa fa-gray fa-envelope-o'></i></a>";
-            print "		<a class='delete_ipaddress btn btn-default btn-xs modIPaddr' data-action='delete' data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' href='#' id2='$address[ip]' rel='tooltip' data-container='body' title='"._('Delete IP address')."'>		<i class='fa fa-gray fa-times'>  </i></a>";
+            print "        <a class='edit_ipaddress   btn btn-default btn-xs modIPaddr' data-action='edit'   data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' data-stopIP='".$address['stopIP']."' href='#'         rel='tooltip' data-container='body' title='"._('Edit IP address details')."'>  <i class='fa fa-gray fa-pencil'>  </i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled' href='#'>                                                                                                                                                                                   <i class='fa fa-gray fa-cogs'> </i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled' href='#'>                                                                                                                                                                                   <i class='fa fa-gray fa-search'></i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled' href='#'>                                                                                                                                                                                   <i class='fa fa-gray fa-envelope-o'></i></a>";
+            print "        <a class='delete_ipaddress btn btn-default btn-xs modIPaddr' data-action='delete' data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' href='#' id2='$address[ip]' rel='tooltip' data-container='body' title='"._('Delete IP address')."'>      <i class='fa fa-gray fa-times'>  </i></a>";
         } else {
-            print "		<a class='edit_ipaddress   btn btn-default btn-xs modIPaddr' data-action='edit'   data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' href='#' 											   rel='tooltip' data-container='body' title='"._('Edit IP address details')."'>				<i class='fa fa-gray fa-pencil'></i></a>";
-            print "		<a class='ping_ipaddress   btn btn-default btn-xs' data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#' 						   													rel='tooltip' data-container='body' title='"._('Check availability')."'>							<i class='fa fa-gray fa-cogs'></i></a>";
-            print "		<a class='search_ipaddress btn btn-default btn-xs         ";
+            print "        <a class='edit_ipaddress   btn btn-default btn-xs modIPaddr' data-action='edit'   data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' href='#'                                             rel='tooltip' data-container='body' title='"._('Edit IP address details')."'>              <i class='fa fa-gray fa-pencil'></i></a>";
+            print "        <a class='ping_ipaddress   btn btn-default btn-xs' data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' href='#'                                                                          rel='tooltip' data-container='body' title='"._('Check availability')."'>                          <i class='fa fa-gray fa-cogs'></i></a>";
+            print "        <a class='search_ipaddress btn btn-default btn-xs         ";
             if (is_blank($resolve['name'])) {
                 print 'disabled';
             } print "' href='".create_link('tools', 'search', $resolve['name'])."' ";
             if (! is_blank($resolve['name'])) {
                 print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
-            } print ">	<i class='fa fa-gray fa-search'></i></a>";
-            print "		<a class='mail_ipaddress   btn btn-default btn-xs          ' href='#' data-id='".$address['id']."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>																																<i class='fa fa-gray fa-envelope-o'></i></a>";
+            } print ">   <i class='fa fa-gray fa-search'></i></a>";
+            print "        <a class='mail_ipaddress   btn btn-default btn-xs          ' href='#' data-id='".$address['id']."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>                                                                                                                              <i class='fa fa-gray fa-envelope-o'></i></a>";
             if (isset($zone)) {
-                print "		<a class='fw_autogen	   btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$subnet['id']."' data-action='adr' data-ipid='".$address['id']."' data-dnsname='".((preg_match('/\//i', (string) $address['hostname'])) ? '' : $address['hostname'])."' rel='tooltip' data-container='body' title='"._('Regenerate firewall address object.')."'><i class='fa fa-gray fa-fire'></i></a>";
+                print "        <a class='fw_autogen       btn btn-default btn-xs          ' href='#' data-csrf_cookie='".$User->Crypto->csrf_session_token()."' data-subnetid='".$subnet['id']."' data-action='adr' data-ipid='".$address['id']."' data-dnsname='".((preg_match('/\//i', (string) $address['hostname'])) ? '' : $address['hostname'])."' rel='tooltip' data-container='body' title='"._('Regenerate firewall address object.')."'><i class='fa fa-gray fa-fire'></i></a>";
             }
-            print "		<a class='delete_ipaddress btn btn-default btn-xs modIPaddr' data-action='delete' data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' href='#' id2='$address[ip]' rel='tooltip' data-container='body' title='"._('Delete IP address')."'>													<i class='fa fa-gray fa-times'></i></a>";
+            print "        <a class='delete_ipaddress btn btn-default btn-xs modIPaddr' data-action='delete' data-subnetId='".$address['subnetId']."' data-id='".$address['id']."' href='#' id2='$address[ip]' rel='tooltip' data-container='body' title='"._('Delete IP address')."'>                                                  <i class='fa fa-gray fa-times'></i></a>";
             // share
             if ($User->settings->tempShare == 1) {
-                print "		<a class='btn btn-xs btn-default open_popup' data-script='app/tools/temp-shares/edit.php' data-class='700' data-action='edit' data-id='".$address['id']."' data-type='ipaddresses' data-container='body' rel='tooltip' title='' data-original-title='"._('Temporary share address')."'><i class='fa fa-share-alt'></i></a>";
+                print "        <a class='btn btn-xs btn-default open_popup' data-script='app/tools/temp-shares/edit.php' data-class='700' data-action='edit' data-id='".$address['id']."' data-type='ipaddresses' data-container='body' rel='tooltip' title='' data-original-title='"._('Temporary share address')."'><i class='fa fa-share-alt'></i></a>";
             }
         }
     }
     // write not permitted
     else {
         if (@$address['class'] == 'range-dhcp') {
-            print "		<a class='edit_ipaddress   btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>	<i class='fa fa-gray fa-pencil'>  </i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled' href='#'>																<i class='fa fa-gray fa-retweet'> </i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled' href='#'>																<i class='fa fa-gray fa-search'></i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled' href='#'>																<i class='fa fa-gray fa-envelope'></i></a>";
-            print "		<a class='delete_ipaddress btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>			<i class='fa fa-gray fa-times'>  </i></a>";
+            print "        <a class='edit_ipaddress   btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>  <i class='fa fa-gray fa-pencil'>  </i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled' href='#'>                                                               <i class='fa fa-gray fa-retweet'> </i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled' href='#'>                                                               <i class='fa fa-gray fa-search'></i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled' href='#'>                                                               <i class='fa fa-gray fa-envelope'></i></a>";
+            print "        <a class='delete_ipaddress btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>          <i class='fa fa-gray fa-times'>  </i></a>";
         } else {
-            print "		<a class='edit_ipaddress   btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>							<i class='fa fa-gray fa-pencil'>  </i></a>";
-            print "		<a class='				   btn btn-default btn-xs disabled'  data-id='".$address['id']."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>		<i class='fa fa-gray fa-retweet'>  </i></a>";
-            print "		<a class='search_ipaddress btn btn-default btn-xs         ";
+            print "        <a class='edit_ipaddress   btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Edit IP address details (disabled)')."'>                          <i class='fa fa-gray fa-pencil'>  </i></a>";
+            print "        <a class='                 btn btn-default btn-xs disabled'  data-id='".$address['id']."' href='#' rel='tooltip' data-container='body' title='"._('Check availability')."'>      <i class='fa fa-gray fa-retweet'>  </i></a>";
+            print "        <a class='search_ipaddress btn btn-default btn-xs         ";
             if (is_blank($resolve['name'])) {
                 print 'disabled';
             } print "' href='".create_link('tools', 'search', $resolve['name'])."' ";
             if (! is_blank($resolve['name'])) {
                 print "rel='tooltip' data-container='body' title='"._('Search same hostnames in db')."'";
-            } print ">	<i class='fa fa-gray fa-search'></i></a>";
-            print "		<a class='mail_ipaddress   btn btn-default btn-xs          ' href='#' data-id='".$address['id']."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>		<i class='fa fa-gray fa-envelope'></i></a>";
-            print "		<a class='delete_ipaddress btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>				<i class='fa fa-gray fa-times'>  </i></a>";
+            } print ">   <i class='fa fa-gray fa-search'></i></a>";
+            print "        <a class='mail_ipaddress   btn btn-default btn-xs          ' href='#' data-id='".$address['id']."' rel='tooltip' data-container='body' title='"._('Send mail notification')."'>      <i class='fa fa-gray fa-envelope'></i></a>";
+            print "        <a class='delete_ipaddress btn btn-default btn-xs disabled' rel='tooltip' data-container='body' title='"._('Delete IP address (disabled)')."'>              <i class='fa fa-gray fa-times'>  </i></a>";
         }
     }
 
-    print '	</div>';
-    print '	</div>';
+    print '    </div>';
+    print '    </div>';
     print '</td>';
 
     print '</table>';

@@ -196,7 +196,7 @@ $tool_items['search'] = [
                         print '<li>';
                     }
 
-                    print "	<a href='".create_link('subnets', $section->id)."' rel='tooltip' data-placement='bottom' title='$section->description'>$section->name</a>";
+                    print "    <a href='".create_link('subnets', $section->id)."' rel='tooltip' data-placement='bottom' title='$section->description'>$section->name</a>";
                     print '</li>';
                 }
             }

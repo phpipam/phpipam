@@ -76,9 +76,9 @@ if ($POST->action == 'delete' && ! isset($POST->deleteconfirm)) {
 
     // printout
     print '<strong>'._('Warning').'</strong>: '._('I will delete').':<ul>';
-    print "	<li>$num_subnets "._('subnets').'</li>';
+    print "    <li>$num_subnets "._('subnets').'</li>';
     if ($ipcnt > 0) {
-        print "	<li>$ipcnt "._('IP addresses').'</li>';
+        print "    <li>$ipcnt "._('IP addresses').'</li>';
     }
 
     print '</ul>';
@@ -86,7 +86,7 @@ if ($POST->action == 'delete' && ! isset($POST->deleteconfirm)) {
     print "<hr><div style='text-align:right'>";
     print _('Are you sure you want to delete above items?').' ';
     print "<div class='btn-group'>";
-    print "	<a class='btn btn-sm btn-danger editSectionSubmitDelete' id='editSectionSubmitDelete'>"._('Confirm').'</a>';
+    print "    <a class='btn btn-sm btn-danger editSectionSubmitDelete' id='editSectionSubmitDelete'>"._('Confirm').'</a>';
     print '</div>';
     print '</div>';
     print '</div>';

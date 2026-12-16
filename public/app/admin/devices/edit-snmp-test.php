@@ -75,6 +75,7 @@ $device->snmp_v3_ctx_engine_id = $POST->snmp_v3_ctx_engine_id;
 $Snmp = new phpipamSNMP;
 
 // set queries
+$queries = [];
 foreach ($POST as $k => $p) {
     if (strpos((string) $k, 'query-') !== false) {
         if ($p == 'on') {
@@ -86,7 +87,7 @@ foreach ($POST as $k => $p) {
 $device->snmp_queries = implode(';', $queries);
 
 // open connection
-if (isset($queries)) {
+if ($queries !== []) {
     // set device
     $Snmp->set_snmp_device($device);
 

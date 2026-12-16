@@ -42,9 +42,9 @@ print '<table id="customers" class="table sortable sorted table-striped table-to
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('Title').'</th>';
-print '	<th data-sortable="true">'._('Address').'</th>';
-print '	<th data-sortable="true">'._('Contact').'</th>';
+print '    <th data-sortable="true">'._('Title').'</th>';
+print '    <th data-sortable="true">'._('Address').'</th>';
+print '    <th data-sortable="true">'._('Contact').'</th>';
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
@@ -53,7 +53,7 @@ if (is_array(@$custom_fields)) {
         }
     }
 }
-print '	<th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
@@ -63,8 +63,8 @@ if ($customers !== false) {
     foreach ($customers as $customer) {
         // print details
         print '<tr>'."\n";
-        print "	<td><strong><a class='btn btn-sm btn-default' href='".create_link($GET->page, 'customers', unescape_input($customer->title))."'>$customer->title</a></strong></td>";
-        print "	<td>$customer->address, $customer->postcode $customer->city, $customer->state</td>";
+        print "    <td><strong><a class='btn btn-sm btn-default' href='".create_link($GET->page, 'customers', unescape_input($customer->title))."'>$customer->title</a></strong></td>";
+        print "    <td>$customer->address, $customer->postcode $customer->city, $customer->state</td>";
         // contact
         if (! is_blank($customer->contact_person)) {
             print " <td><a href='mailto:$customer->contact_mail'>$customer->contact_person</a> ($customer->contact_phone)</td>";

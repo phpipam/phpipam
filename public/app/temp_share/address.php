@@ -51,34 +51,34 @@ if (count($address) > 1) {
 
     // ip
     print '<tr>';
-    print '	<th>'._('IP address').'</th>';
-    print "	<td><strong>$address[ip]</strong></td>";
+    print '    <th>'._('IP address').'</th>';
+    print "    <td><strong>$address[ip]</strong></td>";
     print '</tr>';
 
     // description
     print '<tr>';
-    print '	<th>'._('Description').'</th>';
-    print "	<td>$address[description]</td>";
+    print '    <th>'._('Description').'</th>';
+    print "    <td>$address[description]</td>";
     print '</tr>';
 
     // hierarchy
     print '<tr>';
-    print '	<th>'._('Hierarchy').'</th>';
-    print '	<td>';
+    print '    <th>'._('Hierarchy').'</th>';
+    print '    <td>';
     $Sections->print_breadcrumbs($Sections, $Subnets, ['page' => 'subnets', 'section' => $subnet['sectionId'], 'subnetId' => $subnet['id'], 'ipaddrid' => $address['id']], $Addresses);
     print '</td>';
     print '</tr>';
 
     // subnet
     print '<tr>';
-    print '	<th>'._('Subnet').'</th>';
-    print "	<td>$subnet[ip]/$subnet[mask] ($subnet[description])</td>";
+    print '    <th>'._('Subnet').'</th>';
+    print "    <td>$subnet[ip]/$subnet[mask] ($subnet[description])</td>";
     print '</tr>';
 
     // state
     print '<tr>';
-    print '	<th>'._('IP status').'</th>';
-    print '	<td>';
+    print '    <th>'._('IP status').'</th>';
+    print '    <td>';
 
     if ($address['state'] == '0') {
         $stateClass = _('Offline');
@@ -93,55 +93,55 @@ if (count($address) > 1) {
     print $Addresses->address_type_index_to_type($address['state']);
     print $Addresses->address_type_format_tag($address['state']);
 
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 
     // hostname
     print '<tr>';
-    print '	<th>'._('Hostname').'</th>';
-    print "	<td>$resolve[name]</td>";
+    print '    <th>'._('Hostname').'</th>';
+    print "    <td>$resolve[name]</td>";
     print '</tr>';
 
     // mac
     if (in_array('owner', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('Owner').'</th>';
-        print "	<td>$address[owner]</td>";
+        print '    <th>'._('Owner').'</th>';
+        print "    <td>$address[owner]</td>";
         print '</tr>';
     }
 
     // mac
     if (in_array('mac', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('MAC address').'</th>';
-        print "	<td>$address[mac]</td>";
+        print '    <th>'._('MAC address').'</th>';
+        print "    <td>$address[mac]</td>";
         print '</tr>';
     }
 
     // note
     if (in_array('note', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('Note').'</th>';
-        print "	<td>$address[note]</td>";
+        print '    <th>'._('Note').'</th>';
+        print "    <td>$address[note]</td>";
         print '</tr>';
     }
 
     // switch
     if (in_array('switch', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('Device').'</th>';
+        print '    <th>'._('Device').'</th>';
         if (! is_blank($address['switch'])) {
             // get device
             $device = $Tools->fetch_object('devices', 'id', $address['switch']);
             if ($device !== false) {
                 $device = (array) $device;
                 $device = $Addresses->reformat_empty_array_fields($device, '');
-                print '	<td>'.@$device['hostname'].' '.@$device['description'].'</td>';
+                print '    <td>'.@$device['hostname'].' '.@$device['description'].'</td>';
             } else {
                 print " <td><span class='text-muted'>/</span></td>";
             }
         } else {
-            print "	<td><span class='text-muted'>/</span></td>";
+            print "    <td><span class='text-muted'>/</span></td>";
         }
 
         print '</tr>';
@@ -150,25 +150,25 @@ if (count($address) > 1) {
     // port
     if (in_array('port', $selected_ip_fields)) {
         print '<tr>';
-        print '	<th>'._('Port').'</th>';
-        print "	<td>$address[port]</td>";
+        print '    <th>'._('Port').'</th>';
+        print "    <td>$address[port]</td>";
         print '</tr>';
     }
 
     // last edited
     print '<tr>';
-    print '	<th>'._('Last edited').'</th>';
+    print '    <th>'._('Last edited').'</th>';
     if (strlen((string) $address['editDate']) > 1) {
-        print "	<td>$address[editDate]</td>";
+        print "    <td>$address[editDate]</td>";
     } else {
-        print '	<td>'._('Never').'</td>';
+        print '    <td>'._('Never').'</td>';
     }
 
     print '</tr>';
 
     // availability
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
     print '<tr>';
 
@@ -197,25 +197,25 @@ if (count($address) > 1) {
         $seen_text = _('Device status unknown');
     }
 
-    print '	<th>'._('Availability')."<br><span class='status status-ip status-$seen_status' style='pull-right'></span></th>";
-    print '	<td>';
+    print '    <th>'._('Availability')."<br><span class='status status-ip status-$seen_status' style='pull-right'></span></th>";
+    print '    <td>';
     print "$seen_text";
 
-    print '	</td>';
+    print '    </td>';
     print '</tr>';
 
     // custom fields
     if (count($custom_fields) > 0) {
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         foreach ($custom_fields as $key => $field) {
             if (! is_blank($address[$key])) {
                 $address[$key] = str_replace(["\n", "\r\n"], '<br>', (string) $address[$key]);
                 print '<tr>';
-                print "	<th>$key</th>";
-                print '	<td>';
+                print "    <th>$key</th>";
+                print '    <td>';
                 // booleans
                 if ($field['type'] == 'tinyint(1)') {
                     if ($address[$key] == 0) {
@@ -227,7 +227,7 @@ if (count($address) > 1) {
                     print $address[$key];
                 }
 
-                print '	</td>';
+                print '    </td>';
                 print '</tr>';
             }
         }

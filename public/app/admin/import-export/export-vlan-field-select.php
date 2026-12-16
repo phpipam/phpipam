@@ -35,8 +35,8 @@ if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
         // change spaces to "___" so it can be used as element id
         $myField['nameTemp'] = str_replace(' ', '___', (string) $myField['name']);
-        $custom_fields_names .= "	<th>$myField[name]</th>";
-        $custom_fields_boxes .= "	<td><input type='checkbox' name='$myField[nameTemp]' checked> </td>";
+        $custom_fields_names .= "    <th>$myField[name]</th>";
+        $custom_fields_boxes .= "    <td><input type='checkbox' name='$myField[nameTemp]' checked> </td>";
     }
 }
 
@@ -54,23 +54,23 @@ if (is_array($custom_fields)) {
 print '<form id="selectExportFields">';
 
 // table
-print "	<table class='table table-striped table-condensed'>";
+print "    <table class='table table-striped table-condensed'>";
 
-print '	<tr>';
-print '	<th>'._('Name').'</th>';
-print '	<th>'._('Number').'</th>';
-print '	<th>'._('Domain').'</th>';
-print '	<th>'._('Description').'</th>';
+print '    <tr>';
+print '    <th>'._('Name').'</th>';
+print '    <th>'._('Number').'</th>';
+print '    <th>'._('Domain').'</th>';
+print '    <th>'._('Description').'</th>';
 print $custom_fields_names;
-print '	</tr>';
+print '    </tr>';
 
-print '	<tr>';
-print "	<td><input type='checkbox' name='name' checked title='"._('Mandatory')."'></td>";
-print "	<td><input type='checkbox' name='number' checked> </td>";
-print "	<td><input type='checkbox' name='domain' checked> </td>";
-print "	<td><input type='checkbox' name='description' checked> </td>";
+print '    <tr>';
+print "    <td><input type='checkbox' name='name' checked title='"._('Mandatory')."'></td>";
+print "    <td><input type='checkbox' name='number' checked> </td>";
+print "    <td><input type='checkbox' name='domain' checked> </td>";
+print "    <td><input type='checkbox' name='description' checked> </td>";
 print $custom_fields_boxes;
-print '	</tr>';
+print '    </tr>';
 
 print '</table>';
 print '</form>';
@@ -80,21 +80,21 @@ print '<form id="selectExportDomains">';
 
 if (count($vlan_domains) > 0) {
     print '<h4>L2 Domains</h4>';
-    print "	<table class='table table-striped table-condensed'>";
-    print '	<tr>';
-    print '	<th>'._('Name').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('Export').'</th>';
-    print "	</tr>\n";
+    print "    <table class='table table-striped table-condensed'>";
+    print '    <tr>';
+    print '    <th>'._('Name').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('Export').'</th>';
+    print "    </tr>\n";
 
     foreach ($vlan_domains as $domain) {
         $domain = (array) $domain;
 
-        print '	<tr>';
-        print '	<td>'.$domain['name'].'</th>';
-        print '	<td>'.$domain['description'].'</th>';
-        print "	<td><input type='checkbox' name='exportDomain__".str_replace(' ', '_', (string) $domain['name'])."' checked> </td>";
-        print "	</tr>\n";
+        print '    <tr>';
+        print '    <td>'.$domain['name'].'</th>';
+        print '    <td>'.$domain['description'].'</th>';
+        print "    <td><input type='checkbox' name='exportDomain__".str_replace(' ', '_', (string) $domain['name'])."' checked> </td>";
+        print "    </tr>\n";
     }
 }
 

@@ -41,10 +41,10 @@ print '<table id="circuitManagement" class="table sortable sorted table-striped 
 // headers
 print '<thead>';
 print '<tr>';
-print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Name')."'>"._('Name').'</span></th>';
-print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Description')."'>"._('Description').'</span></th>';
-print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Circuits')."'>"._('Circuits').'</span></th>';
-print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Contact')."'>"._('Contact').'</span></th>';
+print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Name')."'>"._('Name').'</span></th>';
+print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Description')."'>"._('Description').'</span></th>';
+print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Circuits')."'>"._('Circuits').'</span></th>';
+print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Contact')."'>"._('Contact').'</span></th>';
 $colspanCustom = 0;
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
@@ -54,7 +54,7 @@ if (is_array(@$custom_fields)) {
         }
     }
 }
-print '	<th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
@@ -66,9 +66,9 @@ if ($circuit_providers !== false) {
         $cnt = $Database->numObjectsFilter('circuits', 'provider', $provider->id);
         // print details
         print '<tr>'."\n";
-        print "	<td><strong><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', 'providers', $provider->id)."'>$provider->name</a></strong></td>";
-        print "	<td>$provider->description</td>";
-        print "	<td>$cnt "._('Circuits').'</td>';
+        print "    <td><strong><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', 'providers', $provider->id)."'>$provider->name</a></strong></td>";
+        print "    <td>$provider->description</td>";
+        print "    <td>$cnt "._('Circuits').'</td>';
         print " <td>$provider->contact</td>";
         // custom
         if (is_array(@$custom_fields)) {

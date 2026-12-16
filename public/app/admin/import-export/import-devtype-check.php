@@ -89,7 +89,7 @@ foreach ($data as &$cdata) {
     }
 
     $rows .= "<tr class='".$colors[$action]."'><td><i class='fa ".$icons[$action]."' rel='tooltip' data-placement='bottom' title='".escape_input(_($msg))."'></i></td>
-		<td>".escape_input($cdata['tname']).'</td>
-		<td>'.escape_input($cdata['tdescription']).'</td>
-		<td>'._((string) $cdata['msg']).'</td></tr>';
+        <td>".escape_input($cdata['tname']).'</td>
+        <td>'.escape_input($cdata['tdescription']).'</td>
+        <td>'._((string) $cdata['msg']).'</td></tr>';
 }

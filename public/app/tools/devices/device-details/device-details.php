@@ -38,20 +38,20 @@ if ($GET->subnetId != 0 && count($device) > 0) {
     print "<table class='ipaddress_subnet table-condensed table-auto'>";
 
     print '<tr>';
-    print '	<th>'._('Name').'</a></th>';
-    print "	<td>$device[hostname]</td>";
+    print '    <th>'._('Name').'</a></th>';
+    print "    <td>$device[hostname]</td>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('IP address').'</th>';
-    print "	<td>$device[ip_addr]</td>";
+    print '    <th>'._('IP address').'</th>';
+    print "    <td>$device[ip_addr]</td>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('Description').'</th>';
-    print "	<td>$device[description]</td>";
+    print '    <th>'._('Description').'</th>';
+    print "    <td>$device[description]</td>";
     print '</tr>';
     print '<tr>';
-    print '	<th>'._('Type').'</th>';
-    print "	<td>$device_type->tname</td>";
+    print '    <th>'._('Type').'</th>';
+    print "    <td>$device_type->tname</td>";
     print '</tr>';
 
     if ($User->settings->enableLocations == '1' && $User->get_module_permissions('locations') >= User::ACCESS_R) { ?>
@@ -101,12 +101,12 @@ if ($GET->subnetId != 0 && count($device) > 0) {
     }
 
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<th>'._('Sections').':</th>';
-    print '	<td>';
+    print '    <th>'._('Sections').':</th>';
+    print '    <td>';
     if (! is_blank($device['hostname'])) {
         $section_ids = explode(';', (string) $device['sections']);
         foreach ($section_ids as $k => $id) {
@@ -226,7 +226,7 @@ if ($GET->subnetId != 0 && count($device) > 0) {
     }
 
     print '<tr>';
-    print "	<td colspan='2'><hr></td>";
+    print "    <td colspan='2'><hr></td>";
     print '</tr>';
 
     if (is_array($custom_fields)) {
@@ -252,12 +252,12 @@ if ($GET->subnetId != 0 && count($device) > 0) {
         }
 
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
     }
 
     print '<tr>';
-    print '	<td></td>';
+    print '    <td></td>';
 
     print '</tr>';
 

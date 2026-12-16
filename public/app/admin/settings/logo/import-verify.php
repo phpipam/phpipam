@@ -54,6 +54,12 @@ if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
         exit;
     }
 
+    // the extension alone proves nothing : check the content is a real image
+    if (getimagesize($_FILES['file']['tmp_name']) === false) {
+        print '{"status":"error", "error":"Invalid image content"}';
+        exit;
+    }
+
     // if cannot move
     if (! move_uploaded_file($_FILES['file']['tmp_name'], __DIR__.'/../../../../css/images/logo/logo.png')) {
         print '{"status":"error", "error":"Cannot move file to upload dir. You can upload file manually to public/css/images/logo/logo.png"}';

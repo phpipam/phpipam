@@ -40,19 +40,19 @@ $custom_fields_boxes = '';
 print '<form id="selectExportFields">';
 
 // table
-print "	<table class='table table-striped table-condensed'>";
+print "    <table class='table table-striped table-condensed'>";
 
-print '	<tr>';
-print '	<th>'._('id').'</th>';
-print '	<th>'._('Name').'</th>';
-print '	<th>'._('Description').'</th>';
-print '	</tr>';
+print '    <tr>';
+print '    <th>'._('id').'</th>';
+print '    <th>'._('Name').'</th>';
+print '    <th>'._('Description').'</th>';
+print '    </tr>';
 
-print '	<tr>';
-print "	<td><input type='checkbox' name='tid' checked title='"._('Mandatory')."'></td>";
-print "	<td><input type='checkbox' name='tname' checked title='"._('Mandatory')."'></td>";
-print "	<td><input type='checkbox' name='tdescription' checked> </td>";
-print '	</tr>';
+print '    <tr>';
+print "    <td><input type='checkbox' name='tid' checked title='"._('Mandatory')."'></td>";
+print "    <td><input type='checkbox' name='tname' checked title='"._('Mandatory')."'></td>";
+print "    <td><input type='checkbox' name='tdescription' checked> </td>";
+print '    </tr>';
 
 print '</table>';
 print '</form>';

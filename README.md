@@ -16,7 +16,8 @@ to be able to display javascript quickly and correctly.
 ## Branches
  - MASTER: Latest stable release
  - DEVELOP: Current development branch
- - 1.9: Maintenance branch for 1.9.x releases
+ - 2.0: Maintenance branch for 2.0.x releases
+ - 1.9: Maintenance branch for 1.9.x releases (not maintained)
  - 1.8: Maintenance branch for 1.8.x releases (not maintained)
  - 1.7: Maintenance branch for 1.7.x releases (not maintained)
  - 1.6: Maintenance branch for 1.6.x releases (not maintained)
@@ -34,7 +35,8 @@ The use of untested PHP versions is unsupported and may result in compatibility 
 phpIPAM 1.9.0 switched to composer for dependency management, read [UPDATE.md](UPDATE.md) before upgrading from phpIPAM 1.8.x or older.
 
 - MASTER: Latest stable release version
-- DEVELOP: PHP versions 8.2 to 8.5
+- DEVELOP: PHP versions 8.3 to 8.6
+- 2.0.x: PHP versions 8.3 to 8.6
 - 1.9.x: PHP versions 8.2 to 8.5
 - 1.8.x: PHP versions 7.2 to 8.5
 - 1.7.x: PHP versions 7.2 to 8.3

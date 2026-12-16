@@ -5,10 +5,11 @@ $vlan = $Tools->fetch_object('vlans', 'vlanId', $GET->subnetId);
 
 // perm check
 if ($User->get_module_permissions('vlan') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
+
 // size check
-elseif ($vlan === false) {
+if ($vlan === false) {
     print "<div class='subnetDetails'>";
     print '<h3>'._('Error').'</h3><hr>';
     $Result->warn('danger', _('Invalid VLAN id'));

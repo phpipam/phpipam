@@ -58,12 +58,12 @@ else {
     // headers
     print '<thead>';
     print '<tr>';
-    print '	<th data-sortable="true">'._('User').'</th>';
-    print '	<th data-sortable="true">'._('Object').'</th>';
-    print '	<th data-sortable="true">'._('Action').'</th>';
-    print '	<th data-sortable="true">'._('Result').'</th>';
-    print '	<th data-sortable="true">'._('Date').'</th>';
-    print '	<th data-sortable="true">'._('Change').'</th>';
+    print '    <th data-sortable="true">'._('User').'</th>';
+    print '    <th data-sortable="true">'._('Object').'</th>';
+    print '    <th data-sortable="true">'._('Action').'</th>';
+    print '    <th data-sortable="true">'._('Result').'</th>';
+    print '    <th data-sortable="true">'._('Date').'</th>';
+    print '    <th data-sortable="true">'._('Change').'</th>';
     print '</tr>';
     print '</thead>';
 
@@ -117,27 +117,27 @@ else {
             }
 
             print '<tr>';
-            print "	<td>$l[real_name]</td>";
+            print "    <td>$l[real_name]</td>";
 
             // subnet, section or ip address
             if (is_blank($l['tid'])) {
                 print "<td><span class='badge badge1 badge5 alert-danger'>"._('Deleted').'</span></td>';
             } elseif ($l['ctype'] == 'IP address') {
-                print "	<td><a href='".create_link('subnets', $l['sectionId'], $l['subnetId'], 'address-details', $l['tid'])."'>".$Subnets->transform_address($l['ip_addr'], 'dotted')."</a><br><span class='text-muted'>$l[ctype]</span></td>";
+                print "    <td><a href='".create_link('subnets', $l['sectionId'], $l['subnetId'], 'address-details', $l['tid'])."'>".$Subnets->transform_address($l['ip_addr'], 'dotted')."</a><br><span class='text-muted'>$l[ctype]</span></td>";
             } elseif ($l['ctype'] == 'Subnet') {
-                print "	<td><a href='".create_link('subnets', $l['sectionId'], $l['tid'])."'>".$Subnets->transform_address($l['ip_addr'], 'dotted')."/$l[mask]</a><br><span class='text-muted'>$l[ctype]</span></td>";
+                print "    <td><a href='".create_link('subnets', $l['sectionId'], $l['tid'])."'>".$Subnets->transform_address($l['ip_addr'], 'dotted')."/$l[mask]</a><br><span class='text-muted'>$l[ctype]</span></td>";
             } elseif ($l['ctype'] == 'Folder') {
-                print "	<td><a href='".create_link('folder', $l['sectionId'], $l['tid'])."'>$l[sDescription]</a><br><span class='text-muted'>$l[ctype]</span></td>";
+                print "    <td><a href='".create_link('folder', $l['sectionId'], $l['tid'])."'>$l[sDescription]</a><br><span class='text-muted'>$l[ctype]</span></td>";
             } elseif ($l['ctype'] == 'Section') {
-                print "	<td><a href='".create_link('subnets', $l['tid'])."'>".$l['ip_addr']."</a><br><span class='text-muted'>$l[ctype]</span></td>";
+                print "    <td><a href='".create_link('subnets', $l['tid'])."'>".$l['ip_addr']."</a><br><span class='text-muted'>$l[ctype]</span></td>";
             } else {
-                print '	<td></td>';
+                print '    <td></td>';
             }
 
-            print "	<td><span class='badge badge1 badge5'>"._(ucwords((string) $l['caction'])).'</span></td>';
-            print "	<td><span class='badge badge1 badge5 $bclass'>"._(ucwords("$l[cresult]")).'</span></td>';
-            print "	<td class='text-muted'>$l[cdate]</td>";
-            print "	<td><p style='background: rgba(0,0,0,0.1); padding:10px 20px;border-radius:4px;margin-bottom:0px;'>".$l['cdiff'].'</p></td>';
+            print "    <td><span class='badge badge1 badge5'>"._(ucwords((string) $l['caction'])).'</span></td>';
+            print "    <td><span class='badge badge1 badge5 $bclass'>"._(ucwords("$l[cresult]")).'</span></td>';
+            print "    <td class='text-muted'>$l[cdate]</td>";
+            print "    <td><p style='background: rgba(0,0,0,0.1); padding:10px 20px;border-radius:4px;margin-bottom:0px;'>".$l['cdiff'].'</p></td>';
             print '</tr>';
         }
     }

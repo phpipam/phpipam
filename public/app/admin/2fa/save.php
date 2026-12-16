@@ -12,6 +12,7 @@ $Database = new Database_PDO;
 $User = new User($Database);
 $Admin = new Admin($Database);
 $Result = new Result;
+$Log = new Logging($Database, $User->settings);
 
 // verify that user is logged in
 $User->check_user_session();
@@ -58,9 +59,16 @@ if (isset($POST->{'2fa_force'})) {
     if ($POST->{'2fa_force'} == 'On') {
         $new_status = $POST->{'2fa_provider'} == 'none' ? 0 : 1;
         $old_status = $new_status == 1 ? 0 : 1;
-        // update
-        if ($Admin->update_object_references('users', '2fa', $old_status, $new_status) === false) {
+        // update, capturing the number of affected accounts
+        $affected = 0;
+        $updated = $Database->runQuery('update `users` set `2fa` = ? where `2fa` = ?', [$new_status, $old_status], $affected);
+
+        if ($updated === false) {
             $Result->warn('danger', _('Failed to update all users!'));
+            $Log->write(_('2fa force update'), _('Failed to update 2fa for all users'), 1);
+        } else {
+            // record the bulk change : it affects every account
+            $Log->write(_('2fa force update'), _('2fa set to')." $new_status for all users ($affected "._('accounts').')', 0);
         }
     }
 }

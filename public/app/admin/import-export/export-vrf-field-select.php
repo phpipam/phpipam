@@ -31,8 +31,8 @@ if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
         // change spaces to "___" so it can be used as element id
         $myField['nameTemp'] = str_replace(' ', '___', (string) $myField['name']);
-        $custom_fields_names .= "	<th>$myField[name]</th>";
-        $custom_fields_boxes .= "	<td><input type='checkbox' name='$myField[nameTemp]' checked> </td>";
+        $custom_fields_names .= "    <th>$myField[name]</th>";
+        $custom_fields_boxes .= "    <td><input type='checkbox' name='$myField[nameTemp]' checked> </td>";
     }
 }
 
@@ -50,21 +50,21 @@ if (is_array($custom_fields)) {
 print '<form id="selectExportFields">';
 
 // table
-print "	<table class='table table-striped table-condensed'>";
+print "    <table class='table table-striped table-condensed'>";
 
-print '	<tr>';
-print '	<th>'._('Name').'</th>';
-print '	<th>'._('RD').'</th>';
-print '	<th>'._('Description').'</th>';
+print '    <tr>';
+print '    <th>'._('Name').'</th>';
+print '    <th>'._('RD').'</th>';
+print '    <th>'._('Description').'</th>';
 print $custom_fields_names;
-print '	</tr>';
+print '    </tr>';
 
-print '	<tr>';
-print "	<td><input type='checkbox' name='name' checked title='"._('Mandatory')."'></td>";
-print "	<td><input type='checkbox' name='rd' checked> </td>";
-print "	<td><input type='checkbox' name='description' checked> </td>";
+print '    <tr>';
+print "    <td><input type='checkbox' name='name' checked title='"._('Mandatory')."'></td>";
+print "    <td><input type='checkbox' name='rd' checked> </td>";
+print "    <td><input type='checkbox' name='description' checked> </td>";
 print $custom_fields_boxes;
-print '	</tr>';
+print '    </tr>';
 
 print '</table>';
 print '</form>';

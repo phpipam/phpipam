@@ -36,23 +36,23 @@ print '<table class="slaves table sorted table-striped table-condensed table-hov
 print '<thead>';
 print '<tr>';
 if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-    print "	<th class='small'>"._('VLAN').'</th>';
+    print "    <th class='small'>"._('VLAN').'</th>';
 }
-print "	<th class='small description'>"._('Subnet description').'</th>';
-print '	<th>'._('Subnet').'</th>';
+print "    <th class='small description'>"._('Subnet description').'</th>';
+print '    <th>'._('Subnet').'</th>';
 if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {
-    print '	<th>'._('Customer').'</th>';
+    print '    <th>'._('Customer').'</th>';
     $colspan_subnets++;
 }
 // custom
 if (is_array($visible_fields)) {
     foreach ($visible_fields as $f) {
-        print "	<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($f['name']).'</th>';
+        print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($f['name']).'</th>';
     }
 }
-print "	<th class='small hidden-xs hidden-sm hidden-md'>"._('Used').'</th>';
-print "	<th class='small hidden-xs hidden-sm hidden-md'>% "._('Free').'</th>';
-print "	<th class='small hidden-xs hidden-sm hidden-md'>"._('Requests').'</th>';
+print "    <th class='small hidden-xs hidden-sm hidden-md'>"._('Used').'</th>';
+print "    <th class='small hidden-xs hidden-sm hidden-md'>% "._('Free').'</th>';
+print "    <th class='small hidden-xs hidden-sm hidden-md'>"._('Requests').'</th>';
 print " <th style='width:80px;'></th>";
 print '</tr>';
 print '</thead>';
@@ -74,9 +74,9 @@ foreach ($slave_subnets as $slave_subnet) {
                 $diff = gmp_strval(gmp_sub($slave_subnet['subnet'], $subnet['subnet']));
 
                 print "<tr class='success'>";
-                print '	<td></td>';
-                print "	<td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($subnet['ip'], $diff, false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
-                print "	<td colspan='$colspan_subnets'>$subnet[ip] - ".$Subnets->transform_to_dotted(gmp_strval(gmp_add($subnet['subnet'], gmp_sub($diff, 1)))).' ( '.$diff.' )</td>';
+                print '    <td></td>';
+                print "    <td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($subnet['ip'], $diff, false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
+                print "    <td colspan='$colspan_subnets'>$subnet[ip] - ".$Subnets->transform_to_dotted(gmp_strval(gmp_add($subnet['subnet'], gmp_sub($diff, 1)))).' ( '.$diff.' )</td>';
                 print '</tr>';
             }
         }
@@ -105,10 +105,10 @@ foreach ($slave_subnets as $slave_subnet) {
 
     print '<tr>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "	<td class='small'>".@$slave_vlan['number'].'</td>';
+        print "    <td class='small'>".@$slave_vlan['number'].'</td>';
     }
-    print "	<td class='small description'><a href='".create_link('subnets', $section['id'], $slave_subnet['id'])."'>$slave_subnet[description]</a></td>";
-    print "	<td><a href='".create_link('subnets', $section['id'], $slave_subnet['id'])."'>".$Subnets->transform_address($slave_subnet['subnet'], 'dotted')."/$slave_subnet[mask]</a> $fullinfo</td>";
+    print "    <td class='small description'><a href='".create_link('subnets', $section['id'], $slave_subnet['id'])."'>$slave_subnet[description]</a></td>";
+    print "    <td><a href='".create_link('subnets', $section['id'], $slave_subnet['id'])."'>".$Subnets->transform_address($slave_subnet['subnet'], 'dotted')."/$slave_subnet[mask]</a> $fullinfo</td>";
 
     // customer
     if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {
@@ -143,7 +143,7 @@ foreach ($slave_subnets as $slave_subnet) {
     }
 
     print ' <td class="small hidden-xs hidden-sm hidden-md">'.$calculate['used'].'/'.$calculate['maxhosts'].'</td>'."\n";
-    print '	<td class="small hidden-xs hidden-sm hidden-md">'.$calculate['freehosts_percent'].'</td>';
+    print '    <td class="small hidden-xs hidden-sm hidden-md">'.$calculate['freehosts_percent'].'</td>';
 
     // allow requests
     if ($slave_subnet['allowRequests'] == 1) {
@@ -155,25 +155,25 @@ foreach ($slave_subnets as $slave_subnet) {
     // edit
     $slave_subnet_permission = $Subnets->check_permission($User->user, $subnet['id']);
     if ($slave_subnet_permission == 3) {
-        print "	<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<button class='btn btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$slave_subnet['id']."'  data-sectionid='".$slave_subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
+        print "    <td class='actions'>";
+        print "    <div class='btn-group'>";
+        print "        <button class='btn btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$slave_subnet['id']."'  data-sectionid='".$slave_subnet['sectionId']."'><i class='fa fa-gray fa-pencil'></i></button>";
         if ($User->is_subnet_favourite($slave_subnet['id'])) {
             print " <a class='btn btn-xs btn-default btn-info editFavourite favourite-$slave_subnet[id]' href='' data-container='body' rel='tooltip' title='"._('Click to remove from favourites')."' data-subnetId='$slave_subnet[id]' data-action='remove' csrf='$csrf'><i class='fa fa-star'></i></a>";
         } else {
             print " <a class='btn btn-xs btn-default editFavourite favourite-$slave_subnet[id]' href='' data-container='body' rel='tooltip' title='"._('Click to add to favourites')."' data-subnetId='$slave_subnet[id]' data-action='add' csrf='$csrf'><i class='fa fa-star fa-star-o'></i></a>";
         }
-        print "		<button class='btn btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$slave_subnet['id']."'  data-sectionid='".$slave_subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
-        print "		<button class='btn btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$slave_subnet['id']."'  data-sectionid='".$slave_subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
-        print '	</div>';
+        print "        <button class='btn btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$slave_subnet['id']."'  data-sectionid='".$slave_subnet['sectionId']."'><i class='fa fa-gray fa-tasks'></i></button>";
+        print "        <button class='btn btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$slave_subnet['id']."'  data-sectionid='".$slave_subnet['sectionId']."'><i class='fa fa-gray fa-times'></i></button>";
+        print '    </div>';
         print ' </td>';
     } else {
-        print "	<td class='actions'>";
-        print "	<div class='btn-group'>";
-        print "		<button class='btn btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
-        print "		<button class='btn btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
-        print "		<button class='btn btn btn-xs btn-default disabled'><i class='fa fa-gray fa-remove'></i></button>";
-        print '	</div>';
+        print "    <td class='actions'>";
+        print "    <div class='btn-group'>";
+        print "        <button class='btn btn btn-xs btn-default disabled'><i class='fa fa-gray fa-pencil'></i></button>";
+        print "        <button class='btn btn btn-xs btn-default disabled'><i class='fa fa-gray fa-tasks'></i></button>";
+        print "        <button class='btn btn btn-xs btn-default disabled'><i class='fa fa-gray fa-remove'></i></button>";
+        print '    </div>';
         print ' </td>';
     }
 
@@ -193,9 +193,9 @@ foreach ($slave_subnets as $slave_subnet) {
             // if diff print free space
             if ($diff > 1) {
                 print "<tr class='success'>";
-                print '	<td></td>';
-                print "	<td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))), $diff, false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
-                print "	<td colspan='$colspan_subnets'>".$Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))).' - '.$Subnets->transform_to_dotted(gmp_strval(gmp_sub($next_slave_subnet, 1))).' ( '.gmp_strval(gmp_sub($diff, 1)).' )</td>';
+                print '    <td></td>';
+                print "    <td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))), $diff, false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
+                print "    <td colspan='$colspan_subnets'>".$Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))).' - '.$Subnets->transform_to_dotted(gmp_strval(gmp_sub($next_slave_subnet, 1))).' ( '.gmp_strval(gmp_sub($diff, 1)).' )</td>';
                 print '</tr>';
             }
         }
@@ -224,9 +224,9 @@ foreach ($slave_subnets as $slave_subnet) {
             // if slave stop < master stop print free space
             if ($max_host > $max_last_slave) {
                 print "<tr class='success'>";
-                print '	<td></td>';
-                print "	<td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($Subnets->transform_to_dotted(gmp_strval(gmp_add($max_last_slave, 1))), gmp_strval(gmp_sub($max_host, $max_last_slave)), false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
-                print "	<td colspan='$colspan_subnets'>".$Subnets->transform_to_dotted(gmp_strval(gmp_add($max_last_slave, 1))).' - '.$Subnets->transform_to_dotted(gmp_strval($max_host)).' ( '.gmp_strval(gmp_sub($max_host, $max_last_slave)).' )</td>';
+                print '    <td></td>';
+                print "    <td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($Subnets->transform_to_dotted(gmp_strval(gmp_add($max_last_slave, 1))), gmp_strval(gmp_sub($max_host, $max_last_slave)), false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
+                print "    <td colspan='$colspan_subnets'>".$Subnets->transform_to_dotted(gmp_strval(gmp_add($max_last_slave, 1))).' - '.$Subnets->transform_to_dotted(gmp_strval($max_host)).' ( '.gmp_strval(gmp_sub($max_host, $max_last_slave)).' )</td>';
                 print '</tr>';
             }
         }

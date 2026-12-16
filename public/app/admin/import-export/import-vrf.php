@@ -68,11 +68,11 @@ foreach ($data as &$cdata) {
             $msg = 'VRF '.$cdata['action'].' failed.';
         }
         $rows .= "<tr class='".$trc."'><td><i class='fa ".$icons[$cdata['action']]."' rel='tooltip' data-placement='bottom' title='"._($msg)."'></i></td>
-			<td>".$cdata['name'].'</td>
-			<td>'.$cdata['rd'].'</td>
-			<td>'.$cdata['description'].'</td>
-			'.$cfieldtds.'
-			<td>'._($msg).'</td></tr>';
+            <td>".$cdata['name'].'</td>
+            <td>'.$cdata['rd'].'</td>
+            <td>'.$cdata['description'].'</td>
+            '.$cfieldtds.'
+            <td>'._($msg).'</td></tr>';
     }
 }
 

@@ -234,8 +234,8 @@ class Addresses extends Common_functions
     {
         try {
             $query = 'SELECT a.* FROM ipaddresses AS a
-				INNER JOIN (SELECT ip_addr,COUNT(*) AS cnt FROM ipaddresses GROUP BY ip_addr HAVING cnt >1) dups ON a.ip_addr=dups.ip_addr
-				ORDER BY a.ip_addr,a.subnetId,a.id;';
+                INNER JOIN (SELECT ip_addr,COUNT(*) AS cnt FROM ipaddresses GROUP BY ip_addr HAVING cnt >1) dups ON a.ip_addr=dups.ip_addr
+                ORDER BY a.ip_addr,a.subnetId,a.id;';
 
             $addresses = $this->Database->getObjectsQuery('ipaddresses', $query);
 
@@ -725,9 +725,9 @@ class Addresses extends Common_functions
                             $subject = 'Subnet threshold limit reached'.' ('.$this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask.')';
                             $content[] = "<table style='margin-left:10px;margin-top:5px;width:auto;padding:0px;border-collapse:collapse;'>";
                             $content[] = "<tr><td style='padding:5px;margin:0px;color:#333;font-size:16px;text-shadow:1px 1px 1px white;border-bottom:1px solid #eeeeee;' colspan='2'>$this->mail_font_style<strong>$subject</font></td></tr>";
-                            $content[] = '<tr><td style="padding: 0px;padding-left:10px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''._('Subnet').'</font></td>	<td style="padding: 0px;padding-left:15px;margin:0px;line-height:18px;text-align:left;padding-top:10px;"><a href="'.$this->createURL().''.create_link('subnets', $subnet->sectionId, $subnet->id).'">'.$this->mail_font_style_href.$this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask.'</font></a></td></tr>';
-                            $content[] = '<tr><td style="padding: 0px;padding-left:10px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''._('Description').'</font></td>	  	<td style="padding: 0px;padding-left:15px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''.$subnet->description.'</font></td></tr>';
-                            $content[] = '<tr><td style="padding: 0px;padding-left:10px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''._('Usage').' (%)</font></td>	<td style="padding: 0px;padding-left:15px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''.gmp_strval(gmp_sub(100, (int) round($subnet_usage['freehosts_percent'], 0))).'</font></td></tr>';
+                            $content[] = '<tr><td style="padding: 0px;padding-left:10px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''._('Subnet').'</font></td>    <td style="padding: 0px;padding-left:15px;margin:0px;line-height:18px;text-align:left;padding-top:10px;"><a href="'.$this->createURL().''.create_link('subnets', $subnet->sectionId, $subnet->id).'">'.$this->mail_font_style_href.$this->transform_address($subnet->subnet, 'dotted').'/'.$subnet->mask.'</font></a></td></tr>';
+                            $content[] = '<tr><td style="padding: 0px;padding-left:10px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''._('Description').'</font></td>        <td style="padding: 0px;padding-left:15px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''.$subnet->description.'</font></td></tr>';
+                            $content[] = '<tr><td style="padding: 0px;padding-left:10px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''._('Usage').' (%)</font></td>    <td style="padding: 0px;padding-left:15px;margin:0px;line-height:18px;text-align:left;">'.$this->mail_font_style.''.gmp_strval(gmp_sub(100, (int) round($subnet_usage['freehosts_percent'], 0))).'</font></td></tr>';
                             $content[] = '</table>';
                             // plain
                             $content_plain[] = "$subject"."\r\n------------------------------\r\n";

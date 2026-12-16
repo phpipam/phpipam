@@ -3,7 +3,7 @@
 /*
  * Print graph of Top IPv4 / IPv6 hosts by percentage
  *
- * 		Inout must be IPv4 or IPv6!
+ *      Inout must be IPv4 or IPv6!
  **********************************************/
 
 // required functions

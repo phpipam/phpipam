@@ -93,10 +93,10 @@ print "<input name='reqfields' type='hidden' value='".implode('|', $reqfields)."
 // pass csrf token to the preview step
 print "<input name='csrf' type='hidden' value='".$User->Crypto->csrf_session_token()."' style='display:none;'>";
 print "<table class='table table-striped table-condensed' id='fieldstable'><tbody>";
-print "<tr>	<th><input type='checkbox' id='recomputeSectionSelectAll' checked> "._('Section')."</th>
-			<th><input type='checkbox' id='recomputeIPv4SelectAll' checked> IPv4</th>
-			<th><input type='checkbox' id='recomputeIPv6SelectAll' checked> IPv6</th>
-			<th><input type='checkbox' id='recomputeCVRFSelectAll' checked> Cross VRF</th></tr>";
+print "<tr>    <th><input type='checkbox' id='recomputeSectionSelectAll' checked> "._('Section')."</th>
+            <th><input type='checkbox' id='recomputeIPv4SelectAll' checked> IPv4</th>
+            <th><input type='checkbox' id='recomputeIPv6SelectAll' checked> IPv6</th>
+            <th><input type='checkbox' id='recomputeCVRFSelectAll' checked> Cross VRF</th></tr>";
 print $section_rows;
 print '</tbody></table>';
 print "<input type='checkbox' name='recomputeHideUnchanged' checked>"._('Hide unchanged subnets');

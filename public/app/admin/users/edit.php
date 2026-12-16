@@ -270,7 +270,7 @@ $(document).ready(function(){
                     if ($lang->l_id == $user->lang) {
                         print "<option value='$lang->l_id' selected>$lang->l_name ($lang->l_code)</option>";
                     } else {
-                        print "<option value='$lang->l_id'		 >$lang->l_name ($lang->l_code)</option>";
+                        print "<option value='$lang->l_id'      >$lang->l_name ($lang->l_code)</option>";
                     }
                 }
         ?>
@@ -290,7 +290,7 @@ $(document).ready(function(){
             if ($theme == $user->theme) {
                 print "<option value='$theme' selected>$theme</option>";
             } else {
-                print "<option value='$theme'		    >$theme</option>";
+                print "<option value='$theme'          >$theme</option>";
             }
         }
         ?>
@@ -372,7 +372,7 @@ $(document).ready(function(){
                     if (in_array($g->g_id, $ugroups)) {
                         print "<input type='checkbox' name='group$g->g_id' checked>$g->g_name<br>";
                     } else {
-                        print "<input type='checkbox' name='group$g->g_id'		>$g->g_name<br>";
+                        print "<input type='checkbox' name='group$g->g_id'     >$g->g_name<br>";
                     }
                 } else {
                     print "<input type='checkbox' name='group$g->g_id'>$g->g_name<br>";
@@ -397,7 +397,7 @@ $(document).ready(function(){
 
         // Divider
         print '<tr>';
-        print '	<td colspan="3"><hr><h5><strong>'._('Module permissions').':</strong></h5></td>';
+        print '    <td colspan="3"><hr><h5><strong>'._('Module permissions').':</strong></h5></td>';
         print '</tr>';
 
         // Modules permissions
@@ -417,16 +417,16 @@ $(document).ready(function(){
         foreach ($perm_modules as $key => $name) {
             // print row
             print '<tr>';
-            print '	<td>'._((string) $name).'</td>';
-            print '	<td>';
-            print "		<select class='form-control input-sm input-w-auto' name='$key'>";
+            print '    <td>'._((string) $name).'</td>';
+            print '    <td>';
+            print "        <select class='form-control input-sm input-w-auto' name='$key'>";
             foreach ([0, 1, 2, 3] as $p) {
                 $selected = $p == $module_permissions[str_replace('perm_', '', (string) $key)] ? 'selected' : '';
                 print "<option value='$p' $selected>".$Subnets->parse_permissions($p).'</option>';
             }
-            print '		</select>';
-            print '	</td>';
-            print "	<td class='info2'>"._($name.' module permissions').'</td>';
+            print '        </select>';
+            print '    </td>';
+            print "    <td class='info2'>"._($name.' module permissions').'</td>';
             print '</tr>';
         }
 
@@ -437,7 +437,7 @@ $(document).ready(function(){
         <?php
         if (count($custom) > 0) {
             print '<tr>';
-            print '	<td colspan="3"><hr></td>';
+            print '    <td colspan="3"><hr></td>';
             print '</tr>';
 
             // count datepickers
@@ -450,8 +450,8 @@ $(document).ready(function(){
                 $timepicker_index = $custom_input['timepicker_index'];
                 // print
                 print '<tr>';
-                print '	<td>'.ucwords((string) $field['name']).' '.$custom_input['required'].'</td>';
-                print '	<td>'.$custom_input['field'].'</td>';
+                print '    <td>'.ucwords((string) $field['name']).' '.$custom_input['required'].'</td>';
+                print '    <td>'.$custom_input['field'].'</td>';
                 print '</tr>';
             }
         }

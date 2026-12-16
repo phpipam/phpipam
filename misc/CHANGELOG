@@ -17,6 +17,8 @@
 
     Enhancements, changes:
     ----------------------------
+    + Minimum PHP version raised to 8.3.0;
+    + Vendored jQuery updated to 3.8.0 and Leaflet to 1.9.4;
     + Add vendormacs.json update script to functions/scripts;
     + Active Directory authentication SSL/TLS and port validation;
 
@@ -36,6 +38,11 @@
     + User account notification email no longer contains the account password;
     + Search no longer discloses subnets and addresses the user has no access to;
     + Missing is_admin gates and CSRF checks in export paths;
+    + HTML escape prints derived from JSON and markdown columns;
+    + Cross vault modification and deletion;
+    + Promote Result warnings to fatals in module/permission guards;
+    + AI assisted audit of app/admin and app/tools;
+    + Update composer dependencies - fixes 8 PHPMailer advisories;
 
 == 1.9.0
 

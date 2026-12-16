@@ -60,9 +60,9 @@ foreach ($Subnets->get_all_possible_subnet_addresses($subnet) as $m) {
     $shortname = ($Subnets->identify_address($m) == 'IPv6') ? substr(strrchr((string) $ip_addr, ':'), 1) : '.'.substr(strrchr((string) $ip_addr, '.'), 1);
 
     if ($subnet_permission > 1) {
-        print "<span class='ip-$class modIPaddr' 	style='background:$background;color:$foreground' data-action='$action' rel='tooltip' title='$title' data-position='top' data-html='true' data-subnetId='".$subnet['id']."' data-id='$id'>".$shortname.'</span>';
+        print "<span class='ip-$class modIPaddr'   style='background:$background;color:$foreground' data-action='$action' rel='tooltip' title='$title' data-position='top' data-html='true' data-subnetId='".$subnet['id']."' data-id='$id'>".$shortname.'</span>';
     } else {
-        print "<span class='ip-$class '  			style='background:$background;color:$foreground' data-action='$action' data-subnetId='".$subnet['id']."' data-id='$id'>".$shortname.'</span>';
+        print "<span class='ip-$class '            style='background:$background;color:$foreground' data-action='$action' data-subnetId='".$subnet['id']."' data-id='$id'>".$shortname.'</span>';
     }
 
     print "\n";

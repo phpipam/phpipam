@@ -10,6 +10,13 @@ class Crypto
     private const CSRF_TOKEN_LEN = 32;
 
     /**
+     * Owning User object, used to resolve the current vaults permission tier.
+     *
+     * @var User|null
+     */
+    private $User;
+
+    /**
      * Result
      *
      * @var Result
@@ -23,6 +30,17 @@ class Crypto
     {
         // initialize Result
         $this->Result = new Result;
+    }
+
+    /**
+     * Register the User object that owns this instance, so vault session secrets can
+     * be tied to the permission tier in force when they were unlocked.
+     *
+     * @return void
+     */
+    public function set_user(User $User)
+    {
+        $this->User = $User;
     }
 
     /**** Random and hashing  ****/
@@ -242,5 +260,85 @@ class Crypto
         }
 
         return hash_equals((string) $_SESSION['csrf_token'], (string) $value);
+    }
+
+    /**** Vault session secrets ****/
+
+    /**
+     * Return the master secret stored in the session for a vault, but only when it
+     * actually decrypts that vault's test value.  Returns false when the vault is
+     * locked for this session, so callers can require an unlocked target vault and
+     * obtain the secret to (de)crypt its items with in one step.
+     *
+     * The tier that allowed the unlock is stored alongside the secret; if the user
+     * has since lost vaults access or been given a lower tier, the secret is
+     * discarded instead of being handed back.
+     *
+     * @param  object  $vault  vault row carrying at least id and test
+     * @return string|false
+     */
+    public function vault_session_secret($vault)
+    {
+        if (! is_object($vault) || ! isset($vault->id, $vault->test)) {
+            return false;
+        }
+
+        $secret = $_SESSION['vault'.$vault->id] ?? null;
+        if (! is_string($secret) || $this->decrypt($vault->test, $secret) === false) {
+            return false;
+        }
+
+        // a secret must not outlive the permissions it was unlocked with.  Secrets
+        // written before this marker existed have no tier and are treated as stale.
+        $tier = isset($_SESSION['vault'.$vault->id.'_tier']) ? (int) $_SESSION['vault'.$vault->id.'_tier'] : User::ACCESS_NONE;
+
+        if ($tier < User::ACCESS_R || $this->user_vault_permission_tier() < $tier) {
+            $this->vault_session_secret_clear($vault->id);
+
+            return false;
+        }
+
+        return $secret;
+    }
+
+    /**
+     * Store a vault master secret in the current session together with the vaults
+     * tier that allowed the unlock.  Paired with vault_session_secret().
+     *
+     * @param  int  $vault_id
+     * @param  string  $secret
+     * @return void
+     */
+    public function vault_session_secret_store($vault_id, $secret)
+    {
+        $_SESSION['vault'.$vault_id] = $secret;
+        $_SESSION['vault'.$vault_id.'_tier'] = $this->user_vault_permission_tier();
+    }
+
+    /**
+     * Drop a vault master secret and its tier marker from the current session.
+     *
+     * @param  int  $vault_id
+     * @return void
+     */
+    public function vault_session_secret_clear($vault_id)
+    {
+        unset($_SESSION['vault'.$vault_id], $_SESSION['vault'.$vault_id.'_tier']);
+    }
+
+    /**
+     * Current vaults permission tier for the owning User.  Falls back to no access
+     * when there is no User (CLI, installer) or no authenticated session, which
+     * makes every vault secret unreachable rather than unrestricted.
+     *
+     * @return int
+     */
+    private function user_vault_permission_tier()
+    {
+        if (! $this->User instanceof User) {
+            return User::ACCESS_NONE;
+        }
+
+        return (int) $this->User->get_module_permissions('vaults');
     }
 }

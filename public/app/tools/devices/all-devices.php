@@ -65,8 +65,8 @@ print '</div>';
 if ($User->get_module_permissions('devices') >= User::ACCESS_RW) {
     $csrf = $User->Crypto->csrf_session_token();
     print '<div class="btn-group pull-right" style="margin-bottom:10px;">';
-    print '	<div class="hidden"><select name="dataType" csrf="'.$csrf.'"><option value="devices" selected="selected">'._('Devices').'</option></select></div>';
-    print '	<button class="dataExport btn btn-sm btn-default" rel="tooltip" data-placement="bottom" title="" data-original-title="'._('Export data entries for the selected type').'"><i class="fa fa-download"></i> '._('Export').'</button>';
+    print '    <div class="hidden"><select name="dataType" csrf="'.$csrf.'"><option value="devices" selected="selected">'._('Devices').'</option></select></div>';
+    print '    <button class="dataExport btn btn-sm btn-default" rel="tooltip" data-placement="bottom" title="" data-original-title="'._('Export data entries for the selected type').'"><i class="fa fa-download"></i> '._('Export').'</button>';
     print '</div>';
     print '<div class="clearfix"></div>';
 }
@@ -82,30 +82,30 @@ $colspanCustom = count($custom_fields) - count($hidden_fields);
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('Name').'</th>';
-print '	<th data-sortable="true">'._('IP address').'</th>';
-print '	<th data-sortable="true">'._('Description').'</th>';
+print '    <th data-sortable="true">'._('Name').'</th>';
+print '    <th data-sortable="true">'._('IP address').'</th>';
+print '    <th data-sortable="true">'._('Description').'</th>';
 if ($User->settings->enableRACK == '1' && $User->get_module_permissions('racks') >= User::ACCESS_R) {
-    print '	<th data-sortable="true">'._('Rack').'</th>';
+    print '    <th data-sortable="true">'._('Rack').'</th>';
     $colspanCustom++;
 }
 if ($User->settings->enableLocations == '1' && $User->get_module_permissions('locations') >= User::ACCESS_R) {
-    print '	<th data-sortable="true">'._('Location').'</th>';
+    print '    <th data-sortable="true">'._('Location').'</th>';
     $colspanCustom++;
 }
-print "	<th data-sortable='true' style='color:#428bca'>"._('Number of hosts').'</th>';
-print "	<th data-sortable='true' class='hidden-sm'>"._('Type').'</th>';
+print "    <th data-sortable='true' style='color:#428bca'>"._('Number of hosts').'</th>';
+print "    <th data-sortable='true' class='hidden-sm'>"._('Type').'</th>';
 
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "	<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
 }
 
 if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
-    print '	<th data-sortable="false" data-switchable="false" class="actions"></th>';
+    print '    <th data-sortable="false" data-switchable="false" class="actions"></th>';
 }
 print '</tr>';
 print '</thead>';
@@ -128,9 +128,9 @@ if ($devices !== false) {
         // print details
         print '<tr>'."\n";
 
-        print "	<td><a class='btn btn-xs btn-default' href='".create_link('tools', 'devices', $device['id'])."'><i class='fa fa-desktop prefix'></i> ".$device['hostname'].'</a></td>'."\n";
-        print '	<td>'.$device['ip_addr'].'</td>'."\n";
-        print '	<td class="description">'.$device['description'].'</td>'."\n";
+        print "    <td><a class='btn btn-xs btn-default' href='".create_link('tools', 'devices', $device['id'])."'><i class='fa fa-desktop prefix'></i> ".$device['hostname'].'</a></td>'."\n";
+        print '    <td>'.$device['ip_addr'].'</td>'."\n";
+        print '    <td class="description">'.$device['description'].'</td>'."\n";
         // rack
         if ($User->settings->enableRACK == '1' && $User->get_module_permissions('racks') >= User::ACCESS_R) {
             print '<td>';
@@ -155,8 +155,8 @@ if ($devices !== false) {
             }
             print '</td>';
         }
-        print '	<td><span class="badge badge1 badge5">'.$cnt.'</span> '._('Objects').'</td>'."\n";
-        print '	<td class="hidden-sm">'.($device_types_indexed[$device['type']] ?? '').'</td>'."\n";
+        print '    <td><span class="badge badge1 badge5">'.$cnt.'</span> '._('Objects').'</td>'."\n";
+        print '    <td class="hidden-sm">'.($device_types_indexed[$device['type']] ?? '').'</td>'."\n";
 
         // custom fields - no subnets
         if (is_array(@$custom_fields)) {
@@ -210,25 +210,25 @@ if ($devices !== false) {
         $cnt2 = ($cnt_subnets[''] ?? 0) + ($cnt_subnets[0] ?? 0);
         $cnt = $cnt1 + $cnt2;
 
-        print '	<td>'._('Device not specified').'</td>'."\n";
-        print '	<td></td>'."\n";
-        print '	<td></td>'."\n";
+        print '    <td>'._('Device not specified').'</td>'."\n";
+        print '    <td></td>'."\n";
+        print '    <td></td>'."\n";
         if ($User->settings->enableRACK == '1' && $User->get_module_permissions('racks') >= User::ACCESS_R) {
-            print '	<td></td>'."\n";
+            print '    <td></td>'."\n";
         }
         // this placeholder cell stands for the Location column above, so it has to follow the
         // same condition as the header and the per-device rows ; it used to be gated on SNMP,
         // which left the row one cell short whenever the Location column was shown
         if ($User->settings->enableLocations == '1' && $User->get_module_permissions('locations') >= User::ACCESS_R) {
-            print '	<td></td>'."\n";
+            print '    <td></td>'."\n";
         }
-        print '	<td><span class="badge badge1 badge5">'.$cnt.'</span> '._('Objects').'</td>'."\n";
-        print '	<td class="hidden-sm"></td>'."\n";
+        print '    <td><span class="badge badge1 badge5">'.$cnt.'</span> '._('Objects').'</td>'."\n";
+        print '    <td class="hidden-sm"></td>'."\n";
 
         print ' <td colspan="'.$csize.'"></td>';
 
         if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
-            print '	<td class="actions"></td>';
+            print '    <td class="actions"></td>';
         }
         print '</tr>'."\n";
     }

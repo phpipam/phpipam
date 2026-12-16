@@ -28,19 +28,20 @@ if (! is_numeric($POST->subnetId)) {
     $Result->die('danger', _('Invalid ID'));
 }
 
-// get subnet details
-$subnet = $Subnets->fetch_subnet('id', $POST->subnetId);
-
 // verify that user has write permissions for subnet
-$subnetPerm = $Subnets->check_permission($User->user, $subnet->id);
-if ($subnetPerm < 3) {
+$subnetPerm = $Subnets->check_permission($User->user, $POST->subnetId);
+if ($subnetPerm < User::ACCESS_RWA) {
     $Result->die('danger', _('You do not have permissions to resize subnet').'!');
 }
+
+// get subnet details
+$subnet = $Subnets->fetch_subnet('id', $POST->subnetId);
 
 // for orphaned
 if ($subnet === false) {
     $subnet = new StdClass;
     $subnet->id = (int) $POST->subnetId;
+    $subnet->DNSrecursive = '0';
 }
 
 // truncate network

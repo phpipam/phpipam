@@ -36,13 +36,13 @@ if (isset($objects['circuits'])) {
     // headers
     print '<thead>';
     print '<tr>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Id')."'>"._('Circuit ID').'</span></th>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Provider')."'>"._('Provider').'</span></th>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by type')."'>"._('Type').'</span></th>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Capacity').'</span></th>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Status').'</span></th>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by location A')."' class='hidden-sm hidden-xs'>"._('Point A').'</span></th>';
-    print "	<th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by location B')."' class='hidden-sm hidden-xs'>"._('Point B').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Id')."'>"._('Circuit ID').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Provider')."'>"._('Provider').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by type')."'>"._('Type').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Capacity').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Status').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by location A')."' class='hidden-sm hidden-xs'>"._('Point A').'</span></th>';
+    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by location B')."' class='hidden-sm hidden-xs'>"._('Point B').'</span></th>';
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_circuit_fields)) {
@@ -51,7 +51,7 @@ if (isset($objects['circuits'])) {
             }
         }
     }
-    print '	<th class="actions" data-switchable="false"></th>';
+    print '    <th class="actions" data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 
@@ -77,13 +77,13 @@ if (isset($objects['circuits'])) {
 
             // print details
             print '<tr>'."\n";
-            print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
-            print "	<td class='description'><a href='".create_link($GET->page, 'circuits', 'providers', $circuit->provider)."'>$provider->name</a></td>";
-            print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
+            print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
+            print "    <td class='description'><a href='".create_link($GET->page, 'circuits', 'providers', $circuit->provider)."'>$provider->name</a></td>";
+            print '    <td>'.($type_hash[$circuit->type] ?? '').'</td>';
             print " <td class='hidden-xs hidden-sm'>$circuit->capacity</td>";
             print " <td class='hidden-xs hidden-sm'>$circuit->status</td>";
-            print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";
-            print "	<td class='hidden-xs hidden-sm'>$locationB_html</td>";
+            print "    <td class='hidden-xs hidden-sm'>$locationA_html</td>";
+            print "    <td class='hidden-xs hidden-sm'>$locationB_html</td>";
             // custom
             if (is_array(@$custom_fields)) {
                 foreach ($custom_fields as $field) {

@@ -7,7 +7,7 @@
 </tr>
 <tr>
     <td><?php print _('Compress override'); ?></td>
-    <td><?php print $user->compressOverride == 1 ? _('Yes') : _('No') ?></td>
+    <td><?php print $user->compressOverride == 'Uncompress' ? _('Yes') : _('No') ?></td>
 </tr>
 <tr>
     <td><?php print _('Hide free range'); ?></td>

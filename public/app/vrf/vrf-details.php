@@ -79,8 +79,8 @@ print $sections;
             // create links
             $vrf->{$key} = $Tools->create_links($vrf->{$key});
             print '<tr>';
-            print "	<th>$key</th>";
-            print "	<td style='vertical-align:top;align-content:left;'>".$vrf->{$key}.'</td>';
+            print "    <th>$key</th>";
+            print "    <td style='vertical-align:top;align-content:left;'>".$vrf->{$key}.'</td>';
             print '</tr>';
         }
         // divider
@@ -89,22 +89,22 @@ print $sections;
 
 // action button groups
 print '<tr>';
-print "	<th style='vertical-align:bottom;align-content:left;'>"._('Actions').'</th>';
-print "	<td style='vertical-align:bottom;align-content:left;'>";
+print "    <th style='vertical-align:bottom;align-content:left;'>"._('Actions').'</th>';
+print "    <td style='vertical-align:bottom;align-content:left;'>";
 
-print "	<div class='btn-toolbar' style='margin-bottom:0px'>";
-print "	<div class='btn-group'>";
+print "    <div class='btn-toolbar' style='margin-bottom:0px'>";
+print "    <div class='btn-group'>";
 
 // permissions
 if ($User->get_module_permissions('vrf') >= User::ACCESS_RW) {
-    print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/vrf/edit.php' data-class='700' data-action='edit' data-vrfid='$vrf->vrfId'><i class='fa fa-pencil'></i></button>";
-    print "		<button class='btn btn-xs btn-default open_popup' data-script='app/admin/vrf/edit.php' data-class='700' data-action='delete' data-vrfid='$vrf->vrfId'><i class='fa fa-times'></i></button>";
+    print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vrf/edit.php' data-class='700' data-action='edit' data-vrfid='$vrf->vrfId'><i class='fa fa-pencil'></i></button>";
+    print "        <button class='btn btn-xs btn-default open_popup' data-script='app/admin/vrf/edit.php' data-class='700' data-action='delete' data-vrfid='$vrf->vrfId'><i class='fa fa-times'></i></button>";
 }
 
-print '	</div>';
-print '	</div>';
+print '    </div>';
+print '    </div>';
 
-print '	</td>';
+print '    </td>';
 print '</tr>';
 ?>
 

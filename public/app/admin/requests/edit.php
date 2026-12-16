@@ -240,8 +240,8 @@ if (@$errmsg_class != 'danger') {
                 $timepicker_index = $custom_input['timepicker_index'];
                 // print
                 print '<tr>';
-                print '	<th>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</th>';
-                print '	<th>'.$custom_input['field'].'</th>';
+                print '    <th>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</th>';
+                print '    <th>'.$custom_input['field'].'</th>';
                 print '</tr>';
             }
         }

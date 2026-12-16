@@ -54,6 +54,7 @@ $search_term = str_replace('*', '%', $search_term);
 
 // fetch old details
 $nat = $Tools->fetch_object('nat', 'id', $POST->id);
+$nat !== false ?: $Result->die('danger', _('Invalid ID'));
 $nat->src = db_json_decode($nat->src, true);
 $nat->dst = db_json_decode($nat->dst, true);
 

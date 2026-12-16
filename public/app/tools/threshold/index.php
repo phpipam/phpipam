@@ -3,7 +3,7 @@
 /*
  * Print threshold subnets
  *
- * 		Inout must be IPv4 or IPv6!
+ *      Inout must be IPv4 or IPv6!
  **********************************************/
 
 // user must be authenticated

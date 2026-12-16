@@ -75,7 +75,7 @@ if (count($free_subnets) > 0) {
     // headers
     print '<tr>';
     foreach ($free_subnets as $free_mask => $items) {
-        print '	<td>/'.$free_mask.'</td>';
+        print '    <td>/'.$free_mask.'</td>';
     }
 
     print '</tr>';

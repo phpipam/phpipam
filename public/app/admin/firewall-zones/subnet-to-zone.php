@@ -17,7 +17,7 @@ $Zones = new FirewallZones($Database);
 $User->check_user_session();
 // perm check
 if ($User->get_module_permissions('fwzones') == User::ACCESS_NONE) {
-    $Result->warn('danger', _('You do not have permissions to access this module'));
+    $Result->die('danger', _('You do not have permissions to access this module'));
 }
 
 // validate $POST->operation values

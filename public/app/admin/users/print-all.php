@@ -76,18 +76,18 @@ foreach ($users as $user) {
 
     // set icon based on normal user or admin
     if ($user['role'] == 'Administrator') {
-        print '	<td><img src="css/images/userVader.png" alt="'._('Administrator user icon').'" rel="tooltip" title="'._('Administrator').'"></td>'."\n";
+        print '    <td><img src="css/images/userVader.png" alt="'._('Administrator user icon').'" rel="tooltip" title="'._('Administrator').'"></td>'."\n";
     } else {
-        print '	<td><img src="css/images/userTrooper.png" alt="'._('Standard user icon').'" rel="tooltip" title="'._((string) $user['role']).'"></td>'."\n";
+        print '    <td><img src="css/images/userTrooper.png" alt="'._('Standard user icon').'" rel="tooltip" title="'._((string) $user['role']).'"></td>'."\n";
     }
 
     // disabled
     $disabled = $user['disabled'] == 'Yes' ? "<span class='badge badge1 badge5 alert-danger'>"._('Disabled').'</span>' : '';
 
-    print '	<td><a href="'.create_link('administration', 'users', $user['id']).'">'.$user['real_name'].'</a> '.$disabled.'</td>'."\n";
-    print '	<td>'.$user['username'].'</td>'."\n";
-    print '	<td>'.$user['email'].'</td>'."\n";
-    print '	<td>'.$user['role'].'</td>'."\n";
+    print '    <td><a href="'.create_link('administration', 'users', $user['id']).'">'.$user['real_name'].'</a> '.$disabled.'</td>'."\n";
+    print '    <td>'.$user['username'].'</td>'."\n";
+    print '    <td>'.$user['email'].'</td>'."\n";
+    print '    <td>'.$user['role'].'</td>'."\n";
 
     // language
     if (! is_blank($user['lang'])) {
@@ -141,12 +141,12 @@ foreach ($users as $user) {
 
     // groups
     if ($user['role'] == 'Administrator') {
-        print '	<td>'._('All groups').'</td>'."\n";
+        print '    <td>'._('All groups').'</td>'."\n";
     } else {
         $groups = db_json_decode($user['groups'], true);
         $gr = $Admin->groups_parse($groups);
 
-        print '	<td>';
+        print '    <td>';
         if (is_array($gr) && $gr != []) {
             foreach ($gr as $group) {
                 print $group['g_name'].'<br>';
@@ -154,7 +154,7 @@ foreach ($users as $user) {
         } else {
             print "<span class='text-muted'>No groups</span>";
         }
-        print '	</td>'."\n";
+        print '    </td>'."\n";
     }
 
     // last login
@@ -173,7 +173,7 @@ foreach ($users as $user) {
         }
     }
 
-    print "	<td class='actions'>";
+    print "    <td class='actions'>";
     $links = [];
     $links[] = ['type' => 'header', 'text' => _('Show user')];
     $links[] = ['type' => 'link', 'text' => _('Show user'), 'href' => create_link('administration', 'users', $user['id']), 'icon' => 'eye', 'visible' => 'dropdown'];
@@ -184,12 +184,12 @@ foreach ($users as $user) {
     if (! isset($_SESSION['realipamusername'])) {
         $links[] = ['type' => 'divider'];
         $links[] = ['type' => 'header', 'text' => _('Swap user')];
-        $links[] = ['type' => 'link', 'text' => _('Swap user'), 'href' => create_link('administration', 'users', 'switch', $user['username']), 'icon' => 'exchange'];
+        $links[] = ['type' => 'link', 'text' => _('Swap user'), 'href' => '', 'class' => 'switchUser', 'dataparams' => " data-username='".escape_input($user['username'])."' data-csrf_cookie='".$User->Crypto->csrf_session_token()."'", 'icon' => 'exchange'];
     }
 
     // print links
     print $User->print_actions($User->user->compress_actions, $links);
-    print '	</td>';
+    print '    </td>';
 
     print '</tr>'."\n";
 }

@@ -44,23 +44,23 @@ if ($provider !== false) {
     print "<table class='ipaddress_subnet table-condensed table-auto'>";
 
     print '<tr>';
-    print '	<th>'._('Name').'</th>';
-    print "	<td><strong>$provider->name</strong></td>";
+    print '    <th>'._('Name').'</th>';
+    print "    <td><strong>$provider->name</strong></td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<th>'._('Description').'</th>';
-    print "	<td>$provider->description</td>";
+    print '    <th>'._('Description').'</th>';
+    print "    <td>$provider->description</td>";
     print '</tr>';
 
     print '<tr>';
-    print '	<th>'._('Contact').'</th>';
-    print "	<td>$provider->contact</td>";
+    print '    <th>'._('Contact').'</th>';
+    print "    <td>$provider->contact</td>";
     print '</tr>';
 
     if (count($custom_fields) > 0) {
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         foreach ($custom_fields as $field) {
@@ -88,12 +88,12 @@ if ($provider !== false) {
     // edit, delete
     if ($User->get_module_permissions('circuits') >= User::ACCESS_RW) {
         print '<tr>';
-        print "	<td colspan='2'><hr></td>";
+        print "    <td colspan='2'><hr></td>";
         print '</tr>';
 
         print '<tr>';
-        print '	<td></td>';
-        print "	<td class='actions'>";
+        print '    <td></td>';
+        print "    <td class='actions'>";
 
         $links = [];
         $links[] = ['type' => 'header', 'text' => _('Manage provider')];
@@ -132,13 +132,13 @@ if ($provider !== false) {
         // headers
         print '<thead>';
         print '<tr>';
-        print '	<th data-sortable="true">'._('Circuit ID').'</th>';
-        print '	<th data-sortable="true">'._('Provider').'</th>';
-        print '	<th data-sortable="true">'._('Type').'</th>';
-        print '	<th data-sortable="true">'._('Capacity').'</th>';
-        print '	<th data-sortable="true">'._('Status').'</th>';
-        print '	<th data-sortable="true">'._('Point A').'</th>';
-        print '	<th data-sortable="true">'._('Point B').'</th>';
+        print '    <th data-sortable="true">'._('Circuit ID').'</th>';
+        print '    <th data-sortable="true">'._('Provider').'</th>';
+        print '    <th data-sortable="true">'._('Type').'</th>';
+        print '    <th data-sortable="true">'._('Capacity').'</th>';
+        print '    <th data-sortable="true">'._('Status').'</th>';
+        print '    <th data-sortable="true">'._('Point A').'</th>';
+        print '    <th data-sortable="true">'._('Point B').'</th>';
         if (is_array(@$custom_fields_circuits)) {
             foreach ($custom_fields_circuits as $field) {
                 if (! in_array($field['name'], $hidden_circuit_fields)) {
@@ -148,7 +148,7 @@ if ($provider !== false) {
             }
         }
 
-        print '	<th class="actions" data-switchable="false"></th>';
+        print '    <th class="actions" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 
@@ -169,13 +169,13 @@ if ($provider !== false) {
 
             // print details
             print '<tr>'."\n";
-            print "	<td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
-            print "	<td>$circuit->name</td>";
-            print '	<td>'.($type_hash[$circuit->type] ?? '').'</td>';
+            print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->cid</a></td>";
+            print "    <td>$circuit->name</td>";
+            print '    <td>'.($type_hash[$circuit->type] ?? '').'</td>';
             print " <td class='hidden-xs hidden-sm'>$circuit->capacity</td>";
             print " <td class='hidden-xs hidden-sm'>$circuit->status</td>";
-            print "	<td class='hidden-xs hidden-sm'>$locationA_html</td>";
-            print "	<td class='hidden-xs hidden-sm'>$locationB_html</td>";
+            print "    <td class='hidden-xs hidden-sm'>$locationA_html</td>";
+            print "    <td class='hidden-xs hidden-sm'>$locationB_html</td>";
             // custom
             if (is_array(@$custom_fields_circuits)) {
                 foreach ($custom_fields_circuits as $field) {

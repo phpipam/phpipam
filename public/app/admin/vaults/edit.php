@@ -16,6 +16,8 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
 
 // make sure user has access
 if ($User->get_module_permissions('vaults') < User::ACCESS_RWA) {
@@ -87,7 +89,7 @@ foreach ($types as $k => $p) {
     if ($k == $vault->type) {
         print "<option value='$k' selected='selected'>".$p.'</option>';
     } else {
-        print "<option value='$k' 				   >".$p.'</option>';
+        print "<option value='$k'                 >".$p.'</option>';
     }
 }
 ?>
@@ -120,7 +122,7 @@ foreach ($types as $k => $p) {
     <?php
     if (count($custom) > 0) {
         print '<tr>';
-        print '	<td colspan="2"><hr></td>';
+        print '    <td colspan="2"><hr></td>';
         print '</tr>';
 
         // count datepickers
@@ -134,8 +136,8 @@ foreach ($types as $k => $p) {
             $timepicker_index++;
             // print
             print '<tr>';
-            print '	<td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
-            print '	<td>'.$custom_input['field'].'</td>';
+            print '    <td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
+            print '    <td>'.$custom_input['field'].'</td>';
             print " <td class='info2'>".$field['Comment'].'</td>';
             print '</tr>';
         }

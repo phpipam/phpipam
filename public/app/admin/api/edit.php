@@ -92,7 +92,7 @@ foreach ($perms as $k => $p) {
     if ($k == $api->app_permissions) {
         print "<option value='$k' selected='selected'>".$p.'</option>';
     } else {
-        print "<option value='$k' 				   >".$p.'</option>';
+        print "<option value='$k'                 >".$p.'</option>';
     }
 }
 ?>
@@ -113,7 +113,7 @@ foreach ($perms as $k => $p) {
     if ($k == $api->app_security) {
         print "<option value='$k' selected='selected'>$p</option>";
     } else {
-        print "<option value='$k' 				   >$p</option>";
+        print "<option value='$k'                 >$p</option>";
     }
 }
 ?>
@@ -133,7 +133,7 @@ foreach ($perms as $k => $p) {
     if ($k == $api->app_lock_type) {
         print "<option value='$k' selected='selected'>".$p.'</option>';
     } else {
-        print "<option value='$k' 				   >".$p.'</option>';
+        print "<option value='$k'                 >".$p.'</option>';
     }
 }
 ?>
@@ -162,7 +162,7 @@ foreach ($perms as $k => $p) {
     if ($k == $api->app_nest_custom_fields) {
         print "<option value='$k' selected='selected'>".$p.'</option>';
     } else {
-        print "<option value='$k' 				   >".$p.'</option>';
+        print "<option value='$k'                 >".$p.'</option>';
     }
 }
 ?>
@@ -182,7 +182,7 @@ foreach ($perms as $k => $p) {
     if ($k == $api->app_show_links) {
         print "<option value='$k' selected='selected'>".$p.'</option>';
     } else {
-        print "<option value='$k' 				   >".$p.'</option>';
+        print "<option value='$k'                 >".$p.'</option>';
     }
 }
 ?>

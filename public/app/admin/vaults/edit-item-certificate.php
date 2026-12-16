@@ -16,6 +16,8 @@ $Result = new Result;
 
 // verify that user is logged in
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
 
 // make sure user has access
 if ($User->get_module_permissions('vaults') < User::ACCESS_RW) {
@@ -24,6 +26,11 @@ if ($User->get_module_permissions('vaults') < User::ACCESS_RW) {
 
 // create csrf token
 $csrf = $User->Crypto->csrf_session_token();
+
+// this popup decrypts a vault item, so it needs the same token check as its submit handler
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    $Result->die('danger', _('Invalid CSRF cookie'), true);
+}
 
 // validate action
 $Admin->validate_action();
@@ -39,8 +46,20 @@ if ($POST->action != 'add') {
     $item = $Admin->fetch_object('vaultItems', 'id', $POST->id);
     // null ?
     $item === false ? $Result->die('danger', _('Invalid ID')) : null;
+
+    if (is_blank($POST->vaultid) || (int) $item->vaultId !== (int) $POST->vaultid) {
+        $Result->die('danger', _('Invalid ID'), true);
+    }
+
+    // the session must hold a secret that decrypts the item's own vault, otherwise
+    // decrypt() is called with a null key (openssl_digest deprecation) and fails
+    $vault = $Admin->fetch_object('vaults', 'id', $item->vaultId);
+    $vault_secret = $User->Crypto->vault_session_secret($vault);
+    if ($vault_secret === false) {
+        $Result->die('danger', _('Cannot unlock vault'), true);
+    }
     // to json and decode
-    $item_objects = db_json_decode($User->Crypto->decrypt($item->values, $_SESSION['vault'.$item->vaultId]));
+    $item_objects = db_json_decode($User->Crypto->decrypt($item->values, $vault_secret));
     // title
     $title = $User->get_post_action().' '._('certificate');
 } else {
@@ -69,11 +88,11 @@ $custom = $Tools->fetch_custom_fields('vaultItems');
     <tr>
         <td><?php print _('Name'); ?></td>
         <td class='td-items'>
-            <input type="text" name="name" class="form-control input-sm" value="<?php print escape_input(@$item_objects->name); ?>" <?php if ($POST->action == 'delete') {
+            <input type="text" name="name" class="form-control input-sm" value="<?php print escape_input($item_objects->name ?? ''); ?>" <?php if ($POST->action == 'delete') {
                 print 'readonly';
             } ?> autocomplete="off">
             <input type="hidden" name="id" value="<?php print $item->id; ?>">
-            <input type="hidden" name="vaultId" value="<?php print $item->vaultId; ?>">
+            <input type="hidden" name="vaultid" value="<?php print $item->vaultId; ?>">
             <input type="hidden" name="action" value="<?php print escape_input($POST->action); ?>">
             <input type="hidden" name="csrf_cookie" value="<?php print $csrf; ?>">
         </td>
@@ -84,7 +103,7 @@ $custom = $Tools->fetch_custom_fields('vaultItems');
     <tr>
         <td><?php print _('Description'); ?></td>
         <td>
-            <input type="text" name="description" class="form-control input-sm" value="<?php print escape_input(@$item_objects->description); ?>" <?php if ($POST->action == 'delete') {
+            <input type="text" name="description" class="form-control input-sm" value="<?php print escape_input($item_objects->description ?? ''); ?>" <?php if ($POST->action == 'delete') {
                 print 'readonly';
             } ?>>
         </td>
@@ -109,14 +128,14 @@ $custom = $Tools->fetch_custom_fields('vaultItems');
                 $timepicker_index++;
                 // print
                 print '<tr>';
-                print '	<td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
-                print '	<td>'.$custom_input['field'].'</td>';
+                print '    <td>'.ucwords($Tools->print_custom_field_name($field['name'])).' '.$custom_input['required'].'</td>';
+                print '    <td>'.$custom_input['field'].'</td>';
                 print " <td class='info2'>".$field['Comment'].'</td>';
                 print '</tr>';
             }
 
             print '<tr>';
-            print '	<td colspan="2"><hr></td>';
+            print '    <td colspan="2"><hr></td>';
             print '</tr>';
         }
         ?>
@@ -199,7 +218,7 @@ $(document).ready(function () {
         }
         else {
             // load
-            $.post("app/admin/vaults/edit-item-certificate-upload-form.php", {"type":"website"}, function(data) {
+            $.post("app/admin/vaults/edit-item-certificate-upload-form.php", {"type":"website", "csrf_cookie": $('input[name=csrf_cookie]').val()}, function(data) {
                 $('tbody#upload').html(data)
             })
         }
@@ -208,18 +227,18 @@ $(document).ready(function () {
     // on change
     $('select[name=type]').on('change', function() {
         var value = $(this).find(":selected").val();
-        $.post("app/admin/vaults/edit-item-certificate-upload-form.php", {"type":value}, function(data) {
+        $.post("app/admin/vaults/edit-item-certificate-upload-form.php", {"type":value, "csrf_cookie": $('input[name=csrf_cookie]').val()}, function(data) {
             $('tbody#upload').html(data)
         })
     });
 
     // fetch
     $(document).on('click', ".fetch_certificate",  function () {
-        $.post("app/admin/vaults/fetch_website_certificate.php", {"website": $("input[name=website]").val(),"verify_peer": $('#verify_peer').is(':checked')}, function(data) {
+        $.post("app/admin/vaults/fetch_website_certificate.php", {"website": $("input[name=website]").val(),"unverified": $('#unverified').is(':checked'),"csrf_cookie": '<?php print $csrf; ?>'}, function(data) {
             // check for error
             if(data.indexOf("Error") !== -1 || data.indexOf("Warning") !== -1 || data.indexOf("alert-danger") !== -1) {
-                // print error
-                $('div.fetch-result').html("<div class='alert alert-danger'>"+data+"</div>")
+                // print error : the server returns raw socket error text, so escape it before wrapping
+                $('<div class="alert alert-danger"></div>').text(data).appendTo('div.fetch-result')
                 // remove
                 if($('input[name=certificate]').length) {
                     $('input[name=certificate]').remove()

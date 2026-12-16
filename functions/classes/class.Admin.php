@@ -746,9 +746,9 @@ class Admin extends Common_functions
         } elseif ($field['action'] == 'edit') {
             $query = "ALTER TABLE `$field[table]` CHANGE COLUMN `$field[oldname]` `$field[name]` $field[ftype] $charset DEFAULT :default COMMENT :comment;";
         } elseif ($field['action'] == 'add' && @$field['NULL'] == 'NO') {
-            $query = "ALTER TABLE `$field[table]` ADD COLUMN 	`$field[name]` 					$field[ftype] $charset DEFAULT :default NOT NULL COMMENT :comment;";
+            $query = "ALTER TABLE `$field[table]` ADD COLUMN  `$field[name]`                  $field[ftype] $charset DEFAULT :default NOT NULL COMMENT :comment;";
         } elseif ($field['action'] == 'add') {
-            $query = "ALTER TABLE `$field[table]` ADD COLUMN 	`$field[name]` 					$field[ftype] $charset DEFAULT :default NULL COMMENT :comment;";
+            $query = "ALTER TABLE `$field[table]` ADD COLUMN  `$field[name]`                  $field[ftype] $charset DEFAULT :default NULL COMMENT :comment;";
         } else {
             return false;
         }

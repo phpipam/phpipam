@@ -16,12 +16,25 @@ if (! isset($Tools)) {
     $Tools = new Tools($Database);
 }
 
+if (! isset($Result)) {
+    $Result = new Result;
+}
+
 // verify that user is logged in, to guard against direct access of page and possible exploits
 $User->check_user_session();
+// check maintaneance mode
+$User->check_maintaneance_mode(true);
+
+// validate CSRF token submitted with the upload form
+if ($User->Crypto->csrf_validate($POST->csrf_cookie) === false) {
+    print json_encode(['status' => 'error', 'error' => _('Invalid CSRF cookie')]);
+    exit;
+}
 
 // make sure user has access
 if ($User->get_module_permissions('vaults') < User::ACCESS_RW) {
-    $Result->die('danger', _('Insufficient privileges').'.', true);
+    print json_encode(['status' => 'error', 'error' => _('Insufficient privileges')]);
+    exit;
 }
 
 // Don't corrupt output with php errors!
@@ -32,8 +45,7 @@ disable_php_errors();
  *************************************************/
 
 /* get extension */
-$filename = $_FILES['file']['name'];
-$filename = explode('.', (string) $filename);
+$filename = explode('.', (string) ($_FILES['file']['name'] ?? ''));
 $filename = end($filename);
 
 /* list of permitted file extensions */
@@ -42,12 +54,12 @@ $allowed = ['cer', 'pem', 'crt', 'p12', 'pfx'];
 if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
     // wrong extension
     if (! in_array(strtolower((string) $filename), $allowed)) {
-        print '{"status":"error", "error":"Invalid document type - allowed '.implode(',', $allowed).'"}';
+        print json_encode(['status' => 'error', 'error' => _('Invalid document type - allowed').implode(',', $allowed)]);
         exit;
     }
 
     if ($_FILES['file']['size'] > 1024000) {
-        print '{"status":"error","error":"Sorry, file limit is 1Mb"}';
+        print json_encode(['status' => 'error', 'error' => _('Sorry, file limit is 1Mb')]);
         exit;
     }
 
@@ -72,7 +84,7 @@ if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
         $password = $POST->pkey_pass;
         $convert = openssl_pkcs12_read(file_get_contents($_FILES['file']['tmp_name']), $results, $password);
         if (! $convert) {
-            print '{"status":"error","error":"'.openssl_error_string().'"}';
+            print json_encode(['status' => 'error', 'error' => (string) openssl_error_string()]);
             exit;
         }
 
@@ -80,21 +92,21 @@ if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
     }
     // error
     else {
-        print '{"status":"error","error":"Invalid format"}';
+        print json_encode(['status' => 'error', 'error' => _('Invalid format')]);
         exit;
     }
 
     // ok
-    print '{"status":"success","certificate":"'.base64_encode((string) $certificate).'"}';
+    print json_encode(['status' => 'success', 'certificate' => base64_encode((string) $certificate)]);
     exit;
 }
 
 // error
 if (isset($_FILES['file']['error'])) {
-    print '{"status":"error","error":"'.$_FILES['file']['error'].'"}';
+    print json_encode(['status' => 'error', 'error' => (string) $_FILES['file']['error']]);
     exit;
 }
 
 /* default - error */
-print '{"status":"error","error":"Empty or too big file (limit '.ini_get('post_max_size').')"}';
+print json_encode(['status' => 'error', 'error' => _('Empty or too big file (limit').ini_get('post_max_size')._(')')]);
 exit;

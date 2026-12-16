@@ -43,11 +43,11 @@ print '<table id="userPrint" class="table sortable sorted table-striped table-to
 // headers
 print '<thead>';
 print '<tr>';
-print '	<th data-sortable="true">'._('Circuit ID').'</th>';
-print '	<th data-sortable="true">'._('Purpose').'</th>';
-print '	<th data-sortable="true">'._('Circuit Count').'</th>';
-print '	<th data-sortable="true">'._('Members').'</th>';
-print '	<th data-sortable="true">'._('Comment').'</th>';
+print '    <th data-sortable="true">'._('Circuit ID').'</th>';
+print '    <th data-sortable="true">'._('Purpose').'</th>';
+print '    <th data-sortable="true">'._('Circuit Count').'</th>';
+print '    <th data-sortable="true">'._('Members').'</th>';
+print '    <th data-sortable="true">'._('Comment').'</th>';
 $colspanCustom = 0;
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
@@ -57,7 +57,7 @@ if (is_array(@$custom_fields)) {
         }
     }
 }
-print '	<th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 
@@ -67,11 +67,11 @@ if ($circuits !== false) {
     foreach ($circuits as $circuit) {
         // print details
         print '<tr>';
-        print "	<td style='vertical-align:top !important;'><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', 'logical', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->logical_cid</a></td>";
-        print '	<td>'.$circuit->purpose.'</td>';
-        print '	<td>'.$circuit->member_count.'</td>';
+        print "    <td style='vertical-align:top !important;'><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'circuits', 'logical', $circuit->id)."'><i class='fa fa-random prefix'></i> $circuit->logical_cid</a></td>";
+        print '    <td>'.$circuit->purpose.'</td>';
+        print '    <td>'.$circuit->member_count.'</td>';
         // members
-        print '	<td>';
+        print '    <td>';
         $member_circuits = $Tools->fetch_all_logical_circuit_members($circuit->id);
         if ($member_circuits !== false) {
             foreach ($member_circuits as $mc) {
@@ -80,8 +80,8 @@ if ($circuits !== false) {
         } else {
             print "<span class='text-muted'>"._('No members').'</span>';
         }
-        print '	<td>'.$circuit->comments.'</td>';
-        print '	</td>';
+        print '    <td>'.$circuit->comments.'</td>';
+        print '    </td>';
         // custom
         if (is_array(@$custom_fields)) {
             foreach ($custom_fields as $field) {

@@ -119,8 +119,8 @@ print '<tr>'.$tpl_field_names.'</tr>';
 print '<tr>'.$tpl_field_types.'</tr>';
 print '</tbody></table>';
 print "<div id='bottommsg'>"._('The fields marked with * are mandatory.').'
-	<br>'._('The mask can be provided either as a separate field or with the subnet, sparated by "/"').'
-	</div>';
+    <br>'._('The mask can be provided either as a separate field or with the subnet, sparated by "/"').'
+    </div>';
 // TODO# add option to hide php fields
 // print "<div class='checkbox'><label><input name='showspecific' id='showspecific' type='checkbox' unchecked>"._("Show PHPIPAM specific columns.")."</label></div>";
 print '</form>';

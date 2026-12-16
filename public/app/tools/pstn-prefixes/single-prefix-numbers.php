@@ -94,11 +94,11 @@ if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
 
             if (property_exists($n, 'class') && $n->class == 'compressed-range') {
                 print "<tr class='dhcp'>";
-                print '	<td>';
+                print '    <td>';
                 print '('.$prefix->prefix.$n->number.' - '.($n->number + $n->numHosts).')';
                 print $Addresses->address_type_format_tag($n->state);
-                print '	</td>';
-                print '	<td>'.$Addresses->address_type_index_to_type($n->state).' ('._('range').')</td>';
+                print '    </td>';
+                print '    <td>'.$Addresses->address_type_index_to_type($n->state).' ('._('range').')</td>';
             } else {
                 print '<tr>';
 
@@ -158,7 +158,7 @@ if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
             // actions ; gated exactly like the actions header above and like the $colspan at the top of
             // this file.  Only the links are permission-tiered : edit needs RW, delete needs RWA.
             if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {
-                print "	<td class='actions'>";
+                print "    <td class='actions'>";
 
                 $links = [];
                 if ($User->get_module_permissions('pstn') >= User::ACCESS_RW) {

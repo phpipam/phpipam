@@ -58,17 +58,17 @@ if (count(@$subnet) == 0) {
     print '<table class="asImport table table-striped table-condensed table-top table-auto">';
     // headers
     print '<tr>';
-    print '	<th colspan="5">'._('I found the following routes belonging to AS').' '.escape_input($POST->as).':</th>';
+    print '    <th colspan="5">'._('I found the following routes belonging to AS').' '.escape_input($POST->as).':</th>';
     print '</tr> ';
 
     print '<tr>';
-    print '	<th></th>';
-    print '	<th>'._('Subnet').'</th>';
-    print '	<th>'._('select section').'</th>';
-    print '	<th>'._('Description').'</th>';
-    print '	<th>'._('VLAN').'</th>';
-    print '	<th>'._('VRF').'</th>';
-    print '	<th>'._('Show name').'</th>';
+    print '    <th></th>';
+    print '    <th>'._('Subnet').'</th>';
+    print '    <th>'._('select section').'</th>';
+    print '    <th>'._('Description').'</th>';
+    print '    <th>'._('VLAN').'</th>';
+    print '    <th>'._('VRF').'</th>';
+    print '    <th>'._('Show name').'</th>';
 
     print '</tr>';
 
@@ -86,7 +86,7 @@ if (count(@$subnet) == 0) {
 
             // delete
             print '<td class="removeSubnet">'."\n";
-            print '	<button class="btn btn-xs btn-default btn-danger" rel="tooltip" title="'._('Remove this subnet').'"><i class="fa fa-times"></i></button>'."\n";
+            print '    <button class="btn btn-xs btn-default btn-danger" rel="tooltip" title="'._('Remove this subnet').'"><i class="fa fa-times"></i></button>'."\n";
             print '</td>'."\n";
             // subnet
             print '<td>'."\n";
@@ -141,7 +141,7 @@ if (count(@$subnet) == 0) {
     // submit
     print '<tr style="border-top:1px solid white" class="th">'."\n";
     print '<td colspan="7" style="text-align:right">'."\n";
-    print '	<input type="submit" class="btn btn-sm btn-default" value="'._('Import to database').'">'."\n";
+    print '    <input type="submit" class="btn btn-sm btn-default" value="'._('Import to database').'">'."\n";
     print '</td>'."\n";
     print '</tr>'."\n";
 

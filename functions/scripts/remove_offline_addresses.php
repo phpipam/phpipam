@@ -37,17 +37,17 @@ print 'Looking for addresses offline since '.$beforetime.'.  ';
 
 // set query to fetch addresses and belonging subnets
 $query = "select
-			`ip`.`id`,`ip`.`ip_addr`,`ip`.`lastSeen`,`ip`.`subnetId`,`ip`.`description`,`ip`.`hostname`,
-			`su`.`subnet`,`su`.`mask`,`su`.`sectionId`,`su`.`description`,
-			'delete' as `action`,'single' as `type`
-		from
-			`ipaddresses` as `ip`, `subnets` as `su`
-		where
-			`ip`.`subnetId` = `su`.`id`
-			and `su`.`pingSubnet` = 1
-			and (`ip`.`excludePing` IS NULL or `ip`.`excludePing`!=1 )
-			and
-			(`ip`.`lastSeen` < '$beforetime' and `ip`.`lastSeen` != '1970-01-01 00:00:01' and `ip`.`lastSeen` is not NULL);";
+            `ip`.`id`,`ip`.`ip_addr`,`ip`.`lastSeen`,`ip`.`subnetId`,`ip`.`description`,`ip`.`hostname`,
+            `su`.`subnet`,`su`.`mask`,`su`.`sectionId`,`su`.`description`,
+            'delete' as `action`,'single' as `type`
+        from
+            `ipaddresses` as `ip`, `subnets` as `su`
+        where
+            `ip`.`subnetId` = `su`.`id`
+            and `su`.`pingSubnet` = 1
+            and (`ip`.`excludePing` IS NULL or `ip`.`excludePing`!=1 )
+            and
+            (`ip`.`lastSeen` < '$beforetime' and `ip`.`lastSeen` != '1970-01-01 00:00:01' and `ip`.`lastSeen` is not NULL);";
 
 // fetch
 try {
@@ -104,11 +104,11 @@ if (count($removed_addresses) > 0 && $config['removed_addresses_send_mail']) {
 
         $content[] = "<table style='margin-left:10px;margin-top:5px;width:auto;padding:0px;border-collapse:collapse;border:1px solid #ccc;'>";
         $content[] = '<tr>';
-        $content[] = "	<th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;white-space:nowrap;'>$Subnets->mail_font_style IP</font></th>";
-        $content[] = "	<th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Description</font></th>";
-        $content[] = "	<th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Hostname</font></th>";
-        $content[] = "	<th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Subnet</font></th>";
-        $content[] = "	<th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Last seen</font></th>";
+        $content[] = "    <th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;white-space:nowrap;'>$Subnets->mail_font_style IP</font></th>";
+        $content[] = "    <th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Description</font></th>";
+        $content[] = "    <th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Hostname</font></th>";
+        $content[] = "    <th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Subnet</font></th>";
+        $content[] = "    <th style='padding:3px 8px;border:1px solid #ccc;border-bottom:2px solid gray;'>$Subnets->mail_font_style Last seen</font></th>";
         $content[] = '</tr>';
 
         // plain
@@ -133,11 +133,11 @@ if (count($removed_addresses) > 0 && $config['removed_addresses_send_mail']) {
 
             // content
             $content[] = '<tr>';
-            $content[] = "	<td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style ".$Subnets->transform_to_dotted($change['ip_addr']).'</font></td>';
-            $content[] = "	<td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style $change[description]</font></td>";
-            $content[] = "	<td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style_href $change[hostname]</font></td>";
-            $content[] = "	<td style='padding:3px 8px;border:1px solid #ccc;'><a href='".rtrim(str_replace((string) BASE, '', (string) $Subnets->settings->siteURL), '/').''.create_link('subnets', $subnet->sectionId, $subnet->id)."'>$Subnets->mail_font_style_href ".$Subnets->transform_to_dotted($subnet->subnet).'/'.$subnet->mask.'</font></a>'.$subnet->description.'</td>';
-            $content[] = "	<td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style $change[lastSeen]</td>";
+            $content[] = "    <td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style ".$Subnets->transform_to_dotted($change['ip_addr']).'</font></td>';
+            $content[] = "    <td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style $change[description]</font></td>";
+            $content[] = "    <td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style_href $change[hostname]</font></td>";
+            $content[] = "    <td style='padding:3px 8px;border:1px solid #ccc;'><a href='".rtrim(str_replace((string) BASE, '', (string) $Subnets->settings->siteURL), '/').''.create_link('subnets', $subnet->sectionId, $subnet->id)."'>$Subnets->mail_font_style_href ".$Subnets->transform_to_dotted($subnet->subnet).'/'.$subnet->mask.'</font></a>'.$subnet->description.'</td>';
+            $content[] = "    <td style='padding:3px 8px;border:1px solid #ccc;'>$Subnets->mail_font_style $change[lastSeen]</td>";
             $content[] = '</tr>';
 
             // plain content

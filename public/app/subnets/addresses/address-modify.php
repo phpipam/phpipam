@@ -260,15 +260,15 @@ if (strpos($http_referer, 'verify-database') > 0) {
 $required = in_array('hostname', $required_ip_fields) ? ' *' : '';
 
 print '<tr>'."\n";
-print '	<td>'._('Hostname').$required.'</td>'."\n";
-print '	<td>'."\n";
-print '	<div class="input-group">';
+print '    <td>'._('Hostname').$required.'</td>'."\n";
+print '    <td>'."\n";
+print '    <div class="input-group">';
 print ' <input type="text" name="hostname" class="ip_addr form-control input-sm" placeholder="'._('Hostname').'" value="'.$address['hostname'].'" '.$delete.'>'."\n";
-print '	 <span class="input-group-addon">'."\n";
-print "		<i class='fa fa-gray fa-repeat' id='refreshHostname' data-subnetId='$subnetId' rel='tooltip' data-placement='right' title='"._('Click to check for hostname')."'></i></span>";
-print '	</span>';
-print '	</div>';
-print '	</td>'."\n";
+print '     <span class="input-group-addon">'."\n";
+print "        <i class='fa fa-gray fa-repeat' id='refreshHostname' data-subnetId='$subnetId' rel='tooltip' data-placement='right' title='"._('Click to check for hostname')."'></i></span>";
+print '    </span>';
+print '    </div>';
+print '    </td>'."\n";
 print '</tr>'."\n";
 ?>
 
@@ -303,8 +303,8 @@ print _('Description').$required;
         $required = in_array('mac', $required_ip_fields) ? ' *' : '';
 
         print '<tr class="text-top">'."\n";
-        print '	<td style="padding-top:7px;">'._('MAC address').$required.'</td>'."\n";
-        print '	<td>'."\n";
+        print '    <td style="padding-top:7px;">'._('MAC address').$required.'</td>'."\n";
+        print '    <td>'."\n";
 
         // multicast selection
         if ($User->settings->enableMulticast == 1) {
@@ -332,7 +332,7 @@ print _('Description').$required;
             print ' <input type="text" name="mac" class="ip_addr form-control input-sm" placeholder="'._('MAC address').'" value="'.$address['mac'].'" size="30" '.$delete.'>'."\n";
             print ' </div>';
         }
-        print '	</td>'."\n";
+        print '    </td>'."\n";
         print '</tr>'."\n";
     }
 
@@ -345,9 +345,9 @@ if (! is_numeric(@$address['state'])) {
 } // online
 
 print '<tr>'."\n";
-print '	<td>'._('Tag').'</td>'."\n";
-print '	<td>'."\n";
-print '		<select name="state" '.$delete.' class="ip_addr form-control input-sm input-w-auto">'."\n";
+print '    <td>'._('Tag').'</td>'."\n";
+print '    <td>'."\n";
+print '        <select name="state" '.$delete.' class="ip_addr form-control input-sm input-w-auto">'."\n";
 // printout
 foreach ($ip_types as $k => $type) {
     if ($address['state'] == $k) {
@@ -356,8 +356,8 @@ foreach ($ip_types as $k => $type) {
         print "<option value='$k'>"._((string) $type['type']).'</option>';
     }
 }
-print '		</select>'."\n";
-print '	</td>'."\n";
+print '        </select>'."\n";
+print '    </td>'."\n";
 print '</tr>'."\n";
 
 ?>
@@ -401,7 +401,7 @@ if ($User->settings->enablePowerDNS == 1) {
     print '<tr>';
     print '<td>'._('PTR exclude').'</td>';
     print '<td>';
-    print ' 	<input type="checkbox" class="ip_addr input-switch" name="PTRignore" value="1" '.$checked.' '.$delete.'> <span class="text-muted">'._('Dont create PTR records').'</span>';
+    print '    <input type="checkbox" class="ip_addr input-switch" name="PTRignore" value="1" '.$checked.' '.$delete.'> <span class="text-muted">'._('Dont create PTR records').'</span>';
     print '</td>';
     print '</tr>';
 
@@ -417,7 +417,7 @@ if ($User->settings->enablePowerDNS == 1) {
             print '<tr>';
             print '<td>'._('Remove DNS records').'</td>';
             print '<td>';
-            print ' 	<input type="checkbox" class="ip_addr input-switch-danger alert-danger" data-on-color="danger" name="remove_all_dns_records" value="1" checked> <span class="text-muted">'._('Remove all associated DNS records:').'</span>';
+            print '    <input type="checkbox" class="ip_addr input-switch-danger alert-danger" data-on-color="danger" name="remove_all_dns_records" value="1" checked> <span class="text-muted">'._('Remove all associated DNS records:').'</span>';
             print '</td>';
             print '</tr>';
             // records
@@ -492,8 +492,8 @@ if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('cu
     $required = in_array('customer_id', $required_ip_fields) ? ' *' : '';
 
     print '<tr>'."\n";
-    print '	<td>'._('Customer').$required.'</td>'."\n";
-    print '	<td>'."\n";
+    print '    <td>'._('Customer').$required.'</td>'."\n";
+    print '    <td>'."\n";
 
     print '<select name="customer_id" class="ip_addr form-control input-sm input-xs input-w-auto" '.$delete.'>'."\n";
     print '<option disabled>'._('Select customer').':</option>'."\n";
@@ -514,7 +514,7 @@ if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('cu
         }
     }
     print '</select>'."\n";
-    print '	</td>'."\n";
+    print '    </td>'."\n";
     print '</tr>'."\n";
 }
 
@@ -528,10 +528,10 @@ if (in_array('owner', $selected_ip_fields)) {
     $required = in_array('owner', $required_ip_fields) ? ' *' : '';
 
     print '<tr>'."\n";
-    print '	<td>'._('Owner').$required.'</td>'."\n";
-    print '	<td>'."\n";
+    print '    <td>'._('Owner').$required.'</td>'."\n";
+    print '    <td>'."\n";
     print ' <input type="text" name="owner" class="ip_addr form-control input-sm" id="owner" placeholder="'._('IP address owner').'" value="'.$address['owner'].'" size="30" '.$delete.'>'."\n";
-    print '	</td>'."\n";
+    print '    </td>'."\n";
     print '</tr>'."\n";
 }
 
@@ -549,8 +549,8 @@ if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('de
     $required = in_array('switch', $required_ip_fields) ? ' *' : '';
 
     print '<tr>'."\n";
-    print '	<td>'._('Device').$required.'</td>'."\n";
-    print '	<td>'."\n";
+    print '    <td>'._('Device').$required.'</td>'."\n";
+    print '    <td>'."\n";
 
     print '<select name="switch" class="ip_addr form-control input-sm input-w-auto" '.$delete.'>'."\n";
     print '<option disabled>'._('Select device').':</option>'."\n";
@@ -576,7 +576,7 @@ if (in_array('switch', $selected_ip_fields) && $User->get_module_permissions('de
         }
     }
     print '</select>'."\n";
-    print '	</td>'."\n";
+    print '    </td>'."\n";
     print '</tr>'."\n";
 }
 
@@ -590,10 +590,10 @@ if (in_array('port', $selected_ip_fields)) {
     $required = in_array('port', $required_ip_fields) ? ' *' : '';
 
     print '<tr>'."\n";
-    print '	<td>'._('Port').$required.'</td>'."\n";
-    print '	<td>'."\n";
+    print '    <td>'._('Port').$required.'</td>'."\n";
+    print '    <td>'."\n";
     print ' <input type="text" name="port"  class="ip_addr form-control input-sm input-w-150"  id="port"   placeholder="'._('Port').'"   value="'.$address['port'].'" size="30" '.$delete.'>'."\n";
-    print '	</td>'."\n";
+    print '    </td>'."\n";
     print '</tr>'."\n";
 }
 
@@ -640,10 +640,10 @@ if ($User->settings->enableLocations == '1' && $User->get_module_permissions('lo
         $required = in_array('note', $required_ip_fields) ? ' *' : '';
 
         print '<tr>'."\n";
-        print '	<td>'._('Note').$required.'</td>'."\n";
-        print '	<td class="note">'."\n";
+        print '    <td>'._('Note').$required.'</td>'."\n";
+        print '    <td class="note">'."\n";
         print ' <textarea name="note" class="ip_addr form-control input-sm" cols="23" rows="2" placeholder="'._('Additional notes about IP address').'" '.$delete.'>'.$address['note'].'</textarea>'."\n";
-        print '	</td>'."\n";
+        print '    </td>'."\n";
         print '</tr>'."\n";
     }
 ?>

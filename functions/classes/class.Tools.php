@@ -1069,11 +1069,11 @@ class Tools extends Common_functions
     {
         // All subnets where allowRequests=1, isFull=0 and subnet has no children.
         $query = 'SELECT s1.* FROM subnets AS s1
-			LEFT JOIN subnets AS s2 ON s2.masterSubnetId = s1.id
-			WHERE s1.allowRequests=1
-			AND s1.isFull!=1
-			AND s2.masterSubnetId IS NULL
-			ORDER BY LPAD(s1.subnet,39,0);';
+            LEFT JOIN subnets AS s2 ON s2.masterSubnetId = s1.id
+            WHERE s1.allowRequests=1
+            AND s1.isFull!=1
+            AND s2.masterSubnetId IS NULL
+            ORDER BY LPAD(s1.subnet,39,0);';
         try {
             $subnets = $this->Database->getObjectsQuery('subnets', $query);
         } catch (Exception $exception) {
@@ -2651,20 +2651,20 @@ class Tools extends Common_functions
                 if ($count == 1) {
                     // last?
                     if (! empty($children_prefixes[$option['id']])) {
-                        $html[] = "	<td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i><a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>".$option['prefix'].' </a></td>';
-                        $html[] = "	<td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i> <strong>$name</strong></td>";
+                        $html[] = "    <td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i><a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>".$option['prefix'].' </a></td>';
+                        $html[] = "    <td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i> <strong>$name</strong></td>";
                     } else {
-                        $html[] = "	<td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i><a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>".$option['prefix'].' </a></td>';
-                        $html[] = "	<td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> <strong>$name</strong></td>";
+                        $html[] = "    <td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i><a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>".$option['prefix'].' </a></td>';
+                        $html[] = "    <td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> <strong>$name</strong></td>";
                     }
                 } else {
                     // last?
                     if (! empty($children_prefixes[$option['id']])) {
-                        $html[] = "	<td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i> <a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>  ".$option['prefix'].'</a></td>';
-                        $html[] = "	<td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i> <strong>$name</strong></td>";
+                        $html[] = "    <td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i> <a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>  ".$option['prefix'].'</a></td>';
+                        $html[] = "    <td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-folder-open-o'></i> <strong>$name</strong></td>";
                     } else {
-                        $html[] = "	<td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> <a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>  ".$option['prefix'].'</a></td>';
-                        $html[] = "	<td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> <strong>$name</strong></td>";
+                        $html[] = "    <td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> <a href='".create_link($_GET['page'], 'pstn-prefixes', $option['id'])."'>  ".$option['prefix'].'</a></td>';
+                        $html[] = "    <td class='level$count'><span class='structure' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> <strong>$name</strong></td>";
                     }
                 }
 
@@ -2672,13 +2672,13 @@ class Tools extends Common_functions
                 $html[] = " <td class='level$count'><span class='structure-last' style='padding-left:$padding; margin-left:$margin;'></span><i class='fa fa-gray fa-pad-right-3 fa-angle-right'></i> ".$option['prefix'].$option['start'].' '.$option['prefix'].$option['stop'].'</td>';
 
                 // start/stop
-                $html[] = '	<td>'.$option['start'].'</td>';
-                $html[] = '	<td>'.$option['stop'].'</td>';
+                $html[] = '    <td>'.$option['start'].'</td>';
+                $html[] = '    <td>'.$option['stop'].'</td>';
 
                 // count
                 $cnt = $this->count_database_objects('pstnNumbers', 'prefix', $option['id']);
 
-                $html[] = "	<td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
+                $html[] = "    <td><span class='badge badge1 badge5'>".$cnt.'</span></td>';
 
                 // device ; readable for anyone who can read the devices module, same as the
                 // single-prefix templates (single-prefix-numbers.php, single-prefix-slaves-list.php)
@@ -2686,13 +2686,13 @@ class Tools extends Common_functions
                     $device = ($option['deviceId'] == 0 || empty($option['deviceId'])) ? false : true;
 
                     if ($device === false) {
-                        $html[] = '	<td>/</td>'."\n";
+                        $html[] = '    <td>/</td>'."\n";
                     } else {
                         $device = $this->fetch_object('devices', 'id', $option['deviceId']);
                         if ($device !== false) {
-                            $html[] = "	<td><a href='".create_link('tools', 'devices', $device->id)."'>".$device->hostname.'</a></td>'."\n";
+                            $html[] = "    <td><a href='".create_link('tools', 'devices', $device->id)."'>".$device->hostname.'</a></td>'."\n";
                         } else {
-                            $html[] = '	<td>/</td>'."\n";
+                            $html[] = '    <td>/</td>'."\n";
                         }
                     }
                 }
@@ -2730,7 +2730,7 @@ class Tools extends Common_functions
                 // actions ; the column is shown to every user who can read the module, the
                 // individual links below are gated RW (edit) and RWA (delete)
                 if ($this->User->get_module_permissions('pstn') >= User::ACCESS_R) {
-                    $html[] = "	<td class='actions' style='padding:0px;'>";
+                    $html[] = "    <td class='actions' style='padding:0px;'>";
                     $links = [];
                     $links[] = ['type' => 'header', 'text' => _('Show')];
                     $links[] = ['type' => 'link', 'text' => _('View prefix'), 'href' => create_link($_GET['page'], 'pstn-prefixes', $option['id']), 'icon' => 'eye', 'visible' => 'dropdown'];
@@ -2746,7 +2746,7 @@ class Tools extends Common_functions
                     }
 
                     $html[] = $this->User->print_actions($this->User->user->compress_actions, $links);
-                    $html[] = '	</td>';
+                    $html[] = '    </td>';
                 }
 
                 $html[] = '</tr>';
@@ -3228,9 +3228,9 @@ class Tools extends Common_functions
     {
         // set query
         $query = 'select
-					c.id,c.cid,c.type,c.device1,c.location1,c.device2,c.location2,p.name,p.description,p.contact,c.capacity,p.id as pid,c.status
-					from circuits as c, circuitProviders as p where c.provider = p.id and (c.device1 = :deviceid or c.device2 = :deviceid)
-					order by c.cid asc;';
+                    c.id,c.cid,c.type,c.device1,c.location1,c.device2,c.location2,p.name,p.description,p.contact,c.capacity,p.id as pid,c.status
+                    from circuits as c, circuitProviders as p where c.provider = p.id and (c.device1 = :deviceid or c.device2 = :deviceid)
+                    order by c.cid asc;';
         // fetch
         try {
             $circuits = $this->Database->getObjectsQuery('circuits', $query, ['deviceid' => $device_id]);
@@ -3322,13 +3322,13 @@ class Tools extends Common_functions
     {
         // set query
         $query[] = 'select `d`.`name` as `domainName`,';
-        $query[] = '	`d`.`description` as `domainDescription`,';
-        $query[] = '	`v`.`domainId` as `domainId`,';
-        $query[] = '	`v`.`name` as `name`,';
-        $query[] = '	`d`.`name` as `domainName`,';
-        $query[] = '	`v`.`number` as `number`,';
-        $query[] = '	`v`.`description` as `description`,';
-        $query[] = '	`v`.`customer_id` as `customer_id`,';
+        $query[] = '    `d`.`description` as `domainDescription`,';
+        $query[] = '    `v`.`domainId` as `domainId`,';
+        $query[] = '    `v`.`name` as `name`,';
+        $query[] = '    `d`.`name` as `domainName`,';
+        $query[] = '    `v`.`number` as `number`,';
+        $query[] = '    `v`.`description` as `description`,';
+        $query[] = '    `v`.`customer_id` as `customer_id`,';
         // fetch custom fields
         $custom_vlan_fields = $this->fetch_custom_fields('vlans');
         if ($custom_vlan_fields != false) {
@@ -3337,12 +3337,12 @@ class Tools extends Common_functions
             }
         }
 
-        $query[] = '	`v`.`vlanId` as `id`';
-        $query[] = '	from';
-        $query[] = '	`vlans` as `v`,';
-        $query[] = '	`vlanDomains` as `d`';
-        $query[] = '	where `v`.`domainId` = `d`.`id`';
-        $query[] = '	order by `v`.`number` asc;';
+        $query[] = '    `v`.`vlanId` as `id`';
+        $query[] = '    from';
+        $query[] = '    `vlans` as `v`,';
+        $query[] = '    `vlanDomains` as `d`';
+        $query[] = '    where `v`.`domainId` = `d`.`id`';
+        $query[] = '    order by `v`.`number` asc;';
 
         // fetch
         try {
@@ -3454,8 +3454,8 @@ class Tools extends Common_functions
         $fields = $cnt ? 'count(*) as cnt' : '*,s.id as subnet_id';
         // set query
         $query = "select $fields from subnets as s, routing_subnets as r
-					where r.type = ? and r.object_id = ? and r.subnet_id = s.id
-					order by r.direction asc, s.subnet asc;";
+                    where r.type = ? and r.object_id = ? and r.subnet_id = s.id
+                    order by r.direction asc, s.subnet asc;";
         // fetch
         try {
             $subnets = $this->Database->getObjectsQuery('subnets', $query, [$type, $id]);
@@ -3773,18 +3773,18 @@ class Tools extends Common_functions
 
         if ($perc) {
             $query = "SELECT s.sectionId,s.id,s.subnet,mask,IF(char_length(s.description)>0,s.description,'No description') AS description,
-					COUNT(*) AS `usage`,ROUND(COUNT(*)/(POW(2,$type_max_mask-`mask`)-$strict_mode)*100,2) AS `percentage` FROM `ipaddresses` AS `i`
-					LEFT JOIN `subnets` AS `s` ON i.subnetId = s.id
-					WHERE s.mask < ($type_max_mask-1) AND CAST(s.subnet AS UNSIGNED) $type_operator 4294967295
-					GROUP BY i.subnetId
-					ORDER BY `percentage` DESC $limit;";
+                    COUNT(*) AS `usage`,ROUND(COUNT(*)/(POW(2,$type_max_mask-`mask`)-$strict_mode)*100,2) AS `percentage` FROM `ipaddresses` AS `i`
+                    LEFT JOIN `subnets` AS `s` ON i.subnetId = s.id
+                    WHERE s.mask < ($type_max_mask-1) AND CAST(s.subnet AS UNSIGNED) $type_operator 4294967295
+                    GROUP BY i.subnetId
+                    ORDER BY `percentage` DESC $limit;";
         } else {
             $query = "SELECT s.sectionId,s.id,s.subnet,mask,IF(char_length(s.description)>0,s.description,'No description') AS description,
-					COUNT(*) AS `usage` FROM `ipaddresses` AS `i`
-					LEFT JOIN `subnets` AS `s` ON i.subnetId = s.id
-					WHERE CAST(s.subnet AS UNSIGNED) $type_operator 4294967295
-					GROUP BY i.subnetId
-					ORDER BY `usage` DESC $limit;";
+                    COUNT(*) AS `usage` FROM `ipaddresses` AS `i`
+                    LEFT JOIN `subnets` AS `s` ON i.subnetId = s.id
+                    WHERE CAST(s.subnet AS UNSIGNED) $type_operator 4294967295
+                    GROUP BY i.subnetId
+                    ORDER BY `usage` DESC $limit;";
         }
 
         try {

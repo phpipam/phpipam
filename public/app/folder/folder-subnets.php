@@ -48,8 +48,8 @@ if ($slaves) {
         // headers
         print '<thead>';
         print '<tr>';
-        print "	<th class='small' style='width:55px;'></th>";
-        print "	<th class='description'>"._('Folder').'</th>';
+        print "    <th class='small' style='width:55px;'></th>";
+        print "    <th class='description'>"._('Folder').'</th>';
         print '</tr>';
         print '</thead>';
 
@@ -62,8 +62,8 @@ if ($slaves) {
             $permission = $Subnets->check_permission($User->user, $f['id']);
             if ($permission > 0) {
                 print '<tr>';
-                print "	<td class='small'><i class='fa fa-folder fa-sfolder'></i></td>";
-                print "	<td class='description'><a href='".create_link('folder', $section->id, $f['id'])."'> $f[description]</a></td>";
+                print "    <td class='small'><i class='fa fa-folder fa-sfolder'></i></td>";
+                print "    <td class='description'><a href='".create_link('folder', $section->id, $f['id'])."'> $f[description]</a></td>";
                 print '</tr>';
                 $m++;
             }
@@ -87,16 +87,16 @@ if ($slaves) {
         print '<thead>';
         print '<tr>';
         if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-            print "	<th class='small'>"._('VLAN').'</th>';
+            print "    <th class='small'>"._('VLAN').'</th>';
         }
         if ($User->settings->enableVRF == 1 && $User->get_module_permissions('vrf') >= User::ACCESS_R) {
-            print "	<th class='small'>"._('VRF').'</th>';
+            print "    <th class='small'>"._('VRF').'</th>';
         }
-        print "	<th class='small description'>"._('Subnet description').'</th>';
-        print '	<th>'._('Subnet').'</th>';
-        print "	<th class='small hidden-xs hidden-sm'>"._('Used').'</th>';
-        print "	<th class='small hidden-xs hidden-sm'>% "._('Free').'</th>';
-        print "	<th class='small hidden-xs hidden-sm'>"._('Requests').'</th>';
+        print "    <th class='small description'>"._('Subnet description').'</th>';
+        print '    <th>'._('Subnet').'</th>';
+        print "    <th class='small hidden-xs hidden-sm'>"._('Used').'</th>';
+        print "    <th class='small hidden-xs hidden-sm'>% "._('Free').'</th>';
+        print "    <th class='small hidden-xs hidden-sm'>"._('Requests').'</th>';
         print " <th class='actions'></th>";
         print '</tr>';
         print '</thead>';
@@ -143,18 +143,18 @@ if ($slaves) {
 
                 print '<tr>';
                 if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-                    print "	<td class='small'>".$vlan['number'].'</td>';
+                    print "    <td class='small'>".$vlan['number'].'</td>';
                 }
                 if ($User->settings->enableVRF == 1 && $User->get_module_permissions('vrf') >= User::ACCESS_R) {
-                    print "	<td class='small'>".$vrf['name'].'</td>';
+                    print "    <td class='small'>".$vrf['name'].'</td>';
                 }
 
-                print "	<td class='small description'><a href='".create_link('subnets', $section->id, $slave['id'])."'>$slave[description]</a></td>";
-                print "	<td><a href='".create_link('subnets', $section->id, $slave['id'])."'>".$Subnets->transform_address($slave['subnet'], 'dotted')."/$slave[mask] $fullinfo</a></td>";
+                print "    <td class='small description'><a href='".create_link('subnets', $section->id, $slave['id'])."'>$slave[description]</a></td>";
+                print "    <td><a href='".create_link('subnets', $section->id, $slave['id'])."'>".$Subnets->transform_address($slave['subnet'], 'dotted')."/$slave[mask] $fullinfo</a></td>";
 
                 // print usage
                 print ' <td class="small hidden-xs hidden-sm">'.$calculate['used'].'/'.$calculate['maxhosts'].'</td>'."\n";
-                print '	<td class="small hidden-xs hidden-sm">'.$calculate['freehosts_percent'].'</td>';
+                print '    <td class="small hidden-xs hidden-sm">'.$calculate['freehosts_percent'].'</td>';
 
                 // allow requests
                 if ($slave['allowRequests'] == 1) {
@@ -165,26 +165,26 @@ if ($slaves) {
 
                 // edit buttons
                 if ($permission == 3) {
-                    print "	<td class='actions'>";
-                    print "	<div class='btn-group'>";
-                    print "		<button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$slave['id']."'  data-sectionid='".$slave['sectionId']."'><i class='fa fa-gray fa fa-pencil'></i></button>";
+                    print "    <td class='actions'>";
+                    print "    <div class='btn-group'>";
+                    print "        <button class='btn btn-xs btn-default editSubnet'     data-action='edit'   data-subnetid='".$slave['id']."'  data-sectionid='".$slave['sectionId']."'><i class='fa fa-gray fa fa-pencil'></i></button>";
                     if ($User->is_subnet_favourite($slave['id'])) {
                         print " <a class='btn btn-xs btn-default btn-info editFavourite favourite-$slave[id]' href='' data-container='body' rel='tooltip' title='"._('Click to remove from favourites')."' data-subnetId='$slave[id]' data-action='remove' csrf='$csrf'><i class='fa fa-star'></i></a>";
                     } else {
                         print " <a class='btn btn-xs btn-default editFavourite favourite-$slave[id]' href='' data-container='body' rel='tooltip' title='"._('Click to add to favourites')."' data-subnetId='$slave[id]' data-action='add' csrf='$csrf'><i class='fa fa-star fa-star-o'></i></a>";
                     }
 
-                    print "		<button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$slave['id']."'  data-sectionid='".$slave['sectionId']."'><i class='fa fa-gray fa fa-tasks'></i></button>";
-                    print "		<button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$slave['id']."'  data-sectionid='".$slave['sectionId']."'><i class='fa fa-gray fa fa-times'></i></button>";
-                    print '	</div>';
+                    print "        <button class='btn btn-xs btn-default showSubnetPerm' data-action='show'   data-subnetid='".$slave['id']."'  data-sectionid='".$slave['sectionId']."'><i class='fa fa-gray fa fa-tasks'></i></button>";
+                    print "        <button class='btn btn-xs btn-default editSubnet'     data-action='delete' data-subnetid='".$slave['id']."'  data-sectionid='".$slave['sectionId']."'><i class='fa fa-gray fa fa-times'></i></button>";
+                    print '    </div>';
                     print ' </td>';
                 } else {
-                    print "	<td class='actions'>";
-                    print "	<div class='btn-group'>";
-                    print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa fa-pencil'></i></button>";
-                    print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa fa-tasks'></i></button>";
-                    print "		<button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa fa-times'></i></button>";
-                    print '	</div>';
+                    print "    <td class='actions'>";
+                    print "    <div class='btn-group'>";
+                    print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa fa-pencil'></i></button>";
+                    print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa fa-tasks'></i></button>";
+                    print "        <button class='btn btn-xs btn-default disabled'><i class='fa fa-gray fa fa-times'></i></button>";
+                    print '    </div>';
                     print ' </td>';
                 }
                 print '</tr>'."\n";
