@@ -69,6 +69,7 @@ require_once __DIR__.'/classes/class.Scan.php';                  // Class for Sc
 require_once __DIR__.'/classes/class.DNS.php';                   // Class for DNS management
 require_once __DIR__.'/classes/class.PowerDNS.php';              // Class for PowerDNS management
 require_once __DIR__.'/classes/class.FirewallZones.php';         // Class for firewall zone management
+require_once __DIR__.'/classes/class.Attachments.php';            // Location and rack attachments
 require_once __DIR__.'/classes/class.Admin.php';                 // Class for Administration
 require_once __DIR__.'/classes/class.Mail.php';                  // Class for Mailing
 require_once __DIR__.'/classes/class.Rackspace.php';             // Class for Racks

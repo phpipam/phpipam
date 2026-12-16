@@ -208,3 +208,9 @@ $config['footer_message'] = '';                     // Custom message included i
  * default: '/usr/bin/mysqldump'
  */
 // $mysqldump_cli_binary = '/usr/bin/mysqldump';
+
+/**
+ * Location/rack file attachments (disabled by default).
+ * Existing absolute directory outside the web root, writable by the PHP user.
+ */
+$attachments_path = ''; // e.g. '/var/lib/phpipam/attachments'

@@ -1,0 +1,20 @@
+.attachment-dropzone {
+    border: 2px dashed #888;
+    border-radius: 4px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.attachment-dropzone.attachment-dragover {
+    border-color: #337ab7;
+    background-color: rgba(51, 122, 183, 0.1);
+}
+
+.attachment-selected-files {
+    padding-left: 20px;
+    overflow-wrap: anywhere;
+}
+
+.attachment-selection-error:empty {
+    display: none;
+}
