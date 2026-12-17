@@ -121,7 +121,8 @@ $(document).ready(function () {
 $(document).on("click", ".fa-eye.passShow", function () {
     $(this).removeClass('fa-eye').addClass('fa-lock');
     $(this).attr('data-original-title', "Hide password");
-    $(this).next().next().html($(this).attr("data-pass"))
+    // .html() would parse the secret as markup; the value is plain text
+    $(this).next().next().text($(this).attr("data-pass"))
 })
 
 // hide pass

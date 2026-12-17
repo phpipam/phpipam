@@ -51,6 +51,9 @@ if ($POST->action != 'add') {
     $title = _('Create new vault');
 }
 
+// the popup header is plain text, so the stored name must not be able to inject markup
+$title = escape_input((string) $title);
+
 // fetch custom fields
 $custom = $Tools->fetch_custom_fields('vaults');
 ?>
@@ -69,7 +72,7 @@ $custom = $Tools->fetch_custom_fields('vaults');
     <tr>
         <td><?php print _('Vault name'); ?></td>
         <td>
-            <input type="text" name="name" class="form-control input-sm" value="<?php print $vault->name; ?>" <?php if ($POST->action == 'delete') {
+            <input type="text" name="name" class="form-control input-sm" value="<?php print escape_input((string) ($vault->name ?? '')); ?>" <?php if ($POST->action == 'delete') {
                 print 'readonly';
             } ?>>
             <input type="hidden" name="id" value="<?php print $vault->id; ?>">
@@ -111,7 +114,7 @@ foreach ($types as $k => $p) {
     <tr>
         <td><?php print _('Description'); ?></td>
         <td>
-            <input type="text" name="description" class="form-control input-sm" value="<?php print $vault->description; ?>" <?php if ($POST->action == 'delete') {
+            <input type="text" name="description" class="form-control input-sm" value="<?php print escape_input((string) ($vault->description ?? '')); ?>" <?php if ($POST->action == 'delete') {
                 print 'readonly';
             } ?>>
         </td>

@@ -14,7 +14,7 @@ if ($User->get_module_permissions('vaults') == User::ACCESS_NONE) {
 
 // tier-aware unlock state, shared by the badge, the action row and the item list
 $vault_unlocked = $User->Crypto->vault_session_secret($vault) !== false;
-print '<h4>'._('Vault details').' - '.($vault->name ?? '').'</h4>';
+print '<h4>'._('Vault details').' - '.escape_input((string) ($vault->name ?? '')).'</h4>';
 print '<hr>';
 print '<br>';
 
@@ -26,13 +26,13 @@ print "<table class='ipaddress_subnet table-condensed table-auto'>";
 // name
 print '<tr>';
 print '    <th>'._('Name').'</th>';
-print '    <td><strong>'.($vault->name ?? '').'</strong></td>';
+print '    <td><strong>'.escape_input((string) ($vault->name ?? '')).'</strong></td>';
 print '</tr>';
 
 // description
 print '<tr>';
 print '    <th>'._('Description').'</th>';
-print '    <td>'.($vault->description ?? '').'</td>';
+print '    <td>'.escape_input((string) ($vault->description ?? '')).'</td>';
 print '</tr>';
 
 // type

@@ -70,17 +70,17 @@ foreach ($all_vault_types as $key => $all_vaults_grouped) {
             // secret that is no longer usable cannot show this vault as unlocked
             $vault_unlocked = $User->Crypto->vault_session_secret($a) !== false;
             if ($vault_unlocked) {
-                $href = '<a class="btn btn-xs btn-success" href="'.create_link('tools', 'vaults', $a->id).'">'.$a->name.'</a>';
+                $href = '<a class="btn btn-xs btn-success" href="'.create_link('tools', 'vaults', $a->id).'">'.escape_input((string) ($a->name ?? '')).'</a>';
                 $status = 'Unlocked';
             } else {
-                $href = '<a class="btn btn-xs btn-default open_popup" data-script="app/admin/vaults/unlock.php" data-class="500" data-id="'.$a->id.'">'.$a->name.'</a>';
+                $href = '<a class="btn btn-xs btn-default open_popup" data-script="app/admin/vaults/unlock.php" data-class="500" data-id="'.$a->id.'">'.escape_input((string) ($a->name ?? '')).'</a>';
                 $status = 'Locked';
             }
 
             print '<tr class="text-top">';
             print '    <td><i class="'.$icon.'"></i> '.$href.'</td>';
             print '    <td>'._($status).'</td>';
-            print '    <td class="text-muted">'.($a->description ?? '').'</td>'.PHP_EOL;
+            print '    <td class="text-muted">'.escape_input((string) ($a->description ?? '')).'</td>'.PHP_EOL;
 
             // custom fields
             if ($custom_fields_v !== []) {

@@ -5,6 +5,10 @@
     ----------------------------
     + PHP8 compatibility fixes;
 
+    Security Fixes:
+    ----------------------------
+    + Escape vault name and description at render time;
+
 == 1.9.4
 
     Bugfixes:
