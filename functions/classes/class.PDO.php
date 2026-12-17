@@ -315,8 +315,18 @@ abstract class DB
     public function resetConn()
     {
         unset($this->pdo);
-        $this->cache = [];
+        $this->reset_cache();
         $this->install = false;
+    }
+
+    /**
+     * Discards all cached read results.
+     *
+     * @return void
+     */
+    public function reset_cache()
+    {
+        $this->cache = [];
     }
 
     /**
@@ -1222,12 +1232,9 @@ abstract class DB
  *       Database class
  *
  *  Read results are cached for the lifetime of the object (DB::$cache, filled by
- *  Common_functions::cache_write()), and some of those caches are keyed by the row
- *  they describe rather than by the user they were resolved for - subnet permissions
- *  in particular.  A database object therefore belongs to a single user/session:
- *  never share one instance between users, or one user can be served another user's
- *  cached rows or permission results.  Build a new object per session, or discard
- *  the cache with resetConn().
+ *  Common_functions::cache_write()) and are keyed by the row they describe, not by the
+ *  user they were fetched for: never share one instance between users.
+ *  Build a new one per session.
  */
 class Database_PDO extends DB
 {

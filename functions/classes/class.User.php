@@ -592,6 +592,9 @@ class User extends Common_functions implements User_interface
             $this->Database->updateObject('settings', ['id' => 1, 'maintaneanceMode' => $maintaneance_mode], 'id');
         } catch (Exception $exception) {
         }
+
+        // the settings row is read through the cache
+        $this->cache_reset();
     }
 
     /**
@@ -619,6 +622,9 @@ class User extends Common_functions implements User_interface
             } catch (Exception $e) {
             }
         }
+
+        // the cached subnet rows still carry the old resolveDNS flag
+        $this->cache_reset();
 
         // print that is can be deleted
         $this->Result->show('warning', '$config[resolve_subnets] '._('was migrated to database. It can be deleted from config.php'), false);
@@ -764,6 +770,9 @@ class User extends Common_functions implements User_interface
             return false;
         }
 
+        // user rows are read through the cache by the admin and group pages
+        $this->cache_reset();
+
         return true;
     }
 
@@ -786,6 +795,9 @@ class User extends Common_functions implements User_interface
         } catch (Exception $exception) {
             return false;
         }
+
+        // user rows are read through the cache by the admin and group pages
+        $this->cache_reset();
 
         return true;
     }
@@ -1560,6 +1572,9 @@ class User extends Common_functions implements User_interface
         try {
             $this->Database->insertObject('passkeys', ['user_id' => $this->user->id, 'credentialId' => $credentialId, 'credential' => $credential, 'keyId' => $keyId, 'created' => date('Y-m-d H:i:s')]);
 
+            // passkeys are read through the cache by administration/users
+            $this->cache_reset();
+
             // ok
             return true;
         } catch (Exception $exception) {
@@ -1580,6 +1595,9 @@ class User extends Common_functions implements User_interface
         try {
             $this->Database->updateObject('passkeys', ['id' => $id, 'comment' => $comment]);
 
+            // passkeys are read through the cache by administration/users
+            $this->cache_reset();
+
             return true;
         } catch (Exception $exception) {
             $this->debugging ?: $this->Result->show('danger', _('Database error: ').$exception->getMessage(), false);
@@ -1598,6 +1616,9 @@ class User extends Common_functions implements User_interface
     {
         try {
             $this->Database->deleteObject('passkeys', $id);
+
+            // passkeys are read through the cache by administration/users
+            $this->cache_reset();
 
             return true;
         } catch (Exception $exception) {
@@ -1618,6 +1639,9 @@ class User extends Common_functions implements User_interface
     {
         try {
             $this->Database->updateObject('passkeys', ['credentialId' => $credentialId, 'credential' => $updated_credential, 'used' => date('Y-m-d H:i:s')], 'credentialId');
+
+            // passkeys are read through the cache by administration/users
+            $this->cache_reset();
 
             // ok
             return true;
@@ -1761,6 +1785,9 @@ class User extends Common_functions implements User_interface
             $this->Result->show('danger', $exception->getMessage(), true);
         }
 
+        // user rows are read through the cache by the admin and group pages
+        $this->cache_reset();
+
         $this->Result->show('success', _('Hi').', '.$this->user->real_name.', '._('your password was updated').". <a class='btn btn-sm btn-default' href='".create_link('dashboard')."'>Dashboard</a>", false);
     }
 
@@ -1813,6 +1840,9 @@ class User extends Common_functions implements User_interface
             return false;
         }
 
+        // user rows are read through the cache by the admin and group pages
+        $this->cache_reset();
+
         // update language
         $this->update_session_language();
 
@@ -1838,6 +1868,9 @@ class User extends Common_functions implements User_interface
 
             return false;
         }
+
+        // user rows are read through the cache by the admin and group pages
+        $this->cache_reset();
 
         // ok, update log table
         return true;
@@ -2098,7 +2131,7 @@ class User extends Common_functions implements User_interface
     }
 
     /**
-     * Get user l2domain access permissions
+     * Get l2domain access permissions for the provided user
      *
      * Result can be the following:
      *     - 0 : no access
@@ -2106,12 +2139,13 @@ class User extends Common_functions implements User_interface
      *     - 2 ; read-write
      *     - 3 : admin
      *
+     * @param  object  $user
      * @param  object  $l2domain
      * @return int
      */
-    public function get_l2domain_permissions($l2domain)
+    private function get_l2domain_permissions($user, $l2domain)
     {
-        if ($this->is_admin(false)) {
+        if ($user->role == 'Administrator') {
             return 3;
         }
 
@@ -2130,27 +2164,40 @@ class User extends Common_functions implements User_interface
             $valid_sections = $l2domain->permissions;
         }
 
-        $cached_item = $this->cache_check('l2domain_permissions', 'id', $valid_sections);
+        // Fetch the bound sections once: their permissions are part of the cache key too.
+        $sections = [];
+        foreach (empty($valid_sections) ? [] : explode(';', (string) $valid_sections) as $id) {
+            $section = $this->fetch_object('sections', 'id', $id);
+            if (is_object($section)) {
+                $sections[$id] = $section;
+            }
+        }
+
+        $section_permissions = [];
+        foreach ($sections as $id => $section) {
+            $section_permissions[] = $id.':'.($section->permissions ?? '');
+        }
+
+        // same as Subnets::check_permission(): the sorted group ids identify the user
+        $groups = array_keys((array) db_json_decode($user->groups ?? null, true));
+        sort($groups);
+
+        $cache_key = $this->cache_key($user->id, $user->role, implode(',', $groups), $valid_sections, implode(';', $section_permissions));
+
+        $cached_item = $this->cache_check('l2domain_permissions', 'id', $cache_key);
         if (is_object($cached_item)) {
             return $cached_item->result;
         }
 
-        if (empty($valid_sections)) {
-            $this->cache_write('l2domain_permissions', 'id', (object) ['id' => $valid_sections, 'result' => 0]);
+        if ($sections === []) {
+            $this->cache_write('l2domain_permissions', 'id', (object) ['id' => $cache_key, 'result' => 0]);
 
             return 0;
         }
 
         $max_permission = 0;
 
-        $ids = explode(';', (string) $valid_sections);
-        foreach ($ids as $id) {
-            $section = $this->fetch_object('sections', 'id', $id);
-
-            if (! is_object($section)) {
-                continue;
-            }
-
+        foreach ($sections as $section) {
             // Get Section permissions
             $sectionP = db_json_decode($section->permissions, true);
 
@@ -2159,12 +2206,9 @@ class User extends Common_functions implements User_interface
                 continue;
             }
 
-            // get all user groups
-            $groups = db_json_decode($this->user->groups, true);
-
             foreach ($sectionP as $sk => $sp) {
                 // check each group if user is in it and if so check for permissions for that group
-                foreach ($groups as $uk => $up) {
+                foreach ($groups as $uk) {
                     if ($uk == $sk) {
                         if ($sp > $max_permission) {
                             $max_permission = $sp;
@@ -2175,7 +2219,7 @@ class User extends Common_functions implements User_interface
         }
 
         // return result
-        $this->cache_write('l2domain_permissions', 'id', (object) ['id' => $valid_sections, 'result' => $max_permission]);
+        $this->cache_write('l2domain_permissions', 'id', (object) ['id' => $cache_key, 'result' => $max_permission]);
 
         return $max_permission;
     }
@@ -2183,16 +2227,17 @@ class User extends Common_functions implements User_interface
     /**
      * Check if user has l2domain permissions for specific access level
      *
+     * @param  object  $user
      * @param  object  $l2domain
      * @param  int  $required_level
      * @param  bool  $die
      * @param  bool  $popup
      * @return bool
      */
-    public function check_l2domain_permissions($l2domain, $required_level = 1, $die = true, $popup = false)
+    public function check_l2domain_permissions($user, $l2domain, $required_level = 1, $die = true, $popup = false)
     {
         // check if valid
-        $valid = $this->get_l2domain_permissions($l2domain) >= $required_level;
+        $valid = $this->get_l2domain_permissions($user, $l2domain) >= $required_level;
         // return or die ?
         if ($die === true && ! $valid) {
             $this->Result->show('danger', _('You do not have permissions to access this object'), true, $popup);

@@ -8,6 +8,7 @@
     Security Fixes:
     ----------------------------
     + Escape vault name and description at render time;
+    + Permission cache shared across users;
 
 == 1.9.4
 
