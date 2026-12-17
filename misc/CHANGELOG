@@ -1,3 +1,10 @@
+
+== 1.9.5
+
+    Bugfixes:
+    ----------------------------
+    + PHP8 compatibility fixes;
+
 == 1.9.4
 
     Bugfixes:
