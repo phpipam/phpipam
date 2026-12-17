@@ -44,6 +44,7 @@
     + AI assisted audit of app/admin and app/tools;
     + Update composer dependencies - fixes 8 PHPMailer advisories;
     + Escape vault name and description at render time;
+    + Permission cache shared across users;
 
 == 1.9.0
 

@@ -76,7 +76,7 @@ if ($vlans === false) {
     foreach ($vlans as $vlan) {
         // Check user has read level permission to vlan l2domain
         $vlan_domain = $Tools->fetch_object('vlanDomains', 'id', $vlan->domainId);
-        if (! $User->check_l2domain_permissions($vlan_domain, 1, false)) {
+        if (! $User->check_l2domain_permissions($User->user, $vlan_domain, 1, false)) {
             continue;
         }
 

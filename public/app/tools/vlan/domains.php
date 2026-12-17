@@ -54,7 +54,7 @@ $User->check_module_permissions('vlan', User::ACCESS_R, true, false);
 <?php
 foreach ($vlan_domains as $domain) {
     // Check user has read level permission to l2domain
-    if (! $User->check_l2domain_permissions($domain, 1, false)) {
+    if (! $User->check_l2domain_permissions($User->user, $domain, 1, false)) {
         continue;
     }
 
