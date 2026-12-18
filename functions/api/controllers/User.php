@@ -263,6 +263,7 @@ class User_controller extends Common_api_functions
         }
 
         // try to authenticate user, it it fails it will fail by itself
+        // (User::authenticate() already refuses disabled accounts)
         $this->User->authenticate($_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW']);
 
         // if token is valid and set extend it, otherwise generate new
@@ -405,7 +406,7 @@ class User_controller extends Common_api_functions
         }
 
         // expired
-        return $this->User->user->token_valid_until >= date('Y-m-d H:is:');
+        return $this->User->user->token_valid_until >= date('Y-m-d H:i:s');
     }
 
     /**
@@ -436,14 +437,20 @@ class User_controller extends Common_api_functions
                     $this->Response->throw_exception(403, 'Invalid token');
                 }
             } else {
-                if (($token = $this->Admin->fetch_object('users', 'token', $_SERVER['HTTP_PHPIPAM_TOKEN'])) === false) {
+                if (($user = $this->Admin->fetch_object('users', 'token', $_SERVER['HTTP_PHPIPAM_TOKEN'])) === false) {
                     $this->Response->throw_exception(403, 'Invalid token');
                 }
 
                 // save token
-                $this->User->user = $token;
-                $this->token = $token->token;
-                $this->token_expires = $token->token_valid_until;
+                $this->User->user = $user;
+                $this->token = $user->token;
+                $this->token_expires = $user->token_valid_until;
+
+                // disabled account - revoke token and refuse access
+                if (($user->disabled ?? 'No') == 'Yes') {
+                    $this->remove_token(false);
+                    $this->Response->throw_exception(403, 'Invalid token');
+                }
 
                 // expired
                 if ($this->validate_token_expiration() === true) {
@@ -466,14 +473,20 @@ class User_controller extends Common_api_functions
         } else {
             // validate and remove token
             // fetch token
-            if (($token = $this->Admin->fetch_object('users', 'token', $_SERVER['HTTP_PHPIPAM_TOKEN'])) === false) {
+            if (($user = $this->Admin->fetch_object('users', 'token', $_SERVER['HTTP_PHPIPAM_TOKEN'])) === false) {
                 $this->Response->throw_exception(401, $this->Response->errors[401]);
             }
 
             // save token
-            $this->User->user = $token;
-            $this->token = $token->token;
-            $this->token_expires = $token->token_valid_until;
+            $this->User->user = $user;
+            $this->token = $user->token;
+            $this->token_expires = $user->token_valid_until;
+
+            // disabled account - revoke token and refuse access
+            if (($user->disabled ?? 'No') == 'Yes') {
+                $this->remove_token(false);
+                $this->Response->throw_exception(401, $this->Response->errors[401]);
+            }
 
             // expired
             if ($this->validate_token_expiration() === true) {
@@ -555,9 +568,10 @@ class User_controller extends Common_api_functions
     /**
      * Removes users token
      *
+     * @param  bool  $fatal  report a failure to the client (default: true)
      * @return void
      */
-    private function remove_token()
+    private function remove_token($fatal = true)
     {
         // set token values
         $values = [
@@ -567,7 +581,10 @@ class User_controller extends Common_api_functions
         ];
         // save token to database
         if (! $this->Admin->object_modify('users', 'edit', 'id', $values)) {
-            $this->Response->throw_exception(500, 'Failed to remove token');
+            // access is already refused for disabled accounts, do not mask that with a write failure
+            if ($fatal === true) {
+                $this->Response->throw_exception(500, 'Failed to remove token');
+            }
         }
     }
 
