@@ -45,6 +45,7 @@
     + Update composer dependencies - fixes 8 PHPMailer advisories;
     + Escape vault name and description at render time;
     + Permission cache shared across users;
+    + Revoke and refuse API tokens for disabled accounts;
 
 == 1.9.0
 
