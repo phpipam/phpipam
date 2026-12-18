@@ -12,9 +12,9 @@ $requiredExt = ['session', 'sockets', 'filter', 'openssl', 'gmp', 'json', 'gette
 $requiredFns = ['simplexml_load_string'];
 // Required composer packages
 $requiredPks = [
+    'altcha-org/altcha',
     'bacon/bacon-qr-code',
     'dapphp/radius',
-    'dapphp/securimage',
     'erusev/parsedown',
     'firehed/cbor',
     'firehed/webauthn',

@@ -62,7 +62,11 @@ $('form#login').submit(function() {
             else 												 { setTimeout(loginRedirect, 1000);	}
         }
         else {
-	        hideSpinner();
+            // a proof-of-work challenge is spent on the attempt that failed, so clear it and let the
+            // user solve a new one before retrying
+            var challenge = $('altcha-widget').get(0);
+            if (challenge && typeof challenge.reset === 'function') { challenge.reset(); }
+            hideSpinner();
         }
     });
     return false;

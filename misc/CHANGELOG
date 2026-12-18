@@ -19,12 +19,12 @@
     ----------------------------
     + Minimum PHP version raised to 8.3.0;
     + Vendored jQuery updated to 3.8.0 and Leaflet to 1.9.4;
+    + Login CAPTCHA replaced by an ALTCHA proof-of-work challenge;
     + Add vendormacs.json update script to functions/scripts;
     + Active Directory authentication SSL/TLS and port validation;
 
     Security Fixes:
     ----------------------------
-    + Prevent re-use of CAPTCHA codes;
     + HTTP authentication fixes;
     + Multiple XSS fixes;
     + Tools modules (customers, locations, NAT) no longer disclose subnets and addresses from sections the user has no access to;

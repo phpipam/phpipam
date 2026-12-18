@@ -27,17 +27,14 @@
     </div>
 
     <?php
-    // do we need captcha?
+    // do we need a proof-of-work challenge?
     $cnt = $User->block_check_ip();
-        if ($cnt > 4) {
+        if ($cnt !== false && $cnt >= $User->blocklimit) {
             ?>
-    <!-- captcha -->
-    <div class="col-xs-12"><strong><?php print _('Security code'); ?></strong></div>
+    <!-- security challenge -->
+    <div class="col-xs-12"><strong><?php print _('Security challenge'); ?></strong></div>
     <div class="col-xs-12">
-        <input id="validate_captcha" type="text" name="captcha" class="login form-control input-sm col-xs-12">
-    </div>
-    <div class="col-xs-12">
-        <img src="<?php print $url.BASE; ?>app/login/captchashow.php" alt="<?php print _('CAPTCHA image'); ?>" class="imgcaptcha" align="captcha">
+        <altcha-widget challenge="<?php print $url.BASE; ?>app/login/altcha-challenge.php" auto="onload" theme="aqua"></altcha-widget>
     </div>
     <?php } ?>
 

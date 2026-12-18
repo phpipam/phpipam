@@ -61,6 +61,11 @@ if (@$config['requests_public'] === false) {
     <script src="js/login.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
     <script src="js/bootstrap.min.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
     <script src="js/bootstrap.custom.js?v=<?php print SCRIPT_PREFIX; ?>"></script>
+    <?php if (($cnt = $User->block_check_ip()) !== false && $cnt >= $User->blocklimit) { ?>
+    <!-- proof-of-work security challenge widget -->
+    <link rel="stylesheet" type="text/css" href="css/altcha-aqua-3.9.0.min.css?v=<?php print SCRIPT_PREFIX; ?>">
+    <script src="js/altcha-3.9.0.min.js?v=<?php print SCRIPT_PREFIX; ?>" type="module"></script>
+    <?php } ?>
     <script>
     $(document).ready(function(){
          if ($("[rel=tooltip]").length) { $("[rel=tooltip]").tooltip(); }

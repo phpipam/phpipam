@@ -81,6 +81,7 @@ require_once __DIR__.'/classes/class.SubnetsMasterDropDown.php'; // Class for ge
 require_once __DIR__.'/classes/class.Devtype.php';               // Class for devtype
 require_once __DIR__.'/classes/class.Devices.php';               // Class for devices
 require_once __DIR__.'/classes/class.Crypto.php';                // Class for crypto
+require_once __DIR__.'/classes/class.Altcha.php';                // Class for login PoW challenge
 require_once __DIR__.'/classes/class.Password_check.php';        // Class for password check
 require_once __DIR__.'/classes/class.Session_DB.php';            // Class for storing sessions to database
 require_once __DIR__.'/classes/class.LockForUpdate.php';         // Class for MySQL row locking
@@ -103,12 +104,6 @@ if (file_exists(__DIR__.'/../vendor/autoload.php')) {
     }
 
     set_error_handler($old_handler, E_ALL);
-}
-
-// Allow dynamic properties for Securimage class
-if (class_exists(Securimage::class)) {
-    #[AllowDynamicProperties]
-    final class SecurimagePHP8 extends Securimage {}
 }
 
 // create default GET parameters

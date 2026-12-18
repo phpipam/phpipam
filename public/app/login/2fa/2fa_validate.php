@@ -32,8 +32,8 @@ else {
     // check failed table
     $cnt = $User->block_check_ip();
 
-    // check for failed logins and captcha
-    if ($User->blocklimit > $cnt) {
+    // check for failed logins
+    if ($cnt === false || $cnt < $User->blocklimit) {
         // init class
         $ga = new Google2FA;
         // validate
