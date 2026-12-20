@@ -24,6 +24,7 @@ $slaves = (bool) $Subnets->has_slaves($subnet['id']);                           
 // if subnet is requested but is folder redirect
 if ($subnet['isFolder'] == 1) {
     header('Location: '.create_link('folder', $GET->section, $GET->subnetId));
+    exit();
 }
 
 // permissions

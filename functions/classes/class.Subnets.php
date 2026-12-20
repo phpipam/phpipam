@@ -83,6 +83,20 @@ class Subnets extends Common_functions
     private $gmp_bitmasks;
 
     /**
+     * Highest address of the IPv4 address space - (2^32 - 1)
+     *
+     * @var string
+     */
+    const MAX_DECIMAL_IPv4 = '4294967295';
+
+    /**
+     * Highest address of the IPv6 address space - (2^128 - 1)
+     *
+     * @var string
+     */
+    const MAX_DECIMAL_IPv6 = '340282366920938463463374607431768211455';
+
+    /**
      * __construct function
      */
     public function __construct(Database_PDO $database)
@@ -780,11 +794,11 @@ class Subnets extends Common_functions
      */
     public function fetch_all_subnets_search($type = 'IPv4')
     {
-        // set query (4294967295 = 255.255.255.255)
+        // set query (Subnets::MAX_DECIMAL_IPv4 = 255.255.255.255)
         if ($type == 'IPv4') {
-            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) <= 4294967295;';
+            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) <= '.self::MAX_DECIMAL_IPv4.';';
         } else {
-            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) >  4294967295;';
+            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) >  '.self::MAX_DECIMAL_IPv4.';';
         }
 
         // fetch
@@ -939,7 +953,7 @@ class Subnets extends Common_functions
         // Exclude subnets with children
         $query = "SELECT s.id, s.subnet, s.sectionId, s.mask, s.resolveDNS, s.nameserverId FROM subnets AS s
 				LEFT JOIN subnets AS child ON child.masterSubnetId = s.id
-				WHERE s.scanAgent = ? AND s.$discoverytype = 1 AND s.isFolder = 0 AND s.mask > 0 AND s.subnet < 4294967296 AND child.id IS NULL;";
+				WHERE s.scanAgent = ? AND s.$discoverytype = 1 AND s.isFolder = 0 AND s.mask > 0 AND s.subnet <= ".self::MAX_DECIMAL_IPv4.' AND child.id IS NULL;';
         try {
             $subnets = $this->Database->getObjectsQuery('subnets', $query, [$agentId]);
         } catch (Exception $exception) {
@@ -1742,6 +1756,11 @@ class Subnets extends Common_functions
         $range_start = $this->decimal_network_address($subnet->subnet, $subnet->mask);
         $range_end = $this->decimal_broadcast_address($subnet->subnet, $subnet->mask);
 
+        // folders have no address space
+        if ($range_start === false || $range_end === false) {
+            return [false, false];
+        }
+
         // Exclude network and bcast addresses if not a pool
         if ($this->has_network_broadcast($subnet)) {
             $range_start = gmp_strval(gmp_add($range_start, 1));
@@ -1765,7 +1784,7 @@ class Subnets extends Common_functions
         if (property_exists($subnet, 'subnet') && property_exists($subnet, 'mask')) {
             [$ip, $subnet_end] = $this->subnet_boundaries($subnet);
 
-            while (gmp_cmp($ip, $subnet_end) <= 0) {
+            while ($ip !== false && gmp_cmp($ip, $subnet_end) <= 0) {
                 $ips[] = $ip;
                 $ip = gmp_strval(gmp_add($ip, 1));
             }
@@ -1967,11 +1986,18 @@ class Subnets extends Common_functions
      */
     public function decimal_network_address($decimalIP, $mask)
     {
-        if ($decimalIP === false) {
+        if (! is_numeric($decimalIP) || ! is_numeric($mask) || (string) (int) $mask !== (string) $mask) {
             return false;
         }
 
-        $type = ($decimalIP <= 4294967295 && $mask <= 32) ? 'IPv4' : 'IPv6';
+        $type = $decimalIP <= self::MAX_DECIMAL_IPv4 ? 'IPv4' : 'IPv6';
+        $max_mask = $type == 'IPv4' ? 32 : 128;
+        $max_address = $type == 'IPv4' ? self::MAX_DECIMAL_IPv4 : self::MAX_DECIMAL_IPv6;
+
+        if ($mask < 0 || $mask > $max_mask || (gmp_cmp($decimalIP, 0) < 0) || (gmp_cmp($decimalIP, $max_address) > 0) || ! isset($this->gmp_bitmasks[$type][$mask])) {
+            return false;
+        }
+
         // Calculate network address (decimal) by clearing the /mask bits
         $network_address = gmp_and($decimalIP, $this->gmp_bitmasks[$type][$mask]['network']);
 
@@ -1987,11 +2013,18 @@ class Subnets extends Common_functions
      */
     public function decimal_broadcast_address($decimalIP, $mask)
     {
-        if ($decimalIP === false) {
+        if (! is_numeric($decimalIP) || ! is_numeric($mask) || (string) (int) $mask !== (string) $mask) {
             return false;
         }
 
-        $type = ($decimalIP <= 4294967295 && $mask <= 32) ? 'IPv4' : 'IPv6';
+        $type = $decimalIP <= self::MAX_DECIMAL_IPv4 ? 'IPv4' : 'IPv6';
+        $max_mask = $type == 'IPv4' ? 32 : 128;
+        $max_address = $type == 'IPv4' ? self::MAX_DECIMAL_IPv4 : self::MAX_DECIMAL_IPv6;
+
+        if ($mask < 0 || $mask > $max_mask || (gmp_cmp($decimalIP, 0) < 0) || (gmp_cmp($decimalIP, $max_address) > 0) || ! isset($this->gmp_bitmasks[$type][$mask])) {
+            return false;
+        }
+
         // Calculate broadcast address (decimal) by setting the /mask bits
         $network_broadcast = gmp_or($decimalIP, $this->gmp_bitmasks[$type][$mask]['broadcast']);
 
@@ -2008,7 +2041,7 @@ class Subnets extends Common_functions
     {
         $subnet = (object) $subnet;
 
-        $type = ($subnet->subnet <= 4294967295 && $subnet->mask <= 32) ? 'IPv4' : 'IPv6';
+        $type = ($subnet->subnet <= self::MAX_DECIMAL_IPv4 && $subnet->mask <= 32) ? 'IPv4' : 'IPv6';
 
         if (($type == 'IPv4' && $subnet->mask >= 31) || $type == 'IPv6') {
             return false;
@@ -2016,6 +2049,10 @@ class Subnets extends Common_functions
 
         $network = $this->decimal_network_address($subnet->subnet, $subnet->mask);
         $broadcast = $this->decimal_broadcast_address($subnet->subnet, $subnet->mask);
+
+        if ($network === false || $broadcast === false) {
+            return false;
+        }
 
         $query = 'SELECT COUNT(*) AS cnt FROM `ipaddresses` WHERE `subnetId` = ? AND (`ip_addr` = ? or `ip_addr` = ?);';
 
@@ -2047,6 +2084,11 @@ class Subnets extends Common_functions
         // Get subnet ranges
         $min_address = $this->decimal_network_address($subnet->subnet, $subnet->mask);
         $max_address = $this->decimal_broadcast_address($subnet->subnet, $subnet->mask);
+
+        // folders have no address range
+        if ($min_address === false || $max_address === false) {
+            return false;
+        }
 
         if ($this->has_network_broadcast($subnet)) {
             $min_address = gmp_strval(gmp_add($min_address, 1));
@@ -2099,12 +2141,31 @@ class Subnets extends Common_functions
         $max_mask = ($type == 'IPv4') ? 32 : 128;
 
         // here we use range split/exclusion algorithm to find final list of networks a whole lot of times faster
+        $start = $this->decimal_network_address($masterSubnet->subnet, $masterSubnet->mask);
+        $end = $this->decimal_broadcast_address($masterSubnet->subnet, $masterSubnet->mask);
+
+        // folders have no address range
+        if ($start === false || $end === false) {
+            return [
+                'subnet' => $masterSubnet->subnet,
+                'mask' => $masterSubnet->mask,
+                'type' => $type,
+                'max_search_mask' => $max_mask,
+                'freeranges' => []];
+        }
+
         $ranges = [[
-            'start' => $this->decimal_network_address($masterSubnet->subnet, $masterSubnet->mask),
-            'end' => $this->decimal_broadcast_address($masterSubnet->subnet, $masterSubnet->mask)]];
+            'start' => $start,
+            'end' => $end]];
         foreach ($subnets as $excl) {
             $estart = $this->decimal_network_address($excl->subnet, $excl->mask);
             $eend = $this->decimal_broadcast_address($excl->subnet, $excl->mask);
+
+            // folder slaves have no address range
+            if ($estart === false || $eend === false) {
+                continue;
+            }
+
             foreach ($ranges as $rid => $range) {
                 if ((gmp_cmp($estart, $range['end']) > 0) || (gmp_cmp($eend, $range['start']) < 0)) {
                     continue;
@@ -3187,6 +3248,11 @@ class Subnets extends Common_functions
      */
     public function is_multicast($address)
     {
+        // folders have no address at all
+        if ($address === null || $address === '') {
+            return false;
+        }
+
         // IPv4
         if ($this->identify_address($address) == 'IPv4') {
             // transform to decimal

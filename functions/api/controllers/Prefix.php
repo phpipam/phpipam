@@ -691,9 +691,9 @@ class Prefix_controller extends Common_api_functions
     {
         // set limit base on type
         if ($this->address_type == 'IPv4') {
-            $limit = ' and CAST(`subnet` AS UNSIGNED) <= 4294967295';
+            $limit = ' and CAST(`subnet` AS UNSIGNED) <= '.Subnets::MAX_DECIMAL_IPv4;
         } elseif ($this->address_type == 'IPv6') {
-            $limit = ' and CAST(`subnet` AS UNSIGNED) >  4294967295';
+            $limit = ' and CAST(`subnet` AS UNSIGNED) >  '.Subnets::MAX_DECIMAL_IPv4;
         } else {
             $limit = '';
         }

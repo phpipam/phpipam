@@ -136,9 +136,9 @@ class FirewallZones extends Common_functions
                     return $this->Result->show('danger', _('Maximum zone name length reached! Consider to change your settings in order to generate larger zone names.'), true);
                 }
             } elseif ($zoneGenerator == 1) {
-                // the highest convertable integer value for dechex() is 4294967295!
-                if ($zoneName > 4294967295) {
-                    return $this->Result->show('danger', _('The maximum convertable value is reached. Consider to switch to decimal or text mode and change the zone name length value.'), true);
+                // the highest convertable integer value for dechex() is Subnets::MAX_DECIMAL_IPv4!
+                if ($zoneName > Subnets::MAX_DECIMAL_IPv4) {
+                    return $this->Result->die('danger', _('The maximum convertable value is reached. Consider to switch to decimal or text mode and change the zone name length value.'));
                 }
 
                 if (strlen(dechex($zoneName)) > $zoneLength) {

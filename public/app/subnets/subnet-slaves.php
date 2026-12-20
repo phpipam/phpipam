@@ -66,7 +66,10 @@ foreach ($slave_subnets as $slave_subnet) {
     $slave_subnet = (array) $slave_subnet;
 
     // if first check for free space if permitted
-    if ($User->user->hideFreeRange != 1) {
+    // folders have no address range, so get_network_boundaries() returns false and there is no free space to print
+    $master_boundaries = $subnet_detailed;
+    $slave_boundaries = $Subnets->get_network_boundaries($slave_subnet['subnet'], $slave_subnet['mask']);
+    if (($User->user->hideFreeRange ?? 0) != 1 && $master_boundaries !== false && $slave_boundaries !== false) {
         if ($m == 0) {
             // if master start != first slave start print free space
             if ($subnet['subnet'] != $slave_subnet['subnet']) {
@@ -180,22 +183,21 @@ foreach ($slave_subnets as $slave_subnet) {
     print '</tr>'."\n";
 
     // check if some free space between this and next subnet
-    if ($User->user->hideFreeRange != 1) {
-        if (isset($slave_subnets[$m + 1])) {
+    if (($User->user->hideFreeRange ?? 0) != 1 && $slave_boundaries !== false && isset($slave_subnets[$m + 1])) {
+        $next_slave = $slave_subnets[$m + 1];
+        $next_slave_boundaries = $Subnets->get_network_boundaries($next_slave->subnet, $next_slave->mask);
+        if ($next_slave_boundaries !== false && is_numeric($next_slave->subnet)) {
             // set max host > (bcast) from current slave
-            $current_slave_details = $Subnets->get_network_boundaries($slave_subnet['subnet'], $slave_subnet['mask']);
-            $current_slave_bcast = $Subnets->transform_to_decimal($current_slave_details['broadcast']);
-            // calculate next slave
-            $next_slave_subnet = $slave_subnets[$m + 1]->subnet;
+            $current_slave_bcast = $Subnets->transform_to_decimal($slave_boundaries['broadcast']);
             // calculate diff
-            $diff = gmp_strval(gmp_sub($next_slave_subnet, $current_slave_bcast));
+            $diff = gmp_strval(gmp_sub($next_slave->subnet, $current_slave_bcast));
 
             // if diff print free space
             if ($diff > 1) {
                 print "<tr class='success'>";
                 print '	<td></td>';
                 print "	<td class='small description'><a href='#' data-sectionId='$section[id]' data-masterSubnetId='$subnet[id]' class='btn btn-sm btn-default createfromfree' data-cidr='".$Subnets->get_first_possible_subnet($Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))), $diff, false)."'><i class='fa fa-plus'></i></a> "._('Free space').'</td>';
-                print "	<td colspan='$colspan_subnets'>".$Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))).' - '.$Subnets->transform_to_dotted(gmp_strval(gmp_sub($next_slave_subnet, 1))).' ( '.gmp_strval(gmp_sub($diff, 1)).' )</td>';
+                print "	<td colspan='$colspan_subnets'>".$Subnets->transform_to_dotted(gmp_strval(gmp_add($current_slave_bcast, 1))).' - '.$Subnets->transform_to_dotted(gmp_strval(gmp_sub($next_slave->subnet, 1))).' ( '.gmp_strval(gmp_sub($diff, 1)).' )</td>';
                 print '</tr>';
             }
         }
@@ -205,7 +207,7 @@ foreach ($slave_subnets as $slave_subnet) {
     $m++;
 
     // if last check for free space
-    if ($User->user->hideFreeRange != 1) {
+    if (($User->user->hideFreeRange ?? 0) != 1 && $master_boundaries !== false && $slave_boundaries !== false) {
         if ($m == count($slave_subnets)) {
             // top subnet limit
             //
@@ -215,11 +217,10 @@ foreach ($slave_subnets as $slave_subnet) {
             // $calculate -> last slave subnet calculations
 
             // set max host > (bcast) from master
-            $max_host = $Subnets->transform_to_decimal($subnet_detailed['broadcast']);
+            $max_host = $Subnets->transform_to_decimal($master_boundaries['broadcast']);
 
             // set max host of subnet
-            $slave_details = $Subnets->get_network_boundaries($slave_subnets[$m - 1]->subnet, $slave_subnets[$m - 1]->mask);
-            $max_last_slave = $Subnets->transform_to_decimal($slave_details['broadcast']);
+            $max_last_slave = $Subnets->transform_to_decimal($slave_boundaries['broadcast']);
 
             // if slave stop < master stop print free space
             if ($max_host > $max_last_slave) {

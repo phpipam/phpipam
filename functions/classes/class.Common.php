@@ -835,8 +835,8 @@ class Common_functions
 
         // numeric representation
         if (is_numeric($address)) {
-            if ($address <= 4294967295) {
-                return 'IPv4'; // 4294967295 = '255.255.255.255'
+            if ($address <= Subnets::MAX_DECIMAL_IPv4) {
+                return 'IPv4'; // Subnets::MAX_DECIMAL_IPv4 = '255.255.255.255'
             }
 
             return 'IPv6';
