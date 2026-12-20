@@ -213,7 +213,9 @@ class Common_functions
             return false;
         }
 
-        $cached_item = $this->cache_check('fetch_all_objects', 'id', "t=$table f=$sortField o=$sortAsc");
+        $cache_key = $this->cache_key($table, $sortField, $sortAsc);
+
+        $cached_item = $this->cache_check('fetch_all_objects', 'id', $cache_key);
         if (is_object($cached_item)) {
             return $cached_item->result;
         }
@@ -236,7 +238,7 @@ class Common_functions
 
         // result
         $result = (is_array($res) && $res != []) ? $res : false;
-        $this->cache_write('fetch_all_objects', 'id', (object) ['id' => "t=$table f=$sortField o=$sortAsc", 'result' => $result]);
+        $this->cache_write('fetch_all_objects', 'id', (object) ['id' => $cache_key, 'result' => $result]);
 
         return $result;
     }
@@ -396,7 +398,9 @@ class Common_functions
 
         $tableName = $this->Database->escape($tableName);
 
-        $cached_item = $this->cache_check('getTableSchemaByField', 'id', "t=$tableName");
+        $cache_key = $this->cache_key($tableName);
+
+        $cached_item = $this->cache_check('getTableSchemaByField', 'id', $cache_key);
         if (is_object($cached_item)) {
             return $cached_item->result;
         }
@@ -416,7 +420,7 @@ class Common_functions
             }
         }
 
-        $this->cache_write('getTableSchemaByField', 'id', (object) ['id' => "t=$tableName", 'result' => $results]);
+        $this->cache_write('getTableSchemaByField', 'id', (object) ['id' => $cache_key, 'result' => $results]);
 
         return $results;
     }
@@ -508,6 +512,31 @@ class Common_functions
     }
 
     /**
+     * Discard every cached read result.
+     *
+     * @return void
+     */
+    public function cache_reset()
+    {
+        if (is_object($this->Database)) {
+            $this->Database->reset_cache();
+        }
+    }
+
+    /**
+     * Build a cache key from the values a cached result was derived from.
+     *
+     * @param  mixed  $parts
+     * @return string
+     */
+    protected function cache_key(...$parts)
+    {
+        $key = (string) json_encode($parts);
+
+        return openssl_digest($key, 'sha256', false);
+    }
+
+    /**
      * Write result to cache.
      *
      * @param  string  $table
@@ -536,11 +565,6 @@ class Common_functions
 
         $id = $object->{$identifier};
         if (is_null($id)) {
-            return;
-        }
-
-        // already set
-        if (isset($this->Database->cache[$table][$identifier][$id])) {
             return;
         }
 
@@ -811,8 +835,8 @@ class Common_functions
 
         // numeric representation
         if (is_numeric($address)) {
-            if ($address <= 4294967295) {
-                return 'IPv4'; // 4294967295 = '255.255.255.255'
+            if ($address <= Subnets::MAX_DECIMAL_IPv4) {
+                return 'IPv4'; // Subnets::MAX_DECIMAL_IPv4 = '255.255.255.255'
             }
 
             return 'IPv6';

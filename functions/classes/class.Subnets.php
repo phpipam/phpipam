@@ -51,7 +51,7 @@ class Subnets extends Common_functions
      *
      * (default value: false)
      *
-     * @var object
+     * @var Addresses
      */
     protected $Addresses = false;
 
@@ -60,9 +60,18 @@ class Subnets extends Common_functions
      *
      * (default value: false)
      *
-     * @var object
+     * @var Subnets
      */
     protected $Subnets = false;
+
+    /**
+     * Sections class
+     *
+     * (default value: false)
+     *
+     * @var Sections
+     */
+    protected $Sections = false;
 
     /**
      * Subnets network bit masking array
@@ -72,6 +81,20 @@ class Subnets extends Common_functions
      * @var array
      */
     private $gmp_bitmasks;
+
+    /**
+     * Highest address of the IPv4 address space - (2^32 - 1)
+     *
+     * @var string
+     */
+    const MAX_DECIMAL_IPv4 = '4294967295';
+
+    /**
+     * Highest address of the IPv6 address space - (2^128 - 1)
+     *
+     * @var string
+     */
+    const MAX_DECIMAL_IPv6 = '340282366920938463463374607431768211455';
 
     /**
      * __construct function
@@ -257,6 +280,9 @@ class Subnets extends Common_functions
         // save id
         $this->lastInsertId = $this->Database->lastInsertId();
         $values['id'] = $this->lastInsertId;
+
+        // a new subnet changes the usage of its master
+        $this->cache_reset();
         // ok
         $this->Log->write(_('Subnet creation'), _('New subnet created').'.<hr>'.$this->array_to_log($this->reformat_empty_array_fields($values, 'NULL')), 0);
         // write changelog
@@ -302,6 +328,9 @@ class Subnets extends Common_functions
         // save ID
         $this->lastInsertId = $this->Database->lastInsertId();
 
+        // the cached copy of this subnet and the usage of it and its masters are now stale
+        $this->cache_reset();
+
         // changelog
         if ($mail_changelog) {
             $this->Log->write_changelog('subnet', 'edit', 'success', $old_subnet, $values);
@@ -317,9 +346,10 @@ class Subnets extends Common_functions
      * Deletes subnet and truncates all IP addresses in that subnet
      *
      * @param  mixed  $id
+     * @param  bool  $reset_cache  drop the read cache when done
      * @return bool
      */
-    private function subnet_delete($id)
+    private function subnet_delete($id, $reset_cache = true)
     {
         // save old values
         $old_subnet = $this->fetch_subnet(null, $id);
@@ -330,13 +360,13 @@ class Subnets extends Common_functions
         $this->remove_subnet_slaves_master($id);
         if (is_array($this->slaves)) {
             foreach ($this->slaves as $slaveId) {
-                $this->subnet_truncate($id);
-                $this->subnet_delete($slaveId);
+                // each slave truncates its own addresses as it is deleted
+                $this->subnet_delete($slaveId, false);
             }
         }
 
         // truncate own subnet
-        $this->subnet_truncate($id);
+        $this->subnet_truncate($id, false);
 
         // delete subnet
         try {
@@ -345,11 +375,19 @@ class Subnets extends Common_functions
             $this->Log->write(_('Subnet delete'), _('Failed to delete subnet').' '.$old_subnet->name.'.<hr>'.$exception->getMessage(), 2);
             $this->Result->show('danger', _('Error: ').$exception->getMessage(), false);
 
+            // the addresses of this subnet are already gone
+            $this->cache_reset();
+
             return false;
         }
 
         // remove from NAT
         $this->remove_subnet_nat_items($id, true);
+
+        // the subnet and everything counted from it is gone
+        if ($reset_cache) {
+            $this->cache_reset();
+        }
 
         // write changelog
         $this->Log->write_changelog('subnet', 'delete', 'success', $old_subnet, []);
@@ -363,9 +401,10 @@ class Subnets extends Common_functions
      * Truncate specified subnet (delete all IP addresses in that subnet)
      *
      * @param  int  $subnetId
+     * @param  bool  $reset_cache  drop the read cache when done
      * @return bool
      */
-    public function subnet_truncate($subnetId)
+    public function subnet_truncate($subnetId, $reset_cache = true)
     {
         // save old values
         $old_subnet = $this->fetch_subnet(null, $subnetId);
@@ -380,6 +419,11 @@ class Subnets extends Common_functions
         }
 
         $this->Log->write(_('Subnet truncate'), _('Subnet').' '.$describe.' '._('truncated'), 0);
+
+        // every address of this subnet is gone
+        if ($reset_cache) {
+            $this->cache_reset();
+        }
 
         return true;
     }
@@ -408,6 +452,9 @@ class Subnets extends Common_functions
 
         // ok
         $this->Log->write(_('Subnet resize'), _('Subnet').' '.$old_subnet->description.' '._('id').' '.$old_subnet->id.' '._('resized').'.<hr>'.$this->array_to_log(['id' => $subnetId, 'mask' => $mask]), 0);
+
+        // the size of this subnet and of its masters changed
+        $this->cache_reset();
 
         return true;
     }
@@ -747,11 +794,11 @@ class Subnets extends Common_functions
      */
     public function fetch_all_subnets_search($type = 'IPv4')
     {
-        // set query (4294967295 = 255.255.255.255)
+        // set query (Subnets::MAX_DECIMAL_IPv4 = 255.255.255.255)
         if ($type == 'IPv4') {
-            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) <= 4294967295;';
+            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) <= '.self::MAX_DECIMAL_IPv4.';';
         } else {
-            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) >  4294967295;';
+            $query = 'SELECT `id`,`subnet`,`mask` FROM `subnets` where CAST(`subnet` AS UNSIGNED) >  '.self::MAX_DECIMAL_IPv4.';';
         }
 
         // fetch
@@ -906,7 +953,7 @@ class Subnets extends Common_functions
         // Exclude subnets with children
         $query = "SELECT s.id, s.subnet, s.sectionId, s.mask, s.resolveDNS, s.nameserverId FROM subnets AS s
 				LEFT JOIN subnets AS child ON child.masterSubnetId = s.id
-				WHERE s.scanAgent = ? AND s.$discoverytype = 1 AND s.isFolder = 0 AND s.mask > 0 AND s.subnet < 4294967296 AND child.id IS NULL;";
+				WHERE s.scanAgent = ? AND s.$discoverytype = 1 AND s.isFolder = 0 AND s.mask > 0 AND s.subnet <= ".self::MAX_DECIMAL_IPv4.' AND child.id IS NULL;';
         try {
             $subnets = $this->Database->getObjectsQuery('subnets', $query, [$agentId]);
         } catch (Exception $exception) {
@@ -1240,9 +1287,17 @@ class Subnets extends Common_functions
             return false;
         }
 
-        $cnt = $this->count_database_objects('subnets', 'masterSubnetId', $subnetId);
+        $cached_item = $this->cache_check('fn_has_slaves', 'id', $subnetId);
+        if (is_object($cached_item)) {
+            return $cached_item->result;
+        }
 
-        return $cnt != 0;
+        $cnt = $this->count_database_objects('subnets', 'masterSubnetId', $subnetId);
+        $out = $cnt != 0;
+
+        $this->cache_write('fn_has_slaves', 'id', (object) ['id' => $subnetId, 'result' => $out]);
+
+        return $out;
     }
 
     /**
@@ -1444,7 +1499,9 @@ class Subnets extends Common_functions
             return $cached_item->result;
         }
 
-        if ($this->has_slaves($subnet->id)) {
+        $has_slaves = $this->has_slaves($subnet->id);
+
+        if ($has_slaves) {
             [$iptags, $leaf_nodes, $full_nodes] = $this->calculate_subnet_usage_stats_recursive($subnet);
         } else {
             [$iptags, $leaf_nodes, $full_nodes] = $this->calculate_subnet_usage_stats_single($subnet);
@@ -1465,11 +1522,11 @@ class Subnets extends Common_functions
         //  Known Issues:
         //  - IPs assigned to network/broadcast in isPool=0 subnets are double counted [Won't fix, too complex/slow to handle]
         //
-        if (count($leaf_nodes) > 0 || count($full_nodes) > 0) {
-            $subnet->isPool = true;
-        }
 
-        $max_hosts = $this->max_hosts($subnet);
+        $is_pool = ! empty($subnet->isPool) || $has_slaves || count($leaf_nodes) > 0 || count($full_nodes) > 0;
+
+        // max_hosts() honours isPool, so hand it the flag instead of mutating $subnet
+        $max_hosts = $this->max_hosts((object) array_merge((array) $subnet, ['isPool' => $is_pool]));
 
         // percentages are derived from the address space of the subnet itself ; a folder
         // (or any other record without a netmask) has none, so they are all reported as 0
@@ -1699,6 +1756,11 @@ class Subnets extends Common_functions
         $range_start = $this->decimal_network_address($subnet->subnet, $subnet->mask);
         $range_end = $this->decimal_broadcast_address($subnet->subnet, $subnet->mask);
 
+        // folders have no address space
+        if ($range_start === false || $range_end === false) {
+            return [false, false];
+        }
+
         // Exclude network and bcast addresses if not a pool
         if ($this->has_network_broadcast($subnet)) {
             $range_start = gmp_strval(gmp_add($range_start, 1));
@@ -1722,7 +1784,7 @@ class Subnets extends Common_functions
         if (property_exists($subnet, 'subnet') && property_exists($subnet, 'mask')) {
             [$ip, $subnet_end] = $this->subnet_boundaries($subnet);
 
-            while (gmp_cmp($ip, $subnet_end) <= 0) {
+            while ($ip !== false && gmp_cmp($ip, $subnet_end) <= 0) {
                 $ips[] = $ip;
                 $ip = gmp_strval(gmp_add($ip, 1));
             }
@@ -1924,11 +1986,18 @@ class Subnets extends Common_functions
      */
     public function decimal_network_address($decimalIP, $mask)
     {
-        if ($decimalIP === false) {
+        if (! is_numeric($decimalIP) || ! is_numeric($mask) || (string) (int) $mask !== (string) $mask) {
             return false;
         }
 
-        $type = ($decimalIP <= 4294967295 && $mask <= 32) ? 'IPv4' : 'IPv6';
+        $type = $decimalIP <= self::MAX_DECIMAL_IPv4 ? 'IPv4' : 'IPv6';
+        $max_mask = $type == 'IPv4' ? 32 : 128;
+        $max_address = $type == 'IPv4' ? self::MAX_DECIMAL_IPv4 : self::MAX_DECIMAL_IPv6;
+
+        if ($mask < 0 || $mask > $max_mask || (gmp_cmp($decimalIP, 0) < 0) || (gmp_cmp($decimalIP, $max_address) > 0) || ! isset($this->gmp_bitmasks[$type][$mask])) {
+            return false;
+        }
+
         // Calculate network address (decimal) by clearing the /mask bits
         $network_address = gmp_and($decimalIP, $this->gmp_bitmasks[$type][$mask]['network']);
 
@@ -1944,11 +2013,18 @@ class Subnets extends Common_functions
      */
     public function decimal_broadcast_address($decimalIP, $mask)
     {
-        if ($decimalIP === false) {
+        if (! is_numeric($decimalIP) || ! is_numeric($mask) || (string) (int) $mask !== (string) $mask) {
             return false;
         }
 
-        $type = ($decimalIP <= 4294967295 && $mask <= 32) ? 'IPv4' : 'IPv6';
+        $type = $decimalIP <= self::MAX_DECIMAL_IPv4 ? 'IPv4' : 'IPv6';
+        $max_mask = $type == 'IPv4' ? 32 : 128;
+        $max_address = $type == 'IPv4' ? self::MAX_DECIMAL_IPv4 : self::MAX_DECIMAL_IPv6;
+
+        if ($mask < 0 || $mask > $max_mask || (gmp_cmp($decimalIP, 0) < 0) || (gmp_cmp($decimalIP, $max_address) > 0) || ! isset($this->gmp_bitmasks[$type][$mask])) {
+            return false;
+        }
+
         // Calculate broadcast address (decimal) by setting the /mask bits
         $network_broadcast = gmp_or($decimalIP, $this->gmp_bitmasks[$type][$mask]['broadcast']);
 
@@ -1965,7 +2041,7 @@ class Subnets extends Common_functions
     {
         $subnet = (object) $subnet;
 
-        $type = ($subnet->subnet <= 4294967295 && $subnet->mask <= 32) ? 'IPv4' : 'IPv6';
+        $type = ($subnet->subnet <= self::MAX_DECIMAL_IPv4 && $subnet->mask <= 32) ? 'IPv4' : 'IPv6';
 
         if (($type == 'IPv4' && $subnet->mask >= 31) || $type == 'IPv6') {
             return false;
@@ -1973,6 +2049,10 @@ class Subnets extends Common_functions
 
         $network = $this->decimal_network_address($subnet->subnet, $subnet->mask);
         $broadcast = $this->decimal_broadcast_address($subnet->subnet, $subnet->mask);
+
+        if ($network === false || $broadcast === false) {
+            return false;
+        }
 
         $query = 'SELECT COUNT(*) AS cnt FROM `ipaddresses` WHERE `subnetId` = ? AND (`ip_addr` = ? or `ip_addr` = ?);';
 
@@ -2004,6 +2084,11 @@ class Subnets extends Common_functions
         // Get subnet ranges
         $min_address = $this->decimal_network_address($subnet->subnet, $subnet->mask);
         $max_address = $this->decimal_broadcast_address($subnet->subnet, $subnet->mask);
+
+        // folders have no address range
+        if ($min_address === false || $max_address === false) {
+            return false;
+        }
 
         if ($this->has_network_broadcast($subnet)) {
             $min_address = gmp_strval(gmp_add($min_address, 1));
@@ -2056,12 +2141,31 @@ class Subnets extends Common_functions
         $max_mask = ($type == 'IPv4') ? 32 : 128;
 
         // here we use range split/exclusion algorithm to find final list of networks a whole lot of times faster
+        $start = $this->decimal_network_address($masterSubnet->subnet, $masterSubnet->mask);
+        $end = $this->decimal_broadcast_address($masterSubnet->subnet, $masterSubnet->mask);
+
+        // folders have no address range
+        if ($start === false || $end === false) {
+            return [
+                'subnet' => $masterSubnet->subnet,
+                'mask' => $masterSubnet->mask,
+                'type' => $type,
+                'max_search_mask' => $max_mask,
+                'freeranges' => []];
+        }
+
         $ranges = [[
-            'start' => $this->decimal_network_address($masterSubnet->subnet, $masterSubnet->mask),
-            'end' => $this->decimal_broadcast_address($masterSubnet->subnet, $masterSubnet->mask)]];
+            'start' => $start,
+            'end' => $end]];
         foreach ($subnets as $excl) {
             $estart = $this->decimal_network_address($excl->subnet, $excl->mask);
             $eend = $this->decimal_broadcast_address($excl->subnet, $excl->mask);
+
+            // folder slaves have no address range
+            if ($estart === false || $eend === false) {
+                continue;
+            }
+
             foreach ($ranges as $rid => $range) {
                 if ((gmp_cmp($estart, $range['end']) > 0) || (gmp_cmp($eend, $range['start']) < 0)) {
                     continue;
@@ -3144,6 +3248,11 @@ class Subnets extends Common_functions
      */
     public function is_multicast($address)
     {
+        // folders have no address at all
+        if ($address === null || $address === '') {
+            return false;
+        }
+
         // IPv4
         if ($this->identify_address($address) == 'IPv4') {
             // transform to decimal
@@ -3353,7 +3462,6 @@ class Subnets extends Common_functions
      */
     public function check_permission($user, $subnetId, $subnet = false)
     {
-
         // if user is admin then return 3, otherwise check
         if ($user->role == 'Administrator') {
             return 3;
@@ -3373,21 +3481,26 @@ class Subnets extends Common_functions
             return 0;
         }
 
+        // Section permissions decide the result too, so they belong in the cache key.
+        if ($this->Sections === false) {
+            $this->Sections = new Sections($this->Database);
+        }
+        $section = $this->Sections->fetch_section('id', $subnet->sectionId);
+        $sectionP = db_json_decode($section->permissions ?? null, true);
+
+        // The $cache_key depends on the users id, role and groups.
+        $groups = array_keys((array) db_json_decode($user->groups ?? null, true));
+        sort($groups);
+
+        $cache_key = $this->cache_key($user->id ?? null, $user->role ?? '', implode(',', $groups), $subnet->permissions, $subnet->sectionId, $section->permissions ?? '');
+
         // Check cached result
-        $cached_item = $this->cache_check('subnet_permissions', 'id', "p=$subnet->permissions s=$subnet->sectionId");
+        $cached_item = $this->cache_check('subnet_permissions', 'id', $cache_key);
         if (is_object($cached_item)) {
             return $cached_item->result;
         }
 
         $subnetP = db_json_decode(@$subnet->permissions, true);
-
-        // set section permissions
-        $Section = new Sections($this->Database);
-        $section = $Section->fetch_section('id', $subnet->sectionId);
-        $sectionP = db_json_decode($section->permissions, true);
-
-        // get all user groups
-        $groups = db_json_decode($user->groups, true);
 
         // default permission
         $out = 0;
@@ -3396,12 +3509,10 @@ class Subnets extends Common_functions
         if (is_array($sectionP)) {
             foreach ($sectionP as $sk => $sp) {
                 // check each group if user is in it and if so check for permissions for that group
-                if (is_array($groups)) {
-                    foreach ($groups as $uk => $up) {
-                        if ($uk == $sk) {
-                            if ($sp > $out) {
-                                $out = $sp;
-                            }
+                foreach ($groups as $uk) {
+                    if ($uk == $sk) {
+                        if ($sp > $out) {
+                            $out = $sp;
                         }
                     }
                 }
@@ -3415,7 +3526,7 @@ class Subnets extends Common_functions
             if (is_array($subnetP)) {
                 foreach ($subnetP as $sk => $sp) {
                     // check each group if user is in it and if so check for permissions for that group
-                    foreach ($groups as $uk => $up) {
+                    foreach ($groups as $uk) {
                         if ($uk == $sk) {
                             if ($sp > $out) {
                                 $out = $sp;
@@ -3427,7 +3538,7 @@ class Subnets extends Common_functions
         }
 
         // return result
-        $this->cache_write('subnet_permissions', 'id', (object) ['id' => "p=$subnet->permissions s=$subnet->sectionId", 'result' => $out]);
+        $this->cache_write('subnet_permissions', 'id', (object) ['id' => $cache_key, 'result' => $out]);
 
         return $out;
     }
@@ -3489,6 +3600,10 @@ class Subnets extends Common_functions
 
         // ok
         $this->Database->commit();
+
+        // the cached rows and the verdict keys both still hold the old permissions json
+        $this->cache_reset();
+
         if (count($subnets) > 1) {
             $this->Result->show('success', _('Subnet permissions recursively set').'!');
         } else {

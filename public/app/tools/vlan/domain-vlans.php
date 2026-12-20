@@ -16,7 +16,7 @@ if ($vlan_domain === false) {
 }
 
 // Check user has read level permission to l2domain (or die with warning)
-$User->check_l2domain_permissions($vlan_domain);
+$User->check_l2domain_permissions($User->user, $vlan_domain);
 
 // get all VLANs and subnet descriptions
 $vlans = $Tools->fetch_vlans_and_subnets($vlan_domain->id);

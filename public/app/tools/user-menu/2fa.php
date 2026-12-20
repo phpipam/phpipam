@@ -5,9 +5,8 @@ use BaconQrCode\Renderer\RendererStyle\RendererStyle;
 use BaconQrCode\Writer;
 use PragmaRX\Google2FA\Google2FA;
 
-if (array_key_exists('2fa', $subpages)) { ?>
-    <?php
-// verify that user is logged in
+if (array_key_exists('2fa', $subpages ?? [])) {
+    // verify that user is logged in
     $User->check_user_session();
 
     // init class

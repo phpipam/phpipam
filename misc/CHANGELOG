@@ -1,3 +1,16 @@
+
+== 1.9.5
+
+    Bugfixes:
+    ----------------------------
+    + PHP8 compatibility fixes;
+
+    Security Fixes:
+    ----------------------------
+    + Escape vault name and description at render time;
+    + Permission cache shared across users;
+    + Revoke and refuse API tokens for disabled accounts;
+
 == 1.9.4
 
     Bugfixes:

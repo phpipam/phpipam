@@ -24,7 +24,7 @@ if ($vlan_domain === false) {
 }
 
 // Check user has read level permission to l2domain (or die with warning)
-$User->check_l2domain_permissions($vlan_domain);
+$User->check_l2domain_permissions($User->user, $vlan_domain);
 
 // get custom VLAN fields
 $custom_fields = $Tools->fetch_custom_fields('vlans');

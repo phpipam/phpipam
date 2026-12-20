@@ -106,6 +106,9 @@ class Sections extends Common_functions
 
         // save id
         $this->lastInsertId = $this->Database->lastInsertId();
+
+        // a new section changes the section list and every derived verdict
+        $this->cache_reset();
         // ok
         $values['id'] = $this->lastInsertId;
         $this->Log->write(_('Sections create'), _('New section created').'.<hr>'.$this->array_to_log($this->reformat_empty_array_fields($values, 'NULL')), 0);
@@ -138,6 +141,9 @@ class Sections extends Common_functions
 
             return false;
         }
+
+        // drop the cached rows before the changelog below reads them
+        $this->cache_reset();
 
         // write changelog
         $this->Log->write_changelog('section', 'edit', 'success', $old_section, $values);
@@ -181,9 +187,15 @@ class Sections extends Common_functions
                 $this->Log->write(_('Section').' '.$old_section->name.' '._('delete'), _('Failed to delete section').' '.$old_section->name.'.<hr>'.$e->getMessage().'<hr>'.$this->array_to_log($this->reformat_empty_array_fields($values, 'NULL')), 2);
                 $this->Result->show('danger', _('Error: ').$e->getMessage(), false);
 
+                // the earlier sections and all their subnets are already gone
+                $this->cache_reset();
+
                 return false;
             }
         }
+
+        // the section list and everything derived from it is gone
+        $this->cache_reset();
 
         // write changelog
         $this->Log->write_changelog('section', 'delete', 'success', $old_section, []);
@@ -212,6 +224,9 @@ class Sections extends Common_functions
                 return false;
             }
         }
+
+        // every cached section list is now in the wrong order
+        $this->cache_reset();
 
         return true;
     }

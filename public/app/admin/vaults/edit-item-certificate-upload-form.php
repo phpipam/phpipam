@@ -40,7 +40,7 @@ if ($POST->type == 'public' || $POST->type == 'pkcs12') {
     $html[] = '<tr>';
     $html[] = '<td></td>';
     $html[] = '<td>';
-    $html[] = '<form id="csvimport" method="post" data-type="'.$POST->type.'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
+    $html[] = '<form id="csvimport" method="post" data-type="'.escape_input((string) $POST->type).'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
     $html[] = '    <input type="hidden" name="csrf_cookie" value="'.$csrf.'">';
     $html[] = '<div id="drop">';
     $html[] = '	<input type="file" name="file" id="csvfile" style="display:none;">';
@@ -58,7 +58,7 @@ elseif ($POST->type == 'certificate') {
     $html[] = '<tr>';
     $html[] = '<td></td>';
     $html[] = '<td>';
-    $html[] = '<form id="csvimport" method="post" data-type="'.$POST->type.'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
+    $html[] = '<form id="csvimport" method="post" data-type="'.escape_input((string) $POST->type).'" action="app/admin/vaults/import-certificate-file-verify.php" enctype="multipart/form-data">';
     $html[] = '    <input type="hidden" name="csrf_cookie" value="'.$csrf.'">';
     $html[] = '<div id="drop">';
     $html[] = ' <input type="file" name="file" id="csvfile" style="display:none;" multiple>';

@@ -266,8 +266,10 @@ class Addresses extends Common_functions
      */
     private function bulk_fetch_similar_addresses($address, $linked_field)
     {
+        $cache_key = $this->cache_key($linked_field, $address->subnetId);
+
         // Check cache
-        $cached_item = $this->cache_check('similar_addresses', 'id', "f=$linked_field id=$address->subnetId");
+        $cached_item = $this->cache_check('similar_addresses', 'id', $cache_key);
         if (is_object($cached_item)) {
             return $cached_item->result;
         }
@@ -291,7 +293,7 @@ class Addresses extends Common_functions
         }
 
         // Save to cache and return
-        $this->cache_write('similar_addresses', 'id', (object) ['id' => "f=$linked_field id=$address->subnetId", 'result' => $bulk_search]);
+        $this->cache_write('similar_addresses', 'id', (object) ['id' => $cache_key, 'result' => $bulk_search]);
 
         return $bulk_search;
     }
@@ -447,6 +449,9 @@ class Addresses extends Common_functions
         // save id
         $this->lastId = $this->Database->lastInsertId();
 
+        // every cached read may describe this address
+        $this->cache_reset();
+
         // log and changelog
         $address['id'] = $this->lastId;
         $this->Log->write(_('Address create'), _('New address created').'.<hr>'.$this->array_to_log($this->reformat_empty_array_fields($address, 'NULL')), 0);
@@ -511,6 +516,9 @@ class Addresses extends Common_functions
         // set the firewall address object to avoid logging
         $address['firewallAddressObject'] = $address_old->firewallAddressObject;
 
+        // a range edit touches rows whose id is not known here, drop the whole cache
+        $this->cache_reset();
+
         // log and changelog
         $this->Log->write(_('Address update'), _('Address').' '.$address['ip_addr'].' '._('updated').'.<hr>'.$this->array_to_log($this->reformat_empty_array_fields($address, 'NULL')), 0);
         $this->Log->write_changelog('ip_addr', 'edit', 'success', (array) $address_old, $address, $this->mail_changelog);
@@ -563,6 +571,9 @@ class Addresses extends Common_functions
         $this->Log->write(_('Address delete'), _('Address').' '.$address['ip_addr'].' '._('deleted').'.<hr>'.$this->array_to_log((array) $address_old), 0);
         $this->Log->write_changelog('ip_addr', 'delete', 'success', (array) $address_old, [], $this->mail_changelog);
 
+        // every cached read may describe this address
+        $this->cache_reset();
+
         // edit DNS PTR record
         $this->ptr_modify('delete', $address);
 
@@ -594,6 +605,9 @@ class Addresses extends Common_functions
 
             return false;
         }
+
+        // the address left one subnet and joined another
+        $this->cache_reset();
 
         // ok
         return true;
@@ -680,6 +694,9 @@ class Addresses extends Common_functions
             // save log
             $this->Log->write(_('Address DNS resolved'), _('Address').' '.$ip.' '._('resolved').'.<hr>'.$this->array_to_log((array) $hostname), 0);
             $this->Log->write_changelog('ip_addr', 'edit', 'success', ['id' => $id, 'hostname' => ''], ['id' => $id, 'hostname' => $hostname], $this->mail_changelog);
+
+            // the cached row now carries the previous hostname
+            $this->cache_reset();
         }
 
         return null;
@@ -787,6 +804,9 @@ class Addresses extends Common_functions
 
             return false;
         }
+
+        // several rows of this subnet changed, their ids are not known here
+        $this->cache_reset();
 
         return true;
     }
@@ -1180,6 +1200,9 @@ class Addresses extends Common_functions
             return false;
         }
 
+        // the cached row still holds the previous PTR link
+        $this->cache_reset();
+
         return true;
     }
 
@@ -1200,6 +1223,9 @@ class Addresses extends Common_functions
             return false;
         }
 
+        // the cached row still holds the previous PTR link
+        $this->cache_reset();
+
         return true;
     }
 
@@ -1218,6 +1244,9 @@ class Addresses extends Common_functions
 
             return false;
         }
+
+        // every cached address of this subnet still holds its PTR link
+        $this->cache_reset();
 
         // result
         return true;

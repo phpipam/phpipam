@@ -33,7 +33,7 @@ if (count($address) > 1) {
     // mask
     print '<tr>';
     print ' <th>'._('Netmask').'</th>';
-    print " <td>$subnet_detailed[netmask] (/$subnet[mask])</td>";
+    print ' <td>'.($subnet_detailed['netmask'] ?? '')." (/$subnet[mask])</td>";
     print '</tr>';
 
     // hierarchy
