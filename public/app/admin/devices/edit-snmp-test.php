@@ -76,6 +76,7 @@ $Snmp = new phpipamSNMP;
 
 // set queries
 $queries = [];
+$debug = [];
 foreach ($POST as $k => $p) {
     if (strpos((string) $k, 'query-') !== false) {
         if ($p == 'on') {

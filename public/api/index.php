@@ -330,14 +330,14 @@ $stop = microtime(true);
 
 // add stop time
 $time = $time_response && isset($start) ? $stop - $start : false;
-$nest_custom = isset($app) ? $app->app_nest_custom_fields : false;
+$nest_custom = isset($app) && is_object($app) ? $app->app_nest_custom_fields : false;
 $customFields = isset($controller) ? $controller->custom_fields : [];
 
 // output result
 print $Response->formulate_result($result, $time, $nest_custom, $customFields);
 
 // update access time
-if (isset($app)) {
+if (isset($app) && is_object($app)) {
     try {
         $Database->updateObject('api', ['app_id' => $app->app_id, 'app_last_access' => date('Y-m-d H:i:s')], 'app_id');
     } catch (Exception $e) {
