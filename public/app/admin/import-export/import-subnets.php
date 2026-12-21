@@ -61,6 +61,11 @@ foreach ($data as &$cdata) {
             $values['device'] = $cdata['deviceId'];
         }
 
+        // set showName only if one was provided, otherwise keep the existing one
+        if (isset($cdata['showNameValue'])) {
+            $values['showName'] = $cdata['showNameValue'];
+        }
+
         // add custom fields
         if (is_array($custom_fields)) {
             foreach ($custom_fields as $myField) {

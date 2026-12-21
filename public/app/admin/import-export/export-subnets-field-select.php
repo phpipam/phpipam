@@ -86,10 +86,12 @@ print '    <th>'._('Description').'</th>';
 print '    <th>'._('VLAN').'</th>';
 print '    <th>'._('VRF').'</th>';
 print '    <th>'._('Device').'</th>';
+print '    <th>'._('Device').'</th>';
 print '    <th>'._('Master Subnet').'</th>';
 print '    <th>'._('Requests').'</th>';
 print '    <th>'._('Hosts check').'</th>';
 print '    <th>'._('Discover').'</th>';
+print '    <th>'._('Show name').'</th>';
 print $custom_fields_names;
 print '    </tr>';
 
@@ -99,11 +101,13 @@ print "    <td><input type='checkbox' name='subnet' checked title='"._('Mandator
 print "    <td><input type='checkbox' name='description' checked> </td>";
 print "    <td><input type='checkbox' name='VLAN' checked> </td>";
 print "    <td><input type='checkbox' name='VRF' checked> </td>";
+print "	   <td><input type='checkbox' name='device' checked> </td>";
 print "    <td><input type='checkbox' name='device' checked> </td>";
 print "    <td><input type='checkbox' name='master'> </td>";
 print "    <td><input type='checkbox' name='requests'> </td>";
 print "    <td><input type='checkbox' name='hostscheck'> </td>";
 print "    <td><input type='checkbox' name='discover'> </td>";
+print "	   <td><input type='checkbox' name='showName' checked> </td>";
 print $custom_fields_boxes;
 print '    </tr>';
 

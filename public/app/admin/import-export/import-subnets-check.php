@@ -50,9 +50,14 @@ if (! isset($custom_fields)) {
 $vlan_domains = $Admin->fetch_all_objects('vlanDomains', 'id');
 // load VLANs and process for easier later check
 $vlan_data = [];
+$default_domain = 'default';
 foreach ($vlan_domains as $vlan_domain) {
     // cast
     $vlan_domain = (array) $vlan_domain;
+    // the default L2 domain is always id 1, but it may have been renamed
+    if ($vlan_domain['id'] == 1) {
+        $default_domain = $vlan_domain['name'];
+    }
     // read vlans
     $all_vlans = $Admin->fetch_multiple_objects('vlans', 'domainId', $vlan_domain['id'], 'number');
     $all_vlans = is_array($all_vlans) ? $all_vlans : [];
@@ -210,7 +215,7 @@ foreach ($data as &$cdata) {
     }
 
     if (! isset($section_names[$cdata['section']])) {
-        $msg .= 'Invalid section.';
+        $msg .= 'Invalid section "'.escape_input($cdata['section']).'".';
         $action = 'error';
     } else {
         $cdata['sectionId'] = $section_names[$cdata['section']]['id'];
@@ -237,6 +242,20 @@ foreach ($data as &$cdata) {
             $action = 'error';
         } else {
             $cdata['deviceId'] = $device_data[strtolower((string) $cdata['device'])]['id'];
+        }
+    }
+
+    // Check showName if provided (0/1, yes/no, true/false, on/off)
+    // empty showName leaves showNameValue unset, so existing subnets keep their current value
+    if (isset($cdata['showName']) && trim((string) $cdata['showName']) !== '') {
+        $show_name = strtolower(trim((string) $cdata['showName']));
+        if (in_array($show_name, ['1', 'yes', 'y', 'true', 'on'], true)) {
+            $cdata['showNameValue'] = 1;
+        } elseif (in_array($show_name, ['0', 'no', 'n', 'false', 'off'], true)) {
+            $cdata['showNameValue'] = 0;
+        } else {
+            $msg .= 'Invalid showName value (use 0/1).';
+            $action = 'error';
         }
     }
 
@@ -285,12 +304,7 @@ foreach ($data as &$cdata) {
             $action = 'error';
         }
 
-        // Allow VLAN to be the string now.
-        //       if ((!empty($cdata['vlan'])) && (!preg_match("/^[0-9]+$/", $cdata['vlan']))) { $msg.="Invalid VLAN number format."; $action = "error"; }
-        if ((! empty($cdata['domain'])) && (! preg_match('/^[a-zA-Z0-9-_. ]+$/', (string) $cdata['domain']))) {
-            $msg .= 'Invalid VLAN domain format.';
-            $action = 'error';
-        }
+        // no format checks for VRF and VLAN domain names, they were already matched against existing names above
     }
 
     // check if duplicate in the import data

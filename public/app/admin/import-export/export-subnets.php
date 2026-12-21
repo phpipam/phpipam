@@ -92,30 +92,36 @@ $curRow = 0;
 $curColumn = 0;
 
 // write headers
+// importable columns use the import field names (untranslated) so the import auto-matches them
 if ($GET->section == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Section'), $format_header);
+    $worksheet->write($curRow, $curColumn, 'section', $format_header);
     $curColumn++;
 }
 
 if ($GET->subnet == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Subnet'), $format_header);
+    $worksheet->write($curRow, $curColumn, 'subnet', $format_header);
     $curColumn++;
 }
 
 if ($GET->description == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Description'), $format_header);
+    $worksheet->write($curRow, $curColumn, 'description', $format_header);
     $curColumn++;
 }
 
 if ($GET->VLAN == 'on') {
-    $worksheet->write($curRow, $curColumn, _('VLAN'), $format_header);
+    $worksheet->write($curRow, $curColumn, 'vlan', $format_header);
     $curColumn++;
-    $worksheet->write($curRow, $curColumn, _('VLAN Domain'), $format_header);
+    $worksheet->write($curRow, $curColumn, 'domain', $format_header);
     $curColumn++;
 }
 
 if ($GET->VRF == 'on') {
-    $worksheet->write($curRow, $curColumn, _('VRF'), $format_header);
+    $worksheet->write($curRow, $curColumn, 'vrf', $format_header);
+    $curColumn++;
+}
+
+if ($GET->device == 'on') {
+    $worksheet->write($curRow, $curColumn, 'device', $format_header);
     $curColumn++;
 }
 
@@ -141,6 +147,11 @@ if ($GET->hostscheck == 'on') {
 
 if ($GET->discover == 'on') {
     $worksheet->write($curRow, $curColumn, _('Discover'), $format_header);
+    $curColumn++;
+}
+
+if ($GET->showName == 'on') {
+    $worksheet->write($curRow, $curColumn, 'showName', $format_header);
     $curColumn++;
 }
 
@@ -272,6 +283,11 @@ if ($all_sections !== false) {
 
                 if ($GET->discover == 'on') {
                     $worksheet->write($curRow, $curColumn, $subnet['discoverSubnet'], $format_text);
+                    $curColumn++;
+                }
+
+                if ($GET->showName == 'on') {
+                    $worksheet->write($curRow, $curColumn, (int) $subnet['showName'], $format_text);
                     $curColumn++;
                 }
 

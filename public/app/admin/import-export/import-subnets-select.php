@@ -22,7 +22,7 @@ $tpl_field_names = '';
 $tpl_field_types = '';
 
 // predefine field list
-$expfields = ['section', 'subnet', 'mask', 'description', 'vlan', 'domain', 'vrf', 'device'];
+$expfields = ['section', 'subnet', 'mask', 'description', 'vlan', 'domain', 'vrf', 'device', 'showName'];
 // we don't want to support importing of special fields yet, like master, requests, ping, permissions, etc.
 // $expfields = array ("section","subnet","mask","description","vlan","domain","vrf","master_subnet","master_mask","allowRequests","pingSubnet","discoverSubnet");
 $mtable = 'subnets'; // main table where to check the fields
