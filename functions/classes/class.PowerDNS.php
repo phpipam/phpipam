@@ -1113,9 +1113,10 @@ class PowerDNS extends Common_functions
      *
      * @param  int|string  $domain_id
      * @param  mixed  $serial
-     * @return void
+     * @param  string|null  $autoserial
+     * @return bool|null
      */
-    private function update_soa_serial($domain_id, $serial = false)
+    private function update_soa_serial($domain_id, $serial = false, $autoserial = null)
     {
         // fetch record
         $soa = $this->fetch_domain_records_by_type($domain_id, 'SOA');
@@ -1126,13 +1127,21 @@ class PowerDNS extends Common_functions
 
         $soa = $soa[0];
 
-        // update serial it not autoserial
+        // parse SOA fields (primary hostmaster serial refresh retry expire minimum)
         $soa_serial = explode(' ', (string) $soa->content);
-        $soa_serial[2] = $this->db_settings->autoserial == 'Yes' ? 0 : (int) $soa_serial[2] + 1;
+        if (! isset($soa_serial[2])) {
+            return false;
+        }
 
-        // if serail set override it
+        // update serial if not using PowerDNS legacy autoserial (0)
+        $use_autoserial = $autoserial ?? ($this->db_settings->autoserial ?? 'No');
         if ($serial !== false) {
             $soa_serial[2] = $serial;
+        } elseif ($use_autoserial === 'Yes') {
+            $soa_serial[2] = 0;
+        } else {
+            $today_serial = (int) (date('Ymd').'01');
+            $soa_serial[2] = max((int) $soa_serial[2] + 1, $today_serial);
         }
 
         // set update content
@@ -1147,21 +1156,19 @@ class PowerDNS extends Common_functions
     }
 
     /**
-     * Updates all SOA serials if it changes from autoserial false to true
+     * Updates all SOA serials when autoserial setting changes
      *
-     * @param  bool  $autoserial  (Default : No)
+     * @param  string  $autoserial  (Default : No)
      * @return void
      */
     public function update_all_soa_serials($autoserial = 'No')
     {
         // fetch all domains
         $all_domains = $this->fetch_all_domains();
-        // set new serial
-        $serial = $autoserial === 'Yes' ? 0 : date('Ymd').'01';
-        // set new serial
+        // update serials for all domains
         if ($all_domains !== false) {
             foreach ($all_domains as $d) {
-                $this->update_soa_serial($d->id, $serial);
+                $this->update_soa_serial($d->id, false, $autoserial);
             }
         }
     }
