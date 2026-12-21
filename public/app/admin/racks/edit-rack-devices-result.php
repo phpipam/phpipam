@@ -64,8 +64,11 @@ if ($POST->devicetype == 'subrack' && ! is_numeric($POST->subrackid)) {
 }
 
 // name
-if ($POST->devicetype == 'content' && (! isset($POST->name) || trim((string) $POST->name) === '')) {
-    $Result->die('danger', _('Invalid device name'));
+if ($POST->devicetype == 'content') {
+    $POST->name = trim((string) $POST->name);
+    if ($POST->name === '') {
+        $Result->die('danger', _('Invalid device name'));
+    }
 }
 
 // validate rack
