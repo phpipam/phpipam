@@ -125,6 +125,11 @@ if ($location === false) {
         print '</tr>';
     }
 
+    // File attachments
+    $attachment_type = 'location';
+    $attachment_object_id = $location->id;
+    include __DIR__.'/../attachments/list.php';
+
     // fetch objects
     $objects = $Tools->fetch_location_objects($location->id);
 
