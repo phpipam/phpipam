@@ -92,6 +92,7 @@ $curRow = 0;
 $curColumn = 0;
 
 // write headers
+// importable columns use the import field names (untranslated) so the import auto-matches them
 if ($GET->section == 'on') {
     $worksheet->write($curRow, $curColumn, _('Section'), $format_header);
     $curColumn++;
@@ -110,7 +111,7 @@ if ($GET->description == 'on') {
 if ($GET->VLAN == 'on') {
     $worksheet->write($curRow, $curColumn, _('VLAN'), $format_header);
     $curColumn++;
-    $worksheet->write($curRow, $curColumn, _('VLAN Domain'), $format_header);
+    $worksheet->write($curRow, $curColumn, _('Domain'), $format_header);
     $curColumn++;
 }
 
@@ -119,8 +120,14 @@ if ($GET->VRF == 'on') {
     $curColumn++;
 }
 
+if ($GET->device == 'on') {
+    $worksheet->write($curRow, $curColumn, _('Device'), $format_header);
+    $curColumn++;
+}
+
 if ($GET->master == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Master Subnet'), $format_header);
+    // untranslated field name, so the import auto-matches it
+    $worksheet->write($curRow, $curColumn, 'master', $format_header);
     $curColumn++;
 }
 
@@ -136,6 +143,12 @@ if ($GET->hostscheck == 'on') {
 
 if ($GET->discover == 'on') {
     $worksheet->write($curRow, $curColumn, _('Discover'), $format_header);
+    $curColumn++;
+}
+
+if ($GET->showName == 'on') {
+    // untranslated field name, so the import auto-matches it
+    $worksheet->write($curRow, $curColumn, 'showName', $format_header);
     $curColumn++;
 }
 
@@ -198,7 +211,8 @@ if ($all_sections !== false) {
                 if ($GET->VLAN == 'on') {
                     // get VLAN
                     $vlan = (array) $Tools->fetch_object('vlans', 'vlanId', $subnet['vlanId']);
-                    $vlan = array_merge(['number' => 'NA', 'domainId' => null], $vlan);
+                    // no VLAN exports as an empty cell, so it can't be mistaken for a VLAN named NA
+                    $vlan = array_merge(['number' => '', 'domainId' => null], $vlan);
 
                     $worksheet->write($curRow, $curColumn, $vlan['number'], $format_text);
                     $curColumn++;
@@ -219,6 +233,20 @@ if ($all_sections !== false) {
                         $worksheet->write($curRow, $curColumn, '', $format_text);
                     }
 
+                    $curColumn++;
+                }
+
+                if ($GET->device == 'on') {
+                    // get device hostname
+                    $hostname = '';
+                    if (! empty($subnet['device'])) {
+                        $device = $Tools->fetch_object('devices', 'id', $subnet['device']);
+                        if ($device !== false) {
+                            $hostname = $device->hostname;
+                        }
+                    }
+
+                    $worksheet->write($curRow, $curColumn, $hostname, $format_text);
                     $curColumn++;
                 }
 
@@ -252,6 +280,11 @@ if ($all_sections !== false) {
 
                 if ($GET->discover == 'on') {
                     $worksheet->write($curRow, $curColumn, $subnet['discoverSubnet'], $format_text);
+                    $curColumn++;
+                }
+
+                if ($GET->showName == 'on') {
+                    $worksheet->write($curRow, $curColumn, (int) $subnet['showName'], $format_text);
                     $curColumn++;
                 }
 
