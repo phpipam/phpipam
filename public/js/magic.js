@@ -2669,8 +2669,8 @@ $('button.dataExport').click(function () {
     var implemented = ["vrf","vlan","subnets","ipaddr", "l2dom", "devices", "devtype"];
     var popsize = {};
     // popup window size definition
-    popsize["subnets"] = "w700";
-    popsize["ipaddr"]  = "w700";
+    popsize["subnets"] = "max";
+    popsize["ipaddr"]  = "max";
     popsize["vlan"]    = "w700";
     popsize["devices"] = "max";
     // get requested datatype

@@ -101,7 +101,7 @@ print "    <td><input type='checkbox' name='description' checked> </td>";
 print "    <td><input type='checkbox' name='VLAN' checked> </td>";
 print "    <td><input type='checkbox' name='VRF' checked> </td>";
 print "	   <td><input type='checkbox' name='device' checked> </td>";
-print "    <td><input type='checkbox' name='master'> </td>";
+print "    <td><input type='checkbox' name='master' checked> </td>";
 print "    <td><input type='checkbox' name='requests'> </td>";
 print "    <td><input type='checkbox' name='hostscheck'> </td>";
 print "    <td><input type='checkbox' name='discover'> </td>";

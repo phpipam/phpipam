@@ -125,13 +125,9 @@ if ($GET->device == 'on') {
     $curColumn++;
 }
 
-if ($GET->device == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Device'), $format_header);
-    $curColumn++;
-}
-
 if ($GET->master == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Master Subnet'), $format_header);
+    // untranslated field name, so the import auto-matches it
+    $worksheet->write($curRow, $curColumn, 'master', $format_header);
     $curColumn++;
 }
 
@@ -151,7 +147,8 @@ if ($GET->discover == 'on') {
 }
 
 if ($GET->showName == 'on') {
-    $worksheet->write($curRow, $curColumn, _('Show name'), $format_header);
+    // untranslated field name, so the import auto-matches it
+    $worksheet->write($curRow, $curColumn, 'showName', $format_header);
     $curColumn++;
 }
 

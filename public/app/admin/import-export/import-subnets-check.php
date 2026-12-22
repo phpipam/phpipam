@@ -116,6 +116,7 @@ $all_sections = $Sections->fetch_all_sections();
 
 // get all subnets in all sections
 $edata = [];
+$folder_data = [];
 $section_names = [];
 $section_keys = [];
 // section names are matched ignoring case, surrounding spaces and HTML entities
@@ -134,7 +135,35 @@ foreach ($all_sections as $section) {
             // a section can hold the same subnet more than once (same VRF), so keep a list per key
             $subnet['type'] = $Subnets->identify_address($subnet['ip']);
             $edata[$section['id']][(int) $subnet['vrfId']][(string) $subnet['ip']][(int) $subnet['mask']][] = $subnet;
+            // folders, by name, for master subnet lookup
+            if ($subnet['isFolder'] && ! isset($folder_data[$section['id']][mb_strtolower(trim((string) $subnet['description']), 'UTF-8')])) {
+                $folder_data[$section['id']][mb_strtolower(trim((string) $subnet['description']), 'UTF-8')] = $subnet['id'];
+            }
         }
+    }
+}
+
+// returns [address, bitmask] for "ip/mask" or ip + separate mask, false if invalid
+$parse_cidr = function ($subnet, $mask = '') use ($Subnets) {
+    $subnet = trim((string) $subnet);
+    if (strpos($subnet, '/') !== false) {
+        [$subnet, $mask] = $Subnets->cidr_network_and_mask($subnet);
+    }
+    if ($subnet === '' || (string) $mask === '' || filter_var($subnet, FILTER_VALIDATE_IP) === false) {
+        return false;
+    }
+    $net = $Subnets->get_network_boundaries($subnet, $mask);
+
+    return $net ? [$subnet, (int) $net['bitmask']] : false;
+};
+
+// subnets in the import file, so a master can be a subnet added by the same import
+$import_cidrs = [];
+foreach ($data as $crow) {
+    $skey = $section_key($crow['section'] ?? '');
+    $cidr = $parse_cidr($crow['subnet'] ?? '', $crow['mask'] ?? '');
+    if (isset($section_keys[$skey]) && $cidr !== false) {
+        $import_cidrs[$section_names[$section_keys[$skey]]['id']][$cidr[0]][$cidr[1]] = true;
     }
 }
 
@@ -156,6 +185,15 @@ $subnet_changes = function ($cdata, $cedata) use ($custom_fields) {
     }
     if (isset($cdata['deviceId']) && ($cdata['deviceId'] != $cedata['device'])) {
         $changes .= 'Device will be updated.';
+    }
+    if (isset($cdata['showNameValue']) && ($cdata['showNameValue'] != (int) $cedata['showName'])) {
+        $changes .= 'Show name will be updated.';
+    }
+    if (isset($cdata['masterRef'])) {
+        // a master that is added by this import has no id yet, so it is always a change
+        if (isset($cdata['masterRef']['pending']) || ($cdata['masterRef']['id'] != $cedata['masterSubnetId'])) {
+            $changes .= 'Master subnet will be updated.';
+        }
     }
     // Check if the values of the custom fields have changed
     if (is_array($custom_fields)) {
@@ -299,12 +337,59 @@ foreach ($data as &$cdata) {
             $action = 'error';
         }
 
-        if (preg_match("/[;'\"]/", (string) $cdata['description'])) {
-            $msg .= 'Invalid characters in description.';
-            $action = 'error';
-        }
+        // no character check on description: the subnet edit form accepts any text, and object_modify()
+        // strips tags and saves through prepared statements (values like "&amp;" must round-trip)
 
         // no format checks for VRF and VLAN domain names, they were already matched against existing names above
+    }
+
+    // Master subnet, as exported: "ip/mask", "<folder name> [folder]", or "/" for no master
+    // empty leaves masterRef unset, so existing subnets keep their master and new ones start at root
+    if ($action != 'error' && isset($cdata['master']) && trim((string) $cdata['master']) !== '') {
+        $mtext = trim((string) $cdata['master']);
+        $sid = $cdata['sectionId'];
+
+        if ($mtext === '/') {
+            $cdata['masterRef'] = ['id' => 0];
+        } elseif (preg_match('/^(.*?)\s*\[folder\]$/i', $mtext, $mmatch)) {
+            $fkey = mb_strtolower(trim($mmatch[1]), 'UTF-8');
+            if (! isset($folder_data[$sid][$fkey])) {
+                $msg .= 'Master folder not found in section.';
+                $action = 'error';
+            } else {
+                $cdata['masterRef'] = ['id' => $folder_data[$sid][$fkey]];
+            }
+        } elseif (($mcidr = $parse_cidr($mtext)) === false) {
+            $msg .= 'Invalid master subnet.';
+            $action = 'error';
+        } elseif (($mcidr[0] == $cdata['subnet'] && $mcidr[1] == $cdata['mask'])
+            || ! $Subnets->is_subnet_inside_subnet($cdata['subnet'].'/'.$cdata['mask'], $mcidr[0].'/'.$mcidr[1])) {
+            $msg .= 'Subnet is not inside master subnet.';
+            $action = 'error';
+        } else {
+            // existing master in the same section, prefer the same VRF
+            $master_id = null;
+            if (! empty($edata[$sid][$cdata['vrfId']][$mcidr[0]][$mcidr[1]])) {
+                $master_id = $edata[$sid][$cdata['vrfId']][$mcidr[0]][$mcidr[1]][0]['id'];
+            } else {
+                foreach ($edata[$sid] ?? [] as $vrf_subnets) {
+                    if (! empty($vrf_subnets[$mcidr[0]][$mcidr[1]])) {
+                        $master_id = $vrf_subnets[$mcidr[0]][$mcidr[1]][0]['id'];
+                        break;
+                    }
+                }
+            }
+
+            if ($master_id !== null) {
+                $cdata['masterRef'] = ['id' => $master_id];
+            } elseif (isset($import_cidrs[$sid][$mcidr[0]][$mcidr[1]])) {
+                // master is added by this import, its id is set after it is created
+                $cdata['masterRef'] = ['pending' => $sid.'|'.$mcidr[0].'|'.$mcidr[1]];
+            } else {
+                $msg .= 'Master subnet not found in section or import file.';
+                $action = 'error';
+            }
+        }
     }
 
     // check if duplicate in the import data
