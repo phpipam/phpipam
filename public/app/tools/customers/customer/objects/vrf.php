@@ -39,7 +39,8 @@ if (isset($objects['vrf'])) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']);
+                print "    <th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }

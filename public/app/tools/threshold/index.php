@@ -79,7 +79,7 @@ else {
     array_multisort($used, SORT_DESC, $out);
 
     // table
-    print "<table class='table table-threshold table-top sortable sorted table-noborder'>";
+    print "<table class='table table-threshold table-top sortable sorted table-noborder' data-cookie-id-table='threshold'>";
 
     // headers
     print '<thead>';

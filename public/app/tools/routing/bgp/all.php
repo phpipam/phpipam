@@ -44,11 +44,12 @@ print " <th data-sortable='true'>"._('Local AS').'</th>';
 print " <th data-sortable='true'>"._('Peer address').'</th>';
 print " <th data-sortable='true'>"._('Local address').'</th>';
 print " <th data-sortable='true'>"._('BGP type').'</th>';
-print ' <th>'._('Subnets').'</th>';
+print ' <th data-sortable="true">'._('Subnets').'</th>';
 if (is_array($custom_bgp)) {
     foreach ($custom_bgp as $field) {
         if (! in_array($field['name'], $hidden_custom_fields_bgp)) {
-            print "<th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']);
+            print "<th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspan++;
         }
     }

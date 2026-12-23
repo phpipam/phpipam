@@ -39,7 +39,7 @@ print '</p>';
         print '<thead>';
         print '<tr>';
         print '    <th data-sortable="true">'._('Title').'</th>';
-        print '    <th>'._('Description').'</th>';
+        print '    <th data-sortable="true">'._('Description').'</th>';
         print '    <th data-sortable="true">'._('File').'</th>';
         print '    <th data-sortable="true">'._('Admin').'</th>';
         print '    <th data-sortable="true">'._('Active').'</th>';

@@ -43,12 +43,11 @@ print "    <th data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 $notice = [];
+$footer = [];
 
 print '<tbody>';
 if ($vault_secret === false) {
-    print "<tr class='alert-danger'>";
-    print "    <td colspan='$csize'><strong>"._('Cannot unlock vault').'</strong></td>';
-    print '</tr>';
+    $footer[] = $Result->warn('danger', _('Cannot unlock vault'), false, true);
 } elseif ($certificates_db !== false) {
     // loop
     foreach ($certificates_db as $p) {
@@ -61,19 +60,14 @@ if ($vault_secret === false) {
         $values = $User->Crypto->decrypt($p->values, $vault_secret);
         // check
         if ($values === false || $values === null) {
-            // print
-            print "<tr class='alert-danger'>";
-            print "    <td colspan='$csize'><strong>"._('Cannot decrypt').'</strong></td>';
-            print '</tr>';
+            $footer[] = $Result->warn('danger', _('Cannot decrypt'), false, true);
         } else {
             $values = db_json_decode($values, true);
 
             // a stored value that does not decode to an object, or carries no certificate,
             // must not be indexed below: the keys are absent rather than empty.
             if (! is_array($values) || ! isset($values['certificate'])) {
-                print "<tr class='alert-danger'>";
-                print "    <td colspan='$csize'><strong>"._('Cannot decrypt').'</strong></td>';
-                print '</tr>';
+                $footer[] = $Result->warn('danger', _('Cannot decrypt'), false, true);
 
                 continue;
             }
@@ -173,6 +167,15 @@ if ($vault_secret === false) {
 }
 
 print '</tbody>';
+if ($footer !== []) {
+    // bootstrap-table only reads <tbody> rows; keep alert banners in the footer so they are
+    // never sorted, paginated or searched as data records.
+    print '<tfoot>';
+    foreach ($footer as $f) {
+        print "<tr><td colspan='$csize'>$f</td></tr>";
+    }
+    print '</tfoot>';
+}
 print '</table>';
 
 foreach ($notice as $n) {

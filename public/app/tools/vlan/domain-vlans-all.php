@@ -48,7 +48,7 @@ if ($vlans === false) {
     // headers
     print '<thead>';
     print '<tr">'."\n";
-    print ' <th data-field="number" data-sortable="true">'._('Number').'</th>'."\n";
+    print ' <th data-field="number" data-sortable="true" data-sorter="sortUnsignedInteger" >'._('Number').'</th>'."\n";
     print ' <th data-field="vlname" data-sortable="true">'._('Name').'</th>'."\n";
     print ' <th data-field="name" data-sortable="true">'._('L2domain').'</th>'."\n";
     if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {
@@ -59,7 +59,8 @@ if ($vlans === false) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "    <th class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']);
+                print "    <th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
@@ -70,6 +71,19 @@ if ($vlans === false) {
 
     print '</tr>';
     print '</thead>';
+
+    // The header has three fixed columns, the optional customer/custom columns counted by
+    // $csize, and an actions column for users with write permission. The free-range content is
+    // in column 1; the padding fills the remaining columns.
+    $free_vlan_padding = 2 + $csize + ($User->get_module_permissions('vlan') >= User::ACCESS_RW ? 1 : 0);
+    $print_free_vlan_row = function ($number, $label) use ($disabled, $free_vlan_padding) {
+        print "<tr class='success'>";
+        print "<td><btn class='btn btn-xs btn-default open_popup $disabled' data-sort-value='$number' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='$number'><i class='fa fa-plus'></i></btn> $label</td>";
+        for ($i = 0; $i < $free_vlan_padding; $i++) {
+            print '<td></td>';
+        }
+        print '</tr>';
+    };
 
     print '<tbody>';
     $m = 0;
@@ -83,25 +97,18 @@ if ($vlans === false) {
         // show free vlans - start
         if ($User->user->hideFreeRange != 1 && ! isset($GET->sPage)) {
             if ($m == 0 && $vlan->number != 1) {
-                print "<tr class='success'>";
-                print '<td></td>';
-                print "<td colspan='".(3 + $csize)."'><btn class='btn btn-xs btn-default open_popup $disabled' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='1'><i class='fa fa-plus'></i></btn> "._('VLAN').' 1 - '.($vlan->number - 1).' ('.($vlan->number - 1).' '._('free').')</td>';
-                print '</tr>';
+                $print_free_vlan_row(1, _('VLAN').' 1 - '.($vlan->number - 1).' ('.($vlan->number - 1).' '._('free').')');
             }
 
             // show free vlans - before vlan
             if ($m > 0) {
                 if ((($vlan->number) - ($vlans[$m - 1]->number) - 1) > 0) {
-                    print "<tr class='success'>";
-                    print '<td></td>';
                     // only 1?
                     if ((($vlan->number) - ($vlans[$m - 1]->number) - 1) == 1) {
-                        print "<td colspan='".(4 + $csize)."'><btn class='btn btn-xs btn-default open_popup $disabled' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='".($vlan->number - 1)."'><i class='fa fa-plus'></i></btn> "._('VLAN').' '.($vlan->number - 1).' ('.(($vlan->number) - ($vlans[$m - 1]->number) - 1).' '._('free').')</td>';
+                        $print_free_vlan_row($vlan->number - 1, _('VLAN').' '.($vlan->number - 1).' ('.(($vlan->number) - ($vlans[$m - 1]->number) - 1).' '._('free').')');
                     } else {
-                        print "<td colspan='".(3 + $csize)."'><btn class='btn btn-xs btn-default open_popup $disabled' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='".($vlans[$m - 1]->number + 1)."'><i class='fa fa-plus'></i></btn> "._('VLAN').' '.($vlans[$m - 1]->number + 1).' - '.($vlan->number - 1).' ('.(($vlan->number) - ($vlans[$m - 1]->number) - 1).' '._('free').')</td>';
+                        $print_free_vlan_row($vlans[$m - 1]->number + 1, _('VLAN').' '.($vlans[$m - 1]->number + 1).' - '.($vlan->number - 1).' ('.(($vlan->number) - ($vlans[$m - 1]->number) - 1).' '._('free').')');
                     }
-
-                    print '</tr>';
                 }
             }
         }
@@ -115,7 +122,7 @@ if ($vlans === false) {
         $class = $n == 0 ? 'odd' : 'even';
         // start - VLAN details
         print "<tr class='$class change'>";
-        print "    <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
+        print "    <td><a class='btn btn-xs btn-default' data-sort-value='{$vlan->number}' href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
         print "    <td><a href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'>".$vlan->name.'</a>'.$vlan->description.'</td>';
         print '    <td>'.$vlan->domainName.$vlan->domainDescription.'</td>';
         if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {
@@ -161,10 +168,7 @@ if ($vlans === false) {
         if ($User->user->hideFreeRange != 1 && ! isset($GET->sPage)) {
             if ($m == (count($vlans) - 1)) {
                 if ($User->settings->vlanMax > $vlans[0]->number) {
-                    print "<tr class='success'>";
-                    print '<td></td>';
-                    print "<td colspan='".(3 + $csize)."'><btn class='btn btn-xs btn-default open_popup $disabled' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='".($vlan->number + 1)."'><i class='fa fa-plus'></i></btn> "._('VLAN').' '.($vlan->number + 1).' - '.$User->settings->vlanMax.' ('.(($User->settings->vlanMax) - ($vlan->number)).' '._('free').')</td>';
-                    print '</tr>';
+                    $print_free_vlan_row($vlan->number + 1, _('VLAN').' '.($vlan->number + 1).' - '.$User->settings->vlanMax.' ('.(($User->settings->vlanMax) - ($vlan->number)).' '._('free').')');
                 }
             }
         }
