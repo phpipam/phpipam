@@ -45,7 +45,7 @@ Only code in the phpIPAM GitHub repository under direct maintainer control is in
     e.g HTTPS not configured or configured with weak crypto.
 
     - Insecure identity provider configurations.\
-    e.g SAML mapping multiple case-insensitive accounts to a single case-insensitive phpIPAM login. (ADMIN/AdMiN => admin)\
+    e.g SAML mapping multiple case-sensitive accounts to a single case-insensitive phpIPAM login. (ADMIN/AdMiN => admin)\
 
     - Insecure php.ini configurations.
 
