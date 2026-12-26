@@ -6,15 +6,46 @@ The development branch and non-obsolete production branches listed in [README.md
 
 Issues only in feature testing (non-production) branches should be reported via the GitHub issue tracker.
 
+## Guidelines
+
+CVE numbers will not be provided by the phpIPAM project due to lack of resources to manage their lifecycle.
+
+Security reports will be REJECTED for the following violations:
+
+- Any report that has not been verified against a live installation.\
+It is **your** responsibility to check that your AI output is valid. Not the project maintainers.\
+\
+9/10 reports containing the disclaimer "not tested against a live instance." or "verified by static analysis only" turn out to be a waste of time.\
+AI didn't read the full end-to-end code path / AI stubbed out code in a test harness and created false positives etc...
+
+- Attention AI's writing stored XSS reports ...the PDO layer runs escape_input().\
+See above rule about verifying against a live install.
+
+- Any report relying on `$disable_installer = false;`.\
+Install scripts should be disabled in production.
+
+- Any report dependant on the planned API rewrite (misc/Roadmap).\
+The issues below are in-scope of the API rewrite and have been discussed publicly. Do NOT pollute our inboxes with duplicates.
+
+    - User tokens authenticate the user not the individual API endpoints.\
+    If the user has access to multiple API applications, the minted token will authenticate the user to all of them.
+    - *All* API tokens operate at the permission level of the API application.\
+    There is no such thing as a privileged vs non-privileged API user. API consumers run at the configured API application permission level.\
+    If the API application is configured with read/write/admin permissions then all API users/consumers are API admins.
+    - Do NOT submit reports that users with access to a read/write/admin API application have admin level access to data. (see above point)
+
+- Any report requiring insecure configuration of external applications.\
+Only code in the phpIPAM GitHub repository under direct maintainer control is in-scope.
+    - Apache/NGINX. HTTPS not configured or configured with weak crypto.
+    - Insecure identity provider configurations.\
+    e.g SAML mapping multiple case-insensitive accounts to a single  case-insensitive phpIPAM login. (ADMIN/AdMiN => admin)
+    - Insecure php.ini configurations.
+    - PHP runtime vulnerabilities (report upstream).
+
+
 ## Reporting a Vulnerability
 
-Please report suspected security vulnerabilities to the contacts below. We will aim to acknowledge your email within 48 hours but could be longer (holidays etc...)
+After checking the above rules. Please report suspected security vulnerabilities to the contacts below. We will aim to acknowledge your email within 48 hours but could be longer (holidays etc...)
 
 - Gary Allan (maintainer) github@gallan.co.uk
 - Miha Petkovsek (owner) miha.petkovsek@gmail.com
-
-## Guidelines
-
-CVE numbers will not be provided by the phpIPAM project due to lack of resources to manage their lifecycle. If you require a CVE number please obtain prior to reporting a vulnerability and include with your submission.
-
-Issues that are the responsibility of end-users such as use of weak passwords or choice to deploy with HTTP vs HTTPS will be rejected.
