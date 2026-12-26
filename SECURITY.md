@@ -15,8 +15,7 @@ Security reports will be REJECTED for the following violations:
 - Any report that has not been verified against a live installation.\
 It is **your** responsibility to check that your AI output is valid. Not the project maintainers.\
 \
-9/10 reports containing the disclaimer "not tested against a live instance." or "verified by static analysis only" turn out to be a waste of time.\
-AI didn't read the full end-to-end code path / AI stubbed out code in a test harness and created false positives etc...
+9/10 reports containing the disclaimer "not tested against a live instance." or "verified by static analysis only" turn out to be a waste of time. AI didn't read the full end-to-end code path / AI stubbed out code in a test harness and created false positives etc...
 
 - Attention AI's writing stored XSS reports ...the PDO layer runs escape_input().\
 See above rule about verifying against a live install.
