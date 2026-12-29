@@ -59,8 +59,7 @@
                 "issues": "https://github.com/Bacon/BaconQrCode/issues",
                 "source": "https://github.com/Bacon/BaconQrCode/tree/v3.1.1"
             },
-            "time": "2026-04-05T21:06:35+00:00",
-            "published-time": "2026-04-05T21:07:28+00:00"
+            "time": "2026-04-05T21:06:35+00:00"
         },
         {
             "name": "dapphp/radius",
@@ -129,8 +128,7 @@
                 "issues": "https://github.com/dapphp/radius/issues",
                 "source": "https://github.com/dapphp/radius/tree/3.1.0"
             },
-            "time": "2025-12-28T23:50:12+00:00",
-            "published-time": "2025-12-29T01:01:43+00:00"
+            "time": "2025-12-28T23:50:12+00:00"
         },
         {
             "name": "dapphp/securimage",
@@ -187,8 +185,7 @@
                 "source": "https://github.com/dapphp/securimage/tree/4.0.2"
             },
             "abandoned": true,
-            "time": "2020-05-30T10:05:48+00:00",
-            "published-time": "2020-06-08T14:15:06+00:00"
+            "time": "2020-05-30T10:05:48+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -238,8 +235,7 @@
                 "issues": "https://github.com/DASPRiD/Enum/issues",
                 "source": "https://github.com/DASPRiD/Enum/tree/1.0.7"
             },
-            "time": "2025-09-16T12:23:56+00:00",
-            "published-time": "2025-09-16T12:25:04+00:00"
+            "time": "2025-09-16T12:23:56+00:00"
         },
         {
             "name": "erusev/parsedown",
@@ -295,8 +291,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-16T11:41:01+00:00",
-            "published-time": "2026-02-16T12:37:29+00:00"
+            "time": "2026-02-16T11:41:01+00:00"
         },
         {
             "name": "firehed/cbor",
@@ -343,8 +338,7 @@
                 "issues": "https://github.com/Firehed/cbor-php/issues",
                 "source": "https://github.com/Firehed/cbor-php/tree/master"
             },
-            "time": "2019-05-14T06:31:13+00:00",
-            "published-time": "2021-09-07T18:35:00+00:00"
+            "time": "2019-05-14T06:31:13+00:00"
         },
         {
             "name": "firehed/webauthn",
@@ -416,8 +410,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-03-15T19:03:55+00:00",
-            "published-time": "2026-04-09T19:30:27+00:00"
+            "time": "2026-03-15T19:03:55+00:00"
         },
         {
             "name": "onelogin/php-saml",
@@ -481,8 +474,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-23T17:27:15+00:00",
-            "published-time": "2026-11-24T18:38:23+00:00"
+            "time": "2026-11-23T17:27:15+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -551,8 +543,7 @@
                 "issues": "https://github.com/paragonie/constant_time_encoding/issues",
                 "source": "https://github.com/paragonie/constant_time_encoding"
             },
-            "time": "2026-11-18T13:55:22+00:00",
-            "published-time": "2026-11-18T13:55:46+00:00"
+            "time": "2026-11-18T13:55:22+00:00"
         },
         {
             "name": "paragonie/random_compat",
@@ -602,8 +593,7 @@
                 "issues": "https://github.com/paragonie/random_compat/issues",
                 "source": "https://github.com/paragonie/random_compat"
             },
-            "time": "2020-10-15T08:29:30+00:00",
-            "published-time": "2020-10-15T08:34:16+00:00"
+            "time": "2020-10-15T08:29:30+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
@@ -685,8 +675,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T09:11:57+00:00",
-            "published-time": "2026-12-07T09:13:15+00:00"
+            "time": "2026-12-07T09:11:57+00:00"
         },
         {
             "name": "phpseclib/phpseclib",
@@ -796,8 +785,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T07:39:42+00:00",
-            "published-time": "2026-11-20T07:45:20+00:00"
+            "time": "2026-11-20T07:39:42+00:00"
         },
         {
             "name": "pragmarx/google2fa",
@@ -861,8 +849,7 @@
                 "security": "https://github.com/antonioribeiro/google2fa/security/policy",
                 "source": "https://github.com/antonioribeiro/google2fa"
             },
-            "time": "2026-08-15T13:22:01+00:00",
-            "published-time": "2026-08-15T13:28:13+00:00"
+            "time": "2026-08-15T13:22:01+00:00"
         },
         {
             "name": "robrichards/xmlseclibs",
@@ -907,8 +894,7 @@
                 "issues": "https://github.com/robrichards/xmlseclibs/issues",
                 "source": "https://github.com/robrichards/xmlseclibs/tree/4.0.2"
             },
-            "time": "2026-11-07T08:54:15+00:00",
-            "published-time": "2026-11-14T13:24:35+00:00"
+            "time": "2026-11-07T08:54:15+00:00"
         },
         {
             "name": "sop/asn1",
@@ -962,8 +948,7 @@
                 "issues": "https://github.com/sop/asn1/issues",
                 "source": "https://github.com/sop/asn1/tree/4.1.2"
             },
-            "time": "2025-01-08T13:56:59+00:00",
-            "published-time": "2025-01-08T14:08:15+00:00"
+            "time": "2025-01-08T13:56:59+00:00"
         }
     ],
     "packages-dev": [
@@ -1061,8 +1046,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-05-06T08:26:05+00:00",
-            "published-time": "2026-05-06T12:56:03+00:00"
+            "time": "2026-05-06T08:26:05+00:00"
         },
         {
             "name": "driftingly/rector-laravel",
@@ -1098,8 +1082,7 @@
                 "issues": "https://github.com/driftingly/rector-laravel/issues",
                 "source": "https://github.com/driftingly/rector-laravel/tree/2.5.0"
             },
-            "time": "2026-06-02T16:22:14+00:00",
-            "published-time": "2026-06-02T16:21:38+00:00"
+            "time": "2026-06-02T16:22:14+00:00"
         },
         {
             "name": "laravel/pint",
@@ -1169,8 +1152,7 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2026-12-14T18:03:27+00:00",
-            "published-time": "2026-12-14T18:10:59+00:00"
+            "time": "2026-12-14T18:03:27+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
@@ -1261,8 +1243,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-12T05:16:57+00:00",
-            "published-time": "2026-12-12T05:17:02+00:00"
+            "time": "2026-12-12T05:16:57+00:00"
         },
         {
             "name": "phpcsstandards/phpcsutils",
@@ -1355,16 +1336,15 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-07-27T10:28:41+00:00",
-            "published-time": "2026-07-27T10:36:31+00:00"
+            "time": "2026-07-27T10:28:41+00:00"
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/bbf7021779e4d878e07921175373886dc8464944",
+                "reference": "bbf7021779e4d878e07921175373886dc8464944",
                 "shasum": ""
             },
             "require": {
@@ -1420,8 +1400,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00",
-            "published-time": "2026-12-04T09:28:08+00:00"
+            "time": "2026-12-21T22:18:31+00:00"
         },
         {
             "name": "rector/rector",
@@ -1479,8 +1458,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T22:25:11+00:00",
-            "published-time": "2026-12-07T22:25:17+00:00"
+            "time": "2026-12-07T22:25:11+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
@@ -1564,8 +1542,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-08-06T02:45:27+00:00",
-            "published-time": "2026-08-06T02:57:35+00:00"
+            "time": "2026-08-06T02:45:27+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -1631,8 +1608,7 @@
                 "issues": "https://github.com/webmozarts/assert/issues",
                 "source": "https://github.com/webmozarts/assert/tree/2.6.0"
             },
-            "time": "2026-12-09T11:00:09+00:00",
-            "published-time": "2026-12-09T11:00:28+00:00"
+            "time": "2026-12-09T11:00:09+00:00"
         }
     ],
     "aliases": [],
@@ -1666,5 +1642,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
