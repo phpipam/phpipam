@@ -3301,11 +3301,13 @@ class Subnets extends Common_functions
         } else {
             $this->initialize_pear_net_IPv6();
             if ($this->Net_IPv6->getAddressType($address) == 31) {
-                // expand
-                $expanded = $this->Net_IPv6->uncompress($address);
-                // to array
-                $mac_tmp = explode(':', $expanded);
-                $mac = strtolower('33:33:'.str_pad(dechex($mac_tmp[4]), 2, '0', STR_PAD_LEFT).':'.str_pad(dechex($mac_tmp[5]), 2, '0', STR_PAD_LEFT).':'.str_pad(dechex($mac_tmp[6]), 2, '0', STR_PAD_LEFT).':'.str_pad(dechex($mac_tmp[7]), 2, '0', STR_PAD_LEFT));
+                $address_bin = @inet_pton((string) $address);
+                if ($address_bin === false) {
+                    return false;
+                }
+
+                // create mac: 33:33 and the last 32 bits of the address (RFC 2464)
+                $mac = '33:33:'.implode(':', str_split(bin2hex(substr($address_bin, -4)), 2));
             } else {
                 return false;
             }
