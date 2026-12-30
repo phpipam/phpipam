@@ -767,7 +767,7 @@ class Subnets_controller extends Common_api_functions
         $gateways = $this->Subnets->fetch_multiple_objects('ipaddresses', 'is_gateway', 1);
         if (is_array($gateways)) {
             foreach ($gateways as $gw) {
-                $subnet_gws[$gw->id][] = $this->transform_address($gw);
+                $subnet_gws[$gw->subnetId][] = $this->transform_address($gw);
             }
         }
 
