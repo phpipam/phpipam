@@ -38,6 +38,8 @@ include __DIR__.'/import-subnets-check.php';
 
 $msg = '';
 $rows = '';
+$created_ids = [];
+$master_rows = '';
 
 // import Subnets
 foreach ($data as &$cdata) {
@@ -56,6 +58,21 @@ foreach ($data as &$cdata) {
             'isFolder' => 0,
         ];
 
+        // set device only if one was provided, otherwise keep the existing one
+        if (isset($cdata['deviceId'])) {
+            $values['device'] = $cdata['deviceId'];
+        }
+
+        // set showName only if one was provided, otherwise keep the existing one
+        if (isset($cdata['showNameValue'])) {
+            $values['showName'] = $cdata['showNameValue'];
+        }
+
+        // set master subnet if it already exists; masters added by this import are set below
+        if (isset($cdata['masterRef']['id'])) {
+            $values['masterSubnetId'] = $cdata['masterRef']['id'];
+        }
+
         // add custom fields
         if (is_array($custom_fields)) {
             foreach ($custom_fields as $myField) {
@@ -71,6 +88,10 @@ foreach ($data as &$cdata) {
         if ($cdata['result']) {
             $trc = $colors[$cdata['action']];
             $msg = 'Subnets '.$cdata['action'].' successful.';
+            // remember ids of added subnets, for masters added by this import
+            if ($cdata['action'] == 'add') {
+                $created_ids[$cdata['sectionId'].'|'.$cdata['subnet'].'|'.$cdata['mask']] = $Admin->lastId;
+            }
         } else {
             $trc = 'danger';
             $msg = 'Subnets '.$cdata['action'].' failed.';
@@ -83,7 +104,29 @@ foreach ($data as &$cdata) {
         $rows .= '<td>'._($msg).'</td></tr>';
     }
 }
-print _('After the import you should perform an automatic recomputation of the master/nested relations using the Recompute button after you close this window.');
+
+// second pass: link subnets to masters that were added by this import
+unset($cdata);
+foreach ($data as $cdata) {
+    if (empty($cdata['result']) || ! isset($cdata['masterRef']['pending'])) {
+        continue;
+    }
+
+    $subnet_id = $cdata['action'] == 'add' ? ($created_ids[$cdata['sectionId'].'|'.$cdata['subnet'].'|'.$cdata['mask']] ?? null) : $cdata['id'];
+    $master_id = $created_ids[$cdata['masterRef']['pending']] ?? null;
+
+    if ($subnet_id && $master_id && $Admin->object_modify('subnets', 'edit', 'id', ['id' => $subnet_id, 'masterSubnetId' => $master_id])) {
+        continue;
+    }
+
+    $master_rows .= '<li>'.escape_input($cdata['subnet'].'/'.$cdata['mask']).': '._('could not set master subnet').' '.escape_input($cdata['master']).'</li>';
+}
+
+if ($master_rows !== '') {
+    $Result->show('warning', _('Some master subnets could not be set:').'<ul>'.$master_rows.'</ul>', false);
+}
+
+print _('Master subnets from the import file were applied. Use the Recompute button after you close this window only if you want phpIPAM to rebuild the master/nested relations itself.');
 print "<table class='table table-condensed table-hover' id='resultstable'><tbody>";
 print "<tr class='active'>".$hrow.'<th>Result</th></tr>';
 print $rows;

@@ -22,7 +22,7 @@ $tpl_field_names = '';
 $tpl_field_types = '';
 
 // predefine field list
-$expfields = ['section', 'subnet', 'mask', 'description', 'vlan', 'domain', 'vrf'];
+$expfields = ['section', 'subnet', 'mask', 'description', 'vlan', 'domain', 'vrf', 'device', 'showName', 'master'];
 // we don't want to support importing of special fields yet, like master, requests, ping, permissions, etc.
 // $expfields = array ("section","subnet","mask","description","vlan","domain","vrf","master_subnet","master_mask","allowRequests","pingSubnet","discoverSubnet");
 $mtable = 'subnets'; // main table where to check the fields
@@ -39,6 +39,13 @@ $extfields['domain']['pname'] = 'domain';
 $extfields['vrf']['table'] = 'vrf';
 $extfields['vrf']['field'] = 'name';
 $extfields['vrf']['pname'] = 'vrf';
+$extfields['device']['table'] = 'devices';
+$extfields['device']['field'] = 'hostname';
+$extfields['device']['pname'] = 'device';
+// master subnet as "ip/mask", "<folder name> [folder]" or "/" for none
+$extfields['master']['table'] = 'subnets';
+$extfields['master']['field'] = 'subnet';
+$extfields['master']['pname'] = 'master';
 // $extfields["master_subnet"]["table"] = "subnets";
 // $extfields["master_subnet"]["field"] = "subnet";
 // $extfields["master_subnet"]["pname"] = "master";
@@ -120,6 +127,7 @@ print '<tr>'.$tpl_field_types.'</tr>';
 print '</tbody></table>';
 print "<div id='bottommsg'>"._('The fields marked with * are mandatory.').'
     <br>'._('The mask can be provided either as a separate field or with the subnet, sparated by "/"').'
+    <br>'._('The master is given as "ip/mask", "folder name [folder]" or "/" for no master. Leave it empty to keep the current master.').'
     </div>';
 // TODO# add option to hide php fields
 // print "<div class='checkbox'><label><input name='showspecific' id='showspecific' type='checkbox' unchecked>"._("Show PHPIPAM specific columns.")."</label></div>";
