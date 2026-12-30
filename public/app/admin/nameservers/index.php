@@ -30,11 +30,11 @@ if ($all_nameservers === false) {
     // headers
     print '<thead>';
     print '<tr>'."\n";
-    print '    <th data-sortable="true">'._('Nameserver set').'</th>'."\n";
-    print '    <th data-sortable="true">'._('Nameservers').'</th>'."\n";
-    print '    <th data-sortable="true">'._('Sections').'</th>'."\n";
-    print '    <th data-sortable="true">'._('Description').'</th>'."\n";
-    print '    <th data-switchable="false"></th>'."\n";
+    print '    <th data-field="name" data-sortable="true">'._('Nameserver set').'</th>'."\n";
+    print '    <th data-field="namesrv1" data-sortable="true">'._('Nameservers').'</th>'."\n";
+    print '    <th data-field="permissions" data-sortable="true">'._('Sections').'</th>'."\n";
+    print '    <th data-field="description" data-sortable="true">'._('Description').'</th>'."\n";
+    print '    <th data-field="actions" data-switchable="false"></th>'."\n";
     print '</tr>'."\n";
     print '</thead>';
 

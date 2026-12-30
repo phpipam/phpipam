@@ -57,21 +57,22 @@ if ($all_vrfs === false) {
     // headers
     print '<thead>';
     print '<tr>'."\n";
-    print '    <th data-sortable="true">'._('Name').'</th>'."\n";
-    print '    <th data-sortable="true">'._('RD').'</th>'."\n";
-    print '    <th data-sortable="true">'._('Sections').'</th>'."\n";
-    print '    <th data-sortable="true">'._('Description').'</th>'."\n";
+    print '    <th data-field="name" data-sortable="true">'._('Name').'</th>'."\n";
+    print '    <th data-field="rd" data-sortable="true">'._('RD').'</th>'."\n";
+    print '    <th data-field="sections" data-sortable="true">'._('Sections').'</th>'."\n";
+    print '    <th data-field="description" data-sortable="true">'._('Description').'</th>'."\n";
     if ($User->settings->enableCustomers == '1') {
         print ' <th data-field="customer" data-sortable="true">'._('Customer').'</th>'."\n";
     }
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                print "<th class='customField hidden-xs hidden-sm' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "<th class='customField hidden-xs hidden-sm' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
-    print '    <th data-switchable="false"></th>'."\n";
+    print '    <th data-field="actions" data-switchable="false"></th>'."\n";
     print '</tr>'."\n";
     print '</thead>';
 

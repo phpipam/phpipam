@@ -33,26 +33,27 @@ $ffields = is_array(@$ffields['users']) ? $ffields['users'] : [];
 <!-- Headers -->
 <thead>
 <tr>
-    <th data-switchable="false"></th>
-    <th data-sortable="true"><?php print _('Real Name'); ?></th>
-    <th data-sortable="true"><?php print _('Username'); ?></th>
-    <th data-sortable="true"><?php print _('E-mail'); ?></th>
-    <th data-sortable="true"><?php print _('Role'); ?></th>
-    <th data-sortable="true"><?php print _('Language'); ?></th>
-    <th data-sortable="true"><?php print _('Authentication'); ?></th>
-    <th data-sortable="true"><?php print _('Module permissions'); ?></th>
-    <th data-sortable="true"><?php print _('Groups'); ?></th>
-    <th data-sortable="true"><?php print _('Last login'); ?></th>
+    <th data-field="user_icon" data-switchable="false"></th>
+    <th data-field="real_name" data-sortable="true"><?php print _('Real Name'); ?></th>
+    <th data-field="username" data-sortable="true"><?php print _('Username'); ?></th>
+    <th data-field="email" data-sortable="true"><?php print _('E-mail'); ?></th>
+    <th data-field="role" data-sortable="true"><?php print _('Role'); ?></th>
+    <th data-field="lang" data-sortable="true"><?php print _('Language'); ?></th>
+    <th data-field="authMethod" data-sortable="true"><?php print _('Authentication'); ?></th>
+    <th data-field="module_permissions" data-sortable="true"><?php print _('Module permissions'); ?></th>
+    <th data-field="groups" data-sortable="true"><?php print _('Groups'); ?></th>
+    <th data-field="lastLogin" data-sortable="true"><?php print _('Last login'); ?></th>
     <?php
     if (is_array(@$custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $ffields)) {
-                print "<th class='hidden-xs hidden-sm hidden-md' data-sortable=\"true\">".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "<th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable=\"true\">".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th class="actions" data-switchable="false"></th>
+    <th class="actions" data-field="actions" data-switchable="false"></th>
 </tr>
 </thead>
 

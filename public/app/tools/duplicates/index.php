@@ -34,15 +34,15 @@ if (! $User->is_admin(false)) {
 
     print '<thead>';
     print '<tr>';
-    print "  <th class='' data-switchable='false'></th>";
-    print "  <th class='' data-sortable='true'>"._('Subnet').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Description').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Used').'</th>';
-    print "  <th class='' data-sortable='true'>"._('%Free').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Section').'</th>';
-    print "  <th class='' data-sortable='true'>"._('VLAN').'</th>';
-    print "  <th class='' data-sortable='true'>"._('VRF').'</th>';
-    print "  <th class='' data-switchable='false'></th>";
+    print "  <th class='' data-field='status' data-switchable='false'></th>";
+    print "  <th class='' data-field='subnet' data-sortable='true'>"._('Subnet').'</th>';
+    print "  <th class='' data-field='description' data-sortable='true'>"._('Description').'</th>';
+    print "  <th class='' data-field='used' data-sortable='true'>"._('Used').'</th>';
+    print "  <th class='' data-field='free_percent' data-sortable='true'>"._('%Free').'</th>';
+    print "  <th class='' data-field='section' data-sortable='true'>"._('Section').'</th>';
+    print "  <th class='' data-field='vlan' data-sortable='true'>"._('VLAN').'</th>';
+    print "  <th class='' data-field='vrf' data-sortable='true'>"._('VRF').'</th>';
+    print "  <th class='' data-field='actions' data-switchable='false'></th>";
     print '</tr>';
     print '</thead>';
 
@@ -116,15 +116,15 @@ if (! $User->is_admin(false)) {
 
     print '<thead>';
     print '<tr>';
-    print "  <th class='' data-switchable='false'></th>";
-    print "  <th class='' data-sortable='true'>"._('IP address').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Hostname').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Description').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Subnet').'</th>';
-    print "  <th class='' data-sortable='true'>"._('Section').'</th>';
-    print "  <th class='' data-sortable='true'>"._('VLAN').'</th>';
-    print "  <th class='' data-sortable='true'>"._('VRF').'</th>';
-    print "  <th class='' data-switchable='false'></th>";
+    print "  <th class='' data-field='status' data-switchable='false'></th>";
+    print "  <th class='' data-field='ip_addr' data-sortable='true'>"._('IP address').'</th>';
+    print "  <th class='' data-field='hostname' data-sortable='true'>"._('Hostname').'</th>';
+    print "  <th class='' data-field='description' data-sortable='true'>"._('Description').'</th>';
+    print "  <th class='' data-field='subnet' data-sortable='true'>"._('Subnet').'</th>';
+    print "  <th class='' data-field='section' data-sortable='true'>"._('Section').'</th>';
+    print "  <th class='' data-field='vlan' data-sortable='true'>"._('VLAN').'</th>';
+    print "  <th class='' data-field='vrf' data-sortable='true'>"._('VRF').'</th>';
+    print "  <th class='' data-field='actions' data-switchable='false'></th>";
     print '</tr>';
     print '</thead>';
 

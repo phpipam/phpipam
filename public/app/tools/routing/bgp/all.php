@@ -38,23 +38,23 @@ print "<table class='table sortable sorted table-striped table-top table-td-top'
 // headers
 print '<thead>';
 print '<tr>';
-print " <th data-sortable='true'>"._('Peer name').'</th>';
-print " <th data-sortable='true'>"._('Peer AS').'</th>';
-print " <th data-sortable='true'>"._('Local AS').'</th>';
-print " <th data-sortable='true'>"._('Peer address').'</th>';
-print " <th data-sortable='true'>"._('Local address').'</th>';
-print " <th data-sortable='true'>"._('BGP type').'</th>';
-print ' <th data-sortable="true">'._('Subnets').'</th>';
+print " <th data-field='peer_name' data-sortable='true'>"._('Peer name').'</th>';
+print " <th data-field='peer_as' data-sortable='true'>"._('Peer AS').'</th>';
+print " <th data-field='local_as' data-sortable='true'>"._('Local AS').'</th>';
+print " <th data-field='peer_address' data-sortable='true' data-sorter='sortUnsignedInteger'>"._('Peer address').'</th>';
+print " <th data-field='local_address' data-sortable='true' data-sorter='sortUnsignedInteger'>"._('Local address').'</th>';
+print " <th data-field='bgp_type' data-sortable='true'>"._('BGP type').'</th>';
+print ' <th data-field="cnt" data-sortable="true">'._('Subnets').'</th>';
 if (is_array($custom_bgp)) {
     foreach ($custom_bgp as $field) {
         if (! in_array($field['name'], $hidden_custom_fields_bgp)) {
-            $cf_token = 'cf_'.preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']);
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
             print "<th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspan++;
         }
     }
 }
-print " <th style='width:80px'></th>";
+print " <th data-field='actions' style='width:80px'></th>";
 print '</tr>';
 print '</thead>';
 
@@ -72,8 +72,8 @@ if ($all_bgp_entries !== false) {
         print " <td><a class='btn btn-xs btn-default' href='".create_link($GET->page, 'routing', 'bgp', $bgp->id)."'><i class='fa fa-exchange prefix'></i> $bgp->peer_name</a></td>";
         print " <td>$bgp->peer_as</td>";
         print " <td>$bgp->local_as</td>";
-        print " <td>$bgp->peer_address</td>";
-        print " <td>$bgp->local_address</td>";
+        print " <td><span data-sort-value='".$Tools->transform_to_decimal($bgp->peer_address)."' hidden></span>$bgp->peer_address</td>";
+        print " <td><span data-sort-value='".$Tools->transform_to_decimal($bgp->local_address)."' hidden></span>$bgp->local_address</td>";
         print " <td>$bgp->bgp_type</td>";
         // subnets
         print ' <td>'.$Tools->fetch_routing_subnets('bgp', $bgp->id, true)[0]->cnt.'</td>';

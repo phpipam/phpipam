@@ -132,23 +132,24 @@ if ($provider !== false) {
         // headers
         print '<thead>';
         print '<tr>';
-        print '    <th data-sortable="true">'._('Circuit ID').'</th>';
-        print '    <th data-sortable="true">'._('Provider').'</th>';
-        print '    <th data-sortable="true">'._('Type').'</th>';
-        print '    <th data-sortable="true">'._('Capacity').'</th>';
-        print '    <th data-sortable="true">'._('Status').'</th>';
-        print '    <th data-sortable="true">'._('Point A').'</th>';
-        print '    <th data-sortable="true">'._('Point B').'</th>';
+        print '    <th data-field="cid" data-sortable="true">'._('Circuit ID').'</th>';
+        print '    <th data-field="provider" data-sortable="true">'._('Provider').'</th>';
+        print '    <th data-field="type" data-sortable="true">'._('Type').'</th>';
+        print '    <th data-field="capacity" data-sortable="true">'._('Capacity').'</th>';
+        print '    <th data-field="status" data-sortable="true">'._('Status').'</th>';
+        print '    <th data-field="location1" data-sortable="true">'._('Point A').'</th>';
+        print '    <th data-field="location2" data-sortable="true">'._('Point B').'</th>';
         if (is_array(@$custom_fields_circuits)) {
             foreach ($custom_fields_circuits as $field) {
                 if (! in_array($field['name'], $hidden_circuit_fields)) {
-                    print '<th data-sortable="true">'.$Tools->print_custom_field_name($field['name']).'</th>';
+                    $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                    print '<th data-field="'.$cf_token.'" data-sortable="true">'.$Tools->print_custom_field_name($field['name']).'</th>';
                     $colspanCustom++;
                 }
             }
         }
 
-        print '    <th class="actions" data-switchable="false"></th>';
+        print '    <th class="actions" data-field="actions" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

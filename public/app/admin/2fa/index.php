@@ -104,10 +104,10 @@ if (($User->settings->{'2fa_provider'} == 'none')) {
     $html[] = "<table class='table table-condensed table-top table-auto sortable sorted' data-cookie-id-table='admin_2fa'>";
     $html[] = '<thead>';
     $html[] = '    <tr>';
-    $html[] = '        <th data-sortable="true">'._('Real name').'</th>';
-    $html[] = '        <th data-sortable="true">'._('Username').'</th>';
-    $html[] = '        <th data-sortable="true">'._('2fa status').'</th>';
-    $html[] = '        <th data-switchable="false"></th>';
+    $html[] = '        <th data-field="real_name" data-sortable="true">'._('Real name').'</th>';
+    $html[] = '        <th data-field="username" data-sortable="true">'._('Username').'</th>';
+    $html[] = '        <th data-field="2fa_status" data-sortable="true">'._('2fa status').'</th>';
+    $html[] = '        <th data-field="actions" data-switchable="false"></th>';
     $html[] = '    </tr>';
     $html[] = '</thead>';
     // users

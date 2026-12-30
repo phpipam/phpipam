@@ -31,13 +31,13 @@ if ($active_requests === false) {
 <!-- headers -->
 <thead>
 <tr>
-    <th style="width:50px;" data-switchable="false"></th>
-    <th data-sortable="true"><?php print _('IP'); ?></th>
-    <th data-sortable="true"><?php print _('Subnet'); ?></th>
-    <th data-sortable="true"><?php print _('Hostname'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
-    <th data-sortable="true"><?php print _('Requested by'); ?></th>
-    <th data-sortable="true"><?php print _('Comment'); ?></th>
+    <th style="width:50px;" data-field="actions_edit" data-switchable="false"></th>
+    <th data-field="ip_addr" data-sortable="true"><?php print _('IP'); ?></th>
+    <th data-field="subnet" data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-field="hostname" data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="requester" data-sortable="true"><?php print _('Requested by'); ?></th>
+    <th data-field="comment" data-sortable="true"><?php print _('Comment'); ?></th>
     <!-- Custom fields -->
     <?php
     $custom_fields = $Tools->fetch_custom_fields('requests');
@@ -52,7 +52,8 @@ if ($active_requests === false) {
     // print custom field
     if (is_array($custom_fields)) {
         foreach ($custom_fields as $field) {
-            print "<th class='hidden-xs hidden-sm hidden-md' data-sortable=\"true\">".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable=\"true\">".$Tools->print_custom_field_name($field['name']).'</th>';
             if (! in_array($myField['name'], $hidden_cfields)) {
                 print '<td>'.ucwords((string) $Tools->print_custom_field_name($field['name'])).'</td>';
             }
@@ -109,13 +110,13 @@ if ($inactive_requests !== false && ! isset($tools)) { ?>
 <!-- headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Subnet'); ?></th>
-    <th data-sortable="true"><?php print _('Hostname'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
-    <th data-sortable="true"><?php print _('Requested by'); ?></th>
-    <th data-sortable="true"><?php print _('Comment'); ?></th>
-    <th data-sortable="true"><?php print _('Admin comment'); ?></th>
-    <th data-sortable="true"><?php print _('Accepted'); ?></th>
+    <th data-field="subnet" data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-field="hostname" data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="requester" data-sortable="true"><?php print _('Requested by'); ?></th>
+    <th data-field="comment" data-sortable="true"><?php print _('Comment'); ?></th>
+    <th data-field="adminComment" data-sortable="true"><?php print _('Admin comment'); ?></th>
+    <th data-field="accepted" data-sortable="true"><?php print _('Accepted'); ?></th>
 </tr>
 </thead>
 

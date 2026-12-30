@@ -50,16 +50,16 @@ if ($sections !== false) {
 <!-- headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
-    <th data-sortable="true"><?php print _('Parent'); ?></th>
-    <th data-sortable="true"><?php print _('Strict mode'); ?></th>
-    <th data-sortable="true"><?php print _('Show subnet menu'); ?></th>
-    <th data-sortable="true"><?php print _('Show VLAN menu'); ?></th>
-    <th data-sortable="true"><?php print _('Show VRF menu'); ?></th>
-    <th data-sortable="true"><?php print _('Show only supernets'); ?></th>
-    <th data-sortable="true"><?php print _('Group Permissions'); ?></th>
-    <th data-switchable="false"></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="masterSection" data-sortable="true"><?php print _('Parent'); ?></th>
+    <th data-field="strictMode" data-sortable="true"><?php print _('Strict mode'); ?></th>
+    <th data-field="showSubnet" data-sortable="true"><?php print _('Show subnet menu'); ?></th>
+    <th data-field="showVLAN" data-sortable="true"><?php print _('Show VLAN menu'); ?></th>
+    <th data-field="showVRF" data-sortable="true"><?php print _('Show VRF menu'); ?></th>
+    <th data-field="showSupernetOnly" data-sortable="true"><?php print _('Show only supernets'); ?></th>
+    <th data-field="permissions" data-sortable="true"><?php print _('Group Permissions'); ?></th>
+    <th data-field="actions" data-switchable="false"></th>
 </tr>
 </thead>
 

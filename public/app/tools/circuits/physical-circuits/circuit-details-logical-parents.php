@@ -17,9 +17,9 @@ if ($logical_circuits !== false) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '    <th data-sortable="true">'._('Circuit ID').'</th>';
-    print '    <th data-sortable="true">'._('Purpose').'</th>';
-    print '    <th data-sortable="true">'._('Circuit Count').'</th>';
+    print '    <th data-field="logical_cid" data-sortable="true">'._('Circuit ID').'</th>';
+    print '    <th data-field="purpose" data-sortable="true">'._('Purpose').'</th>';
+    print '    <th data-field="member_count" data-sortable="true">'._('Circuit Count').'</th>';
     print '</tr>';
     print '</thead>';
 

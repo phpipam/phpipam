@@ -82,30 +82,31 @@ $colspanCustom = count($custom_fields) - count($hidden_fields);
 // headers
 print '<thead>';
 print '<tr>';
-print '    <th data-sortable="true">'._('Name').'</th>';
-print '    <th data-sortable="true">'._('IP address').'</th>';
-print '    <th data-sortable="true">'._('Description').'</th>';
+print '    <th data-field="hostname" data-sortable="true">'._('Name').'</th>';
+print '    <th data-field="ip_addr" data-sortable="true">'._('IP address').'</th>';
+print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
 if ($User->settings->enableRACK == '1' && $User->get_module_permissions('racks') >= User::ACCESS_R) {
-    print '    <th data-sortable="true">'._('Rack').'</th>';
+    print '    <th data-field="rack" data-sortable="true">'._('Rack').'</th>';
     $colspanCustom++;
 }
 if ($User->settings->enableLocations == '1' && $User->get_module_permissions('locations') >= User::ACCESS_R) {
-    print '    <th data-sortable="true">'._('Location').'</th>';
+    print '    <th data-field="location" data-sortable="true">'._('Location').'</th>';
     $colspanCustom++;
 }
-print "    <th data-sortable='true' style='color:#428bca'>"._('Number of hosts').'</th>';
-print "    <th data-sortable='true' class='hidden-sm'>"._('Type').'</th>';
+print "    <th data-field='number_of_hosts' data-sortable='true' style='color:#428bca'>"._('Number of hosts').'</th>';
+print "    <th data-field='type' data-sortable='true' class='hidden-sm'>"._('Type').'</th>';
 
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
 }
 
 if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
-    print '    <th data-sortable="false" data-switchable="false" class="actions"></th>';
+    print '    <th data-field="actions" data-sortable="false" data-switchable="false" class="actions"></th>';
 }
 print '</tr>';
 print '</thead>';

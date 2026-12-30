@@ -36,7 +36,27 @@ $custom = $Tools->fetch_custom_fields('userGroups');
 $ffields = db_json_decode($User->settings->hiddenCustomFields, true);
 $ffields = is_array(@$ffields['userGroups']) ? $ffields['userGroups'] : [];
 
-$colspanCustom = 0;
+// Columns in print order ; the Administrators row pads from this list.
+$group_table_columns = ['g_name', 'belonging_users', 'section_permissions'];
+if (is_array(@$custom)) {
+    foreach ($custom as $field) {
+        if (! in_array($field['name'], $ffields)) {
+            // custom field names are unvalidated, so keep the token to safe characters
+            $group_table_columns[] = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+        }
+    }
+}
+$group_table_columns[] = 'view_users';
+$group_table_columns[] = 'edit_group';
+
+// One empty cell for every column except those named in $skip.
+$print_row_pad = function (array $columns, string $class, array $skip = []) {
+    foreach ($columns as $column) {
+        if (! in_array($column, $skip, true)) {
+            print "\t<td class='".$class."'></td>";
+        }
+    }
+};
 ?>
 
 
@@ -58,25 +78,40 @@ $colspanCustom = 0;
 <!-- Headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Group'); ?></th>
-    <th data-sortable="true"><?php print _('Belonging users'); ?></th>
-    <th data-sortable="true"><?php print _('Section permissions'); ?></th>
+    <th data-field="g_name" data-sortable="true"><?php print _('Group'); ?></th>
+    <th data-field="belonging_users" data-sortable="true"><?php print _('Belonging users'); ?></th>
+    <th data-field="section_permissions" data-sortable="true"><?php print _('Section permissions'); ?></th>
     <?php
     if (is_array(@$custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $ffields)) {
-                $colspanCustom++;
-                print '<th data-sortable="true">'.$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print '<th data-field="'.$cf_token.'" data-sortable="true">'.$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th data-switchable="false"></th>
-    <th data-switchable="false"></th>
+    <th data-field="view_users" data-switchable="false"></th>
+    <th data-field="edit_group" data-switchable="false"></th>
 </tr>
 </thead>
 
 <tbody>
+<tr>
+    <td>
+        <span class='badge badge1 badge-white'><?php print _('Administrators'); ?></span><br>
+        <span class="muted"><?php print _('Administrator level users'); ?></span>
+    </td>
+    <td>
+    <?php
+foreach ($admins as $user) {
+    print '<img src="css/images/userVader.png" alt="Standard user icon" rel="tooltip" title="" data-original-title="User"> '."<a href='".create_link('administration', 'users', $user->id)."'>".$user->real_name.'</a><br>';
+}
+?>
+    </td>
+    <td><?php print _('All sections:'); ?> <span class="badge badge1 badge5"><?php print _('Read / Write'); ?></span></td>
+    <?php $print_row_pad($group_table_columns, '', ['g_name', 'belonging_users', 'section_permissions']); ?>
+</tr>
 <?php
 /* print existing sections */
 if (is_array($groups)) {
@@ -147,21 +182,4 @@ if (is_array($groups)) {
 
 ?>
 </tbody>
-<tfoot>
-<tr>
-    <td>
-        <span class='badge badge1 badge-white'><?php print _('Administrators'); ?></span><br>
-        <span class="muted"><?php print _('Administrator level users'); ?></span>
-    </td>
-    <td>
-    <?php
-foreach ($admins as $user) {
-    print '<img src="css/images/userVader.png" alt="Standard user icon" rel="tooltip" title="" data-original-title="User"> '."<a href='".create_link('administration', 'users', $user->id)."'>".$user->real_name.'</a><br>';
-}
-?>
-    </td>
-    <td><?php print _('All sections:'); ?> <span class="badge badge1 badge5"><?php print _('Read / Write'); ?></span></td>
-    <td colspan="<?php print 2 + $colspanCustom; ?>"></td>
-</tr>
-</tfoot>
 </table>

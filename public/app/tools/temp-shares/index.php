@@ -30,13 +30,13 @@ elseif (! is_object($temp_shares)) {
 
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Share type'); ?></th>
-    <th data-sortable="true"><?php print _('Details'); ?></th>
-    <th data-sortable="true"><?php print _('Code'); ?></th>
-    <th data-sortable="true"><?php print _('Valid until'); ?></th>
-    <th data-sortable="true"><?php print _('Created by'); ?></th>
-    <th data-sortable="true"><?php print _('Access log'); ?></th>
-    <th data-switchable="false"></th>
+    <th data-field="type" data-sortable="true"><?php print _('Share type'); ?></th>
+    <th data-field="details" data-sortable="true"><?php print _('Details'); ?></th>
+    <th data-field="code" data-sortable="true"><?php print _('Code'); ?></th>
+    <th data-field="validity" data-sortable="true"><?php print _('Valid until'); ?></th>
+    <th data-field="created_by" data-sortable="true"><?php print _('Created by'); ?></th>
+    <th data-field="access_log" data-sortable="true"><?php print _('Access log'); ?></th>
+    <th data-field="actions" data-switchable="false"></th>
 </tr>
 </thead>
 

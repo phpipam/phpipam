@@ -22,53 +22,54 @@ $result_addresses = $Tools->search_addresses($searchTerm, $searchTerm_edited['hi
 <thead>
 <tr id="searchHeader">
 <?php
-print '<th data-sortable="true">'._('IP address').'</th>'."\n";
+print '<th data-field="ip_addr" data-sortable="true" data-sorter="sortUnsignedInteger">'._('IP address').'</th>'."\n";
 // subnet each address belongs to. This column replaces the "section :: subnet" caption rows that
 // used to sit inside <tbody>, where they were parsed as records and sorting scattered them.
 print '<th data-sortable="true" data-field="subnet">'._('Subnet').'</th>'."\n";
 // description
-print '<th data-sortable="true">'._('Description').'</th>'."\n";
-print '<th data-sortable="true">'._('Hostname').'</th>'."\n";
+print '<th data-field="description" data-sortable="true">'._('Description').'</th>'."\n";
+print '<th data-field="hostname" data-sortable="true">'._('Hostname').'</th>'."\n";
 // mac
 if (in_array('mac', $selected_ip_fields)) {
-    print '<th data-sortable="false" data-switchable="false"></th>'."\n";
+    print '<th data-field="mac" data-sortable="false" data-switchable="false"></th>'."\n";
 }
 // switch
 if ($User->get_module_permissions('devices') >= User::ACCESS_R) {
     if (in_array('switch', $selected_ip_fields)) {
-        print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Device').'</th>'."\n";
+        print '<th data-field="switch" data-sortable="true" class="hidden-sm hidden-xs">'._('Device').'</th>'."\n";
     }
 }
 // port
 if (in_array('port', $selected_ip_fields)) {
-    print '<th data-sortable="true">'._('Port').'</th>'."\n";
+    print '<th data-field="port" data-sortable="true">'._('Port').'</th>'."\n";
 }
 // location
 if ($User->get_module_permissions('locations') >= User::ACCESS_R) {
     if (in_array('location', $selected_ip_fields)) {
-        print '<th data-sortable="true">'._('Location').'</th>'."\n";
+        print '<th data-field="location" data-sortable="true">'._('Location').'</th>'."\n";
     }
 }
 // owner and note
 if ((in_array('owner', $selected_ip_fields)) && (in_array('note', $selected_ip_fields))) {
-    print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th><th data-sortable="false" data-switchable="false"></th>'."\n";
+    print '<th data-field="owner" data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th><th data-field="note" data-sortable="false" data-switchable="false"></th>'."\n";
 } elseif (in_array('owner', $selected_ip_fields)) {
-    print '<th data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th>'."\n";
+    print '<th data-field="owner" data-sortable="true" class="hidden-sm hidden-xs">'._('Owner').'</th>'."\n";
 } elseif (in_array('note', $selected_ip_fields)) {
-    print '<th data-sortable="false" data-switchable="false"></th>'."\n";
+    print '<th data-field="note" data-sortable="false" data-switchable="false"></th>'."\n";
 }
 
 // custom fields
 if (is_array($custom_address_fields)) {
     foreach ($custom_address_fields as $field) {
         if (! in_array($field['name'], $hidden_address_fields)) {
-            print "<th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
 }
 
 // actions
-print '<th data-sortable="false" data-switchable="false" class="actions"></th>';
+print '<th data-field="actions" data-sortable="false" data-switchable="false" class="actions"></th>';
 ?>
 </tr>
 </thead>
@@ -101,7 +102,7 @@ if (is_array($result_addresses)) {
             // print table
             print '<tr class="ipSearch" id="'.$line['id'].'" subnetId="'.$line['subnetId'].'" sectionId="'.$subnet['sectionId'].'" link="'.$section['name'].'|'.$subnet['id'].'">'."\n";
             // address
-            print ' <td class="ip"><a href="'.create_link('subnets', $subnet['sectionId'], $subnet['id'], 'address-details', $line['id']).'">'.$Subnets->transform_to_dotted($line['ip_addr']).'</a>';
+            print ' <td class="ip"><span data-sort-value="'.$line['ip_addr'].'" hidden></span><a href="'.create_link('subnets', $subnet['sectionId'], $subnet['id'], 'address-details', $line['id']).'">'.$Subnets->transform_to_dotted($line['ip_addr']).'</a>';
             // tag
             print $Addresses->address_type_format_tag($line['state']);
             print ' </td>'."\n";

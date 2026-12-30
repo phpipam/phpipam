@@ -51,14 +51,14 @@ if ($device_circuits === false) {
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th data-sortable="true">'._('Circuit ID').'</th>';
-    print ' <th data-sortable="true">'._('Provider').'</th>';
-    print ' <th data-sortable="true">'._('Type').'</th>';
-    print ' <th data-sortable="true">'._('Capacity').'</th>';
-    print ' <th data-sortable="true">'._('Status').'</th>';
+    print ' <th data-field="cid" data-sortable="true">'._('Circuit ID').'</th>';
+    print ' <th data-field="provider" data-sortable="true">'._('Provider').'</th>';
+    print ' <th data-field="type" data-sortable="true">'._('Type').'</th>';
+    print ' <th data-field="capacity" data-sortable="true">'._('Capacity').'</th>';
+    print ' <th data-field="status" data-sortable="true">'._('Status').'</th>';
     if ($User->get_module_permissions('locations') >= User::ACCESS_R) {
-        print ' <th data-sortable="true">'._('Point A').'</th>';
-        print ' <th data-sortable="true">'._('Point B').'</th>';
+        print ' <th data-field="location1" data-sortable="true">'._('Point A').'</th>';
+        print ' <th data-field="location2" data-sortable="true">'._('Point B').'</th>';
     }
 
     print '</tr>';

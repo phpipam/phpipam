@@ -46,10 +46,10 @@ else {
     // headers
     print '<thead>';
     print '<tr>';
-    print '    <th data-sortable="true">'._('Query').'</th>';
-    print '    <th data-sortable="true">'._('Description').'</th>';
-    print '    <th data-sortable="true">'._('OID').'</th>';
-    print '    <th data-sortable="true">'._('Devices').'</th>';
+    print '    <th data-field="query" data-sortable="true">'._('Query').'</th>';
+    print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
+    print '    <th data-field="oid" data-sortable="true">'._('OID').'</th>';
+    print '    <th data-field="devices" data-sortable="true">'._('Devices').'</th>';
     //  print ' <th class="actions"></th>';
     print '</tr>';
     print '</thead>';

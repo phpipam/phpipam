@@ -24,17 +24,18 @@ print "<table class='table sortable sorted table-striped table-passwords' data-c
 
 // headers
 print '<thead>';
-print '    <th data-sortable="true">'._('Name').'</th>';
-print '    <th data-sortable="true">'._('Username').'</th>';
-print "    <th data-sortable='true' data-width='300' data-width-unit='px'>"._('Password').'</th>';
-print "    <th data-sortable='true' class='hidden-sm'>"._('Description').'</th>';
+print '    <th data-field="name" data-sortable="true">'._('Name').'</th>';
+print '    <th data-field="username" data-sortable="true">'._('Username').'</th>';
+print "    <th data-field='password' data-sortable='true' data-width='300' data-width-unit='px'>"._('Password').'</th>';
+print "    <th data-field='description' data-sortable='true' class='hidden-sm'>"._('Description').'</th>';
 // custom
 if ($custom_fields !== []) {
     foreach ($custom_fields as $field) {
-        print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+        print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
 }
-print "    <th data-switchable='false' style='width:50px;'></th>";
+print "    <th data-field='actions' data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 $notice = [];

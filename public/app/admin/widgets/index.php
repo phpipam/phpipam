@@ -38,14 +38,14 @@ print '</p>';
         // headers
         print '<thead>';
         print '<tr>';
-        print '    <th data-sortable="true">'._('Title').'</th>';
-        print '    <th data-sortable="true">'._('Description').'</th>';
-        print '    <th data-sortable="true">'._('File').'</th>';
-        print '    <th data-sortable="true">'._('Admin').'</th>';
-        print '    <th data-sortable="true">'._('Active').'</th>';
-        print '    <th data-sortable="true">'._('Parameters').'</th>';
-        print '    <th data-sortable="true">'._('Validity').'</th>';
-        print '    <th data-switchable="false"></th>';
+        print '    <th data-field="wtitle" data-sortable="true">'._('Title').'</th>';
+        print '    <th data-field="wdescription" data-sortable="true">'._('Description').'</th>';
+        print '    <th data-field="wfile" data-sortable="true">'._('File').'</th>';
+        print '    <th data-field="wadminonly" data-sortable="true">'._('Admin').'</th>';
+        print '    <th data-field="wactive" data-sortable="true">'._('Active').'</th>';
+        print '    <th data-field="wparams" data-sortable="true">'._('Parameters').'</th>';
+        print '    <th data-field="validity" data-sortable="true">'._('Validity').'</th>';
+        print '    <th data-field="actions" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

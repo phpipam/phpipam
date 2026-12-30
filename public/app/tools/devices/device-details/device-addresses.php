@@ -35,16 +35,16 @@ print "<table id='switchMainTable' class='devices table sorted table-striped tab
 // headers
 print '<thead>';
 print '<tr>';
-print '    <th data-sortable="true">'._('IP address').'</th>';
+print '    <th data-field="ip_addr" data-sortable="true">'._('IP address').'</th>';
 if (in_array('port', $selected_ip_fields)) {
-    print '    <th data-sortable="true">'._('Port').'</th>';
+    print '    <th data-field="port" data-sortable="true">'._('Port').'</th>';
 }
 
-print '    <th data-sortable="true">'._('Subnet').'</th>';
-print '    <th data-sortable="true">'._('Description').'</th>';
-print '    <th data-sortable="false" data-switchable="false"></th>';
-print "    <th data-sortable='true' class='hidden-xs'>"._('Hostname').'</th>';
-print "    <th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
+print '    <th data-field="subnet" data-sortable="true">'._('Subnet').'</th>';
+print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
+print '    <th data-field="note" data-sortable="false" data-switchable="false"></th>';
+print "    <th data-field='hostname' data-sortable='true' class='hidden-xs'>"._('Hostname').'</th>';
+print "    <th data-field='owner' data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
 print '</tr>';
 print '</thead>';
 

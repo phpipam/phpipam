@@ -62,15 +62,15 @@ function print_leases($s, $type)
 <!-- Headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Address'); ?></th>
+    <th data-field="address" data-sortable="true"><?php print _('Address'); ?></th>
     <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
-    <th data-sortable="true"><?php print _('MAC'); ?></th>
-    <th data-sortable="true"><?php print _('Subnet id'); ?></th>
-    <th data-sortable="true"><?php print _('Client_id'); ?></th>
-    <th data-sortable="true"><?php print _('Lifetime'); ?></th>
-    <th data-sortable="true"><?php print _('Expires'); ?></th>
-    <th data-sortable="true"><?php print _('State'); ?></th>
-    <th data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-field="mac" data-sortable="true"><?php print _('MAC'); ?></th>
+    <th data-field="subnet_id" data-sortable="true"><?php print _('Subnet id'); ?></th>
+    <th data-field="client_id" data-sortable="true"><?php print _('Client_id'); ?></th>
+    <th data-field="valid_lifetime" data-sortable="true"><?php print _('Lifetime'); ?></th>
+    <th data-field="expire" data-sortable="true"><?php print _('Expires'); ?></th>
+    <th data-field="state" data-sortable="true"><?php print _('State'); ?></th>
+    <th data-field="hostname" data-sortable="true"><?php print _('Hostname'); ?></th>
 </tr>
 </thead>
 <tbody>

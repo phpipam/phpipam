@@ -51,40 +51,41 @@ $subnet_count = 0;
 $thead = " <tr class='th1'>";
 
 // IP address - mandatory
-$thead .= '<th data-sortable="true">'._('IP address').'</th>';
+$thead .= '<th data-field="ip_addr" data-sortable="true">'._('IP address').'</th>';
 // hostname - mandatory
-$thead .= '<th data-sortable="true">'._('Hostname').'</th>';
+$thead .= '<th data-field="hostname" data-sortable="true">'._('Hostname').'</th>';
 // Description - mandatory
-$thead .= '<th data-sortable="true">'._('Description').'</th>';
+$thead .= '<th data-field="description" data-sortable="true">'._('Description').'</th>';
 // MAC address
 if (in_array('mac', $selected_ip_fields)) {
-    $thead .= '<th data-sortable="true">'._('MAC address').'</th>';
+    $thead .= '<th data-field="mac" data-sortable="true">'._('MAC address').'</th>';
 }
 // note
 if (in_array('note', $selected_ip_fields)) {
-    $thead .= '<th data-sortable="false" data-switchable="false"></th>';
+    $thead .= '<th data-field="note" data-sortable="false" data-switchable="false"></th>';
 }
 // switch
 if (in_array('switch', $selected_ip_fields)) {
-    $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
+    $thead .= "<th data-field='switch' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Device').'</th>';
 }
 // port
 if (in_array('port', $selected_ip_fields)) {
-    $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
+    $thead .= "<th data-field='port' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>"._('Port').'</th>';
 }
 // owner
 if (in_array('owner', $selected_ip_fields)) {
-    $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
+    $thead .= "<th data-field='owner' data-sortable='true' class='hidden-xs hidden-sm'>"._('Owner').'</th>';
 }
 
 // custom fields
 if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
-        $thead .= "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
+        $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $myField['name']));
+        $thead .= "<th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($myField['name']).'</th>';
     }
 }
 // actions
-$thead .= '<th data-sortable="false" data-switchable="false" class="actions"></th>';
+$thead .= '<th data-field="actions" data-sortable="false" data-switchable="false" class="actions"></th>';
 $thead .= '</tr>';
 
 // a subnet without hosts gets a footer row instead of records ; it has to span every printed column,

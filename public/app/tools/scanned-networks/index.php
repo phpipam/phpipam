@@ -25,14 +25,14 @@ else {
 
     print '<thead>';
     print '<tr>';
-    print '    <th data-sortable="true">'._('Subnet').'</th>';
-    print '    <th data-sortable="true">'._('Description').'</th>';
-    print '    <th data-sortable="true">'._('Section').'</th>';
-    print '    <th data-sortable="true" data-field="agent">'._('Scan agent').'</th>';
-    print '    <th data-sortable="true">'._('Hosts check').'</th>';
-    print '    <th data-sortable="true">'._('Discover').'</th>';
-    print '    <th data-sortable="true">'._('Resolve DNS names').'</th>';
-    print '    <th data-switchable="false"></th>';
+    print '    <th data-field="subnet" data-sortable="true">'._('Subnet').'</th>';
+    print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
+    print '    <th data-field="section" data-sortable="true">'._('Section').'</th>';
+    print '    <th data-field="agent" data-sortable="true">'._('Scan agent').'</th>';
+    print '    <th data-field="pingSubnet" data-sortable="true">'._('Hosts check').'</th>';
+    print '    <th data-field="discoverSubnet" data-sortable="true">'._('Discover').'</th>';
+    print '    <th data-field="resolveDNS" data-sortable="true">'._('Resolve DNS names').'</th>';
+    print '    <th data-field="actions" data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

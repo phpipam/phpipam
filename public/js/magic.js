@@ -265,9 +265,8 @@ $(function() {
 });
 
 // bootstrap-table
-/* bootstrap-table sorts rendered cell HTML. Unsigned integer strings can carry their raw value on
-   an inner element with data-sort-value; plain integer cell text is also supported.
-   Compare digit lengths and then strings to preserve values beyond JavaScript's number range. */
+/* Sort rendered cell HTML by the unsigned integer in data-sort-value, or by plain integer cell text.
+   Digit length then string compare keeps values above Number.MAX_SAFE_INTEGER exact. */
 window.sortUnsignedInteger = function (a, b) {
     var getIntegerString = function (value) {
         var stringValue = String(value).trim();

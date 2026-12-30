@@ -28,13 +28,13 @@ if ($all_agents !== false) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '<th data-sortable="true">'._('Agent id').'</th>';
-    print '<th data-sortable="true">'._('Name').'</th>';
-    print '<th data-sortable="true">'._('Description').'</th>';
-    print '<th data-sortable="true">'._('Type').'</th>';
-    print '<th data-sortable="true">'._('Code').'</th>';
-    print '<th data-sortable="true">'._('Last access').'</th>';
-    print '<th data-switchable="false"></th>';
+    print '<th data-field="id" data-sortable="true">'._('Agent id').'</th>';
+    print '<th data-field="name" data-sortable="true">'._('Name').'</th>';
+    print '<th data-field="description" data-sortable="true">'._('Description').'</th>';
+    print '<th data-field="type" data-sortable="true">'._('Type').'</th>';
+    print '<th data-field="code" data-sortable="true">'._('Code').'</th>';
+    print '<th data-field="last_access" data-sortable="true">'._('Last access').'</th>';
+    print '<th data-field="actions" data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

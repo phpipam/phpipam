@@ -76,14 +76,14 @@ function print_leases($s, $type)
 <!-- Headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-field="subnet" data-sortable="true"><?php print _('Subnet'); ?></th>
     <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
-    <th data-sortable="true"><?php print _('Address'); ?></th>
-    <th data-sortable="true"><?php print _('MAC'); ?></th>
-    <th data-sortable="true"><?php print _('Hostname'); ?></th>
-    <th data-sortable="true"><?php print _('Reserved in'); ?></th>
-    <th data-sortable="true"><?php print _('Options'); ?></th>
-    <th data-sortable="true"><?php print _('Classes'); ?></th>
+    <th data-field="ip_address" data-sortable="true"><?php print _('Address'); ?></th>
+    <th data-field="mac" data-sortable="true"><?php print _('MAC'); ?></th>
+    <th data-field="hostname" data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-field="location" data-sortable="true"><?php print _('Reserved in'); ?></th>
+    <th data-field="options" data-sortable="true"><?php print _('Options'); ?></th>
+    <th data-field="classes" data-sortable="true"><?php print _('Classes'); ?></th>
 </tr>
 </thead>
 <tbody>

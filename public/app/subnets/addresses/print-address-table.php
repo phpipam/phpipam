@@ -172,7 +172,7 @@ $col_customer = $User->settings->enableCustomers == '1' && in_array('customer_id
 // The columns, in print order.  'field' is what bootstrap-table keys the saved sort column and
 // column visibility on, so it must not be a position.
 $ip_table_columns = [
-    ['field' => 'ip_addr',  'sort' => 'true',  'label' => _('IP address'), 'attr' => "class='s_ipaddr'"],
+    ['field' => 'ip_addr',  'sort' => 'true',  'label' => _('IP address'), 'attr' => "class='s_ipaddr' data-sorter='sortUnsignedInteger'"],
     ['field' => 'hostname', 'sort' => 'true',  'label' => _('Hostname')],
 ];
 if ($col_fw) {
@@ -203,7 +203,7 @@ if ($col_customer) {
 // Custom field names are not validated, so build the identity from safe characters only.
 if (is_array($custom_fields)) {
     foreach ($custom_fields as $myField) {
-        $cf_token = 'cf_'.preg_replace('/[^A-Za-z0-9_]/', '_', $myField['name']);
+        $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $myField['name']));
 
         $ip_table_columns[] = ['field' => $cf_token, 'sort' => 'true', 'label' => $Tools->print_custom_field_name($myField['name']), 'attr' => "class='hidden-xs hidden-sm hidden-md'"];
     }
@@ -275,8 +275,9 @@ if ($addresses === false || count($addresses) == 0) {
     if (! $hide_free_range && $subnet['isFull'] != '1') {
         $unused = $Subnets->find_unused_addresses($subnet, false, false);
         if ($unused !== false) {
+            $unused_first = $Subnets->transform_to_decimal(explode(' - ', $unused['ip'])[0]);
             print '<tr class="th">'."\n";
-            print "\t<td class='unused'>".$unused['ip'].' ('.$Subnets->reformat_number($unused['hosts']).')</td>';
+            print "\t<td class='unused'><span data-sort-value='$unused_first' hidden></span>".$unused['ip'].' ('.$Subnets->reformat_number($unused['hosts']).')</td>';
             $print_row_pad($ip_table_columns, 'unused');
             print '</tr>'."\n";
         }
@@ -315,8 +316,9 @@ else {
         // if there is some result for unused print it - if sort == ip_addr
         if (! $hide_free_range && $subnet['isFull'] != '1') {
             if ($unused) {
+                $unused_first = $Subnets->transform_to_decimal(explode(' - ', $unused['ip'])[0]);
                 print "<tr class='th1'>";
-                print "    <td class='unused'>$unused[ip] ($unused[hosts])</td>";
+                print "    <td class='unused'><span data-sort-value='$unused_first' hidden></span>$unused[ip] ($unused[hosts])</td>";
                 $print_row_pad($ip_table_columns, 'unused');
                 print '</tr>';
             }
@@ -329,7 +331,8 @@ else {
         // ip - range
         if ($is_range_row($addresses[$n])) {
             print "<tr class='dhcp'>";
-            print '    <td>';
+            print '<td>';
+            print "<span data-sort-value='".$addresses[$n]->ip_addr."' hidden></span>";
             // status icon
             if ($subnet['pingSubnet'] == '1') {
                 print "        <span class='status status-padded'></span>";
@@ -485,7 +488,7 @@ else {
                 ? create_link('temp_share', $GET->section, $addresses[$n]->id)
                 : create_link('subnets', $subnet['sectionId'], $GET->subnetId, 'address-details', $addresses[$n]->id);
 
-            print "    <td class='ipaddress $gw'><span class='status status-$hStatus' $hTooltip></span><a href='".$address_link."'>".$Subnets->transform_to_dotted($addresses[$n]->ip_addr).'</a>';
+            print "    <td class='ipaddress $gw'><span data-sort-value='".$addresses[$n]->ip_addr."' hidden></span><span class='status status-$hStatus' $hTooltip></span><a href='".$address_link."'>".$Subnets->transform_to_dotted($addresses[$n]->ip_addr).'</a>';
             if ($addresses[$n]->is_gateway == 1) {
                 print " <i class='fa fa-info-circle fa-gateway' rel='tooltip' title='"._('Address is marked as gateway')."'></i>";
             }
@@ -735,7 +738,7 @@ else {
                     $sn = $Subnets->fetch_subnet('id', $s->subnetId);
 
                     print "<tr class='similar $last'>";
-                    print "    <td class='ipaddress'><i class='fa fa-angle-right'></i> <a href='".create_link('subnets', $sn->sectionId, $sn->id)."'>".$Subnets->transform_to_dotted($s->ip_addr).'</a>';
+                    print "    <td class='ipaddress'><span data-sort-value='".$s->ip_addr."' hidden></span><i class='fa fa-angle-right'></i> <a href='".create_link('subnets', $sn->sectionId, $sn->id)."'>".$Subnets->transform_to_dotted($s->ip_addr).'</a>';
                     print $Addresses->address_type_format_tag($s->state);
                     print '</td>';
 
@@ -821,8 +824,9 @@ else {
                 }
 
                 if ($unused) {
+                    $unused_first = $Subnets->transform_to_decimal(explode(' - ', $unused['ip'])[0]);
                     print '<tr>';
-                    print "    <td class='unused success'>$unused[ip] ($unused[hosts])</td>";
+                    print "    <td class='unused success'><span data-sort-value='$unused_first' hidden></span>$unused[ip] ($unused[hosts])</td>";
                     $print_row_pad($ip_table_columns, 'unused success');
                     print '</tr>';
                 }

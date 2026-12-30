@@ -104,13 +104,13 @@ elseif ($domains === false) {
 <thead>
 <tr>
     <?php if ($User->get_module_permissions('pdns') >= User::ACCESS_RW) { ?>
-    <th style="width:80px;" data-switchable="false"></th>
+    <th style="width:80px;" data-field="actions" data-switchable="false"></th>
     <?php } ?>
-    <th data-sortable="true"><?php print _('Domain'); ?></th>
-    <th data-sortable="true"><?php print _('Type'); ?></th>
-    <th data-sortable="true"><?php print _('Master NS'); ?></th>
-    <th data-sortable="true"><?php print _('Records'); ?></th>
-    <th data-sortable="true"><?php print _('Serial number'); ?></th>
+    <th data-field="name" data-sortable="true"><?php print _('Domain'); ?></th>
+    <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
+    <th data-field="master" data-sortable="true"><?php print _('Master NS'); ?></th>
+    <th data-field="records" data-sortable="true"><?php print _('Records'); ?></th>
+    <th data-field="serial" data-sortable="true"><?php print _('Serial number'); ?></th>
 </tr>
 </thead>
 

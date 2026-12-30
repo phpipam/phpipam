@@ -31,19 +31,20 @@ foreach ($device_types as $t) {
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th data-sortable="true"><?php print _('Hostname'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
-    <th data-sortable="true"><?php print _('Type'); ?></th>
+    <th data-field="hostname" data-sortable="true"><?php print _('Hostname'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
     <?php
     if (is_array($custom_device_fields)) {
         foreach ($custom_device_fields as $field) {
             if (! in_array($field['name'], $hidden_device_fields)) {
-                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th data-sortable="false" data-switchable="false"></th>
+    <th data-field="actions" data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 

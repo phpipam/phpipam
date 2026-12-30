@@ -28,12 +28,12 @@ $User->check_module_permissions('vlan', User::ACCESS_R, true, false);
 <!-- headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
-    <th data-sortable="true"><?php print _('Count'); ?></th>
-    <th data-sortable="true"><?php print _('Sections'); ?></th>
-    <th data-switchable="false"></th>
-    <th data-switchable="false"></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="cnt" data-sortable="true"><?php print _('Count'); ?></th>
+    <th data-field="sections" data-sortable="true"><?php print _('Sections'); ?></th>
+    <th data-field="actions_view" data-switchable="false"></th>
+    <th data-field="actions_edit" data-switchable="false"></th>
 </tr>
 </thead>
 

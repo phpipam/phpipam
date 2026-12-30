@@ -47,22 +47,22 @@ $colspan = 8;
 <!-- headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
-    <th data-sortable="true"><?php print _('Parent'); ?></th>
-    <th data-sortable="true"><?php print _('Strict mode'); ?></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="masterSection" data-sortable="true"><?php print _('Parent'); ?></th>
+    <th data-field="strictMode" data-sortable="true"><?php print _('Strict mode'); ?></th>
     <?php if ($User->get_module_permissions('vlan') >= User::ACCESS_R) { ?>
-    <th data-sortable="true"><?php print _('Show VLANs'); ?></th>
+    <th data-field="showVLAN" data-sortable="true"><?php print _('Show VLANs'); ?></th>
         <?php $colspan--;
     } ?>
     <?php if ($User->get_module_permissions('vrf') >= User::ACCESS_R) { ?>
-    <th data-sortable="true"><?php print _('Show VRFs'); ?></th>
+    <th data-field="showVRF" data-sortable="true"><?php print _('Show VRFs'); ?></th>
         <?php $colspan--;
     } ?>
-    <th data-sortable="true"><?php print _('Subnets'); ?></th>
+    <th data-field="subnets" data-sortable="true"><?php print _('Subnets'); ?></th>
     <?php if ($User->is_admin(false)) { ?>
-    <th data-sortable="true"><?php print _('Group Permissions'); ?></th>
-    <th data-switchable="false"></th>
+    <th data-field="permissions" data-sortable="true"><?php print _('Group Permissions'); ?></th>
+    <th data-field="actions" data-switchable="false"></th>
         <?php $colspan--;
     } ?>
 </tr>

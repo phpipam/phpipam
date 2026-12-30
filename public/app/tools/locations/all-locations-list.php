@@ -34,20 +34,21 @@ print "<table class='table sortable sorted table-striped table-top table-td-top'
 // headers
 print '<thead>';
 print '<tr>';
-print ' <th data-sortable="true">'._('Name').'</th>';
-print ' <th data-sortable="true">'._('Objects').'</th>';
-print ' <th data-sortable="true">'._('Description').'</th>';
-print ' <th data-sortable="true">'._('Address').'</th>';
-print ' <th data-sortable="true">'._('Coordinates').'</th>';
+print ' <th data-field="name" data-sortable="true">'._('Name').'</th>';
+print ' <th data-field="objects" data-sortable="true">'._('Objects').'</th>';
+print ' <th data-field="description" data-sortable="true">'._('Description').'</th>';
+print ' <th data-field="address" data-sortable="true">'._('Address').'</th>';
+print ' <th data-field="coordinates" data-sortable="true">'._('Coordinates').'</th>';
 if (is_array($custom)) {
     foreach ($custom as $field) {
         if (! in_array($field['name'], $hidden_custom_fields)) {
-            print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
 }
 if ($User->get_module_permissions('locations') >= User::ACCESS_RW) {
-    print " <th data-switchable='false' style='width:80px'></th>";
+    print " <th data-field='actions' data-switchable='false' style='width:80px'></th>";
 }
 print '</tr>';
 print '</thead>';

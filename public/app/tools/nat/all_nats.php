@@ -57,29 +57,30 @@ print "<table class='table sortable sorted table-striped table-top table-td-top'
 // headers
 print '<thead>';
 print '<tr>';
-print ' <th data-sortable="true">'._('Name').'</th>';
-print ' <th data-sortable="true">'._('Type').'</th>';
-print ' <th data-sortable="true">'._('Translation').'</th>';
-print ' <th data-switchable="false"></th>';
-print ' <th data-switchable="false"></th>';
+print ' <th data-field="name" data-sortable="true">'._('Name').'</th>';
+print ' <th data-field="type" data-sortable="true">'._('Type').'</th>';
+print ' <th data-field="src" data-sortable="true">'._('Translation').'</th>';
+print ' <th data-field="arrow" data-switchable="false"></th>';
+print ' <th data-field="dst" data-switchable="false"></th>';
 if ($policy_nat_found) {
-    print ' <th data-sortable="true">'._('Policy SRC/DST IP').'</th>';
+    print ' <th data-field="policy_dst" data-sortable="true">'._('Policy SRC/DST IP').'</th>';
 }
-print ' <th data-sortable="true">'._('Device').'</th>';
-print ' <th data-sortable="true">'._('Src Port').'</th>';
-print ' <th data-sortable="true">'._('Dst Port').'</th>';
-print ' <th data-sortable="true">'._('Description').'</th>';
+print ' <th data-field="device" data-sortable="true">'._('Device').'</th>';
+print ' <th data-field="src_port" data-sortable="true">'._('Src Port').'</th>';
+print ' <th data-field="dst_port" data-sortable="true">'._('Dst Port').'</th>';
+print ' <th data-field="description" data-sortable="true">'._('Description').'</th>';
 
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
 }
 
 if ($User->get_module_permissions('nat') >= User::ACCESS_RW) {
-    print " <th data-switchable='false' style='width:80px'></th>";
+    print " <th data-field='actions' data-switchable='false' style='width:80px'></th>";
 }
 print '</tr>';
 print '</thead>';

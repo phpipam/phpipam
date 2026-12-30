@@ -42,18 +42,19 @@ print '<table id="customers" class="table sortable sorted table-striped table-to
 // headers
 print '<thead>';
 print '<tr>';
-print '    <th data-sortable="true">'._('Title').'</th>';
-print '    <th data-sortable="true">'._('Address').'</th>';
-print '    <th data-sortable="true">'._('Contact').'</th>';
+print '    <th data-field="title" data-sortable="true">'._('Title').'</th>';
+print '    <th data-field="address" data-sortable="true">'._('Address').'</th>';
+print '    <th data-field="contact" data-sortable="true">'._('Contact').'</th>';
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "<th data-sortable='true' class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th data-field='$cf_token' data-sortable='true' class='hidden-sm hidden-xs hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspanCustom++;
         }
     }
 }
-print '    <th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-field="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 

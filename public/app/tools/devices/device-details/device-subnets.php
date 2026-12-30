@@ -27,11 +27,11 @@ print "<table id='switchMainTable' class='devices table sorted table-striped tab
 // headers
 print '<thead>';
 print '<tr>';
-print '    <th data-sortable="true">'._('Subnet').'</th>';
-print '    <th data-sortable="true">'._('Section').'</th>';
-print '    <th data-sortable="true">'._('Description').'</th>';
+print '    <th data-field="subnet" data-sortable="true">'._('Subnet').'</th>';
+print '    <th data-field="section" data-sortable="true">'._('Section').'</th>';
+print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
 if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-    print '    <th data-sortable="true">'._('VLAN').'</th>';
+    print '    <th data-field="vlan" data-sortable="true">'._('VLAN').'</th>';
 }
 
 print '</tr>';

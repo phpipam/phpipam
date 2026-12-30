@@ -131,14 +131,14 @@ if ($domain === false) {
 <thead>
 <tr>
         <?php if ($User->get_module_permissions('pdns') >= User::ACCESS_RW) { ?>
-    <th data-switchable="false"></th>
+    <th data-field="actions" data-switchable="false"></th>
         <?php } ?>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Type'); ?></th>
-    <th data-sortable="true"><?php print _('Content'); ?></th>
-    <th data-sortable="true"><?php print _('TTL'); ?></th>
-    <th data-sortable="true"><?php print _('Prio'); ?></th>
-    <th data-sortable="true"><?php print _('Last update'); ?></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
+    <th data-field="content" data-sortable="true"><?php print _('Content'); ?></th>
+    <th data-field="ttl" data-sortable="true"><?php print _('TTL'); ?></th>
+    <th data-field="prio" data-sortable="true"><?php print _('Prio'); ?></th>
+    <th data-field="change_date" data-sortable="true"><?php print _('Last update'); ?></th>
 </tr>
 </thead>
 

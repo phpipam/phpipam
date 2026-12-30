@@ -38,9 +38,9 @@ print '<table id="customers" class="table sortable sorted table-striped table-to
 // headers
 print '<thead>';
 print '<tr>';
-print '    <th data-sortable="true">'._('Title').'</th>';
-print '    <th data-sortable="true">'._('Address').'</th>';
-print '    <th data-sortable="true">'._('Contact').'</th>';
+print '    <th data-field="title" data-sortable="true">'._('Title').'</th>';
+print '    <th data-field="address" data-sortable="true">'._('Address').'</th>';
+print '    <th data-field="contact" data-sortable="true">'._('Contact').'</th>';
 print '</tr>';
 print '</thead>';
 

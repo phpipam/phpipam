@@ -34,11 +34,11 @@ $languages = $Admin->fetch_all_objects('lang', 'l_id');
         // headers
         print '<thead>';
         print '<tr>';
-        print '    <th data-sortable="true">'._('Language code').'</th>';
-        print '    <th data-sortable="true">'._('Language name').'</th>';
-        print '    <th data-sortable="true">'._('Validity').'</th>';
-        print '    <th data-sortable="true">'._('Version').'</th>';
-        print '    <th data-switchable="false"></th>';
+        print '    <th data-field="l_code" data-sortable="true">'._('Language code').'</th>';
+        print '    <th data-field="l_name" data-sortable="true">'._('Language name').'</th>';
+        print '    <th data-field="validity" data-sortable="true">'._('Validity').'</th>';
+        print '    <th data-field="version" data-sortable="true">'._('Version').'</th>';
+        print '    <th data-field="actions" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

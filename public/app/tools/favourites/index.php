@@ -33,15 +33,15 @@ if ($favourite_subnets === []) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '    <th data-sortable="true">'._('Object').'</th>';
-    print '    <th data-sortable="true">'._('Description').'</th>';
-    print '    <th data-sortable="true">'._('Section').'</th>';
+    print '    <th data-field="object" data-sortable="true">'._('Object').'</th>';
+    print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
+    print '    <th data-field="section" data-sortable="true">'._('Section').'</th>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "    <th data-sortable='true' class='hidden-xs hidden-sm'>"._('VLAN').'</th>';
+        print "    <th data-field='vlan' data-sortable='true' class='hidden-xs hidden-sm'>"._('VLAN').'</th>';
     }
 
-    print "    <th data-sortable='true' class='hidden-xs hidden-sm'>"._('Used').'</th>';
-    print '    <th data-switchable="false"></th>';
+    print "    <th data-field='used' data-sortable='true' class='hidden-xs hidden-sm'>"._('Used').'</th>';
+    print '    <th data-field="actions" data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

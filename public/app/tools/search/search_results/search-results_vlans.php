@@ -24,19 +24,20 @@ $result_vlans = $Tools->search_vlans($searchTerm, $custom_vlan_fields);
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th data-sortable="true"><?php print _('Number'); ?></th>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Description'); ?></th>
+    <th data-field="number" data-sortable="true" data-sorter="sortUnsignedInteger"><?php print _('Number'); ?></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="description" data-sortable="true"><?php print _('Description'); ?></th>
     <?php
     if (is_array($custom_vlan_fields)) {
         foreach ($custom_vlan_fields as $field) {
             if (! in_array($field['name'], $hidden_vlan_fields)) {
-                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th data-sortable="false" data-switchable="false"></th>
+    <th data-field="actions" data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 
@@ -49,7 +50,7 @@ if (count($result_vlans) > 0) {
         $vlan = (array) $vlan;
 
         print '<tr class="nolink">'."\n";
-        print ' <td><dd><a class="btn btn-xs btn-default" href="'.create_link('tools', 'vlan', $vlan['domainId'], $vlan['vlanId']).'">'.$vlan['number'].'</a></dd></td>'."\n";
+        print ' <td><span data-sort-value="'.$vlan['number'].'" hidden></span><dd><a class="btn btn-xs btn-default" href="'.create_link('tools', 'vlan', $vlan['domainId'], $vlan['vlanId']).'">'.$vlan['number'].'</a></dd></td>'."\n";
         print ' <td><dd>'.$vlan['name'].'</dd></td>'."\n";
         print ' <td><dd>'.$vlan['description'].'</dd></td>'."\n";
         // custom fields

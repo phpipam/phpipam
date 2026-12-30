@@ -29,20 +29,21 @@ $result_pstnn = $Tools->search_pstn_numbers($searchTerm, $custom_pstnn_fields);
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th data-sortable="true"><?php print _('Prefix'); ?></th>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Range'); ?></th>
-    <th data-sortable="true"><?php print _('Device'); ?></th>
+    <th data-field="prefix" data-sortable="true"><?php print _('Prefix'); ?></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="range" data-sortable="true"><?php print _('Range'); ?></th>
+    <th data-field="device" data-sortable="true"><?php print _('Device'); ?></th>
     <?php
     if (is_array($custom_pstn_fields)) {
         foreach ($custom_pstn_fields as $field) {
             if (! in_array($field['name'], $hidden_pstn_fields)) {
-                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th data-sortable="false" data-switchable="false"></th>
+    <th data-field="actions" data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 
@@ -108,20 +109,21 @@ if (count($result_pstn) == 0) {
 <!-- headers -->
 <thead>
 <tr id="searchHeader">
-    <th data-sortable="true"><?php print _('Number'); ?></th>
-    <th data-sortable="true"><?php print _('Name'); ?></th>
-    <th data-sortable="true"><?php print _('Owner'); ?></th>
-    <th data-sortable="true"><?php print _('Device'); ?></th>
+    <th data-field="number" data-sortable="true"><?php print _('Number'); ?></th>
+    <th data-field="name" data-sortable="true"><?php print _('Name'); ?></th>
+    <th data-field="owner" data-sortable="true"><?php print _('Owner'); ?></th>
+    <th data-field="device" data-sortable="true"><?php print _('Device'); ?></th>
     <?php
     if (is_array($custom_pstnn_fields)) {
         foreach ($custom_pstnn_fields as $field) {
             if (! in_array($field['name'], $hidden_pstnn_fields)) {
-                print "    <th data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 ?>
-    <th data-sortable="false" data-switchable="false"></th>
+    <th data-field="actions" data-sortable="false" data-switchable="false"></th>
 </tr>
 </thead>
 

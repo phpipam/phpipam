@@ -39,17 +39,18 @@ foreach ($all_vault_types as $key => $all_vaults_grouped) {
     // headers
     print '<thead>';
     print '<tr>';
-    print "<th data-sortable='true' data-width='300' data-width-unit='px'>"._('Name').'</th>';
-    print "<th data-sortable='true' data-width='120' data-width-unit='px'>"._('Status').'</th>';
-    print '<th data-sortable="true">'._('Description').'</th>';
+    print "<th data-field='name' data-sortable='true' data-width='300' data-width-unit='px'>"._('Name').'</th>';
+    print "<th data-field='status' data-sortable='true' data-width='120' data-width-unit='px'>"._('Status').'</th>';
+    print '<th data-field="description" data-sortable="true">'._('Description').'</th>';
     // custom
     if ($custom_fields_v !== []) {
         foreach ($custom_fields_v as $field) {
-            print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
         }
     }
 
-    print '<th data-switchable="false"></th>';
+    print '<th data-field="actions" data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

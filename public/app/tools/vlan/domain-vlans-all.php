@@ -59,14 +59,14 @@ if ($vlans === false) {
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_fields)) {
-                $cf_token = 'cf_'.preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']);
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
                 print "    <th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             }
         }
     }
 
     if ($User->get_module_permissions('vlan') >= User::ACCESS_RW) {
-        print '<th></th>';
+        print '<th data-field="actions"></th>';
     }
 
     print '</tr>';
@@ -78,7 +78,7 @@ if ($vlans === false) {
     $free_vlan_padding = 2 + $csize + ($User->get_module_permissions('vlan') >= User::ACCESS_RW ? 1 : 0);
     $print_free_vlan_row = function ($number, $label) use ($disabled, $free_vlan_padding) {
         print "<tr class='success'>";
-        print "<td><btn class='btn btn-xs btn-default open_popup $disabled' data-sort-value='$number' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='$number'><i class='fa fa-plus'></i></btn> $label</td>";
+        print "<td><span data-sort-value='$number' hidden></span><btn class='btn btn-xs btn-default open_popup $disabled' data-script='app/admin/vlans/edit.php' data-action='add' data-domain='all' data-number='$number'><i class='fa fa-plus'></i></btn> $label</td>";
         for ($i = 0; $i < $free_vlan_padding; $i++) {
             print '<td></td>';
         }
@@ -122,7 +122,7 @@ if ($vlans === false) {
         $class = $n == 0 ? 'odd' : 'even';
         // start - VLAN details
         print "<tr class='$class change'>";
-        print "    <td><a class='btn btn-xs btn-default' data-sort-value='{$vlan->number}' href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
+        print "    <td><span data-sort-value='{$vlan->number}' hidden></span><a class='btn btn-xs btn-default' href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'><i class='fa fa-cloud prefix'></i> ".$vlan->number.'</a></td>';
         print "    <td><a href='".create_link($GET->page, $GET->section, $vlan->domainId, $vlan->id)."'>".$vlan->name.'</a>'.$vlan->description.'</td>';
         print '    <td>'.$vlan->domainName.$vlan->domainDescription.'</td>';
         if ($User->settings->enableCustomers == '1' && $User->get_module_permissions('customers') >= User::ACCESS_R) {

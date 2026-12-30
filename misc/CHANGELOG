@@ -22,6 +22,7 @@
     + Login CAPTCHA replaced by an ALTCHA proof-of-work challenge;
     + Add vendormacs.json update script to functions/scripts;
     + Active Directory authentication SSL/TLS and port validation;
+    + Sortable bootstrap table improvements. Sort by IP/subnet;
 
     Security Fixes:
     ----------------------------

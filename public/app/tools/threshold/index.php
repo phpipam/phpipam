@@ -84,8 +84,8 @@ else {
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th data-sortable="true">'._('Subnet').'</th>';
-    print ' <th data-sortable="true">'._('Usage').'</th>';
+    print ' <th data-field="subnet" data-sortable="true">'._('Subnet').'</th>';
+    print ' <th data-field="usage" data-sortable="true">'._('Usage').'</th>';
     print '</tr>';
     print '</thead>';
 

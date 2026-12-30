@@ -43,21 +43,22 @@ print '<table id="userPrint" class="table sortable sorted table-striped table-to
 // headers
 print '<thead>';
 print '<tr>';
-print '    <th data-sortable="true">'._('Circuit ID').'</th>';
-print '    <th data-sortable="true">'._('Purpose').'</th>';
-print '    <th data-sortable="true">'._('Circuit Count').'</th>';
-print '    <th data-sortable="true">'._('Members').'</th>';
-print '    <th data-sortable="true">'._('Comment').'</th>';
+print '    <th data-field="logical_cid" data-sortable="true">'._('Circuit ID').'</th>';
+print '    <th data-field="purpose" data-sortable="true">'._('Purpose').'</th>';
+print '    <th data-field="member_count" data-sortable="true">'._('Circuit Count').'</th>';
+print '    <th data-field="members" data-sortable="true">'._('Members').'</th>';
+print '    <th data-field="comments" data-sortable="true">'._('Comment').'</th>';
 $colspanCustom = 0;
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_logical_fields)) {
-            print "<th class='hidden-sm hidden-xs hidden-md' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th class='hidden-sm hidden-xs hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspanCustom++;
         }
     }
 }
-print '    <th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-field="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 

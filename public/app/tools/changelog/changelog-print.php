@@ -58,12 +58,12 @@ else {
     // headers
     print '<thead>';
     print '<tr>';
-    print '    <th data-sortable="true">'._('User').'</th>';
-    print '    <th data-sortable="true">'._('Object').'</th>';
-    print '    <th data-sortable="true">'._('Action').'</th>';
-    print '    <th data-sortable="true">'._('Result').'</th>';
-    print '    <th data-sortable="true">'._('Date').'</th>';
-    print '    <th data-sortable="true">'._('Change').'</th>';
+    print '    <th data-field="cuser" data-sortable="true">'._('User').'</th>';
+    print '    <th data-field="ctype" data-sortable="true">'._('Object').'</th>';
+    print '    <th data-field="caction" data-sortable="true">'._('Action').'</th>';
+    print '    <th data-field="cresult" data-sortable="true">'._('Result').'</th>';
+    print '    <th data-field="cdate" data-sortable="true">'._('Date').'</th>';
+    print '    <th data-field="cdiff" data-sortable="true">'._('Change').'</th>';
     print '</tr>';
     print '</thead>';
 

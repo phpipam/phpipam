@@ -24,20 +24,20 @@ if ($subnets === false) {
     // headers
     print '<thead>';
     print '<tr>';
-    print '    <th data-sortable="true">'._('Subnet').'</th>';
-    print '    <th data-sortable="true">'._('Description').'</th>';
-    print '    <th data-sortable="true">'._('Direction').'</th>';
+    print '    <th data-field="subnet" data-sortable="true">'._('Subnet').'</th>';
+    print '    <th data-field="description" data-sortable="true">'._('Description').'</th>';
+    print '    <th data-field="direction" data-sortable="true">'._('Direction').'</th>';
     if ($User->get_module_permissions('vlan') >= User::ACCESS_R) {
-        print "    <th data-sortable='true' class='small'>"._('VLAN').'</th>';
+        print "    <th data-field='vlan' data-sortable='true' class='small'>"._('VLAN').'</th>';
         $colspan++;
     }
 
     if ($User->get_module_permissions('vrf') >= User::ACCESS_R) {
-        print "    <th data-sortable='true' class='small'>"._('VRF').'</th>';
+        print "    <th data-field='vrf' data-sortable='true' class='small'>"._('VRF').'</th>';
         $colspan++;
     }
 
-    print " <th data-sortable=\"false\" data-switchable=\"false\" class='actions'></th>";
+    print " <th data-sortable=\"false\" data-field=\"actions\" data-switchable=\"false\" class='actions'></th>";
     print '</tr>';
     print '</thead>';
 

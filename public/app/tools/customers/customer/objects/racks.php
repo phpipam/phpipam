@@ -27,21 +27,22 @@ if (isset($objects['racks'])) {
     // headers
     print '<thead>';
     print '<tr>';
-    print ' <th data-sortable="true">'._('Name').'</th>';
-    print ' <th data-sortable="true">'._('Size').'</th>';
-    print ' <th data-sortable="true">'._('Back side').'</th>';
-    print ' <th data-sortable="true">'._('Devices').'</th>';
-    print ' <th data-sortable="true">'._('Description').'</th>';
+    print ' <th data-field="name" data-sortable="true">'._('Name').'</th>';
+    print ' <th data-field="size" data-sortable="true">'._('Size').'</th>';
+    print ' <th data-field="hasBack" data-sortable="true">'._('Back side').'</th>';
+    print ' <th data-field="devices" data-sortable="true">'._('Devices').'</th>';
+    print ' <th data-field="description" data-sortable="true">'._('Description').'</th>';
     $colspan = 6;
     if (is_array($custom)) {
         foreach ($custom as $field) {
             if (! in_array($field['name'], $hidden_custom_fields)) {
-                print "<th class='hidden-xs hidden-sm hidden-md' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "<th class='hidden-xs hidden-sm hidden-md' data-field='$cf_token' data-sortable='true'>".$Tools->print_custom_field_name($field['name']).'</th>';
                 $colspan++;
             }
         }
     }
-    print " <th style='width:80px' data-switchable='false'></th>";
+    print " <th style='width:80px' data-field='actions' data-switchable='false'></th>";
     print '</tr>';
     print '</thead>';
 

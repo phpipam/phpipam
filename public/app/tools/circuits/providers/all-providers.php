@@ -41,20 +41,21 @@ print '<table id="circuitManagement" class="table sortable sorted table-striped 
 // headers
 print '<thead>';
 print '<tr>';
-print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Name')."'>"._('Name').'</span></th>';
-print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Description')."'>"._('Description').'</span></th>';
-print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Circuits')."'>"._('Circuits').'</span></th>';
-print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Contact')."'>"._('Contact').'</span></th>';
+print "    <th data-field='name' data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Name')."'>"._('Name').'</span></th>';
+print "    <th data-field='description' data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Description')."'>"._('Description').'</span></th>';
+print "    <th data-field='circuits' data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Circuits')."'>"._('Circuits').'</span></th>';
+print "    <th data-field='contact' data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Contact')."'>"._('Contact').'</span></th>';
 $colspanCustom = 0;
 if (is_array(@$custom_fields)) {
     foreach ($custom_fields as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "<th class='hidden-sm hidden-xs hidden-md' data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by').' '.$Tools->print_custom_field_name($field['name'])."'>".$Tools->print_custom_field_name($field['name']).'</th>';
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th class='hidden-sm hidden-xs hidden-md' data-field='$cf_token' data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by').' '.$Tools->print_custom_field_name($field['name'])."'>".$Tools->print_custom_field_name($field['name']).'</th>';
             $colspanCustom++;
         }
     }
 }
-print '    <th class="actions" data-switchable="false"></th>';
+print '    <th class="actions" data-field="actions" data-switchable="false"></th>';
 print '</tr>';
 print '</thead>';
 

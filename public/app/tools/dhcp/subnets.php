@@ -91,11 +91,11 @@ function print_subnets($s, $type)
 <!-- Headers -->
 <thead>
 <tr>
-    <th data-sortable="true"><?php print _('Subnet'); ?></th>
+    <th data-field="subnet" data-sortable="true"><?php print _('Subnet'); ?></th>
     <th data-field="type" data-sortable="true"><?php print _('Type'); ?></th>
-    <th data-sortable="true"><?php print _('id'); ?></th>
-    <th data-sortable="true"><?php print _('Pools'); ?></th>
-    <th data-sortable="true"><?php print _('Options'); ?></th>
+    <th data-field="id" data-sortable="true"><?php print _('id'); ?></th>
+    <th data-field="pools" data-sortable="true"><?php print _('Pools'); ?></th>
+    <th data-field="options" data-sortable="true"><?php print _('Options'); ?></th>
 </tr>
 </thead>
 <tbody>

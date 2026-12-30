@@ -43,12 +43,12 @@ $(document).ready(function() {
 <!-- print headers -->
 <thead>
 <tr>
-    <th data-sortable="true" class="date" style="width:130px;white-space:nowrap"><?php print _('Date'); ?></th>
-    <th data-sortable="true"><?php print _('Severity'); ?></th>
-    <th data-sortable="true"><?php print _('Username'); ?></th>
-    <th data-sortable="true"><?php print _('IP address'); ?></th>
-    <th data-sortable="true"><?php print _('Event'); ?></th>
-    <th data-switchable="false"></th>
+    <th data-field="date" data-sortable="true" class="date" style="width:130px;white-space:nowrap"><?php print _('Date'); ?></th>
+    <th data-field="severity" data-sortable="true"><?php print _('Severity'); ?></th>
+    <th data-field="username" data-sortable="true"><?php print _('Username'); ?></th>
+    <th data-field="ipaddr" data-sortable="true"><?php print _('IP address'); ?></th>
+    <th data-field="command" data-sortable="true"><?php print _('Event'); ?></th>
+    <th data-field="details" data-switchable="false"></th>
 </tr>
 </thead>
 

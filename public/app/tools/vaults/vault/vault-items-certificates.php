@@ -25,21 +25,22 @@ print "<table class='table sortable sorted table-striped table-certificates' dat
 
 // headers
 print '<thead>';
-print '    <th data-sortable="true">'._('Name').'</th>';
-print '    <th data-sortable="true">'._('Key').'</th>';
-print '    <th data-sortable="true">'._('Status').'</th>';
-print '    <th data-sortable="true">'._('Common name').'</th>';
-print "    <th data-sortable='true' class='hidden-sm'>"._('Expires').'</th>';
-print "    <th data-sortable='true' class='hidden-sm'>"._('Issuer').'</th>';
-print "    <th data-sortable='true' class='hidden-sm'>"._('Alt names').'</th>';
+print '    <th data-field="name" data-sortable="true">'._('Name').'</th>';
+print '    <th data-field="key" data-sortable="true">'._('Key').'</th>';
+print '    <th data-field="status" data-sortable="true">'._('Status').'</th>';
+print '    <th data-field="common_name" data-sortable="true">'._('Common name').'</th>';
+print "    <th data-field='expires' data-sortable='true' class='hidden-sm'>"._('Expires').'</th>';
+print "    <th data-field='issuer' data-sortable='true' class='hidden-sm'>"._('Issuer').'</th>';
+print "    <th data-field='alt_names' data-sortable='true' class='hidden-sm'>"._('Alt names').'</th>';
 // custom
 if ($custom_fields !== []) {
     foreach ($custom_fields as $field) {
-        print "    <th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
+        $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+        print "    <th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>".$Tools->print_custom_field_name($field['name']).'</th>';
     }
 }
 
-print "    <th data-switchable='false' style='width:50px;'></th>";
+print "    <th data-field='actions' data-switchable='false' style='width:50px;'></th>";
 print '</thead>';
 
 $notice = [];

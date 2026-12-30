@@ -35,17 +35,17 @@ $app_perms_text = ['SSL with User token' => 'ssl_token', 'SSL with App code toke
         // headers
         print '<thead>';
         print '<tr>';
-        print '<th data-sortable="true">'._('App id').'</th>';
-        print '<th data-sortable="true">'._('App code').'</th>';
-        print '<th data-sortable="true">'._('App permissions').'</th>';
-        print '<th data-sortable="true">'._('App security').'</th>';
-        print '<th data-sortable="true">'._('Transaction locking').'</th>';
-        print '<th data-sortable="true">'._('Lock timeout').'</th>';
-        print '<th data-sortable="true">'._('Nest custom fields').'</th>';
-        print '<th data-sortable="true">'._('Show links').'</th>';
-        print '<th data-sortable="true">'._('Comment').'</th>';
-        print '<th data-sortable="true">'._('Last access').'</th>';
-        print '<th data-sortable="false" data-switchable="false"></th>';
+        print '<th data-field="app_id" data-sortable="true">'._('App id').'</th>';
+        print '<th data-field="app_code" data-sortable="true">'._('App code').'</th>';
+        print '<th data-field="app_permissions" data-sortable="true">'._('App permissions').'</th>';
+        print '<th data-field="app_security" data-sortable="true">'._('App security').'</th>';
+        print '<th data-field="app_lock_type" data-sortable="true">'._('Transaction locking').'</th>';
+        print '<th data-field="app_lock_wait" data-sortable="true">'._('Lock timeout').'</th>';
+        print '<th data-field="app_nest_custom_fields" data-sortable="true">'._('Nest custom fields').'</th>';
+        print '<th data-field="app_show_links" data-sortable="true">'._('Show links').'</th>';
+        print '<th data-field="app_comment" data-sortable="true">'._('Comment').'</th>';
+        print '<th data-field="app_last_access" data-sortable="true">'._('Last access').'</th>';
+        print '<th data-field="actions" data-sortable="false" data-switchable="false"></th>';
         print '</tr>';
         print '</thead>';
 

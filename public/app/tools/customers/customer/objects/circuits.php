@@ -36,22 +36,23 @@ if (isset($objects['circuits'])) {
     // headers
     print '<thead>';
     print '<tr>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Id')."'>"._('Circuit ID').'</span></th>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Provider')."'>"._('Provider').'</span></th>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by type')."'>"._('Type').'</span></th>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Capacity').'</span></th>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Status').'</span></th>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by location A')."' class='hidden-sm hidden-xs'>"._('Point A').'</span></th>';
-    print "    <th data-sortable='true'><span rel='tooltip' data-container='body' title='"._('Sort by location B')."' class='hidden-sm hidden-xs'>"._('Point B').'</span></th>';
+    print "    <th data-sortable='true' data-field='cid'><span rel='tooltip' data-container='body' title='"._('Sort by Id')."'>"._('Circuit ID').'</span></th>';
+    print "    <th data-sortable='true' data-field='provider'><span rel='tooltip' data-container='body' title='"._('Sort by Provider')."'>"._('Provider').'</span></th>';
+    print "    <th data-sortable='true' data-field='type'><span rel='tooltip' data-container='body' title='"._('Sort by type')."'>"._('Type').'</span></th>';
+    print "    <th data-sortable='true' data-field='capacity'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Capacity').'</span></th>';
+    print "    <th data-sortable='true' data-field='status'><span rel='tooltip' data-container='body' title='"._('Sort by Capacity')."' class='hidden-sm hidden-xs'>"._('Status').'</span></th>';
+    print "    <th data-sortable='true' data-field='location1'><span rel='tooltip' data-container='body' title='"._('Sort by location A')."' class='hidden-sm hidden-xs'>"._('Point A').'</span></th>';
+    print "    <th data-sortable='true' data-field='location2'><span rel='tooltip' data-container='body' title='"._('Sort by location B')."' class='hidden-sm hidden-xs'>"._('Point B').'</span></th>';
     if (is_array(@$custom_fields)) {
         foreach ($custom_fields as $field) {
             if (! in_array($field['name'], $hidden_circuit_fields)) {
-                print "<th data-sortable='true' class='hidden-sm hidden-xs hidden-md'><span rel='tooltip' data-container='body' title='"._('Sort by').' '.$Tools->print_custom_field_name($field['name'])."'>".$Tools->print_custom_field_name($field['name']).'</th>';
+                $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+                print "<th data-sortable='true' data-field='$cf_token' class='hidden-sm hidden-xs hidden-md'><span rel='tooltip' data-container='body' title='"._('Sort by').' '.$Tools->print_custom_field_name($field['name'])."'>".$Tools->print_custom_field_name($field['name']).'</th>';
                 $colspanCustom++;
             }
         }
     }
-    print '    <th class="actions" data-switchable="false"></th>';
+    print '    <th class="actions" data-field="actions" data-switchable="false"></th>';
     print '</tr>';
     print '</thead>';
 

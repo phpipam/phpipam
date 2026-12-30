@@ -43,22 +43,23 @@ print "<table id='manageSubnets' class='ipaddresses table sorted table-striped t
 // headers
 print '<thead>';
 print '<tr>';
-print ' <th data-sortable="true">'._('Prefix').'</th>';
-print ' <th data-sortable="true">'._('Name').'</th>';
-print ' <th data-sortable="true">'._('Range').'</th>';
-print ' <th data-sortable="true">'._('Start').'</th>';
-print ' <th data-sortable="true">'._('Stop').'</th>';
-print ' <th data-sortable="true">'._('Objects').'</th>';
+print ' <th data-field="prefix" data-sortable="true">'._('Prefix').'</th>';
+print ' <th data-field="name" data-sortable="true">'._('Name').'</th>';
+print ' <th data-field="range" data-sortable="true">'._('Range').'</th>';
+print ' <th data-field="start" data-sortable="true">'._('Start').'</th>';
+print ' <th data-field="stop" data-sortable="true">'._('Stop').'</th>';
+print ' <th data-field="objects" data-sortable="true">'._('Objects').'</th>';
 if (is_array($custom)) {
     foreach ($custom as $field) {
         if (! in_array($field['name'], $hidden_fields)) {
-            print "<th data-sortable='true' class='hidden-xs hidden-sm hidden-md'>$field[name]</th>";
+            $cf_token = 'cf_'.escape_input(preg_replace('/[^A-Za-z0-9_]/', '_', $field['name']));
+            print "<th data-field='$cf_token' data-sortable='true' class='hidden-xs hidden-sm hidden-md'>$field[name]</th>";
         }
     }
 }
 
 if ($User->is_admin(false)) {
-    print " <th data-sortable='false' data-switchable='false' style='width:80px'></th>";
+    print " <th data-field='actions' data-sortable='false' data-switchable='false' style='width:80px'></th>";
 }
 
 print '</tr>';
