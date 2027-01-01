@@ -16,6 +16,7 @@ $requiredPks = [
     'bacon/bacon-qr-code',
     'dapphp/radius',
     'erusev/parsedown',
+    'firebase/php-jwt',
     'firehed/cbor',
     'firehed/webauthn',
     'onelogin/php-saml',
