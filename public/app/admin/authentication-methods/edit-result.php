@@ -108,8 +108,6 @@ if ($POST->type == 'OIDC' && $action != 'delete') {
     // the stored secret is never sent to the browser, blank keeps it
     if ($action == 'edit' && is_blank($POST->client_secret)) {
         $POST->client_secret = (string) (db_json_decode($auth_method->params, true)['client_secret'] ?? '');
-    } elseif ($POST->client_secret !== ($_POST['client_secret'] ?? null)) {
-        $Result->die('danger', _('Client secret must not contain HTML tags'));
     }
 
     if (is_blank($POST->client_secret)) {
