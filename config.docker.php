@@ -84,6 +84,12 @@ $proxy_use_auth = file_env('PROXY_USE_AUTH', $proxy_use_auth);
 $offline_mode = filter_var(file_env('OFFLINE_MODE', $offline_mode), FILTER_VALIDATE_BOOLEAN);
 
 /**
+ * Webhook
+ ******************************/
+$webhook_url = file_env('IPAM_WEBHOOK_URL', $webhook_url);
+$webhook_secret = file_env('IPAM_WEBHOOK_SECRET', $webhook_secret);
+
+/**
  * php debugging on/off
  *
  * true  = SHOW all php errors

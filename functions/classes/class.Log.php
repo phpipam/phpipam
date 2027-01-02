@@ -720,6 +720,9 @@ class Logging extends Common_functions
         // make sure we have settings
         $this->get_settings();
 
+        // webhook does not depend on enableChangelog
+        $this->send_webhook((array) $old, (array) $new);
+
         // default log
         $log = [];
 
@@ -798,6 +801,97 @@ class Logging extends Common_functions
         }
 
         return null;
+    }
+
+    /**
+     * Send the change to $webhook_url from config.php as a JSON POST request
+     *
+     * Requests are sent synchronously and not retried. After a failure no more
+     * webhooks are sent in this request, so a dead receiver cannot stall a large import.
+     *
+     * @param  array  $old
+     * @param  array  $new
+     * @return void
+     */
+    private function send_webhook($old, $new)
+    {
+        static $failed = false;
+
+        $url = Config::ValueOf('webhook_url');
+        if (is_blank($url) || $failed) {
+            return;
+        }
+
+        $tables = ['ip_addr' => 'ipaddresses', 'subnet' => 'subnets', 'folder' => 'subnets', 'section' => 'sections'];
+        $id = (int) ($new['id'] ?? $old['id'] ?? 0);
+
+        // $old and $new may only have some of the fields, send complete rows
+        $row = $this->object_action == 'delete' ? null : (array) $this->Database->getObject($tables[$this->object_type], $id);
+        if ($this->object_action == 'add') {
+            $old = null;
+        } elseif ($row !== null) {
+            $old = array_merge($row, array_intersect_key($old, $row));
+            // saved without changes
+            if ($old === $row) {
+                return;
+            }
+        }
+
+        $this->get_active_user_id();
+
+        $body = json_encode([
+            'object' => $this->object_type,
+            'action' => $this->object_action,
+            'id' => $id,
+            'user' => $this->user->username ?? null,
+            'time' => date('c'),
+            'old' => $this->format_webhook_object($old),
+            'new' => $this->format_webhook_object($row),
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+
+        $headers = ['Content-Type: application/json', 'User-Agent: phpIPAM'];
+        $secret = Config::ValueOf('webhook_secret');
+        if (! is_blank($secret)) {
+            // same header and format as GitHub, many receivers can verify it
+            $headers[] = 'X-Hub-Signature-256: sha256='.hash_hmac('sha256', $body, (string) $secret);
+        }
+
+        $response = $this->curl_fetch_url($url, $headers, 3, $body);
+        if ($response['result_code'] < 200 || $response['result_code'] > 299) {
+            $failed = true;
+            // the URL may contain credentials, do not log it
+            $this->write(_('Webhook'), _('Failed to send webhook').': HTTP '.$response['result_code'].' '.$response['error_msg'], 2);
+        }
+    }
+
+    /**
+     * Undo HTML escaping and use dotted IP addresses
+     *
+     * @param  array|null  $object
+     * @return array|null
+     */
+    private function format_webhook_object($object)
+    {
+        if ($object === null) {
+            return null;
+        }
+
+        // added to addresses by the GUI, not a column
+        unset($object['section']);
+
+        foreach ($object as $k => $v) {
+            if (is_string($v)) {
+                $object[$k] = unescape_input($v);
+            }
+        }
+
+        foreach (['ip_addr', 'subnet'] as $k) {
+            if (! is_blank($object[$k] ?? null)) {
+                $object[$k] = $this->transform_address($object[$k], 'dotted');
+            }
+        }
+
+        return $object;
     }
 
     /**

@@ -175,6 +175,19 @@ $proxy_use_auth = false;                                  // Enable/Disable Prox
 $offline_mode = false;                                  // Offline mode, disable all server-side Internet requests (proxy/OpenStreetMap)
 
 /**
+ * Webhook
+ *
+ * Send a JSON POST request to this URL when a section, folder, subnet or IP address is added, changed or deleted.
+ * Body: object, action, id, user, time, old and new (the complete object before and after the change)
+ *
+ * If a secret is set requests are signed with HMAC-SHA256 in the X-Hub-Signature-256 header, the same way as GitHub webhooks.
+ * Failed requests are logged but not retried. The proxy settings above are used, and $offline_mode disables webhooks.
+ * Not sent when a subnet is truncated or resized, when an IP address is moved to another subnet, or for the old subnet of a split.
+ ******************************/
+$webhook_url = '';                                      // e.g. https://automation.example.com/phpipam
+$webhook_secret = '';                                   // random string shared with the receiver
+
+/**
  * OpenStreetMap
  ****************************/
 $disable_geoip_lookups = false;                           // Disable address geoip lookups

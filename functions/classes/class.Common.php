@@ -1517,8 +1517,9 @@ class Common_functions
      * @param  string  $url
      * @param  array|bool  $headers  (default:false)
      * @param  int  $timeout  (default:30)
+     * @param  string|null  $post  send a POST request with this body (default:null)
      */
-    public function curl_fetch_url($url, $headers = false, $timeout = 30)
+    public function curl_fetch_url($url, $headers = false, $timeout = 30, $post = null)
     {
         $result = ['result' => false, 'result_code' => 503, 'error_msg' => ''];
 
@@ -1539,6 +1540,12 @@ class Common_functions
             curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, $timeout);
             if (is_array($headers)) {
                 curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+            }
+
+            if ($post !== null) {
+                curl_setopt($curl, CURLOPT_POSTFIELDS, $post);
+                curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
+                curl_setopt($curl, CURLOPT_TIMEOUT, $timeout);
             }
 
             // configure proxy settings
