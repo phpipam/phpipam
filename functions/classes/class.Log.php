@@ -513,8 +513,8 @@ class Logging extends Common_functions
         }
 
         // format
-        $changelog = str_replace('<br>', ',', (string) $changelog);
-        $changelog = str_replace('<hr>', ',', (string) $changelog);
+        $changelog = str_replace('<br>', ',', $changelog);
+        $changelog = str_replace('<hr>', ',', $changelog);
 
         // formulate
         $log = [];
