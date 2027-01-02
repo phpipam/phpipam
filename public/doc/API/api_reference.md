@@ -145,3 +145,20 @@ GET    | /api/my_app/prefix/{customer_type}/                      | Returns all 
 &nbsp; | /api/my_app/prefix/{customer_type}/{ip_version}/address/ | Returns first available address for ip version
 POST   | /api/my_app/prefix/{customer_type}/{ip_version}/{mask}/  | Creates first available subnet for ip version and requested mask
 &nbsp; | /api/my_app/prefix/{customer_type}/{ip_version}/address/ | Creates first available address for ip version
+
+## 11. Circuits controller
+
+Method | URL                                           | Description
+-------|-----------------------------------------------|-------------------------------------------
+GET    | /api/my_app/circuits/                         | Returns all circuits
+&nbsp; | /api/my_app/circuits/{id}/                    | Returns specific circuit
+&nbsp; | /api/my_app/circuits/circuit_id/{circuit_id}/ | Returns specific circuit by circuit ID
+&nbsp; | /api/my_app/circuits/providers/               | Returns all circuit providers
+&nbsp; | /api/my_app/circuits/providers/{id}/          | Returns specific provider
+&nbsp; | /api/my_app/circuits/providers/{id}/circuits/ | Returns all circuits belonging to provider
+POST   | /api/my_app/circuits/                         | Creates new circuit
+&nbsp; | /api/my_app/circuits/providers/               | Creates new provider
+PATCH  | /api/my_app/circuits/{id}/                    | Updates circuit
+&nbsp; | /api/my_app/circuits/providers/{id}/          | Updates provider
+DELETE | /api/my_app/circuits/{id}/                    | Deletes circuit
+&nbsp; | /api/my_app/circuits/providers/{id}/          | Deletes provider

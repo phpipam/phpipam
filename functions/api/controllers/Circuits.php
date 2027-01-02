@@ -437,15 +437,15 @@ class Circuits_controller extends Common_api_functions
      */
     private function validate_circuit_type($action = 'add')
     {
+        $all_types = array_column($this->Tools->fetch_all_objects('circuitTypes', 'id') ?: [], 'id');
+
         if (isset($this->_params->type)) {
-            $type_desc = $this->Database->getFieldInfo('circuits', 'type');
-            $all_types = explode(',', str_replace(['enum', '(', ')', "'"], '', (string) $type_desc->Type));
             if (! in_array($this->_params->type, $all_types)) {
                 $this->Response->throw_exception(400, 'Invalid circuit type');
             }
         } else {
             if ($action == 'add') {
-                $this->_params->type = 'Default';
+                $this->_params->type = $all_types[0] ?? null;
             }
         }
     }

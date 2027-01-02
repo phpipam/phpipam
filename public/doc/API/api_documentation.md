@@ -22,6 +22,7 @@
   * [3.8 Devices controller](#38-devices-controller)
   * [3.9 Tools controller](#39-tools-controller)
   * [3.10 Prefixes controller](#310-prefixes-controller)
+  * [3.11 Circuits controller](#311-circuits-controller)
 
 ## phpIPAM API documentation
 
@@ -335,6 +336,7 @@ l2domains  | Manages VLAN domains
 vrfs       | Manages VRF
 tools      | Tools controller (special)
 prefix     | Prefix controller (special)
+circuits   | Manages circuits and circuit providers
 
 _Tip: All supported controllers can be fetched using OPTIONS** method:_
 
@@ -704,3 +706,48 @@ This will return first available subnet for requested IP version/mask, response 
         [time] => 0.053
     )
 ```
+
+### 3.11 Circuits controller
+
+Manages physical circuits and circuit providers. Logical circuits are not available in the API.
+
+Available API calls for Circuits controller:
+
+Method | URL                                           | Description
+-------|-----------------------------------------------|-------------------------------------------
+GET    | /api/my_app/circuits/                         | Returns all circuits
+&nbsp; | /api/my_app/circuits/{id}/                    | Returns specific circuit
+&nbsp; | /api/my_app/circuits/circuit_id/{circuit_id}/ | Returns specific circuit by circuit ID
+&nbsp; | /api/my_app/circuits/providers/               | Returns all circuit providers
+&nbsp; | /api/my_app/circuits/providers/{id}/          | Returns specific provider
+&nbsp; | /api/my_app/circuits/providers/{id}/circuits/ | Returns all circuits belonging to provider
+POST   | /api/my_app/circuits/                         | Creates new circuit
+&nbsp; | /api/my_app/circuits/providers/               | Creates new provider
+PATCH  | /api/my_app/circuits/{id}/                    | Updates circuit
+&nbsp; | /api/my_app/circuits/providers/{id}/          | Updates provider
+DELETE | /api/my_app/circuits/{id}/                    | Deletes circuit
+&nbsp; | /api/my_app/circuits/providers/{id}/          | Deletes provider
+
+Available parameters for circuits:
+
+Parameter                | Type    | Methods            | Description
+-------------------------|---------|--------------------|-------------------------------------------------------------------------------
+**id**                   | number  | GET, PATCH, DELETE | Circuit identifier
+**circuit_id**           | varchar | POST, PATCH        | Circuit ID, must be unique (mandatory for POST)
+**provider**             | number  | POST, PATCH        | Id of circuit provider (mandatory for POST)
+**type**                 | number  | POST, PATCH        | Id of circuit type (default: first circuit type)
+**status**               | varchar | POST, PATCH        | Active (default), Inactive or Reserved
+**capacity**             | varchar | POST, PATCH        | Circuit capacity
+**device1, device2**     | number  | POST, PATCH        | Id of device at point A and point B
+**location1, location2** | number  | POST, PATCH        | Id of location at point A and point B, used if no device is set for that point
+**customer_id**          | number  | POST, PATCH        | Id of customer
+**comment**              | text    | POST, PATCH        | Comment
+
+Available parameters for circuit providers:
+
+Parameter       | Type    | Methods            | Description
+----------------|---------|--------------------|-----------------------------------
+**id**          | number  | GET, PATCH, DELETE | Provider identifier
+**name**        | varchar | POST, PATCH        | Provider name (mandatory for POST)
+**description** | text    | POST, PATCH        | Provider description
+**contact**     | varchar | POST, PATCH        | Provider contact
