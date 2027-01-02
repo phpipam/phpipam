@@ -782,6 +782,12 @@ class Logging extends Common_functions
                     $log[$k] = str_replace(': <br>', ': / <br>', (string) $v);
                 }
 
+                // API apps with an app code have no user, save the app instead
+                $this->get_active_user_id();
+                if (! is_object($this->user) && isset($_GET['app_id'])) {
+                    $log['api_app'] = $_GET['app_id'];
+                }
+
                 // execute
                 if ($this->log_type == 'syslog') {
                     $this->syslog_write_changelog($log);
@@ -818,11 +824,6 @@ class Logging extends Common_functions
             $this->user_id = 1;
         }
 
-        // if user is not specified, don't write changelog
-        if (! isset($this->user) || $this->user == false || $this->user == null) {
-            return true;
-        }
-
         // set update id based on action
         if ($this->object_action == 'add') {
             $obj_id = $this->object_new['id'];
@@ -842,7 +843,7 @@ class Logging extends Common_functions
         $values = [
             'ctype' => $object_type,
             'coid' => $obj_id,
-            'cuser' => $this->user_id,
+            'cuser' => $this->user_id ?? 0,
             'caction' => $this->object_action,
             'cresult' => $this->object_result,
             'cdate' => date('Y-m-d H:i:s'),
@@ -2022,6 +2023,9 @@ class Logging extends Common_functions
             unset($obj_details['sectionId']);
         }
 
+        // API apps with an app code have no user
+        $changed_by = is_object($this->user) ? $this->user->real_name.' ('.$this->user->username.')' : ($_GET['app_id'] ?? '');
+
         // set content
         $content = [];
         $content[] = "<div style='padding:10px;'>";
@@ -2030,7 +2034,7 @@ class Logging extends Common_functions
         $content[] = "<tr><td colspan='2'>&nbsp;</td></tr>";
         $content[] = "<tr><td>$this->mail_font_style Object type:</font><td>$this->mail_font_style".ucwords($this->object_type).'</font></td></tr>';
         $content[] = "<tr><td>$this->mail_font_style Object details:</font><td>$this->mail_font_style_href".$details.'</font></td></tr>';
-        $content[] = "<tr><td>$this->mail_font_style User:</font><td>$this->mail_font_style".$this->user->real_name.' ('.$this->user->username.')'.'</font></td></tr>';
+        $content[] = "<tr><td>$this->mail_font_style User:</font><td>$this->mail_font_style".$changed_by.'</font></td></tr>';
         $content[] = "<tr><td>$this->mail_font_style Action:</font><td>$this->mail_font_style".$this->object_action.'</font></td></tr>';
         $content[] = "<tr><td>$this->mail_font_style Date:</font><td>$this->mail_font_style".date('Y-m-d H:i:s').'</font></td></tr>';
         $content[] = "<tr><td colspan='2'><hr style='height:0px;border-top:0px;border-bottom:1px solid #ddd;'></td></tr>";
@@ -2079,7 +2083,7 @@ class Logging extends Common_functions
         $content_plain = [];
         $content_plain[] = _('Object type').': '.$this->object_type;
         $content_plain[] = _('Object details').': '.strip_tags($details);
-        $content_plain[] = _('User').': '.$this->user->real_name.' ('.$this->user->username.')';
+        $content_plain[] = _('User').': '.$changed_by;
         $content_plain[] = _('Action').': '.$this->object_action;
         $content_plain[] = _('Date').': '.date('Y-m-d H:i:s');
         $content_plain[] = "\r\n--------------------\r\n";
