@@ -685,6 +685,9 @@ class Addresses extends Common_functions
     public function update_address_hostname($ip, $id, $hostname = '')
     {
         if (is_numeric($id) && ! is_blank($hostname)) {
+            // fetch old details for logging
+            $address_old = $this->fetch_address(null, $id);
+
             try {
                 $this->Database->updateObject('ipaddresses', ['id' => $id, 'hostname' => $hostname]);
             } catch (Exception $e) {
@@ -693,7 +696,7 @@ class Addresses extends Common_functions
 
             // save log
             $this->Log->write(_('Address DNS resolved'), _('Address').' '.$ip.' '._('resolved').'.<hr>'.$this->array_to_log((array) $hostname), 0);
-            $this->Log->write_changelog('ip_addr', 'edit', 'success', ['id' => $id, 'hostname' => ''], ['id' => $id, 'hostname' => $hostname], $this->mail_changelog);
+            $this->Log->write_changelog('ip_addr', 'edit', 'success', ['id' => $id, 'hostname' => $address_old->hostname ?? ''], ['id' => $id, 'hostname' => $hostname], $this->mail_changelog);
 
             // the cached row now carries the previous hostname
             $this->cache_reset();
